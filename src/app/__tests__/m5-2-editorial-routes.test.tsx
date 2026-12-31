@@ -1578,6 +1578,9 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
       const replications = await getReplicationsIndex();
       expect(replications).toHaveLength(70);
 
+      const danglingTailPattern =
+        /\b(?:predicted|spiked|home|pre-\d{4}|bis|deepened|supplied|turned|averaged|lifted|drove|held|reached|wiped|pierced|of|in|at|to|for|by|with|from|and|or|the|vs|per)$/i;
+
       for (const summary of replications) {
         const detail = await getReplicationBySlug(summary.slug);
         expect(detail).not.toBeNull();
@@ -1608,6 +1611,22 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
           );
         }
 
+        // Zero dangling transitive-verb, cut-NP, or sliced-unit callout subtitles across all 70 plates (R2-G2)
+        const calloutTexts = Array.from(
+          plateRender.container.querySelectorAll('g[data-callouts="true"] text'),
+        ).map((node) => (node.textContent ?? "").trim());
+        for (const cText of calloutTexts) {
+          expect(
+            cText,
+            `${summary.id} dangling callout tail: "${cText}"`,
+          ).not.toMatch(danglingTailPattern);
+          // Never slice a trailing unit ("pp", "yrs") off a signed/decimal measurement
+          expect(
+            cText,
+            `${summary.id} sliced unit after averaged/at value: "${cText}"`,
+          ).not.toMatch(/(?:averaged\s+[+\u2212-]?\d+(?:\.\d+)?|GDPpc:\s*\d+(?:\.\d+)?)$/);
+        }
+
         const directLabels = Array.from(
           plateRender.container.querySelectorAll('svg text[data-direct-label="true"]'),
         ).map((node) => (node.textContent ?? "").trim());
@@ -1615,6 +1634,21 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
           new Set(directLabels).size,
           `${summary.id} duplicate direct labels: ${directLabels.join(", ")}`,
         ).toBe(directLabels.length);
+
+        // Scatter plates (REP-30, REP-31) render trend labels strictly after contour dots (R2-G1)
+        const scatterContours = plateRender.container.querySelector(
+          'g[data-contour-layer="true"]',
+        );
+        const scatterTrendLabels = plateRender.container.querySelector(
+          'g[data-trend-labels="true"]',
+        );
+        if (scatterContours && scatterTrendLabels) {
+          expect(
+            scatterContours.compareDocumentPosition(scatterTrendLabels) &
+              Node.DOCUMENT_POSITION_FOLLOWING,
+            `${summary.id} trend labels must paint after scatter contours`,
+          ).toBeGreaterThan(0);
+        }
 
         plateRender.unmount();
       }
@@ -1680,11 +1714,13 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
         act(() => {
           vi.advanceTimersByTime(80);
         });
-        window.dispatchEvent(
-          new CustomEvent("dco:route-navigate", {
-            detail: { href: "/studies/reinhart-2010-growth-time-debt" },
-          }),
-        );
+        act(() => {
+          window.dispatchEvent(
+            new CustomEvent("dco:route-navigate", {
+              detail: { href: "/studies/reinhart-2010-growth-time-debt" },
+            }),
+          );
+        });
         act(() => {
           vi.advanceTimersByTime(500);
         });
@@ -1692,11 +1728,13 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
 
         // Same-pathname event does not lock next search sync
         fireEvent.change(searchInput, { target: { value: "Phillips" } });
-        window.dispatchEvent(
-          new CustomEvent("dco:route-navigate", {
-            detail: { href: "/replications?q=Phillips" },
-          }),
-        );
+        act(() => {
+          window.dispatchEvent(
+            new CustomEvent("dco:route-navigate", {
+              detail: { href: "/replications?q=Phillips" },
+            }),
+          );
+        });
         act(() => {
           vi.advanceTimersByTime(200);
         });

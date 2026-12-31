@@ -2337,6 +2337,19 @@ describe("Suite 11 — <DcoScatterChart>", () => {
     )!;
     expect(outlierLbl.getAttribute("paint-order")).toBe("stroke");
 
+    const contourLayer = multiTrend.querySelector(
+      'g[data-contour-layer="true"]',
+    )!;
+    const trendLabelsGroup = multiTrend.querySelector(
+      'g[data-trend-labels="true"]',
+    )!;
+    expect(contourLayer).not.toBeNull();
+    expect(trendLabelsGroup).not.toBeNull();
+    expect(
+      contourLayer.compareDocumentPosition(trendLabelsGroup) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeGreaterThan(0);
+
     const t1Lbl = multiTrend.querySelector('text[data-trend-label="t1"]')!;
     const t2Lbl = multiTrend.querySelector('text[data-trend-label="t2"]')!;
     expect(t1Lbl.getAttribute("paint-order")).toBe("stroke");

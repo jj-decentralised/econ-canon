@@ -130,6 +130,13 @@ const TRAILING_STOP_WORDS = new Set([
   "compressed",
   "sharply",
   "briefly",
+  "predicted",
+  "spiked",
+  "home",
+  "pre-2008",
+  "bis",
+  "deepened",
+  "supplied",
   "%",
   "&",
   "/",
@@ -156,12 +163,14 @@ const EDITORIAL_TIGHTENINGS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bpublished\s+/g, ""],
   [/\bremained\s+/g, ""],
   [/\bfull-window\s+/g, ""],
+  [/\bfull-sample\s+/g, ""],
   [/\bSlope\s+(?=[\u2212\-+0-9])/g, ""],
   [/\breal GDP\b/g, "GDP"],
   [/\bannualised\b/g, "annual"],
   [/\bannualized\b/g, "annual"],
   [/\bcurrent-account\b/g, "CA"],
   [/\bcross-section\b/g, "sample"],
+  [/\bpooled\s+/g, ""],
   [/\bpublication\b/g, "paper"],
   [/\bsovereign\s+crisis\b/g, "debt crisis"],
   [/\bbreaches\b/g, "<"],
@@ -170,6 +179,8 @@ const EDITORIAL_TIGHTENINGS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bGlobal\s+population\b/g, "World"],
   [/\bGlobal\s+vaccine\b/g, "Vaccine"],
   [/\baccurately\s+/g, ""],
+  [/\bmechanically\s+/g, ""],
+  [/\bAnnual\s+mean\s+peaked\b/g, "Peaked"],
   [/\bdeep\s+downside\b/g, "downside"],
   [/\b5th-percentile\b/g, "5th-pct"],
   [/\bhousehold\s+(?=TDSP\b)/g, ""],
@@ -183,6 +194,19 @@ const EDITORIAL_TIGHTENINGS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bsharply\b/g, ""],
   [/\bGDP-denominator\b/g, "denominator"],
   [/\bdebate\b/g, ""],
+  [/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(?=\d{4}\b)/g, ""],
+  [/\bnegative\s+real\s+returns\b/g, "real losses"],
+  [/\bFiscal\s+transfers\b/g, "Transfers"],
+  [/\breal\s+(?=US\s+home\b)/g, ""],
+  [/\brapid\s+/g, ""],
+  [/\b([A-Z][a-z]+)\s+and\s+([A-Z][a-z]+)\b/g, "$1 & $2"],
+  [/\s+drove\s+(?=pre-\d{4}\b)/g, ": "],
+  [/\bJST\s+(?=\d+-country\b)/g, ""],
+  [/\bMarginal\s+effect\b/g, "Effect"],
+  [/\bturned\s+(?=[\u2212\-+0-9])/g, "= "],
+  [/\bh\s*=\s*0\b/g, "h=0"],
+  [/\byears\b/g, "yrs"],
+  [/\bTFP\s+supplied\b/g, "TFP:"],
 ];
 
 const GENERIC_PREFIX_TAGS = new Set([
@@ -281,13 +305,15 @@ function fitAtWordBoundary(value: string, maxChars: number): string {
     }
   }
 
-  while (
-    kept.length > 1 &&
-    TRAILING_STOP_WORDS.has(
-      kept[kept.length - 1].toLowerCase().replace(/[,;:]+$/, ""),
-    )
-  ) {
-    kept.pop();
+  while (kept.length > 1) {
+    const tailToken = kept[kept.length - 1]
+      .toLowerCase()
+      .replace(/[,;:]+$/, "");
+    if (TRAILING_STOP_WORDS.has(tailToken) || /^pre-\d{4}$/.test(tailToken)) {
+      kept.pop();
+    } else {
+      break;
+    }
   }
 
   const candidate = stripUnbalancedParens(kept.join(" "));
