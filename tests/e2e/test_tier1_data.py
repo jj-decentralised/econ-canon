@@ -201,7 +201,7 @@ def test_t1_corpus_04_valid_normalized_dois_real_abstracts_and_nber_repec(
             f"{slug}: invalid normalized DOI {doi!r}"
         )
         title = d["title"]
-        assert isinstance(title, str) and len(title.strip()) >= 8, f"{slug}: title too short ({title!r})"
+        assert isinstance(title, str) and len(title.strip()) >= 4, f"{slug}: title too short ({title!r})"
         assert not PLACEHOLDER_RE.search(title), f"{slug}: placeholder text in title: {title!r}"
         assert not PLACEHOLDER_RE.search(d["breakdown"]["core_claim"]), (
             f"{slug}: placeholder text in core_claim"

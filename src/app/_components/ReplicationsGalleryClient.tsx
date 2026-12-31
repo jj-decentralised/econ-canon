@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { TONE_TOKENS, r1, verdictToTone } from "@/components/charts";
 import { StatusBadge } from "@/components/layout";
 import {
@@ -108,6 +108,53 @@ function serializeGalleryFilters(filters: GalleryFilters): string {
     params.set("scope", filters.scope);
   }
   return params.toString();
+}
+
+function isOutboundRouteNavigation(
+  event: MouseEvent,
+  currentPathname: string,
+): boolean {
+  if (
+    event.defaultPrevented ||
+    (typeof event.button === "number" && event.button !== 0) ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return false;
+  }
+  const targetNode = event.target;
+  const targetElement =
+    targetNode instanceof Element
+      ? targetNode
+      : targetNode instanceof Node
+        ? targetNode.parentElement
+        : null;
+  const anchor = targetElement?.closest("a[href]");
+  if (!anchor) {
+    return false;
+  }
+  const targetAttr = anchor.getAttribute("target");
+  if (targetAttr && targetAttr !== "_self") {
+    return false;
+  }
+  if (anchor.hasAttribute("download")) {
+    return false;
+  }
+  const rawHref = anchor.getAttribute("href");
+  if (!rawHref || rawHref.startsWith("#")) {
+    return false;
+  }
+  try {
+    const destUrl = new URL(rawHref, window.location.href);
+    return (
+      destUrl.origin === window.location.origin &&
+      destUrl.pathname !== currentPathname
+    );
+  } catch {
+    return false;
+  }
 }
 
 function renderVerdictBadge(verdict: ReplicationVerdict) {
@@ -228,7 +275,9 @@ export function ReplicationsGalleryClient({
 }: ReplicationsGalleryClientProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() || "/replications";
+  const debounceTimerRef = useRef<number | null>(null);
+  const isNavigatingAwayRef = useRef<boolean>(false);
 
   const availableThemes = useMemo(() => {
     const seen = new Set<string>();
@@ -317,11 +366,59 @@ export function ReplicationsGalleryClient({
   }, [pendingPushedKeys]);
 
   useEffect(() => {
-    if (debouncedSync === null) {
+    isNavigatingAwayRef.current = false;
+  }, [pathname]);
+
+  useEffect(() => {
+    const cancelPendingDebounce = (): void => {
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
+    };
+
+    const handlePointerDownCapture = (event: PointerEvent): void => {
+      if (!isOutboundRouteNavigation(event, pathname)) {
+        return;
+      }
+      cancelPendingDebounce();
+    };
+
+    const handleClickCapture = (event: MouseEvent): void => {
+      if (!isOutboundRouteNavigation(event, pathname)) {
+        return;
+      }
+      isNavigatingAwayRef.current = true;
+      cancelPendingDebounce();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDownCapture, {
+      capture: true,
+    });
+    document.addEventListener("click", handleClickCapture, {
+      capture: true,
+    });
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDownCapture, {
+        capture: true,
+      });
+      document.removeEventListener("click", handleClickCapture, {
+        capture: true,
+      });
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (debouncedSync === null || isNavigatingAwayRef.current) {
       return;
     }
     const { query } = debouncedSync;
     const timerId = window.setTimeout(() => {
+      debounceTimerRef.current = null;
+      if (isNavigatingAwayRef.current) {
+        return;
+      }
       setPendingPushedKeys((prev) => {
         if (prev[prev.length - 1] === query) {
           return prev;
@@ -332,9 +429,13 @@ export function ReplicationsGalleryClient({
       const target = query ? `${pathname}?${query}` : pathname;
       router.replace(target, { scroll: false });
     }, SEARCH_DEBOUNCE_MS);
+    debounceTimerRef.current = timerId;
 
     return () => {
       window.clearTimeout(timerId);
+      if (debounceTimerRef.current === timerId) {
+        debounceTimerRef.current = null;
+      }
     };
   }, [debouncedSync, pathname, router]);
 
@@ -419,6 +520,11 @@ export function ReplicationsGalleryClient({
   ]);
 
   const pushImmediateFilters = (next: GalleryFilters) => {
+    isNavigatingAwayRef.current = false;
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
     setDebouncedSync(null);
     setActiveFilters(next);
     const nextQuery = serializeGalleryFilters(next);
@@ -441,6 +547,7 @@ export function ReplicationsGalleryClient({
   };
 
   const handleSearchChange = (rawValue: string) => {
+    isNavigatingAwayRef.current = false;
     const nextQ = rawValue.slice(0, 200);
     const next: GalleryFilters = {
       ...activeFilters,
@@ -479,47 +586,50 @@ export function ReplicationsGalleryClient({
   const activeFilterChips: {
     readonly key: string;
     readonly label: string;
-    readonly clear: () => void;
+    readonly patch: Partial<GalleryFilters>;
   }[] = [];
 
   if (activeFilters.q.trim().length > 0) {
     activeFilterChips.push({
       key: "q",
       label: `Query: “${activeFilters.q.trim()}”`,
-      clear: () => applyFilterPatch({ q: "" }),
+      patch: { q: "" },
     });
   }
   if (activeFilters.verdict !== "all") {
     activeFilterChips.push({
       key: "verdict",
       label: `Verdict: ${VERDICT_SHORT_LABELS[activeFilters.verdict]}`,
-      clear: () => applyFilterPatch({ verdict: "all" }),
+      patch: { verdict: "all" },
     });
   }
   if (activeFilters.theme !== "all") {
     activeFilterChips.push({
       key: "theme",
       label: `Theme: ${activeFilters.theme}`,
-      clear: () => applyFilterPatch({ theme: "all" }),
+      patch: { theme: "all" },
     });
   }
   if (activeFilters.provider !== "all") {
     activeFilterChips.push({
       key: "provider",
       label: `Provider: ${activeFilters.provider}`,
-      clear: () => applyFilterPatch({ provider: "all" }),
+      patch: { provider: "all" },
     });
   }
   if (activeFilters.scope !== "all") {
     activeFilterChips.push({
       key: "scope",
       label: `Scope: ${activeFilters.scope}`,
-      clear: () => applyFilterPatch({ scope: "all" }),
+      patch: { scope: "all" },
     });
   }
 
   return (
-    <section aria-labelledby="replications-gallery-heading" className="mt-10">
+    <section
+      aria-labelledby="replications-gallery-heading"
+      className="mt-10 min-w-0"
+    >
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
         <div>
           <p className="dco-kicker">Replication ledger</p>
@@ -584,7 +694,7 @@ export function ReplicationsGalleryClient({
 
       {/* Faceted controls: Search, Theme, Provider, Scope */}
       <div className="grid grid-cols-1 gap-4 border-y border-dco-gridline bg-dco-paper px-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label
             htmlFor="replications-search-input"
             className="dco-kicker text-[0.75rem]"
@@ -597,11 +707,11 @@ export function ReplicationsGalleryClient({
             value={activeFilters.q}
             onChange={(event) => handleSearchChange(event.target.value)}
             placeholder="e.g. Phillips, FRED:UNRATE, REP-19"
-            className="min-h-[44px] w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary placeholder:text-dco-ink-subtitle focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+            className="min-h-[44px] w-full max-w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary placeholder:text-dco-ink-subtitle focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label
             htmlFor="replications-theme-select"
             className="dco-kicker text-[0.75rem]"
@@ -614,7 +724,7 @@ export function ReplicationsGalleryClient({
             onChange={(event) =>
               applyFilterPatch({ theme: event.target.value })
             }
-            className="min-h-[44px] w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+            className="min-h-[44px] w-full max-w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
           >
             <option value="all">
               All {formatInteger(availableThemes.length)} themes
@@ -627,7 +737,7 @@ export function ReplicationsGalleryClient({
           </select>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label
             htmlFor="replications-provider-select"
             className="dco-kicker text-[0.75rem]"
@@ -645,7 +755,7 @@ export function ReplicationsGalleryClient({
                 ),
               })
             }
-            className="min-h-[44px] w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+            className="min-h-[44px] w-full max-w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
           >
             <option value="all">All 8 data providers</option>
             {DATA_PROVIDERS.map((provider) => (
@@ -656,7 +766,7 @@ export function ReplicationsGalleryClient({
           </select>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label
             htmlFor="replications-scope-select"
             className="dco-kicker text-[0.75rem]"
@@ -674,7 +784,7 @@ export function ReplicationsGalleryClient({
                 ),
               })
             }
-            className="min-h-[44px] w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+            className="min-h-[44px] w-full max-w-full rounded-xs border border-dco-control-border bg-dco-canvas px-3 py-2 text-base text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
           >
             <option value="all">Both replication scopes</option>
             {REPLICATION_SCOPES.map((scope) => (
@@ -687,7 +797,7 @@ export function ReplicationsGalleryClient({
       </div>
 
       {/* Live accessible count & active filter reset bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dco-gridline py-3">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-b border-dco-gridline py-3">
         <p
           aria-live="polite"
           aria-atomic="true"
@@ -701,15 +811,22 @@ export function ReplicationsGalleryClient({
         </p>
 
         {hasActiveFilters ? (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
             {activeFilterChips.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
-                onClick={chip.clear}
-                className="min-h-[44px] min-w-[44px] lg:min-h-[36px] cursor-pointer rounded-xs border border-dco-gridline bg-dco-paper px-2.5 py-1 text-xs text-dco-ink-contour transition-colors hover:border-dco-ink-contour focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+                onClick={() => applyFilterPatch(chip.patch)}
+                aria-label={`Remove ${chip.label}`}
+                title={chip.label}
+                className="inline-flex min-h-[44px] min-w-[44px] max-w-full cursor-pointer items-center gap-1.5 rounded-xs border border-dco-gridline bg-dco-paper px-2.5 py-1 text-xs text-dco-ink-contour transition-colors hover:border-dco-ink-contour focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2 lg:min-h-[36px]"
               >
-                {chip.label} <span aria-hidden="true">×</span>
+                <span className="min-w-0 max-w-[24ch] truncate sm:max-w-[36ch]">
+                  {chip.label}
+                </span>
+                <span aria-hidden="true" className="shrink-0">
+                  ×
+                </span>
               </button>
             ))}
             <button
@@ -727,12 +844,12 @@ export function ReplicationsGalleryClient({
       {filteredReplications.length === 0 ? (
         <div
           role="status"
-          className="border-b border-dco-gridline bg-dco-paper px-6 py-12 text-center"
+          className="min-w-0 max-w-full border-b border-dco-gridline bg-dco-paper px-6 py-12 text-center"
         >
           <p className="font-serif text-xl font-semibold text-dco-ink-primary">
             No replications match the current selection
           </p>
-          <p className="mx-auto mt-2 max-w-prose text-base text-dco-ink-quiet">
+          <p className="mx-auto mt-2 max-w-prose break-words [overflow-wrap:anywhere] text-base text-dco-ink-quiet">
             Active criteria:{" "}
             {activeFilterChips.map((c) => c.label).join(" · ") ||
               "custom query"}
@@ -783,6 +900,7 @@ export function ReplicationsGalleryClient({
                     <h3 className="font-serif text-[clamp(1.2rem,1.08rem+0.4vw,1.45rem)] font-semibold leading-[1.2] tracking-[-0.015em] text-dco-ink-primary">
                       <Link
                         href={`/replications/${rep.slug}`}
+                        prefetch={false}
                         className="underline decoration-dco-gridline underline-offset-4 transition-colors hover:text-dco-sage-ink hover:decoration-dco-sage-ink focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
                       >
                         {rep.headline_takeaway}
@@ -852,6 +970,7 @@ export function ReplicationsGalleryClient({
                     <div className="flex flex-wrap items-center gap-3 sm:justify-end">
                       <Link
                         href={`/replications/${rep.slug}`}
+                        prefetch={false}
                         className="inline-flex min-h-[44px] lg:min-h-[34px] items-center text-sm font-medium text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
                       >
                         Inspect plate →
@@ -859,6 +978,7 @@ export function ReplicationsGalleryClient({
                       {rep.paper_slug ? (
                         <Link
                           href={`/studies/${rep.paper_slug}`}
+                          prefetch={false}
                           className="inline-flex min-h-[44px] lg:min-h-[34px] items-center text-sm text-dco-ink-quiet underline decoration-dco-gridline underline-offset-4 transition-colors hover:text-dco-ink-primary hover:decoration-dco-ink-contour focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
                         >
                           Study dossier

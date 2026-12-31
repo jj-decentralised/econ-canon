@@ -132,7 +132,7 @@ function CardStageHeader({
   const clipId = ids.clipId("header-wash");
 
   return (
-    <header className="relative overflow-hidden border-b border-dco-ink-contour px-4 py-3.5">
+    <header className="relative flex min-h-[60px] items-center overflow-hidden border-b border-dco-ink-contour px-3.5 py-2.5">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -164,16 +164,16 @@ function CardStageHeader({
       </svg>
 
       {/* Foreground numeral & optional eyebrow strictly in #16130E (AAA across all 5 washes) */}
-      <div className="relative z-10 flex items-baseline justify-between gap-2">
+      <div className="relative z-10 flex w-full items-center justify-between gap-2">
         <span
           data-card-number={displayNumber}
           data-stage-number={displayNumber}
-          className="dco-num font-serif text-[2rem] font-semibold leading-none tracking-[-0.02em] text-dco-ink-primary"
+          className="dco-num shrink-0 font-serif text-[2rem] font-semibold leading-none tracking-[-0.02em] text-dco-ink-primary"
         >
           {displayNumber}
         </span>
         {eyebrow ? (
-          <span className="font-serif text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-dco-ink-primary">
+          <span className="text-right font-serif text-[0.75rem] font-semibold uppercase leading-[1.2] tracking-[0.12em] text-dco-ink-primary">
             {eyebrow}
           </span>
         ) : null}

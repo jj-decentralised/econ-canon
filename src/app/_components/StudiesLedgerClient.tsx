@@ -8,6 +8,7 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { JSX } from "react";
@@ -107,6 +108,53 @@ function normalizeLedgerQueryText(raw: string): string {
   return sliced.trim();
 }
 
+function isOutboundRouteNavigation(
+  event: MouseEvent,
+  currentPathname: string,
+): boolean {
+  if (
+    event.defaultPrevented ||
+    (typeof event.button === "number" && event.button !== 0) ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return false;
+  }
+  const targetNode = event.target;
+  const targetElement =
+    targetNode instanceof Element
+      ? targetNode
+      : targetNode instanceof Node
+        ? targetNode.parentElement
+        : null;
+  const anchor = targetElement?.closest("a[href]");
+  if (!anchor) {
+    return false;
+  }
+  const targetAttr = anchor.getAttribute("target");
+  if (targetAttr && targetAttr !== "_self") {
+    return false;
+  }
+  if (anchor.hasAttribute("download")) {
+    return false;
+  }
+  const rawHref = anchor.getAttribute("href");
+  if (!rawHref || rawHref.startsWith("#")) {
+    return false;
+  }
+  try {
+    const destUrl = new URL(rawHref, window.location.href);
+    return (
+      destUrl.origin === window.location.origin &&
+      destUrl.pathname !== currentPathname
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function StudiesLedgerClient({
   studies,
 }: StudiesLedgerClientProps): JSX.Element {
@@ -114,6 +162,8 @@ export function StudiesLedgerClient({
   const pathname = usePathname() || "/studies";
   const router = useRouter();
   const idPrefix = useId();
+  const debounceTimerRef = useRef<number | null>(null);
+  const isNavigatingAwayRef = useRef<boolean>(false);
 
   const index = useMemo(() => buildStudySearchIndex(studies), [studies]);
 
@@ -231,6 +281,50 @@ export function StudiesLedgerClient({
   );
 
   useEffect(() => {
+    isNavigatingAwayRef.current = false;
+  }, [pathname]);
+
+  useEffect(() => {
+    const cancelPendingDebounce = (): void => {
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
+    };
+
+    const handlePointerDownCapture = (event: PointerEvent): void => {
+      if (!isOutboundRouteNavigation(event, pathname)) {
+        return;
+      }
+      cancelPendingDebounce();
+    };
+
+    const handleClickCapture = (event: MouseEvent): void => {
+      if (!isOutboundRouteNavigation(event, pathname)) {
+        return;
+      }
+      isNavigatingAwayRef.current = true;
+      cancelPendingDebounce();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDownCapture, {
+      capture: true,
+    });
+    document.addEventListener("click", handleClickCapture, {
+      capture: true,
+    });
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDownCapture, {
+        capture: true,
+      });
+      document.removeEventListener("click", handleClickCapture, {
+        capture: true,
+      });
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     const settledTargetQs =
       dispatchState.targetQs !== null ? dispatchState.targetQs : canonicalUrlQs;
 
@@ -249,11 +343,23 @@ export function StudiesLedgerClient({
       };
     }
 
+    if (isNavigatingAwayRef.current) {
+      return;
+    }
+
     const timer = window.setTimeout(() => {
+      debounceTimerRef.current = null;
+      if (isNavigatingAwayRef.current) {
+        return;
+      }
       replaceUrlIfChanged(desiredQs);
     }, 220);
+    debounceTimerRef.current = timer;
     return () => {
       window.clearTimeout(timer);
+      if (debounceTimerRef.current === timer) {
+        debounceTimerRef.current = null;
+      }
     };
   }, [
     baseQs,
@@ -266,6 +372,11 @@ export function StudiesLedgerClient({
 
   const applyDiscreteUpdate = useCallback(
     (patch: Partial<StudyQueryState>, resetPage = true) => {
+      isNavigatingAwayRef.current = false;
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
       const nextQuery: StudyQueryState = coerceQuery({
         ...localQuery,
         q: normalizeLedgerQueryText(searchInput),
@@ -279,6 +390,7 @@ export function StudiesLedgerClient({
   );
 
   const handleSearchChange = useCallback((nextRawValue: string) => {
+    isNavigatingAwayRef.current = false;
     setSearchInput(nextRawValue);
     const nextTrimmed = normalizeLedgerQueryText(nextRawValue);
     setLocalQuery((prev) =>
@@ -287,6 +399,11 @@ export function StudiesLedgerClient({
   }, []);
 
   const handleResetAll = useCallback(() => {
+    isNavigatingAwayRef.current = false;
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
     setLocalQuery(DEFAULT_STUDY_QUERY);
     setSearchInput("");
     replaceUrlIfChanged(serializeStudyQueryParams(DEFAULT_STUDY_QUERY));
@@ -732,6 +849,7 @@ export function StudiesLedgerClient({
                     <th scope="row" className="min-w-[280px] py-4 pr-4 font-normal">
                       <Link
                         href={`/studies/${study.slug}`}
+                        prefetch={false}
                         className="block break-words text-base font-semibold leading-snug text-dco-ink-primary transition-colors hover:text-dco-sage-ink hover:underline hover:underline-offset-4"
                       >
                         {study.title}
@@ -773,6 +891,7 @@ export function StudiesLedgerClient({
                       {study.replication_slug && study.replication_verdict ? (
                         <Link
                           href={`/replications/${study.replication_slug}`}
+                          prefetch={false}
                           className="inline-flex flex-col items-start gap-1 transition-opacity hover:opacity-85"
                         >
                           <StatusBadge

@@ -52,12 +52,15 @@ vi.mock("next/link", () => ({
   default: ({
     href,
     children,
+    prefetch: _prefetch,
     ...rest
   }: {
     href: string | { pathname?: string };
     children: ReactNode;
+    prefetch?: boolean | null;
     [key: string]: unknown;
   }) => {
+    void _prefetch;
     const resolvedHref =
       typeof href === "string" ? href : (href?.pathname ?? "/");
     return (
@@ -989,6 +992,98 @@ describe("/studies — 1,000-Study Ledger & StudiesLedgerClient", () => {
     ).not.toBeNull();
     view6.unmount();
   });
+
+  it("cancels and suppresses pending debounced router.replace when clicking an outbound study Link before 220ms while preserving normal search URL sync", async () => {
+    const studies = await getStudiesIndex();
+    vi.useFakeTimers();
+    navMocks.pathname = "/studies";
+    navMocks.searchParams = new URLSearchParams();
+
+    // Mirror Next.js <Link> bubble-phase preventDefault so jsdom does not attempt full-document navigation
+    const preventJsdomNav = (event: MouseEvent): void => {
+      event.preventDefault();
+    };
+    document.addEventListener("click", preventJsdomNav);
+
+    try {
+      const { container, unmount } = render(
+        <StudiesLedgerClient studies={studies} />,
+      );
+      const searchBox = screen.getByRole("searchbox") as HTMLInputElement;
+
+      // 1. Typing "Reinhart" and clicking outbound dossier <Link> before 220ms cancels/suppresses router.replace
+      fireEvent.change(searchBox, { target: { value: "Reinhart" } });
+      const rrLink = container.querySelector(
+        'a[href="/studies/reinhart-2010-growth-time-debt"]',
+      ) as HTMLAnchorElement | null;
+      expect(rrLink).not.toBeNull();
+
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      fireEvent.pointerDown(rrLink!, { button: 0 });
+      fireEvent.click(rrLink!, { button: 0 });
+
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(navMocks.replace).not.toHaveBeenCalled();
+
+      // 2. Subsequent search without outbound click resumes normal debounced router.replace(..., { scroll: false })
+      fireEvent.change(searchBox, { target: { value: "CoVaR" } });
+      act(() => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(navMocks.replace).toHaveBeenCalledTimes(1);
+      expect(navMocks.replace).toHaveBeenLastCalledWith("/studies?q=CoVaR", {
+        scroll: false,
+      });
+
+      // 3. Modifier-key click (new tab via Ctrl/Meta) does NOT suppress debounced URL sync
+      navMocks.replace.mockClear();
+      fireEvent.change(searchBox, { target: { value: "Reinhart" } });
+      const rrLinkAgain = container.querySelector(
+        'a[href="/studies/reinhart-2010-growth-time-debt"]',
+      ) as HTMLAnchorElement | null;
+      expect(rrLinkAgain).not.toBeNull();
+      fireEvent.click(rrLinkAgain!, { button: 0, ctrlKey: true });
+
+      act(() => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(navMocks.replace).toHaveBeenCalledTimes(1);
+      expect(navMocks.replace).toHaveBeenLastCalledWith("/studies?q=Reinhart", {
+        scroll: false,
+      });
+
+      // 4. pointerdown-only (dragged off without click) cancels imminent timer without locking subsequent search sync
+      navMocks.replace.mockClear();
+      fireEvent.change(searchBox, { target: { value: "debt" } });
+      const debtLink = container.querySelector(
+        'tbody a[href^="/studies/"]',
+      ) as HTMLAnchorElement | null;
+      expect(debtLink).not.toBeNull();
+      fireEvent.pointerDown(debtLink!, { button: 0 });
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      expect(navMocks.replace).not.toHaveBeenCalled();
+
+      fireEvent.change(searchBox, { target: { value: "debt growth" } });
+      act(() => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(navMocks.replace).toHaveBeenCalledTimes(1);
+      expect(navMocks.replace).toHaveBeenLastCalledWith(
+        "/studies?q=debt+growth",
+        { scroll: false },
+      );
+
+      unmount();
+    } finally {
+      document.removeEventListener("click", preventJsdomNav);
+    }
+  });
 });
 
 describe("/studies/[slug] — Study Dossier", () => {
@@ -1853,6 +1948,58 @@ describe("/audit — Forensic Integrity Hub & AuditHubClient", () => {
     expect(echoParagraph?.className).toContain("break-words");
     expect(echoParagraph?.className).toContain("dco-prose");
     view6b.unmount();
+  });
+
+  it("cancels and suppresses pending debounced router.replace when clicking an outbound study Link before 220ms on AuditHubClient while preserving normal search URL sync", async () => {
+    const studies = await getStudiesIndex();
+    const flaggedStudies = studies.filter((s) => s.flag_count > 0);
+    vi.useFakeTimers();
+    navMocks.pathname = "/audit";
+    navMocks.searchParams = new URLSearchParams();
+
+    const preventJsdomNav = (event: MouseEvent): void => {
+      event.preventDefault();
+    };
+    document.addEventListener("click", preventJsdomNav);
+
+    try {
+      const { container, unmount } = render(
+        <AuditHubClient flaggedStudies={flaggedStudies} />,
+      );
+      const searchBox = screen.getByRole("searchbox") as HTMLInputElement;
+
+      // 1. Typing "Reinhart" and clicking outbound /studies/... Link before 220ms cancels/suppresses router.replace
+      fireEvent.change(searchBox, { target: { value: "Reinhart" } });
+      const rrLink = container.querySelector(
+        'a[href="/studies/reinhart-2010-growth-time-debt"]',
+      ) as HTMLAnchorElement | null;
+      expect(rrLink).not.toBeNull();
+
+      act(() => {
+        vi.advanceTimersByTime(100);
+      });
+      fireEvent.pointerDown(rrLink!, { button: 0 });
+      fireEvent.click(rrLink!, { button: 0 });
+
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(navMocks.replace).not.toHaveBeenCalled();
+
+      // 2. Subsequent normal search without outbound click resumes debounced router.replace(..., { scroll: false })
+      fireEvent.change(searchBox, { target: { value: "Miguel" } });
+      act(() => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(navMocks.replace).toHaveBeenCalledTimes(1);
+      expect(navMocks.replace).toHaveBeenLastCalledWith("/audit?q=Miguel", {
+        scroll: false,
+      });
+
+      unmount();
+    } finally {
+      document.removeEventListener("click", preventJsdomNav);
+    }
   });
 });
 

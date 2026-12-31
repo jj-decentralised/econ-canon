@@ -450,7 +450,7 @@ function QuickJumpDialog({
       data-print-hide="true"
       onMouseDown={handleBackdropMouseDown}
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#16130E]/35 px-4 pt-[min(12vh,6rem)] pb-6"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#16130E]/35 px-4 pt-[min(12vh,6rem)] pb-6"
     >
       <div
         ref={dialogRef}
@@ -459,13 +459,13 @@ function QuickJumpDialog({
         aria-labelledby={titleId}
         aria-describedby={hintId}
         tabIndex={-1}
-        className="w-full max-w-[640px] rounded-[2px] border border-dco-ink-contour bg-dco-canvas text-dco-ink-contour dco-modal-surface"
+        className="w-full min-w-0 max-w-[640px] overflow-hidden rounded-[2px] border border-dco-ink-contour bg-dco-canvas text-dco-ink-contour dco-modal-surface"
       >
         <h2 id={titleId} className="sr-only">
           Quick jump search
         </h2>
 
-        <div className="flex items-center gap-2 border-b border-dco-gridline p-3 sm:p-4">
+        <div className="flex min-w-0 items-center gap-2 border-b border-dco-gridline p-3 sm:p-4">
           <label htmlFor={inputId} className="sr-only">
             Search routes, studies, replications and series IDs
           </label>
@@ -547,8 +547,8 @@ function QuickJumpDialog({
         </ul>
 
         {results.length === 0 ? (
-          <div className="space-y-3 px-4 py-8 text-center">
-            <p className="text-[1rem] text-dco-ink-contour">
+          <div className="min-w-0 max-h-[min(60vh,28rem)] overflow-x-hidden overflow-y-auto space-y-3 px-4 py-8 text-center">
+            <p className="mx-auto w-fit max-w-full line-clamp-3 break-words [overflow-wrap:anywhere] text-left text-[1rem] text-dco-ink-contour">
               {trimmedQuery.length > 0 ? (
                 <>
                   No matches found for {"\u201C"}
@@ -573,7 +573,7 @@ function QuickJumpDialog({
           </div>
         ) : null}
 
-        <div className="flex items-center justify-between gap-3 border-t border-dco-gridline bg-dco-paper px-4 py-2 text-[0.8125rem] text-dco-ink-quiet">
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-dco-gridline bg-dco-paper px-4 py-2 text-[0.8125rem] text-dco-ink-quiet">
           <p id={hintId}>
             {"\u2191"} {"\u2193"} Navigate {"\u00B7"} {"\u21B5"} Open {"\u00B7"}{" "}
             Esc Close

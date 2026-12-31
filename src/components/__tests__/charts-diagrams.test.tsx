@@ -3847,6 +3847,110 @@ describe("Suite 4 — DcoCardStrip", () => {
       errorSpy.mockRestore();
     }
   });
+
+  it("uses centered uniform-height CardStageHeader alignment for multi-word eyebrows without distorting the 240x68 header wash", () => {
+    const methodologyStages = [
+      {
+        id: "stage-corpus",
+        eyebrow: "Harvest",
+        title: "Top 1,000 Corpus Acquisition",
+        summary: "Crossref, IDEAS/RePEc, and OpenAlex 0-credit enrichment.",
+        tone: "stone" as const,
+      },
+      {
+        id: "stage-audit",
+        eyebrow: "Forensic Audit",
+        title: "All-1,000 Integrity & Reference Audit",
+        summary: "Retraction Watch, Crossref updated-by, and critique verification.",
+        tone: "stone" as const,
+      },
+      {
+        id: "stage-replications",
+        eyebrow: "Live Data",
+        title: "70 Flagship Live Replications",
+        summary: "Live public macro series across FRED, World Bank, IMF, BIS, and OWID.",
+        tone: "stone" as const,
+      },
+      {
+        id: "stage-evolution",
+        eyebrow: "Macro Synthesis",
+        title: "Four-Regime Evolution Synthesis",
+        summary: "Aligned macro regimes from Pre-1980 through Post-COVID.",
+        tone: "stone" as const,
+      },
+      {
+        id: "stage-export",
+        eyebrow: "Reproducible Export",
+        title: "Sharded JSON & Bulk Downloads",
+        summary: "SHA-256 verified production bundles and CSV exports.",
+        tone: "sage" as const,
+        focal: true,
+      },
+    ];
+
+    const { container } = render(
+      <DcoCardStrip
+        stages={methodologyStages}
+        headline="Five verifiable pipeline stages"
+        provenance="Framework: Decentralised.co Observatory Pipeline."
+      />,
+    );
+
+    assertValidSvgDom(container);
+    assertNoZeroAreaFilteredElements(container);
+    assertLocalDefsAndSiblingUniqueness(container);
+    expect(FORBIDDEN_ELEVATION_RE.test(container.innerHTML)).toBe(false);
+
+    const cards = Array.from(container.querySelectorAll('article[role="listitem"]'));
+    expect(cards).toHaveLength(5);
+
+    for (let idx = 0; idx < cards.length; idx += 1) {
+      const card = cards[idx];
+      const stage = methodologyStages[idx];
+      const header = card.querySelector("header");
+      expect(header).not.toBeNull();
+      expect(header?.className).toContain("flex");
+      expect(header?.className).toContain("min-h-[60px]");
+      expect(header?.className).toContain("items-center");
+      expect(header?.className).toContain("px-3.5");
+      expect(header?.className).toContain("py-2.5");
+
+      const washSvg = header?.querySelector('svg[aria-hidden="true"]');
+      expect(washSvg).not.toBeNull();
+      expect(washSvg?.getAttribute("viewBox")).toBe("0 0 240 68");
+      expect(washSvg?.querySelector("feTurbulence")).not.toBeNull();
+      expect(washSvg?.querySelector("feComposite")).not.toBeNull();
+      expect(
+        washSvg?.querySelector(`g[data-wash-tone="${stage.tone}"]`),
+      ).not.toBeNull();
+
+      const foregroundRow = header?.querySelector("div.relative.z-10");
+      expect(foregroundRow).not.toBeNull();
+      expect(foregroundRow?.className).toContain("flex");
+      expect(foregroundRow?.className).toContain("w-full");
+      expect(foregroundRow?.className).toContain("items-center");
+      expect(foregroundRow?.className).toContain("justify-between");
+      expect(foregroundRow?.className).not.toContain("items-baseline");
+
+      const numeral = foregroundRow?.querySelector("[data-card-number]");
+      expect(numeral).not.toBeNull();
+      expect(numeral?.getAttribute("data-stage-number")).toBe(
+        String(idx + 1).padStart(2, "0"),
+      );
+      expect(numeral?.className).toContain("dco-num");
+      expect(numeral?.className).toContain("shrink-0");
+      expect(numeral?.className).toContain("leading-none");
+      expect(numeral?.className).toContain("text-dco-ink-primary");
+
+      const eyebrowSpan = foregroundRow?.querySelectorAll("span")[1];
+      expect(eyebrowSpan?.textContent).toBe(stage.eyebrow);
+      expect(eyebrowSpan?.className).toContain("text-right");
+      expect(eyebrowSpan?.className).toContain("leading-[1.2]");
+      expect(eyebrowSpan?.className).toContain("tracking-[0.12em]");
+      expect(eyebrowSpan?.className).toContain("uppercase");
+      expect(eyebrowSpan?.className).toContain("text-dco-ink-primary");
+    }
+  });
 });
 
 describe("Suite 5 — DcoMatrix2x2", () => {

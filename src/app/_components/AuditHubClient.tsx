@@ -8,6 +8,7 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { JSX } from "react";
@@ -257,6 +258,53 @@ function normalizeAuditQueryText(raw: string): string {
   return sliced.trim();
 }
 
+function isOutboundRouteNavigation(
+  event: MouseEvent,
+  currentPathname: string,
+): boolean {
+  if (
+    event.defaultPrevented ||
+    (typeof event.button === "number" && event.button !== 0) ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return false;
+  }
+  const targetNode = event.target;
+  const targetElement =
+    targetNode instanceof Element
+      ? targetNode
+      : targetNode instanceof Node
+        ? targetNode.parentElement
+        : null;
+  const anchor = targetElement?.closest("a[href]");
+  if (!anchor) {
+    return false;
+  }
+  const targetAttr = anchor.getAttribute("target");
+  if (targetAttr && targetAttr !== "_self") {
+    return false;
+  }
+  if (anchor.hasAttribute("download")) {
+    return false;
+  }
+  const rawHref = anchor.getAttribute("href");
+  if (!rawHref || rawHref.startsWith("#")) {
+    return false;
+  }
+  try {
+    const destUrl = new URL(rawHref, window.location.href);
+    return (
+      destUrl.origin === window.location.origin &&
+      destUrl.pathname !== currentPathname
+    );
+  } catch {
+    return false;
+  }
+}
+
 function matchCanonical<T extends string>(
   raw: string | null,
   allowed: readonly T[],
@@ -381,6 +429,8 @@ export function AuditHubClient({
   const pathname = usePathname() || "/audit";
   const router = useRouter();
   const idPrefix = useId();
+  const debounceTimerRef = useRef<number | null>(null);
+  const isNavigatingAwayRef = useRef<boolean>(false);
 
   const enrichedSorted = useMemo<readonly EnrichedAuditStudy[]>(() => {
     const items = flaggedStudies.map((study): EnrichedAuditStudy => {
@@ -541,6 +591,50 @@ export function AuditHubClient({
   );
 
   useEffect(() => {
+    isNavigatingAwayRef.current = false;
+  }, [pathname]);
+
+  useEffect(() => {
+    const cancelPendingDebounce = (): void => {
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
+    };
+
+    const handlePointerDownCapture = (event: PointerEvent): void => {
+      if (!isOutboundRouteNavigation(event, pathname)) {
+        return;
+      }
+      cancelPendingDebounce();
+    };
+
+    const handleClickCapture = (event: MouseEvent): void => {
+      if (!isOutboundRouteNavigation(event, pathname)) {
+        return;
+      }
+      isNavigatingAwayRef.current = true;
+      cancelPendingDebounce();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDownCapture, {
+      capture: true,
+    });
+    document.addEventListener("click", handleClickCapture, {
+      capture: true,
+    });
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDownCapture, {
+        capture: true,
+      });
+      document.removeEventListener("click", handleClickCapture, {
+        capture: true,
+      });
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     const settledTargetQs =
       dispatchState.targetQs !== null ? dispatchState.targetQs : canonicalUrlQs;
 
@@ -559,11 +653,23 @@ export function AuditHubClient({
       };
     }
 
+    if (isNavigatingAwayRef.current) {
+      return;
+    }
+
     const timer = window.setTimeout(() => {
+      debounceTimerRef.current = null;
+      if (isNavigatingAwayRef.current) {
+        return;
+      }
       replaceUrlIfChanged(desiredQs);
     }, 220);
+    debounceTimerRef.current = timer;
     return () => {
       window.clearTimeout(timer);
+      if (debounceTimerRef.current === timer) {
+        debounceTimerRef.current = null;
+      }
     };
   }, [
     baseQs,
@@ -576,6 +682,11 @@ export function AuditHubClient({
 
   const applyDiscreteUpdate = useCallback(
     (patch: Partial<AuditQueryState>, resetPage = true) => {
+      isNavigatingAwayRef.current = false;
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
       const nextQuery: AuditQueryState = {
         ...localQuery,
         q: normalizeAuditQueryText(searchInput),
@@ -589,6 +700,7 @@ export function AuditHubClient({
   );
 
   const handleSearchChange = useCallback((nextRawValue: string) => {
+    isNavigatingAwayRef.current = false;
     setSearchInput(nextRawValue);
     const nextTrimmed = normalizeAuditQueryText(nextRawValue);
     setLocalQuery((prev) =>
@@ -597,6 +709,11 @@ export function AuditHubClient({
   }, []);
 
   const handleResetAll = useCallback(() => {
+    isNavigatingAwayRef.current = false;
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
     setLocalQuery(DEFAULT_AUDIT_QUERY);
     setSearchInput("");
     replaceUrlIfChanged(serializeAuditQueryParams(DEFAULT_AUDIT_QUERY));
@@ -986,6 +1103,7 @@ export function AuditHubClient({
                       <th scope="row" className="min-w-[260px] py-4 pr-4 font-normal">
                         <Link
                           href={`/studies/${study.slug}`}
+                          prefetch={false}
                           className="block break-words text-base font-semibold leading-snug text-dco-ink-primary transition-colors hover:text-dco-sage-ink hover:underline hover:underline-offset-4"
                         >
                           {study.title}
@@ -997,6 +1115,7 @@ export function AuditHubClient({
                           <p className="mt-1.5 text-xs">
                             <Link
                               href={`/replications/${study.replication_slug}`}
+                              prefetch={false}
                               className="text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary"
                             >
                               Inspect linked live replication →

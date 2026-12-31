@@ -1327,6 +1327,91 @@ describe("QuickJump, QuickJumpProvider & useQuickJumpData", () => {
     expect(homeEvent.defaultPrevented).toBe(false);
     expect(endEvent.defaultPrevented).toBe(false);
   });
+
+  it("clamps and wraps long unbroken queries (400-char and 1000-char) inside a vertically bounded modal without overflow, resists XSS and regex metacharacters, and restores default results on Clear search", async () => {
+    const user = userEvent.setup();
+    const longQuery400 = "z".repeat(400);
+    const longQuery1000 = "W".repeat(1000);
+
+    render(
+      <QuickJump
+        open
+        studies={SAMPLE_STUDIES}
+        replications={SAMPLE_REPLICATIONS}
+      />,
+    );
+
+    const backdrop = screen.getByTestId("quick-jump-backdrop");
+    expect(backdrop.className).toContain("overflow-y-auto");
+    expect(backdrop.className).not.toMatch(
+      /transition|duration-|animate-|backdrop-blur|shadow/,
+    );
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.className).toContain("min-w-0");
+    expect(dialog.className).toContain("max-w-[640px]");
+    expect(dialog.className).toContain("overflow-hidden");
+    expect(dialog.className).not.toMatch(
+      /transition|duration-|animate-|backdrop-blur|shadow/,
+    );
+
+    const combobox = screen.getByRole("combobox");
+    const listbox = screen.getByRole("listbox");
+    const defaultOptionCount = within(listbox).getAllByRole("option").length;
+    expect(defaultOptionCount).toBeGreaterThanOrEqual(6);
+
+    // 1. Both 400-char and 1,000-char unbroken queries render vertically bounded, 3-line-clamped wrapped empty states
+    for (const longQuery of [longQuery400, longQuery1000]) {
+      fireEvent.change(combobox, { target: { value: longQuery } });
+      expect(combobox).toHaveAttribute("aria-expanded", "false");
+      expect(within(listbox).queryAllByRole("option")).toHaveLength(0);
+      expect(screen.getByRole("status")).toHaveTextContent("0 results");
+
+      const emptyMessage = screen.getByText(
+        new RegExp(`No matches found for \u201C${longQuery}\u201D\\.`),
+      );
+      expect(emptyMessage.className).toContain("line-clamp-3");
+      expect(emptyMessage.className).toContain("break-words");
+      expect(emptyMessage.className).toContain("[overflow-wrap:anywhere]");
+      expect(emptyMessage.parentElement?.className).toContain("min-w-0");
+      expect(emptyMessage.parentElement?.className).toContain(
+        "max-h-[min(60vh,28rem)]",
+      );
+      expect(emptyMessage.parentElement?.className).toContain(
+        "overflow-x-hidden",
+      );
+      expect(emptyMessage.parentElement?.className).toContain("overflow-y-auto");
+      expect(
+        screen.getByRole("button", { name: "Clear search" }),
+      ).toBeInTheDocument();
+    }
+
+    // 2. XSS payload renders strictly as escaped text with zero DOM injection
+    const xssPayload = "<img src=x onerror=window.__xss=1>";
+    fireEvent.change(combobox, { target: { value: xssPayload } });
+    expect(screen.getByRole("status")).toHaveTextContent("0 results");
+    expect(dialog.querySelectorAll("img").length).toBe(0);
+    expect((window as { __xss?: unknown }).__xss).toBeUndefined();
+    expect(
+      screen.getByText(/No matches found for \u201C<img src=x onerror=window\.__xss=1>\u201D\./),
+    ).toBeInTheDocument();
+
+    // 3. Regex metacharacter payloads never throw or stall
+    for (const regexPayload of ["([+*?^$])\\d+", "(a+)+$", "\\\\"]) {
+      fireEvent.change(combobox, { target: { value: regexPayload } });
+      expect(screen.getByRole("status")).toHaveTextContent("0 results");
+    }
+
+    // 4. Clear search restores default results and combobox focus after 1,000-char stress
+    fireEvent.change(combobox, { target: { value: longQuery1000 } });
+    await user.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(combobox).toHaveValue("");
+    expect(combobox).toHaveFocus();
+    expect(combobox).toHaveAttribute("aria-expanded", "true");
+    expect(within(listbox).getAllByRole("option")).toHaveLength(
+      defaultOptionCount,
+    );
+  });
 });
 
 describe("ExportButton & resolveExportFilename", () => {

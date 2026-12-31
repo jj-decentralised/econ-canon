@@ -67,11 +67,14 @@ vi.mock("next/link", () => ({
   default: ({
     href,
     children,
+    prefetch: _prefetch,
     ...rest
   }: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
     href: string | { pathname?: string };
     children?: ReactNode;
+    prefetch?: boolean | null;
   }) => {
+    void _prefetch;
     const resolvedHref =
       typeof href === "string" ? href : (href.pathname ?? "");
     return (
@@ -617,6 +620,182 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
         vi.useRealTimers();
       }
     });
+
+    it("contains 400-char unbroken queries without overflow, resists XSS and regex metacharacters, and restores all 70 replications on Reset", async () => {
+      const user = userEvent.setup();
+      const replications = await getReplicationsIndex();
+      const longQuery = "z".repeat(400);
+      const cappedQuery = "z".repeat(200);
+
+      const { container, unmount } = render(
+        <ReplicationsGalleryClient replications={replications} />,
+      );
+
+      // Structural parity: all 4 filter grid fields carry min-w-0 wrapper and max-w-full controls
+      for (const controlId of [
+        "replications-search-input",
+        "replications-theme-select",
+        "replications-provider-select",
+        "replications-scope-select",
+      ]) {
+        const control = container.querySelector(`#${controlId}`) as HTMLElement;
+        expect(control).not.toBeNull();
+        expect(control.className).toContain("max-w-full");
+        expect(control.className).toContain("min-h-[44px]");
+        expect(control.className).toContain("text-base");
+        expect(control.parentElement?.className).toContain("min-w-0");
+      }
+
+      // 1. Interactive 400-char spaceless search query
+      const searchInput = screen.getByLabelText(
+        /Search study, author or series ID/i,
+      );
+      fireEvent.change(searchInput, { target: { value: longQuery } });
+      expect(searchInput).toHaveValue(cappedQuery);
+      expect(
+        screen.getByText(/of 70 flagship replications/i),
+      ).toHaveTextContent("Showing 0 of 70 flagship replications");
+
+      const queryChip = screen.getByRole("button", {
+        name: new RegExp(`Remove Query: “${cappedQuery}”`),
+      });
+      expect(queryChip.parentElement?.className).toContain("min-w-0");
+      expect(queryChip.parentElement?.className).toContain("max-w-full");
+      expect(queryChip.className).toContain("inline-flex");
+      expect(queryChip.className).toContain("max-w-full");
+      expect(queryChip.className).toContain("min-h-[44px]");
+      expect(queryChip.className).toContain("min-w-[44px]");
+
+      const chipLabelSpan = queryChip.querySelector("span");
+      expect(chipLabelSpan).not.toBeNull();
+      expect(chipLabelSpan?.className).toContain("truncate");
+      expect(chipLabelSpan?.className).toContain("min-w-0");
+      expect(chipLabelSpan?.className).toContain("max-w-[24ch]");
+      expect(chipLabelSpan?.className).toContain("sm:max-w-[36ch]");
+
+      const chipGlyphSpan = queryChip.querySelector('span[aria-hidden="true"]');
+      expect(chipGlyphSpan).not.toBeNull();
+      expect(chipGlyphSpan?.className).toContain("shrink-0");
+
+      const emptyStatus = screen.getByRole("status");
+      expect(emptyStatus.className).toContain("min-w-0");
+      expect(emptyStatus.className).toContain("max-w-full");
+      const criteriaP = within(emptyStatus).getByText(/Active criteria:/i);
+      expect(criteriaP.className).toContain("break-words");
+      expect(criteriaP.className).toContain("[overflow-wrap:anywhere]");
+
+      // 2. XSS payload renders strictly as escaped text with zero DOM injection
+      const xssPayload = "<img src=x onerror=window.__xss=1>";
+      fireEvent.change(searchInput, { target: { value: xssPayload } });
+      expect(
+        screen.getByText(/of 70 flagship replications/i),
+      ).toHaveTextContent("Showing 0 of 70 flagship replications");
+      expect(container.querySelectorAll("img").length).toBe(0);
+      expect((window as { __xss?: unknown }).__xss).toBeUndefined();
+      expect(within(screen.getByRole("status")).getByText(/<img src=x/)).toBeInTheDocument();
+
+      // 3. Regex metacharacter payload never throws
+      fireEvent.change(searchInput, { target: { value: "([+*?^$])\\d+" } });
+      expect(
+        screen.getByText(/of 70 flagship replications/i),
+      ).toHaveTextContent("Showing 0 of 70 flagship replications");
+
+      // 4. Reset CTA restores all 70 flagship replications
+      const resetButtons = screen.getAllByRole("button", {
+        name: /Reset all filters/i,
+      });
+      await user.click(resetButtons[resetButtons.length - 1]);
+      expect(searchInput).toHaveValue("");
+      expect(
+        screen.getByText(/of 70 flagship replications/i),
+      ).toHaveTextContent("Showing 70 of 70 flagship replications");
+      unmount();
+
+      // 5. Direct URL ?q=<400 z's> initial render enforces identical containment
+      mockSearchParamsString = `q=${longQuery}`;
+      render(<ReplicationsGalleryClient replications={replications} />);
+      const urlChip = screen.getByRole("button", {
+        name: new RegExp(`Remove Query: “${cappedQuery}”`),
+      });
+      expect(urlChip.className).toContain("max-w-full");
+      expect(urlChip.querySelector("span")?.className).toContain("truncate");
+      const urlCriteriaP = within(screen.getByRole("status")).getByText(
+        /Active criteria:/i,
+      );
+      expect(urlCriteriaP.className).toContain("break-words");
+      expect(urlCriteriaP.className).toContain("[overflow-wrap:anywhere]");
+    });
+
+    it("cancels and suppresses pending debounced router.replace when clicking an outbound replication Link before 180ms while preserving normal search URL sync", async () => {
+      const replications = await getReplicationsIndex();
+      vi.useFakeTimers();
+
+      const preventJsdomNav = (event: MouseEvent): void => {
+        event.preventDefault();
+      };
+      document.addEventListener("click", preventJsdomNav);
+
+      try {
+        const { container, unmount } = render(
+          <ReplicationsGalleryClient replications={replications} />,
+        );
+        const searchInput = screen.getByLabelText(
+          /Search study, author or series ID/i,
+        );
+
+        // 1. Typing "Reinhart" and clicking outbound /replications/... Link before 180ms cancels/suppresses router.replace
+        fireEvent.change(searchInput, { target: { value: "Reinhart" } });
+        const repLink = container.querySelector(
+          'a[href="/replications/rep-19-reinhart-rogoff-debt-growth-threshold"]',
+        ) as HTMLAnchorElement | null;
+        expect(repLink).not.toBeNull();
+
+        act(() => {
+          vi.advanceTimersByTime(80);
+        });
+        fireEvent.pointerDown(repLink!, { button: 0 });
+        fireEvent.click(repLink!, { button: 0 });
+
+        act(() => {
+          vi.advanceTimersByTime(500);
+        });
+        expect(mockRouterReplace).not.toHaveBeenCalled();
+
+        // 2. Subsequent normal search without outbound click resumes debounced router.replace(..., { scroll: false })
+        fireEvent.change(searchInput, { target: { value: "Phillips" } });
+        act(() => {
+          vi.advanceTimersByTime(180);
+        });
+        expect(mockRouterReplace).toHaveBeenCalledTimes(1);
+        expect(mockRouterReplace).toHaveBeenLastCalledWith(
+          "/replications?q=Phillips",
+          { scroll: false },
+        );
+
+        // 3. Modifier-key click (new tab via Meta/Ctrl) does NOT suppress debounced URL sync
+        mockRouterReplace.mockClear();
+        fireEvent.change(searchInput, { target: { value: "Reinhart" } });
+        const repLinkAgain = container.querySelector(
+          'a[href="/replications/rep-19-reinhart-rogoff-debt-growth-threshold"]',
+        ) as HTMLAnchorElement | null;
+        expect(repLinkAgain).not.toBeNull();
+        fireEvent.click(repLinkAgain!, { button: 0, metaKey: true });
+
+        act(() => {
+          vi.advanceTimersByTime(180);
+        });
+        expect(mockRouterReplace).toHaveBeenCalledTimes(1);
+        expect(mockRouterReplace).toHaveBeenLastCalledWith(
+          "/replications?q=Reinhart",
+          { scroll: false },
+        );
+
+        unmount();
+      } finally {
+        document.removeEventListener("click", preventJsdomNav);
+        vi.useRealTimers();
+      }
+    });
   });
 
   describe("/replications/[slug] detail route, line/scatter dispatch & exports", () => {
@@ -823,6 +1002,14 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
       await expect(
         ReplicationDetailPage({
           params: Promise.resolve({ slug: "rep-99-does-not-exist" }),
+        }),
+      ).rejects.toThrow(NotFoundSentinelError);
+    });
+
+    it("calls notFound() for a non-rep-prefixed invalid slug", async () => {
+      await expect(
+        ReplicationDetailPage({
+          params: Promise.resolve({ slug: "does-not-exist-xyz-99999" }),
         }),
       ).rejects.toThrow(NotFoundSentinelError);
     });
