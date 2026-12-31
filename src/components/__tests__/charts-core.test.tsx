@@ -2142,5 +2142,209 @@ describe("Suite 11 — <DcoScatterChart>", () => {
     expect(Number(earlyLbl.getAttribute("x"))).toBeLessThanOrEqual(898);
     assertValidSvgDom(leftTrend);
   });
+
+  it("Tier 5 (F1, F3, F7): solves 2D line callout/marker/band collisions with paper halo, guards categorical last-tick proximity, expands negative hbar gutter, and separates overlapping scatter trend labels", () => {
+    // 1. DcoLineChart: aligned band baseline (plotTop+13=53), dynamic >=4 marker lanes (19px pitch),
+    //    2D collision-free callouts with 16px title/sub pitch and paper stroke halo.
+    const { container: denseLine } = render(
+      <DcoLineChart
+        ariaTitle="Dense collision stress plate"
+        originalWindowBand={["1978", "1999"]}
+        originalWindowLabel="Original sample (1978–1999)"
+        regimeMarkers={[
+          { x: "1980", label: "Volcker disinflation" },
+          { x: "1981", label: "Second shock marker" },
+          { x: "1982", label: "Third overlapping shock" },
+          { x: "1983", label: "Fourth dynamic lane" },
+        ]}
+        callouts={[
+          {
+            x: "1980",
+            y: 14.6,
+            title: "1980 CPI peak (14.6%)",
+            subtitle: "Peak headline inflation spike",
+          },
+          {
+            x: "1981",
+            y: 14.1,
+            title: "1981 second peak (14.1%)",
+            subtitle: "Sibling callout near same locus",
+          },
+        ]}
+        series={[
+          {
+            id: "cpi",
+            label: "Headline CPI",
+            role: "focal",
+            points: [
+              { x: "1978", y: 7.5 },
+              { x: "1980", y: 14.6 },
+              { x: "1981", y: 14.1 },
+              { x: "1982", y: 6.2 },
+              { x: "1999", y: 2.2 },
+              { x: "2026", y: 2.8 },
+            ],
+          },
+        ]}
+      />,
+    );
+
+    const bandLbl = denseLine.querySelector(
+      'text[data-original-window-label="true"]',
+    );
+    expect(bandLbl).not.toBeNull();
+    expect(Number(bandLbl!.getAttribute("y"))).toBe(53);
+
+    const markerTexts = Array.from(
+      denseLine.querySelectorAll("text[data-regime-marker]"),
+    );
+    expect(markerTexts).toHaveLength(4);
+    const markerRows = markerTexts.map((el) =>
+      Number(el.getAttribute("data-marker-row")),
+    );
+    expect(Math.max(...markerRows)).toBeGreaterThanOrEqual(3);
+    const distinctMarkerYs = Array.from(
+      new Set(markerTexts.map((el) => Number(el.getAttribute("y")))),
+    ).sort((a, b) => a - b);
+    for (let i = 1; i < distinctMarkerYs.length; i += 1) {
+      expect(distinctMarkerYs[i] - distinctMarkerYs[i - 1]).toBeGreaterThanOrEqual(
+        19,
+      );
+    }
+
+    const calloutGroups = Array.from(
+      denseLine.querySelectorAll('g[data-callouts="true"] > g'),
+    );
+    expect(calloutGroups).toHaveLength(2);
+    for (const grp of calloutGroups) {
+      const texts = Array.from(grp.querySelectorAll("text"));
+      expect(texts).toHaveLength(2);
+      const yTitle = Number(texts[0].getAttribute("y"));
+      const ySub = Number(texts[1].getAttribute("y"));
+      expect(ySub - yTitle).toBe(16);
+      expect(texts[0].getAttribute("paint-order")).toBe("stroke");
+      expect(texts[1].getAttribute("paint-order")).toBe("stroke");
+      expect(yTitle).toBeGreaterThanOrEqual(40);
+      expect(ySub).toBeLessThanOrEqual(436);
+    }
+    // Sibling callouts must not sit on identical coordinates
+    const c0TitleY = Number(
+      calloutGroups[0].querySelectorAll("text")[0].getAttribute("y"),
+    );
+    const c1TitleY = Number(
+      calloutGroups[1].querySelectorAll("text")[0].getAttribute("y"),
+    );
+    const c0TitleX = Number(
+      calloutGroups[0].querySelectorAll("text")[0].getAttribute("x"),
+    );
+    const c1TitleX = Number(
+      calloutGroups[1].querySelectorAll("text")[0].getAttribute("x"),
+    );
+    expect(Math.abs(c0TitleY - c1TitleY) >= 24 || Math.abs(c0TitleX - c1TitleX) >= 80).toBe(
+      true,
+    );
+    assertValidSvgDom(denseLine);
+
+    // 2. F7.1: Categorical X-axis skips crowded lastSlot when adjacent to previous strided tick
+    const { container: catLine } = render(
+      <DcoLineChart
+        ariaTitle="Categorical tick guard"
+        series={[
+          {
+            id: "cat",
+            label: "Cohort",
+            role: "focal",
+            points: Array.from({ length: 14 }, (_, idx) => ({
+              x: `LongCategory-${idx + 1}`,
+              y: idx * 2 + 1,
+            })),
+          },
+        ]}
+      />,
+    );
+    const catXTicks = Array.from(
+      catLine.querySelectorAll('g[data-axes="true"] g text[text-anchor="middle"]'),
+    );
+    const catTickXs = catXTicks.map((el) => Number(el.getAttribute("x")));
+    for (let i = 1; i < catTickXs.length; i += 1) {
+      expect(catTickXs[i] - catTickXs[i - 1]).toBeGreaterThanOrEqual(60);
+    }
+    assertValidSvgDom(catLine);
+
+    // 3. F7.2: DcoBarChart hbar negative value with long secondaryLabel expands negGutter > 72
+    const { container: negBar } = render(
+      <DcoBarChart
+        variant="hbar"
+        ariaTitle="Negative hbar gutter"
+        showDirectLabels={true}
+        data={[
+          {
+            id: "neg1",
+            label: "Declining regime",
+            value: -14.8,
+            secondaryLabel: "1970–1989 benchmark",
+            tone: "rose",
+          },
+          { id: "pos1", label: "Expanding regime", value: 12.2, tone: "sage" },
+        ]}
+      />,
+    );
+    const negBarRect = negBar.querySelector('rect[data-bar-id="neg1"]')!;
+    expect(Number(negBarRect.getAttribute("x"))).toBeGreaterThan(200 + 72);
+    assertValidSvgDom(negBar);
+
+    // 4. F3 & F7.3: DcoScatterChart paper halo on outlier + trend labels AND pairwise vertical separation of overlapping trendLines
+    const { container: multiTrend } = render(
+      <DcoScatterChart
+        ariaTitle="Overlapping trend lines scatter"
+        points={[
+          {
+            id: "focal-pt",
+            label: "Modern slope β = 1.00",
+            x: 50,
+            y: 50,
+            tone: "sage",
+            focal: true,
+            labeled: true,
+          },
+          { id: "p0", label: "P0", x: 0, y: 0, tone: "stone" },
+          { id: "p1", label: "P1", x: 100, y: 100, tone: "stone" },
+        ]}
+        trendLines={[
+          {
+            id: "t1",
+            label: "Original OLS (β = 1.00)",
+            x1: 0,
+            y1: 0,
+            x2: 100,
+            y2: 100,
+            tone: "slate",
+          },
+          {
+            id: "t2",
+            label: "Modern OLS (β = 0.99)",
+            x1: 0,
+            y1: 1,
+            x2: 100,
+            y2: 100,
+            tone: "sage",
+          },
+        ]}
+      />,
+    );
+    const outlierLbl = multiTrend.querySelector(
+      'text[data-scatter-label="focal-pt"]',
+    )!;
+    expect(outlierLbl.getAttribute("paint-order")).toBe("stroke");
+
+    const t1Lbl = multiTrend.querySelector('text[data-trend-label="t1"]')!;
+    const t2Lbl = multiTrend.querySelector('text[data-trend-label="t2"]')!;
+    expect(t1Lbl.getAttribute("paint-order")).toBe("stroke");
+    expect(t2Lbl.getAttribute("paint-order")).toBe("stroke");
+    expect(
+      Math.abs(Number(t1Lbl.getAttribute("y")) - Number(t2Lbl.getAttribute("y"))),
+    ).toBeGreaterThanOrEqual(16);
+    assertValidSvgDom(multiTrend);
+  });
 });
 

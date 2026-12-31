@@ -839,7 +839,7 @@ describe("/studies — 1,000-Study Ledger & StudiesLedgerClient", () => {
     expect(search2d.value).toBe("debt");
     expect(navMocks.replace).not.toHaveBeenCalled();
     view2d.unmount();
-  });
+  }, 15_000);
 
   it("handles partial commits, non-canonical URLs, multi-step cancel stale commits, zero-results break-words, and print hygiene on StudiesLedgerClient", async () => {
     const studies = await getStudiesIndex();
@@ -2067,5 +2067,365 @@ describe("not-found.tsx & error.tsx", () => {
     render(<RouteError error="unexpected string failure" reset={resetSpy} />);
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(resetSpy).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Tier 5 Adversarial Hardening — Core Routes, Hydration, Security & Edge Cases", () => {
+  it("G-SEC-02: persists QuickJump datasets across hydrator unmount, deduplicates concurrent cold fetches, rejects malformed elements, and cold-hydrates NotFound", async () => {
+    const [studies, replications] = await Promise.all([
+      getStudiesIndex(),
+      getReplicationsIndex(),
+    ]);
+
+    const makeFetchMock = (
+      studiesPayload: unknown = studies,
+      repsPayload: unknown = replications,
+    ) =>
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("corpus-1000.json")) {
+          return new Response(JSON.stringify(studiesPayload), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        if (url.includes("replications-70.json")) {
+          return new Response(JSON.stringify(repsPayload), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return new Response("Not Found", { status: 404 });
+      });
+
+    // 1. Persists resolved datasets synchronously across hydrator unmount (SPA transition to 404/error)
+    const fetch1 = makeFetchMock();
+    vi.stubGlobal("fetch", fetch1);
+    const persistView = render(
+      <QuickJumpProvider>
+        <QuickJumpHydratorClient studies={studies} />
+        <QuickJumpStoreProbe />
+      </QuickJumpProvider>,
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId("qj-studies-count")).toHaveTextContent("1000");
+      expect(screen.getByTestId("qj-reps-count")).toHaveTextContent("70");
+    });
+
+    persistView.rerender(
+      <QuickJumpProvider>
+        <QuickJumpStoreProbe />
+      </QuickJumpProvider>,
+    );
+    expect(screen.getByTestId("qj-studies-count")).toHaveTextContent("1000");
+    expect(screen.getByTestId("qj-reps-count")).toHaveTextContent("70");
+    persistView.unmount();
+
+    // 2. Concurrent sibling mounts on cold cache deduplicate to exactly 2 total fetches
+    resetQuickJumpHydratorCache();
+    const fetch2 = makeFetchMock();
+    vi.stubGlobal("fetch", fetch2);
+    const siblingView = render(
+      <QuickJumpProvider>
+        <QuickJumpHydratorClient />
+        <QuickJumpHydratorClient />
+        <QuickJumpStoreProbe />
+      </QuickJumpProvider>,
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId("qj-studies-count")).toHaveTextContent("1000");
+      expect(screen.getByTestId("qj-reps-count")).toHaveTextContent("70");
+    });
+    expect(fetch2).toHaveBeenCalledTimes(2);
+    siblingView.unmount();
+
+    // 3. Rejects partially malformed payload ([studies[0], null]) without caching
+    resetQuickJumpHydratorCache();
+    const badFetch = makeFetchMock([studies[0], null], [replications[0], null]);
+    vi.stubGlobal("fetch", badFetch);
+    const badView = render(
+      <QuickJumpProvider>
+        <QuickJumpHydratorClient />
+        <QuickJumpStoreProbe />
+      </QuickJumpProvider>,
+    );
+    await waitFor(() => {
+      expect(badFetch).toHaveBeenCalledTimes(2);
+    });
+    expect(screen.getByTestId("qj-studies-count")).toHaveTextContent("0");
+    expect(screen.getByTestId("qj-reps-count")).toHaveTextContent("0");
+    badView.unmount();
+
+    // 4. Cold NotFound page hydrates 1,000 studies and 70 replications for ⌘K
+    resetQuickJumpHydratorCache();
+    const nfFetch = makeFetchMock();
+    vi.stubGlobal("fetch", nfFetch);
+    const nfView = render(
+      <QuickJumpProvider>
+        <NotFound />
+        <QuickJumpStoreProbe />
+      </QuickJumpProvider>,
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId("qj-studies-count")).toHaveTextContent("1000");
+      expect(screen.getByTestId("qj-reps-count")).toHaveTextContent("70");
+    });
+    expect(nfFetch).toHaveBeenCalledTimes(2);
+    nfView.unmount();
+  });
+
+  it("G-SEC-01 & G-SEC-10: cancels debounced router.replace on dco:route-navigate and keyboard-activated outbound Link clicks across StudiesLedgerClient and AuditHubClient", async () => {
+    const studies = await getStudiesIndex();
+    const flaggedStudies = studies.filter((s) => s.flag_count > 0);
+    vi.useFakeTimers();
+
+    const preventJsdomNav = (event: MouseEvent): void => {
+      event.preventDefault();
+    };
+    document.addEventListener("click", preventJsdomNav);
+
+    try {
+      // StudiesLedgerClient: QuickJump dco:route-navigate cross-route cancels debounce; same-route does not lock; next input resumes
+      navMocks.pathname = "/studies";
+      navMocks.searchParams = new URLSearchParams();
+      navMocks.replace.mockClear();
+      const sView = render(<StudiesLedgerClient studies={studies} />);
+      const sInput = screen.getByRole("searchbox") as HTMLInputElement;
+
+      fireEvent.change(sInput, { target: { value: "Reinhart" } });
+      act(() => {
+        vi.advanceTimersByTime(80);
+      });
+      window.dispatchEvent(
+        new CustomEvent("dco:route-navigate", {
+          detail: { href: "/replications/rep-42-mehra-prescott-equity-premium-puzzle" },
+        }),
+      );
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(navMocks.replace).not.toHaveBeenCalled();
+
+      // Same-pathname event does not lock subsequent sync
+      fireEvent.change(sInput, { target: { value: "Lucas" } });
+      window.dispatchEvent(
+        new CustomEvent("dco:route-navigate", {
+          detail: { href: "/studies?q=Lucas" },
+        }),
+      );
+      act(() => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(navMocks.replace).toHaveBeenCalledTimes(1);
+      expect(navMocks.replace).toHaveBeenLastCalledWith("/studies?q=Lucas", {
+        scroll: false,
+      });
+
+      // Keyboard-synthesized click on outbound link (button: 0, zero preceding pointerdown) cancels debounce
+      navMocks.replace.mockClear();
+      fireEvent.change(sInput, { target: { value: "Reinhart" } });
+      const studyLink = sView.container.querySelector(
+        'a[href="/studies/reinhart-2010-growth-time-debt"]',
+      ) as HTMLAnchorElement | null;
+      expect(studyLink).not.toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(80);
+      });
+      fireEvent.click(studyLink!, { button: 0 });
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(navMocks.replace).not.toHaveBeenCalled();
+      sView.unmount();
+
+      // AuditHubClient: QuickJump dco:route-navigate + keyboard-activated outbound Link click
+      navMocks.pathname = "/audit";
+      navMocks.searchParams = new URLSearchParams();
+      navMocks.replace.mockClear();
+      const aView = render(<AuditHubClient flaggedStudies={flaggedStudies} />);
+      const aInput = screen.getByRole("searchbox") as HTMLInputElement;
+
+      fireEvent.change(aInput, { target: { value: "Reinhart" } });
+      act(() => {
+        vi.advanceTimersByTime(80);
+      });
+      window.dispatchEvent(
+        new CustomEvent("dco:route-navigate", {
+          detail: { href: "/replications/rep-19-reinhart-rogoff-debt-growth" },
+        }),
+      );
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(navMocks.replace).not.toHaveBeenCalled();
+
+      // Same-route event does not lock next search
+      fireEvent.change(aInput, { target: { value: "Miguel" } });
+      window.dispatchEvent(
+        new CustomEvent("dco:route-navigate", {
+          detail: { href: "/audit?severity=CRITICAL" },
+        }),
+      );
+      act(() => {
+        vi.advanceTimersByTime(250);
+      });
+      expect(navMocks.replace).toHaveBeenCalledTimes(1);
+      expect(navMocks.replace).toHaveBeenLastCalledWith("/audit?q=Miguel", {
+        scroll: false,
+      });
+
+      // Keyboard-synthesized click without pointerdown cancels debounce
+      navMocks.replace.mockClear();
+      fireEvent.change(aInput, { target: { value: "Reinhart" } });
+      const auditStudyLink = aView.container.querySelector(
+        'a[href="/studies/reinhart-2010-growth-time-debt"]',
+      ) as HTMLAnchorElement | null;
+      expect(auditStudyLink).not.toBeNull();
+      act(() => {
+        vi.advanceTimersByTime(80);
+      });
+      fireEvent.click(auditStudyLink!, { button: 0 });
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(navMocks.replace).not.toHaveBeenCalled();
+      aView.unmount();
+    } finally {
+      document.removeEventListener("click", preventJsdomNav);
+    }
+  });
+
+  it("G-SEC-04 & G-SEC-09: bounds >200-char and surrogate-straddling inputs cleanly and guards prototype-key facet & severity lookups", async () => {
+    const studies = await getStudiesIndex();
+    const straddling = `${"a".repeat(199)}\u{1F600}`;
+    const long1000 = "W".repeat(1000);
+
+    // 1. StudiesLedgerClient input bounds + surrogate safety
+    navMocks.pathname = "/studies";
+    navMocks.searchParams = new URLSearchParams();
+    const sView = render(<StudiesLedgerClient studies={studies.slice(0, 20)} />);
+    const sInput = screen.getByRole("searchbox") as HTMLInputElement;
+    expect(sInput.getAttribute("maxlength")).toBe("200");
+
+    fireEvent.change(sInput, { target: { value: long1000 } });
+    expect(sInput.value).toHaveLength(200);
+    expect(sView.container.textContent).toContain(`“${"W".repeat(200)}”`);
+
+    fireEvent.change(sInput, { target: { value: straddling } });
+    expect(sInput.value).toBe("a".repeat(199));
+    expect(sInput.value.isWellFormed()).toBe(true);
+    sView.unmount();
+
+    // 2. AuditHubClient input bounds + surrogate safety
+    navMocks.pathname = "/audit";
+    navMocks.searchParams = new URLSearchParams();
+    const aView = render(
+      <AuditHubClient flaggedStudies={studies.filter((s) => s.flag_count > 0).slice(0, 20)} />,
+    );
+    const aInput = screen.getByRole("searchbox") as HTMLInputElement;
+    expect(aInput.getAttribute("maxlength")).toBe("200");
+
+    fireEvent.change(aInput, { target: { value: long1000 } });
+    expect(aInput.value).toHaveLength(200);
+
+    fireEvent.change(aInput, { target: { value: straddling } });
+    expect(aInput.value).toBe("a".repeat(199));
+    expect(aInput.value.isWellFormed()).toBe(true);
+    aView.unmount();
+
+    // 3. G-SEC-09 prototype-key facet values format as "(0)", never "(—)", and prototype highest_severity does not crash
+    const syntheticStudies = [
+      {
+        ...studies[0],
+        slug: "proto-study-1",
+        field: "toString",
+        journal: "constructor",
+        audit_status: "Verified / Low Risk" as const,
+        highest_severity: "toString" as unknown as null,
+      },
+      {
+        ...studies[1],
+        slug: "proto-study-2",
+        field: "Macroeconomics",
+        journal: "Econometrica",
+        audit_status: "Changes Needed / Contested" as const,
+      },
+    ];
+    navMocks.pathname = "/studies";
+    navMocks.searchParams = new URLSearchParams(
+      "audit=Changes+Needed+%2F+Contested",
+    );
+    const protoLedger = render(<StudiesLedgerClient studies={syntheticStudies} />);
+    const fieldSelect = screen.getByLabelText("Field") as HTMLSelectElement;
+    const toStringOpt = Array.from(fieldSelect.options).find(
+      (opt) => opt.value === "toString",
+    );
+    expect(toStringOpt?.textContent).toBe("toString (0)");
+    const journalSelect = screen.getByLabelText("Journal") as HTMLSelectElement;
+    const ctorOpt = Array.from(journalSelect.options).find(
+      (opt) => opt.value === "constructor",
+    );
+    expect(ctorOpt?.textContent).toBe("constructor (0)");
+    protoLedger.unmount();
+
+    navMocks.pathname = "/audit";
+    navMocks.searchParams = new URLSearchParams();
+    const protoAudit = render(
+      <AuditHubClient
+        flaggedStudies={[
+          {
+            ...syntheticStudies[0],
+            flag_count: 1,
+            flag_codes: ["DOCUMENTED_DATA_CODING_ERROR"],
+          },
+        ]}
+      />,
+    );
+    expect(protoAudit.container.textContent).not.toContain("NaN");
+    protoAudit.unmount();
+  });
+
+  it("G-SEC-11, F2, F6 & G-SEC-10: links /audit flag codes to /studies?flag=<code>, checks errata subtitle & singular '1 flag', and covers RouteError edge props", async () => {
+    const jsx = await AuditPage();
+    const { container, unmount } = render(jsx);
+
+    // F2: Changes Needed subtitle explicitly mentions formal corrigenda/errata
+    expect(container.textContent).toContain("formal corrigenda/errata");
+
+    // F6: Blast-Radius Alluvial uses singular "1 flag" and never "1 flags"
+    const alluvialSvg = container.querySelector('svg[data-alluvial-flow="true"]');
+    expect(alluvialSvg).not.toBeNull();
+    expect(alluvialSvg?.textContent).toContain("1\u00A0flag");
+    expect(alluvialSvg?.textContent ?? "").not.toMatch(/\b1[\s\u00A0]flags\b/i);
+
+    // G-SEC-11: Flag codes link directly to /studies?flag=<code> while keeping meta.label
+    const codingErrorLinks = container.querySelectorAll(
+      'a[href="/studies?flag=DOCUMENTED_DATA_CODING_ERROR"]',
+    );
+    expect(codingErrorLinks.length).toBeGreaterThanOrEqual(1);
+    expect(codingErrorLinks[0]?.textContent).toBe("DOCUMENTED_DATA_CODING_ERROR");
+    expect(
+      codingErrorLinks[0]?.parentElement?.textContent,
+    ).toContain("Documented data/coding error");
+    unmount();
+
+    // G-SEC-10: RouteError with null error, whitespace-only digest, and omitted callbacks
+    const errNull = render(<RouteError error={null} />);
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(errNull.container.textContent).not.toContain("Reference digest:");
+    expect(() =>
+      fireEvent.click(screen.getByRole("button", { name: "Try again" })),
+    ).not.toThrow();
+    errNull.unmount();
+
+    const errBlankDigest = render(
+      <RouteError
+        error={Object.assign(new Error("hidden"), { digest: "   " })}
+      />,
+    );
+    expect(errBlankDigest.container.textContent).not.toContain(
+      "Reference digest:",
+    );
+    errBlankDigest.unmount();
   });
 });

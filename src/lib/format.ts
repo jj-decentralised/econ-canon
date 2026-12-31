@@ -782,6 +782,9 @@ export function formatBytes(
   return `${formatNumber(scaled, { decimals })}${NBSP}${units[unitIndex]}`;
 }
 
+const PURE_SIGNED_NUMERIC_RE = /^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
+const CSV_FORMULA_TRIGGER_RE = /^(?:[\t\r]|[\s]*[=+\-@])/;
+
 function escapeCsvCell(value: CsvCellValue): string {
   if (value === null || value === undefined) {
     return "";
@@ -792,7 +795,22 @@ function escapeCsvCell(value: CsvCellValue): string {
     }
     return String(normalizeNegativeZero(value));
   }
-  const text = typeof value === "boolean" ? String(value) : String(value);
+  if (typeof value === "boolean") {
+    return String(value);
+  }
+  if (typeof value !== "string") {
+    return "";
+  }
+  const trimmed = value.trim();
+  const isPureSignedNumeric =
+    !/^[\t\r]/.test(value) &&
+    /^[\s]*[+-]/.test(value) &&
+    PURE_SIGNED_NUMERIC_RE.test(trimmed) &&
+    Number.isFinite(Number(trimmed));
+  const text =
+    CSV_FORMULA_TRIGGER_RE.test(value) && !isPureSignedNumeric
+      ? `'${value}`
+      : value;
   if (
     text.includes(",") ||
     text.includes('"') ||
@@ -838,6 +856,27 @@ export function toCsv<T>(
   return includeBom ? `\uFEFF${body}` : body;
 }
 
+export function isSafeHttpUrl(value: unknown): value is string {
+  if (typeof value !== "string") {
+    return false;
+  }
+  const trimmed = value.trim();
+  if (trimmed.length === 0) {
+    return false;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+export function formatDoiHref(doi: string): string {
+  const trimmed = typeof doi === "string" ? doi.trim() : "";
+  return `https://doi.org/${encodeURI(trimmed)}`;
+}
+
 function sanitizeDownloadFilename(filename: string): string {
   const raw = typeof filename === "string" ? filename : "";
   const cleaned = raw
@@ -865,29 +904,44 @@ export function triggerClientDownload(
   }
 
   const safeName = sanitizeDownloadFilename(filename);
-  const blob =
-    content instanceof Blob
-      ? content
-      : new Blob([content], { type: mimeType ?? "text/plain;charset=utf-8" });
-
-  const objectUrl = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = objectUrl;
-  anchor.download = safeName;
-  anchor.rel = "noopener";
-  anchor.style.display = "none";
+  let objectUrl: string | null = null;
+  let anchor: HTMLAnchorElement | null = null;
 
   try {
+    const blob =
+      content instanceof Blob
+        ? content
+        : new Blob([content], { type: mimeType ?? "text/plain;charset=utf-8" });
+
+    objectUrl = URL.createObjectURL(blob);
+    anchor = document.createElement("a");
+    anchor.href = objectUrl;
+    anchor.download = safeName;
+    anchor.rel = "noopener";
+    anchor.style.display = "none";
+
     document.body.appendChild(anchor);
     anchor.click();
+    return true;
+  } catch {
+    return false;
   } finally {
-    anchor.remove();
-    if (typeof URL.revokeObjectURL === "function") {
+    if (anchor) {
+      try {
+        anchor.remove();
+      } catch {
+        // Ignore cleanup errors on detached nodes.
+      }
+    }
+    if (objectUrl !== null && typeof URL.revokeObjectURL === "function") {
+      const urlToRevoke = objectUrl;
       window.setTimeout(() => {
-        URL.revokeObjectURL(objectUrl);
-      }, 0);
+        try {
+          URL.revokeObjectURL(urlToRevoke);
+        } catch {
+          // Ignore revocation errors after document teardown.
+        }
+      }, 1000);
     }
   }
-
-  return true;
 }

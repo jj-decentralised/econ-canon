@@ -87,6 +87,24 @@ const TRAILING_STOP_WORDS = new Set([
   "through",
   "across",
   "near",
+  "despite",
+  "ending",
+  "yet",
+  "far",
+  "closely",
+  "deep",
+  "above",
+  "below",
+  "wiped",
+  "reached",
+  "held",
+  "pierced",
+  "lifted",
+  "sovereign",
+  "global",
+  "breaches",
+  "unemployment",
+  "roll",
   "turned",
   "remained",
   "stayed",
@@ -102,6 +120,17 @@ const TRAILING_STOP_WORDS = new Set([
   "after",
   "before",
   "since",
+  "signalled",
+  "constrained",
+  "decoupled",
+  "averaged",
+  "stood",
+  "drove",
+  "preceded",
+  "compressed",
+  "sharply",
+  "briefly",
+  "%",
   "&",
   "/",
   "\u2014",
@@ -121,6 +150,9 @@ const EDITORIAL_TIGHTENINGS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bUnited States\b/g, "US"],
   [/\bpercentage points\b/g, "pp"],
   [/\bversus\b/g, "vs"],
+  [/\b(\d+)-year\b/g, "$1-yr"],
+  [/\brolling\s+(\d+-yr)\b/gi, "$1"],
+  [/\b(\d+-yr)\s+rolling\b/gi, "$1"],
   [/\bpublished\s+/g, ""],
   [/\bremained\s+/g, ""],
   [/\bfull-window\s+/g, ""],
@@ -128,12 +160,29 @@ const EDITORIAL_TIGHTENINGS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\breal GDP\b/g, "GDP"],
   [/\bannualised\b/g, "annual"],
   [/\bannualized\b/g, "annual"],
-  [/\brolling\b/g, "roll"],
-  [/\bRolling\b/g, "Roll"],
   [/\bcurrent-account\b/g, "CA"],
-  [/\bglobalisation\b/g, "global"],
-  [/\bcross-section\b/g, "x-sec"],
+  [/\bcross-section\b/g, "sample"],
   [/\bpublication\b/g, "paper"],
+  [/\bsovereign\s+crisis\b/g, "debt crisis"],
+  [/\bbreaches\b/g, "<"],
+  [/\bSynchronised\s+global\b/g, "Synchronised"],
+  [/\bsaving-glut\s+speech\b/g, "saving glut"],
+  [/\bGlobal\s+population\b/g, "World"],
+  [/\bGlobal\s+vaccine\b/g, "Vaccine"],
+  [/\baccurately\s+/g, ""],
+  [/\bdeep\s+downside\b/g, "downside"],
+  [/\b5th-percentile\b/g, "5th-pct"],
+  [/\bhousehold\s+(?=TDSP\b)/g, ""],
+  [/\bFixed-rate\s+mortgages\b/g, "Fixed mortgages"],
+  [/\bAUROC\s+reached\b/g, "AUROC ="],
+  [/\bfar\s+above\b/g, "above"],
+  [/\bdiscounted\s+(?=dividend\b)/g, ""],
+  [/\bdomestic\s+(?=saving\b)/g, ""],
+  [/\bclosely\s+constrained\b/g, "bound"],
+  [/\btrend\s+(?=markets\b)/g, ""],
+  [/\bsharply\b/g, ""],
+  [/\bGDP-denominator\b/g, "denominator"],
+  [/\bdebate\b/g, ""],
 ];
 
 const GENERIC_PREFIX_TAGS = new Set([
@@ -295,7 +344,15 @@ export function condenseSvgDisplayLabel(
   let work = withoutParens.length >= 6 ? withoutParens : clean;
 
   // 2. Keep the primary analytical clause before secondary separators.
-  for (const sep of ["; ", " \u2014 ", " while ", " with "]) {
+  for (const sep of [
+    "; ",
+    " \u2014 ",
+    " while ",
+    " despite ",
+    " yet ",
+    " with ",
+    ", ",
+  ]) {
     const idx = work.indexOf(sep);
     if (idx > 0) {
       const head = trimEdgePunctuation(work.slice(0, idx));
@@ -451,8 +508,10 @@ function chooseOriginalWindowLabel(
   band: readonly [string, string] | null,
 ): string {
   const fallbackShort = "Original";
+  const cleanWindow =
+    stripParentheticals(detail.original_window) || detail.original_window.trim();
   if (!band || band.length < 2) {
-    return `Original sample (${detail.original_window})`;
+    return `Original sample (${cleanWindow})`;
   }
 
   const rawKeys: string[] = [];
@@ -503,8 +562,8 @@ function chooseOriginalWindowLabel(
   const safeBudget = rawBudget > 8 ? rawBudget - 1 : 8;
 
   const candidates = [
-    `Original sample (${detail.original_window})`,
-    `Original (${detail.original_window})`,
+    `Original sample (${cleanWindow})`,
+    `Original (${cleanWindow})`,
     "Original sample",
     fallbackShort,
   ];

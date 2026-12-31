@@ -100,6 +100,55 @@ function clamp(v: number, lo: number, hi: number): number {
   return Math.min(hi, Math.max(lo, v));
 }
 
+interface SvgBox {
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+}
+
+const MARKER_LANE_PITCH = 19;
+
+/**
+ * Conservative EB Garamond text-width estimator in SVG viewBox units.
+ * Applies glyph-class weighting and safety headroom so both 1440px desktop
+ * and 375px scaled mobile viewports remain strictly collision-free.
+ */
+function estimateGaramondWidth(
+  text: string,
+  fontSize: number,
+  options?: { readonly bold?: boolean; readonly italic?: boolean },
+): number {
+  if (!text) return 0;
+  let units = 0;
+  for (const ch of text) {
+    if ("ilI1|!.,:;'` ".includes(ch)) {
+      units += 0.34;
+    } else if ("fjrt()[]{}-–—/\\".includes(ch)) {
+      units += 0.42;
+    } else if ("mwMW@%&_".includes(ch)) {
+      units += 0.86;
+    } else if (ch >= "A" && ch <= "Z") {
+      units += 0.68;
+    } else if (ch >= "0" && ch <= "9") {
+      units += 0.56;
+    } else {
+      units += 0.52;
+    }
+  }
+  const weightMul = options?.bold ? 1.07 : 1.0;
+  const styleMul = options?.italic ? 1.02 : 1.0;
+  return Math.ceil(units * fontSize * weightMul * styleMul * 1.15) + 6;
+}
+
+function boxesOverlapArea(a: SvgBox, b: SvgBox, padX = 0, padY = 0): number {
+  const ix = Math.min(a.x1 + padX, b.x1) - Math.max(a.x0 - padX, b.x0);
+  if (ix <= 0) return 0;
+  const iy = Math.min(a.y1 + padY, b.y1) - Math.max(a.y0 - padY, b.y0);
+  if (iy <= 0) return 0;
+  return ix * iy;
+}
+
 function roleOrder(role: DcoLineSeries["role"]): number {
   switch (role) {
     case "context":
@@ -474,7 +523,17 @@ export function DcoLineChart({
       xAxisTicks.length > 0 &&
       xAxisTicks[xAxisTicks.length - 1].label !== lastSlot.label
     ) {
-      xAxisTicks.push({ px: lastSlot.px, label: lastSlot.label });
+      const prev = xAxisTicks[xAxisTicks.length - 1];
+      const minGap = Math.max(
+        48,
+        (estimateGaramondWidth(prev.label, 12.5) +
+          estimateGaramondWidth(lastSlot.label, 12.5)) /
+          2 +
+          8,
+      );
+      if (lastSlot.px - prev.px >= minGap) {
+        xAxisTicks.push({ px: lastSlot.px, label: lastSlot.label });
+      }
     }
   }
 
@@ -502,18 +561,19 @@ export function DcoLineChart({
         )
       : null;
 
+  const bandLabelWidth = renderedBandLabel
+    ? estimateGaramondWidth(renderedBandLabel, 11.5, { italic: true })
+    : 0;
+
   const bandLabelInterval: readonly [number, number] | null =
     windowBandRect && renderedBandLabel
       ? [
           windowBandRect.x + 6,
-          Math.min(
-            windowBandRect.x + windowBandRect.width - 2,
-            windowBandRect.x + 8 + renderedBandLabel.length * 6.5 + 10,
-          ),
+          Math.min(plotRight, windowBandRect.x + 8 + bandLabelWidth + 4),
         ]
       : null;
 
-  // Regime markers sorted by x with dynamic right-edge flip & interval-based lane staggering.
+  // Regime markers sorted by x with dynamic right-edge flip & dynamic lane allocation.
   const resolvedMarkers = regimeMarkers
     .map((m) => ({ ...m, px: mapStringX(m.x) }))
     .filter(
@@ -522,32 +582,44 @@ export function DcoLineChart({
     )
     .toSorted((a, b) => a.px - b.px);
 
+  const maxDynamicLanes = Math.max(
+    3,
+    Math.floor((plotBottom - (plotTop + 26)) / MARKER_LANE_PITCH),
+  );
   const laneIntervals: [number, number][][] = [
     bandLabelInterval ? [[bandLabelInterval[0], bandLabelInterval[1]]] : [],
-    [],
-    [],
   ];
 
   const intervalsOverlap = (
     a: readonly [number, number],
     b: readonly [number, number],
-  ): boolean => a[0] < b[1] + 6 && b[0] < a[1] + 6;
+  ): boolean => a[0] < b[1] + 8 && b[0] < a[1] + 8;
 
   const layoutMarkers = resolvedMarkers.map((m) => {
     const displayLabel = truncateLabel(m.label, 24);
-    const estMarkerW = Math.max(84, displayLabel.length * 6.5 + 10);
-    let nearRight = m.px + estMarkerW > plotRight - 4;
-    if (nearRight && m.px - 5 - estMarkerW < plotLeft + 2) {
+    const estMarkerW = estimateGaramondWidth(displayLabel, 11.5, {
+      italic: true,
+    });
+    let nearRight = m.px + 5 + estMarkerW > plotRight - 4;
+    if (nearRight && m.px - 5 - estMarkerW < plotLeft + 4) {
       nearRight = m.px - plotLeft >= plotRight - m.px;
     }
     const textX = nearRight
-      ? Math.max(plotLeft + 4, m.px - 5)
-      : Math.min(plotRight - 4, m.px + 5);
+      ? clamp(
+          m.px - 5,
+          Math.min(plotRight - 4, plotLeft + 4 + estMarkerW),
+          plotRight - 4,
+        )
+      : clamp(
+          m.px + 5,
+          plotLeft + 4,
+          Math.max(plotLeft + 4, plotRight - 4 - estMarkerW),
+        );
     const interval: [number, number] = nearRight
       ? [Math.max(plotLeft, textX - estMarkerW), textX + 2]
       : [textX - 2, Math.min(plotRight, textX + estMarkerW)];
 
-    let chosenRow = laneIntervals.length - 1;
+    let chosenRow = -1;
     for (let lane = 0; lane < laneIntervals.length; lane += 1) {
       const collides = laneIntervals[lane].some((occ) =>
         intervalsOverlap(interval, occ),
@@ -555,6 +627,14 @@ export function DcoLineChart({
       if (!collides) {
         chosenRow = lane;
         break;
+      }
+    }
+    if (chosenRow === -1) {
+      if (laneIntervals.length < maxDynamicLanes) {
+        chosenRow = laneIntervals.length;
+        laneIntervals.push([]);
+      } else {
+        chosenRow = laneIntervals.length - 1;
       }
     }
     laneIntervals[chosenRow].push(interval);
@@ -565,6 +645,7 @@ export function DcoLineChart({
       px: m.px,
       nearRight,
       textX,
+      estW: estMarkerW,
       row: chosenRow,
     };
   });
@@ -667,23 +748,184 @@ export function DcoLineChart({
     plotBottom - 8,
   );
 
-  // Surgical callouts (already filtered to plotted X range and finite Y).
+  // Unified 2D obstacle-aware callout solver: zero overlap with window band
+  // label, regime markers, and sibling callouts, fully clamped inside plot bounds.
+  const calloutObstacles: SvgBox[] = [];
+  if (windowBandRect && renderedBandLabel) {
+    calloutObstacles.push({
+      x0: windowBandRect.x + 6,
+      y0: plotTop + 13 - 14,
+      x1: Math.min(plotRight, windowBandRect.x + 8 + bandLabelWidth + 4),
+      y1: plotTop + 13 + 7,
+    });
+  }
+  for (const marker of layoutMarkers) {
+    const labelY = plotTop + 13 + marker.row * MARKER_LANE_PITCH;
+    calloutObstacles.push({
+      x0: marker.nearRight ? marker.textX - marker.estW - 4 : marker.textX - 4,
+      y0: labelY - 14,
+      x1: marker.nearRight ? marker.textX + 4 : marker.textX + marker.estW + 4,
+      y1: labelY + 7,
+    });
+  }
+
+  let topHeaderBottom = plotTop + 16;
+  for (const obs of calloutObstacles) {
+    if (obs.y1 < plotTop + 160 && obs.y1 > topHeaderBottom) {
+      topHeaderBottom = obs.y1;
+    }
+  }
+
+  const calloutDots = inRangeCallouts.map(({ callout: c, cx }) => ({
+    cx,
+    cy: clamp(yScale(c.y), plotTop, plotBottom),
+  }));
+
   const resolvedCallouts = inRangeCallouts.map(({ callout: c, idx, cx }) => {
     const cy = clamp(yScale(c.y), plotTop, plotBottom);
-    const alignEnd = cx > plotLeft + plotW * 0.62;
-    const dx = alignEnd ? -20 : 20;
-    const dy = cy < plotTop + 44 ? 22 : -22;
-    const tx = clamp(cx + dx, plotLeft + 10, plotRight - 10);
-    const ty = clamp(cy + dy, plotTop + 14, plotBottom - 22);
+    const titleDisplay = truncateLabel(c.title, 34);
+    const subtitleDisplay = c.subtitle ? truncateLabel(c.subtitle, 36) : "";
+    const hasSub = subtitleDisplay.length > 0;
+    const titleW = estimateGaramondWidth(titleDisplay, 12, { bold: true });
+    const subW = hasSub
+      ? estimateGaramondWidth(subtitleDisplay, 11.5, { italic: true })
+      : 0;
+    const textW = Math.max(titleW, subW);
+
+    const minTy = Math.min(plotTop + 20, (plotTop + plotBottom) / 2);
+    const maxTy = Math.max(minTy, plotBottom - (hasSub ? 23 : 8));
+    const preferredAlignEnd =
+      cx > plotLeft + plotW * 0.62 || cx + 24 + textW > plotRight - 4;
+    const preferredDy = cy < topHeaderBottom + 36 ? 26 : -24;
+
+    const dxSteps = [20, 36, 56, 84, 120, 168, 224];
+    const dyOffsets = [
+      preferredDy,
+      -preferredDy,
+      26,
+      -26,
+      46,
+      -46,
+      70,
+      -70,
+      98,
+      -98,
+      130,
+      -130,
+      166,
+      -166,
+    ];
+    const anchorYs = [
+      topHeaderBottom + 22,
+      topHeaderBottom + 62,
+      topHeaderBottom + 104,
+      topHeaderBottom + 148,
+      plotBottom - (hasSub ? 26 : 12),
+      plotBottom - (hasSub ? 70 : 52),
+      (plotTop + plotBottom) / 2,
+    ];
+
+    let bestScore = Number.POSITIVE_INFINITY;
+    let bestTx = clamp(cx + (preferredAlignEnd ? -20 : 20), plotLeft + 10, plotRight - 10);
+    let bestTy = clamp(cy + preferredDy, minTy, maxTy);
+    let bestAlignEnd = preferredAlignEnd;
+    let bestBox: SvgBox = {
+      x0: plotLeft + 4,
+      y0: bestTy - 16,
+      x1: Math.min(plotRight - 4, plotLeft + 4 + textW),
+      y1: hasSub ? bestTy + 19 : bestTy + 3,
+    };
+
+    const sides: readonly boolean[] = [preferredAlignEnd, !preferredAlignEnd];
+    for (const alignEnd of sides) {
+      const minTx = alignEnd
+        ? Math.min(plotRight - 4, plotLeft + 8 + textW)
+        : plotLeft + 4;
+      const maxTx = alignEnd
+        ? plotRight - 4
+        : Math.max(plotLeft + 4, plotRight - 8 - textW);
+
+      const candidateXs = new Set<number>();
+      for (const mag of dxSteps) {
+        const rawTx = alignEnd ? cx - mag : cx + mag;
+        candidateXs.add(r1(clamp(rawTx, minTx, maxTx)));
+      }
+      candidateXs.add(r1(minTx));
+      candidateXs.add(r1(maxTx));
+      candidateXs.add(r1(clamp((minTx + maxTx) / 2, minTx, maxTx)));
+
+      const candidateYs = new Set<number>();
+      for (const dy of dyOffsets) {
+        candidateYs.add(r1(clamp(cy + dy, minTy, maxTy)));
+      }
+      for (const ay of anchorYs) {
+        candidateYs.add(r1(clamp(ay, minTy, maxTy)));
+      }
+
+      const sidePenalty = alignEnd === preferredAlignEnd ? 0 : 14;
+
+      for (const tx of candidateXs) {
+        const anchorX = alignEnd ? tx - 4 : tx + 4;
+        const bx0 = alignEnd ? anchorX - textW : anchorX;
+        const bx1 = alignEnd ? anchorX : anchorX + textW;
+        for (const ty of candidateYs) {
+          const box: SvgBox = {
+            x0: bx0,
+            y0: ty - 16,
+            x1: bx1,
+            y1: hasSub ? ty + 19 : ty + 3,
+          };
+
+          let overlapArea = 0;
+          for (const obs of calloutObstacles) {
+            overlapArea += boxesOverlapArea(box, obs, 6, 4);
+          }
+
+          let dotPenalty = 0;
+          for (const dot of calloutDots) {
+            if (
+              dot.cx >= box.x0 - 6 &&
+              dot.cx <= box.x1 + 6 &&
+              dot.cy >= box.y0 - 6 &&
+              dot.cy <= box.y1 + 6
+            ) {
+              dotPenalty += 35;
+            }
+          }
+
+          const dist = Math.hypot(tx - cx, ty - cy);
+          const score =
+            overlapArea === 0
+              ? dist + sidePenalty + dotPenalty
+              : 1_000_000 + overlapArea * 100 + dist;
+
+          if (score < bestScore) {
+            bestScore = score;
+            bestTx = tx;
+            bestTy = ty;
+            bestAlignEnd = alignEnd;
+            bestBox = box;
+          }
+        }
+      }
+    }
+
+    calloutObstacles.push({
+      x0: bestBox.x0 - 4,
+      y0: bestBox.y0 - 3,
+      x1: bestBox.x1 + 4,
+      y1: bestBox.y1 + 3,
+    });
+
     return {
       key: `${c.x}-${idx}`,
       cx,
       cy,
-      tx,
-      ty,
-      alignEnd,
-      title: c.title,
-      subtitle: c.subtitle,
+      tx: bestTx,
+      ty: bestTy,
+      alignEnd: bestAlignEnd,
+      title: titleDisplay,
+      subtitle: subtitleDisplay,
     };
   });
 
@@ -861,7 +1103,7 @@ export function DcoLineChart({
               {renderedBandLabel ? (
                 <text
                   x={r1(windowBandRect.x + 8)}
-                  y={r1(plotTop + 15)}
+                  y={r1(plotTop + 13)}
                   fontFamily={DCO_SVG_FONT_FAMILY}
                   fontSize={11.5}
                   fontStyle="italic"
@@ -903,7 +1145,7 @@ export function DcoLineChart({
           {layoutMarkers.length > 0 ? (
             <g data-regime-markers="true">
               {layoutMarkers.map((marker, idx) => {
-                const labelY = plotTop + 13 + marker.row * 15;
+                const labelY = plotTop + 13 + marker.row * MARKER_LANE_PITCH;
                 return (
                   <g key={`${marker.x}-${idx}`}>
                     <line
@@ -1199,26 +1441,34 @@ export function DcoLineChart({
                   />
                   <text
                     x={r1(c.alignEnd ? c.tx - 4 : c.tx + 4)}
-                    y={r1(c.ty - 2)}
+                    y={r1(c.ty - 3)}
                     textAnchor={c.alignEnd ? "end" : "start"}
                     fontFamily={DCO_SVG_FONT_FAMILY}
                     fontSize={12}
                     fontWeight={600}
                     fill={DCO_PALETTE.inkPrimary}
+                    paintOrder="stroke"
+                    stroke={DCO_PALETTE.canvas}
+                    strokeWidth={3}
+                    strokeLinejoin="round"
                   >
-                    {truncateLabel(c.title, 34)}
+                    {c.title}
                   </text>
                   {c.subtitle ? (
                     <text
                       x={r1(c.alignEnd ? c.tx - 4 : c.tx + 4)}
-                      y={r1(c.ty + 12)}
+                      y={r1(c.ty + 13)}
                       textAnchor={c.alignEnd ? "end" : "start"}
                       fontFamily={DCO_SVG_FONT_FAMILY}
                       fontSize={11.5}
                       fontStyle="italic"
                       fill={DCO_PALETTE.inkQuiet}
+                      paintOrder="stroke"
+                      stroke={DCO_PALETTE.canvas}
+                      strokeWidth={3}
+                      strokeLinejoin="round"
                     >
-                      {truncateLabel(c.subtitle, 36)}
+                      {c.subtitle}
                     </text>
                   ) : null}
                 </g>

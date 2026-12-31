@@ -30,6 +30,7 @@ import {
   DEFAULT_PAGE_SIZE,
   DEFAULT_STUDY_QUERY,
   REPLICATION_VERDICTS,
+  boundSearchInput,
   buildStudySearchIndex,
   filterAndSortStudies,
   parseStudyQueryParams,
@@ -307,12 +308,33 @@ export function StudiesLedgerClient({
       cancelPendingDebounce();
     };
 
+    const handleRouteNavigate = (event: Event): void => {
+      const detail = (event as CustomEvent<{ href?: unknown }>).detail;
+      const rawHref = typeof detail?.href === "string" ? detail.href : "";
+      if (!rawHref || rawHref.startsWith("#")) {
+        return;
+      }
+      try {
+        const destUrl = new URL(rawHref, window.location.href);
+        if (
+          destUrl.origin === window.location.origin &&
+          destUrl.pathname !== pathname
+        ) {
+          isNavigatingAwayRef.current = true;
+          cancelPendingDebounce();
+        }
+      } catch {
+        // Ignore malformed navigation detail URLs.
+      }
+    };
+
     document.addEventListener("pointerdown", handlePointerDownCapture, {
       capture: true,
     });
     document.addEventListener("click", handleClickCapture, {
       capture: true,
     });
+    window.addEventListener("dco:route-navigate", handleRouteNavigate);
 
     return () => {
       document.removeEventListener("pointerdown", handlePointerDownCapture, {
@@ -321,6 +343,7 @@ export function StudiesLedgerClient({
       document.removeEventListener("click", handleClickCapture, {
         capture: true,
       });
+      window.removeEventListener("dco:route-navigate", handleRouteNavigate);
     };
   }, [pathname]);
 
@@ -391,8 +414,9 @@ export function StudiesLedgerClient({
 
   const handleSearchChange = useCallback((nextRawValue: string) => {
     isNavigatingAwayRef.current = false;
-    setSearchInput(nextRawValue);
-    const nextTrimmed = normalizeLedgerQueryText(nextRawValue);
+    const bounded = boundSearchInput(nextRawValue);
+    setSearchInput(bounded);
+    const nextTrimmed = normalizeLedgerQueryText(bounded);
     setLocalQuery((prev) =>
       nextTrimmed === prev.q ? prev : { ...prev, q: nextTrimmed, page: 1 },
     );
@@ -533,6 +557,7 @@ export function StudiesLedgerClient({
               id={`${idPrefix}-q`}
               name="q"
               type="search"
+              maxLength={200}
               value={searchInput}
               onChange={(event) => handleSearchChange(event.target.value)}
               placeholder="e.g. Reinhart, CoVaR, 10.1257/aer"
@@ -563,7 +588,7 @@ export function StudiesLedgerClient({
               <option value="">All audit statuses</option>
               {AUDIT_STATUSES.map((status) => (
                 <option key={status} value={status}>
-                  {`${status} (${formatInteger(fullResult.facets.audit_status[status] ?? 0)})`}
+                  {`${status} (${formatInteger(Object.hasOwn(fullResult.facets.audit_status, status) ? fullResult.facets.audit_status[status] : 0)})`}
                 </option>
               ))}
             </select>
@@ -589,7 +614,7 @@ export function StudiesLedgerClient({
               <option value="">All fields</option>
               {index.fields.map((field) => (
                 <option key={field} value={field}>
-                  {`${field} (${formatInteger(fullResult.facets.field[field] ?? 0)})`}
+                  {`${field} (${formatInteger(Object.hasOwn(fullResult.facets.field, field) ? fullResult.facets.field[field] : 0)})`}
                 </option>
               ))}
             </select>
@@ -615,7 +640,7 @@ export function StudiesLedgerClient({
               <option value="">All journals</option>
               {index.journals.map((journal) => (
                 <option key={journal} value={journal}>
-                  {`${journal} (${formatInteger(fullResult.facets.journal[journal] ?? 0)})`}
+                  {`${journal} (${formatInteger(Object.hasOwn(fullResult.facets.journal, journal) ? fullResult.facets.journal[journal] : 0)})`}
                 </option>
               ))}
             </select>
@@ -641,7 +666,7 @@ export function StudiesLedgerClient({
               <option value="">All decades</option>
               {index.decades.map((decade) => (
                 <option key={decade} value={decade}>
-                  {`${decade} (${formatInteger(fullResult.facets.decade[decade] ?? 0)})`}
+                  {`${decade} (${formatInteger(Object.hasOwn(fullResult.facets.decade, decade) ? fullResult.facets.decade[decade] : 0)})`}
                 </option>
               ))}
             </select>
@@ -674,7 +699,7 @@ export function StudiesLedgerClient({
               </option>
               {REPLICATION_VERDICTS.map((verdict) => (
                 <option key={verdict} value={verdict}>
-                  {`${verdict} (${formatInteger(fullResult.facets.replication_verdict[verdict] ?? 0)})`}
+                  {`${verdict} (${formatInteger(Object.hasOwn(fullResult.facets.replication_verdict, verdict) ? fullResult.facets.replication_verdict[verdict] : 0)})`}
                 </option>
               ))}
             </select>

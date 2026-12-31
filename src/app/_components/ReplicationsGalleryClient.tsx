@@ -11,7 +11,11 @@ import {
   formatSignedPercent,
   formatWithUnit,
 } from "@/lib/format";
-import { REPLICATION_VERDICTS, normalizeSearchText } from "@/lib/search";
+import {
+  REPLICATION_VERDICTS,
+  boundSearchInput,
+  normalizeSearchText,
+} from "@/lib/search";
 import type {
   DataProvider,
   ReplicationScope,
@@ -91,7 +95,7 @@ function parseValidatedParam<T extends string>(
 
 function serializeGalleryFilters(filters: GalleryFilters): string {
   const params = new URLSearchParams();
-  const trimmedQ = filters.q.trim().slice(0, 200);
+  const trimmedQ = boundSearchInput(filters.q.trim()).trim();
   if (trimmedQ.length > 0) {
     params.set("q", trimmedQ);
   }
@@ -294,7 +298,7 @@ export function ReplicationsGalleryClient({
   const urlSearchKey = searchParams.toString();
 
   const urlFilters = useMemo<GalleryFilters>(() => {
-    const rawQ = (searchParams.get("q") ?? "").slice(0, 200);
+    const rawQ = boundSearchInput(searchParams.get("q") ?? "");
     return {
       q: rawQ,
       verdict: parseValidatedParam(
@@ -354,7 +358,10 @@ export function ReplicationsGalleryClient({
   // Draining unconsumed pendingPushedKeys once in-flight transitions settle
   // ensures later external navigations are never swallowed by stranded ghost keys.
   useEffect(() => {
-    if (pendingPushedKeys.length === 0) {
+    if (
+      pendingPushedKeys.length === 0 ||
+      pendingPushedKeys[pendingPushedKeys.length - 1] !== urlSearchKey
+    ) {
       return;
     }
     const timerId = window.setTimeout(() => {
@@ -363,7 +370,7 @@ export function ReplicationsGalleryClient({
     return () => {
       window.clearTimeout(timerId);
     };
-  }, [pendingPushedKeys]);
+  }, [pendingPushedKeys, urlSearchKey]);
 
   useEffect(() => {
     isNavigatingAwayRef.current = false;
@@ -392,12 +399,34 @@ export function ReplicationsGalleryClient({
       cancelPendingDebounce();
     };
 
+    const handleRouteNavigate = (event: Event): void => {
+      const detail = (event as CustomEvent<{ href?: unknown }>).detail;
+      const rawHref = typeof detail?.href === "string" ? detail.href : "";
+      if (!rawHref || rawHref.startsWith("#")) {
+        return;
+      }
+      try {
+        const destUrl = new URL(rawHref, window.location.href);
+        if (
+          destUrl.origin === window.location.origin &&
+          destUrl.pathname !== pathname
+        ) {
+          isNavigatingAwayRef.current = true;
+          cancelPendingDebounce();
+          setDebouncedSync(null);
+        }
+      } catch {
+        // Ignore malformed navigation detail URLs.
+      }
+    };
+
     document.addEventListener("pointerdown", handlePointerDownCapture, {
       capture: true,
     });
     document.addEventListener("click", handleClickCapture, {
       capture: true,
     });
+    window.addEventListener("dco:route-navigate", handleRouteNavigate);
 
     return () => {
       document.removeEventListener("pointerdown", handlePointerDownCapture, {
@@ -406,6 +435,7 @@ export function ReplicationsGalleryClient({
       document.removeEventListener("click", handleClickCapture, {
         capture: true,
       });
+      window.removeEventListener("dco:route-navigate", handleRouteNavigate);
     };
   }, [pathname]);
 
@@ -548,7 +578,7 @@ export function ReplicationsGalleryClient({
 
   const handleSearchChange = (rawValue: string) => {
     isNavigatingAwayRef.current = false;
-    const nextQ = rawValue.slice(0, 200);
+    const nextQ = boundSearchInput(rawValue);
     const next: GalleryFilters = {
       ...activeFilters,
       q: nextQ,
@@ -704,6 +734,7 @@ export function ReplicationsGalleryClient({
           <input
             id="replications-search-input"
             type="search"
+            maxLength={200}
             value={activeFilters.q}
             onChange={(event) => handleSearchChange(event.target.value)}
             placeholder="e.g. Phillips, FRED:UNRATE, REP-19"

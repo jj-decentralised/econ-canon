@@ -2117,6 +2117,10 @@ export function DcoParallelBands({
                         fontSize={11.5}
                         fontWeight={600}
                         fill={DCO_PALETTE.inkPrimary}
+                        paintOrder="stroke"
+                        stroke={DCO_PALETTE.canvas}
+                        strokeWidth={3.5}
+                        strokeLinejoin="round"
                       >
                         {c.label}
                       </text>

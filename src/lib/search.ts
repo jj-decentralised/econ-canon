@@ -213,7 +213,37 @@ export function normalizeSearchText(input: string): string {
 
 function tokenizeQuery(input: string): string[] {
   const normalized = normalizeSearchText(input);
-  return normalized.length > 0 ? normalized.split(/\s+/).filter(Boolean) : [];
+  return normalized.length > 0
+    ? Array.from(new Set(normalized.split(/\s+/).filter(Boolean)))
+    : [];
+}
+
+/**
+ * Bounds raw interactive search input to `maxLength` UTF-16 code units without
+ * splitting UTF-16 surrogate pairs or stripping intentional trailing whitespace.
+ */
+export function boundSearchInput(
+  raw: string,
+  maxLength = MAX_QUERY_LENGTH,
+): string {
+  if (typeof raw !== "string") {
+    return "";
+  }
+  const safeMax =
+    typeof maxLength === "number" && Number.isFinite(maxLength) && maxLength > 0
+      ? Math.trunc(maxLength)
+      : 0;
+  if (safeMax === 0) {
+    return "";
+  }
+  let sliced = raw.toWellFormed().slice(0, safeMax);
+  if (sliced.length > 0) {
+    const last = sliced.charCodeAt(sliced.length - 1);
+    if (last >= 0xd800 && last <= 0xdbff) {
+      sliced = sliced.slice(0, -1);
+    }
+  }
+  return sliced;
 }
 
 export type QueryParamSource =
@@ -865,8 +895,14 @@ export function searchQuickJump(
         ? sources.studies
         : buildStudySearchIndex(sources.studies);
 
-  const normalizedQuery = normalizeSearchText(query);
-  const tokens = tokenizeQuery(query);
+  const boundedQuery = sanitizeQueryText(
+    typeof query === "string" ? query : "",
+  );
+  const normalizedQuery = normalizeSearchText(boundedQuery);
+  const tokens =
+    normalizedQuery.length > 0
+      ? Array.from(new Set(normalizedQuery.split(/\s+/).filter(Boolean)))
+      : [];
 
   if (tokens.length === 0) {
     const emptyRoutes: QuickJumpItem[] = [];

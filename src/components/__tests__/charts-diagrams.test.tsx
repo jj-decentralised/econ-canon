@@ -4620,4 +4620,60 @@ describe("Suite 9 — Barrel Completeness (src/components/charts/index.ts)", () 
     assertNoZeroAreaFilteredElements(container);
     expect(container.querySelector('[data-editorial-table="true"]')).not.toBeNull();
   });
+
+  it("Tier 5 (F3 & F6): applies canvas paper halo on DcoParallelBands callouts and singularizes count=1 units with 30px label pitch on DcoAlluvialFlow", () => {
+    const { container: pbContainer } = render(
+      <ChartsBarrel.DcoParallelBands
+        bands={[
+          {
+            id: "cpi",
+            title: "Inflation",
+            points: [
+              { year: 1980, value: 13.5 },
+              { year: 2009, value: -0.3 },
+              { year: 2026, value: 2.6 },
+            ],
+            callouts: [{ year: 2009, value: -0.3, label: "2009 CPI −0.3%" }],
+          },
+        ]}
+      />,
+    );
+    const calloutText = pbContainer.querySelector(
+      'g[data-callouts="true"] text',
+    );
+    expect(calloutText).not.toBeNull();
+    expect(calloutText?.getAttribute("paint-order")).toBe("stroke");
+    expect(calloutText?.getAttribute("stroke")).toBe("#FFFFFF");
+    assertValidSvgDom(pbContainer);
+
+    const { container: alluvialContainer } = render(
+      <ChartsBarrel.DcoAlluvialFlow
+        valueUnit="flags"
+        columnLabels={["Category", "Discipline"]}
+        flows={[
+          { source: "Single flag source", target: "Energy & Climate", value: 1 },
+          { source: "Multi flag source", target: "Macroeconomics", value: 5 },
+          { source: "Dense A", target: "Finance", value: 1 },
+          { source: "Dense B", target: "Labour", value: 1 },
+          { source: "Dense C", target: "Trade", value: 1 },
+        ]}
+      />,
+    );
+    const svgText = alluvialContainer.textContent ?? "";
+    expect(svgText).toContain("1\u00A0flag");
+    expect(svgText).toContain("5\u00A0flags");
+    expect(svgText).not.toMatch(/\b1[\s\u00A0]flags\b/i);
+
+    const leftLabelYs = Array.from(
+      alluvialContainer.querySelectorAll(
+        'g[data-alluvial-labels="true"] g[data-node-label^="col0:"] text:first-of-type',
+      ),
+    )
+      .map((el) => Number(el.getAttribute("y")))
+      .sort((a, b) => a - b);
+    for (let i = 1; i < leftLabelYs.length; i += 1) {
+      expect(leftLabelYs[i] - leftLabelYs[i - 1]).toBeGreaterThanOrEqual(29.9);
+    }
+    assertValidSvgDom(alluvialContainer);
+  });
 });

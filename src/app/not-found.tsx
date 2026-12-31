@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { JSX } from "react";
+import { QuickJumpHydratorClient } from "@/app/_components/QuickJumpHydratorClient";
 import { NBSP } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function NotFound(): JSX.Element {
       aria-labelledby="not-found-heading"
       className="mx-auto max-w-prose border-t border-dco-gridline py-12 lg:py-20"
     >
+      <QuickJumpHydratorClient />
       <p className="dco-kicker">HTTP 404 · Archival Index</p>
 
       <h1 id="not-found-heading" className="dco-headline mt-3 text-dco-ink-primary">

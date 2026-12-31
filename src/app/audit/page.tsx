@@ -298,8 +298,8 @@ export default async function AuditPage(): Promise<JSX.Element> {
           {formatInteger(directRetractionCount)} carry an official publisher
           retraction, {formatInteger(codingErrorCount)} carry documented
           peer-reviewed coding errors, and {formatInteger(changesNeededCount)}{" "}
-          carry contested replication records, retracted citations or reversed
-          live replications.
+          carry contested replication records, formal corrigenda/errata,
+          retracted citations or reversed live replications.
         </p>
       </section>
 
@@ -462,6 +462,7 @@ export default async function AuditPage(): Promise<JSX.Element> {
             links={alluvialProps.links}
             columnLabels={["Flag Category", "Audit Pillar", "Affected Fields"]}
             valueUnit="flags"
+            valueUnitSingular="flag"
             kicker="Blast-Radius Topology"
             headline="Non-informational audit flags traced from cause to discipline"
             subtitle="Flow ribbons connect critical, high, medium and low severity flag categories through their audit pillar to affected economic disciplines"

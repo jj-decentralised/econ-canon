@@ -479,3 +479,38 @@ describe("Tailwind CSS v4 compiled stylesheet guard", () => {
   });
 });
 
+describe("Next.js security & download header contract (G-SEC-07)", () => {
+  it("disables X-Powered-By, enforces baseline security headers on /:path*, and preserves /data/downloads/:path* Cache-Control", async () => {
+    const mod = await import("../../../next.config");
+    const nextConfig = mod.default;
+
+    expect(nextConfig.poweredByHeader).toBe(false);
+    expect(typeof nextConfig.headers).toBe("function");
+
+    const rules = await nextConfig.headers!();
+    const downloadsRule = rules.find(
+      (r) => r.source === "/data/downloads/:path*",
+    );
+    expect(downloadsRule).toBeDefined();
+    expect(downloadsRule?.headers).toContainEqual({
+      key: "Cache-Control",
+      value: "public, max-age=86400, stale-while-revalidate=604800",
+    });
+
+    const securityRule = rules.find((r) => r.source === "/:path*");
+    expect(securityRule).toBeDefined();
+    expect(securityRule?.headers).toContainEqual({
+      key: "X-Content-Type-Options",
+      value: "nosniff",
+    });
+    expect(securityRule?.headers).toContainEqual({
+      key: "Referrer-Policy",
+      value: "strict-origin-when-cross-origin",
+    });
+    expect(securityRule?.headers).toContainEqual({
+      key: "X-Frame-Options",
+      value: "DENY",
+    });
+  });
+});
+

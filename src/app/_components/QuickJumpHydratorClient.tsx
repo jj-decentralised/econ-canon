@@ -1,7 +1,11 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { QuickJumpStoreContext, useQuickJumpData } from "@/components/layout";
+import {
+  QuickJumpStoreContext,
+  useQuickJumpData,
+  type QuickJumpDataStore,
+} from "@/components/layout";
 import type { StudySearchIndex } from "@/lib/search";
 import type { ReplicationSummary, StudyIndexItem } from "@/lib/types";
 
@@ -23,28 +27,32 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isValidStudiesPayload(payload: unknown): payload is StudyIndexItem[] {
-  if (!Array.isArray(payload) || payload.length === 0) {
-    return false;
-  }
-  const first = payload[0];
   return (
-    isRecord(first) &&
-    typeof first.slug === "string" &&
-    typeof first.title === "string" &&
-    typeof first.rank === "number"
+    Array.isArray(payload) &&
+    payload.length > 0 &&
+    payload.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.slug === "string" &&
+        typeof item.title === "string" &&
+        typeof item.rank === "number",
+    )
   );
 }
 
-function isValidReplicationsPayload(payload: unknown): payload is ReplicationSummary[] {
-  if (!Array.isArray(payload) || payload.length === 0) {
-    return false;
-  }
-  const first = payload[0];
+function isValidReplicationsPayload(
+  payload: unknown,
+): payload is ReplicationSummary[] {
   return (
-    isRecord(first) &&
-    typeof first.id === "string" &&
-    typeof first.slug === "string" &&
-    typeof first.verdict === "string"
+    Array.isArray(payload) &&
+    payload.length > 0 &&
+    payload.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.id === "string" &&
+        typeof item.slug === "string" &&
+        typeof item.verdict === "string",
+    )
   );
 }
 
@@ -57,7 +65,11 @@ function hasPopulatedStudies(
   if (Array.isArray(value)) {
     return value.length > 0;
   }
-  return "entries" in value && Array.isArray(value.entries) && value.entries.length > 0;
+  return (
+    "entries" in value &&
+    Array.isArray(value.entries) &&
+    value.entries.length > 0
+  );
 }
 
 function seedCachedStudies(items: readonly StudyIndexItem[]): void {
@@ -70,6 +82,26 @@ function seedCachedReplications(items: readonly ReplicationSummary[]): void {
   if (items.length > 0 && cachedReplications === null) {
     cachedReplications = items;
   }
+}
+
+function persistToStoreBase(
+  store: QuickJumpDataStore | null,
+  patch: {
+    readonly studies?: readonly StudyIndexItem[];
+    readonly replications?: readonly ReplicationSummary[];
+  },
+): void {
+  if (!store) {
+    return;
+  }
+  const current = store.getSnapshot();
+  const nextStudies = patch.studies ?? cachedStudies ?? current.studies;
+  const nextReplications =
+    patch.replications ?? cachedReplications ?? current.replications;
+  store.setBaseData({
+    studies: nextStudies,
+    replications: nextReplications,
+  });
 }
 
 function loadStudiesSingleton(): Promise<readonly StudyIndexItem[] | null> {
@@ -158,8 +190,9 @@ export function resetQuickJumpHydratorCache(): void {
 
 /**
  * Registers any SSR-provided studies/replications immediately into the shared
- * QuickJump store and lazily hydrates any missing dataset at most once per
- * browser tab session from `/data/downloads/*.json`.
+ * QuickJump store, persists resolved datasets across SPA route unmounts via
+ * `store.setBaseData(...)`, and lazily hydrates any missing dataset at most
+ * once per browser tab session from `/data/downloads/*.json`.
  */
 export function QuickJumpHydratorClient({
   studies,
@@ -168,10 +201,10 @@ export function QuickJumpHydratorClient({
   const store = useContext(QuickJumpStoreContext);
   const [hydratedStudies, setHydratedStudies] = useState<
     readonly StudyIndexItem[] | undefined
-  >(undefined);
+  >(() => cachedStudies ?? undefined);
   const [hydratedReplications, setHydratedReplications] = useState<
     readonly ReplicationSummary[] | undefined
-  >(undefined);
+  >(() => cachedReplications ?? undefined);
 
   const hasPropStudies = Boolean(studies && studies.length > 0);
   const hasPropReplications = Boolean(replications && replications.length > 0);
@@ -193,26 +226,35 @@ export function QuickJumpHydratorClient({
 
     if (studies && studies.length > 0) {
       seedCachedStudies(studies);
-    } else if (
-      cachedStudies !== null ||
-      !hasPopulatedStudies(store?.getSnapshot().studies)
-    ) {
+      persistToStoreBase(store, { studies });
+    } else if (cachedStudies !== null) {
+      persistToStoreBase(store, { studies: cachedStudies });
+    } else if (!hasPopulatedStudies(store?.getSnapshot().studies)) {
       void loadStudiesSingleton().then((loaded) => {
-        if (!controller.signal.aborted && loaded && loaded.length > 0) {
-          setHydratedStudies(loaded);
+        if (loaded && loaded.length > 0) {
+          persistToStoreBase(store, { studies: loaded });
+          if (!controller.signal.aborted) {
+            setHydratedStudies(loaded);
+          }
         }
       });
     }
 
     if (replications && replications.length > 0) {
       seedCachedReplications(replications);
+      persistToStoreBase(store, { replications });
+    } else if (cachedReplications !== null) {
+      persistToStoreBase(store, { replications: cachedReplications });
     } else {
       const storeReps = store?.getSnapshot().replications;
       const storeHasReps = Array.isArray(storeReps) && storeReps.length > 0;
-      if (cachedReplications !== null || !storeHasReps) {
+      if (!storeHasReps) {
         void loadReplicationsSingleton().then((loaded) => {
-          if (!controller.signal.aborted && loaded && loaded.length > 0) {
-            setHydratedReplications(loaded);
+          if (loaded && loaded.length > 0) {
+            persistToStoreBase(store, { replications: loaded });
+            if (!controller.signal.aborted) {
+              setHydratedReplications(loaded);
+            }
           }
         });
       }

@@ -10,6 +10,7 @@ import {
   formatBytes,
   formatCompactNumber,
   formatDateUtc,
+  formatDoiHref,
   formatInteger,
   formatNumber,
   formatPValue,
@@ -18,6 +19,7 @@ import {
   formatSignedPercent,
   formatWithUnit,
   formatYearRange,
+  isSafeHttpUrl,
   toCsv,
   triggerClientDownload,
 } from "../format";
@@ -385,6 +387,94 @@ describe("toCsv", () => {
     );
     expect(protoCsv).toBe("A,ToStr,Ctor\r\n1,,");
   });
+
+  it("neutralizes spreadsheet formula injection strings while preserving finite signed numbers and safely rejecting non-primitive objects (G-SEC-03)", () => {
+    const nullProto = Object.create(null) as Record<string, unknown>;
+    const rows = [
+      {
+        cmd: "=CMD|' /C calc'!A0",
+        plusFormula: "+1+1",
+        minusFormula: "-2+3",
+        atFormula: "@SUM(1+1)",
+        tabFormula: "\t=1+1",
+        crFormula: "\r=1+1",
+        spaceEq: ' =HYPERLINK("http://x")',
+        tabNeg: "\t-5",
+        negNum: -0.42,
+        negZero: -0,
+        nanVal: Number.NaN,
+        infVal: Number.POSITIVE_INFINITY,
+        signedNegStr: "-5",
+        signedPosStr: "+1",
+        signedDecStr: "-5.82",
+        signedSciStr: "-1.5e-3",
+        plainObj: { a: 1 } as unknown as string,
+        nullProtoObj: nullProto as unknown as string,
+      },
+    ];
+
+    const cols = [
+      { key: "cmd", header: "=HEADER" },
+      { key: "plusFormula", header: "plus" },
+      { key: "minusFormula", header: "minus" },
+      { key: "atFormula", header: "at" },
+      { key: "tabFormula", header: "tab" },
+      { key: "crFormula", header: "cr" },
+      { key: "spaceEq", header: "spaceEq" },
+      { key: "tabNeg", header: "tabNeg" },
+      { key: "negNum", header: "negNum" },
+      { key: "negZero", header: "negZero" },
+      { key: "nanVal", header: "nanVal" },
+      { key: "infVal", header: "infVal" },
+      { key: "signedNegStr", header: "signedNegStr" },
+      { key: "signedPosStr", header: "signedPosStr" },
+      { key: "signedDecStr", header: "signedDecStr" },
+      { key: "signedSciStr", header: "signedSciStr" },
+      { key: "plainObj", header: "plainObj" },
+      { key: "nullProtoObj", header: "nullProtoObj" },
+    ];
+
+    const csv = toCsv(rows, cols);
+    const [headerLine, dataLine] = csv.split("\r\n");
+    expect(headerLine.startsWith("'=HEADER,")).toBe(true);
+    expect(dataLine).toBe(
+      "'=CMD|' /C calc'!A0,'+1+1,'-2+3,'@SUM(1+1),'\t=1+1,\"'\r=1+1\",\"' =HYPERLINK(\"\"http://x\"\")\",'\t-5,-0.42,0,,,-5,+1,-5.82,-1.5e-3,,",
+    );
+    expect(csv).not.toContain("[object Object]");
+  });
+});
+
+describe("isSafeHttpUrl & formatDoiHref (G-SEC-08)", () => {
+  it("accepts strictly http(s) URLs and rejects unsafe or malformed schemes", () => {
+    expect(isSafeHttpUrl("https://fred.stlouisfed.org/series/UNRATE")).toBe(true);
+    expect(isSafeHttpUrl("http://example.com/path?a=1")).toBe(true);
+    expect(isSafeHttpUrl("  https://api.openalex.org/works  ")).toBe(true);
+
+    for (const bad of [
+      "javascript:alert(1)",
+      "JAVASCRIPT:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "file:///etc/passwd",
+      "//evil.com/path",
+      "https://",
+      "",
+      "   ",
+      null,
+      undefined,
+      42,
+    ]) {
+      expect(isSafeHttpUrl(bad)).toBe(false);
+    }
+  });
+
+  it("encodes unsafe characters in DOI links while preserving canonical punctuation", () => {
+    expect(formatDoiHref("10.1016/s0014-2921(01)00125-8")).toBe(
+      "https://doi.org/10.1016/s0014-2921(01)00125-8",
+    );
+    expect(formatDoiHref("  10.1257/aer.100 2.573  ")).toBe(
+      "https://doi.org/10.1257/aer.100%202.573",
+    );
+  });
 });
 
 describe("triggerClientDownload", () => {
@@ -506,5 +596,54 @@ describe("triggerClientDownload", () => {
       .mockReturnValue(null as unknown as HTMLElement);
     expect(triggerClientDownload("safe.csv", "a,b")).toBe(false);
     bodySpy.mockRestore();
+  });
+
+  it("defers URL.revokeObjectURL by 1000ms and handles createObjectURL/click throws cleanly (G-SEC-06)", () => {
+    vi.useFakeTimers();
+    const createMock = vi.fn(() => "blob:econ-canon-delayed");
+    const revokeMock = vi.fn();
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      writable: true,
+      value: createMock,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      writable: true,
+      value: revokeMock,
+    });
+
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => undefined);
+
+    expect(triggerClientDownload("delayed.csv", "a,b")).toBe(true);
+    vi.advanceTimersByTime(500);
+    expect(revokeMock).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(500);
+    expect(revokeMock).toHaveBeenCalledTimes(1);
+    expect(revokeMock).toHaveBeenCalledWith("blob:econ-canon-delayed");
+
+    // 1. URL.createObjectURL throw returns false without throwing
+    createMock.mockImplementationOnce(() => {
+      throw new Error("Quota exceeded");
+    });
+    expect(triggerClientDownload("fail-create.csv", "a,b")).toBe(false);
+
+    // 2. anchor.click() throw returns false, removes anchor, and still revokes created URL at 1000ms
+    createMock.mockImplementationOnce(() => "blob:econ-canon-click-throw");
+    clickSpy.mockImplementationOnce(() => {
+      throw new Error("Blocked navigation");
+    });
+    const appendSpy = vi.spyOn(document.body, "appendChild");
+    expect(triggerClientDownload("fail-click.csv", "a,b")).toBe(false);
+    const failedAnchor = appendSpy.mock.calls.at(-1)?.[0] as HTMLAnchorElement;
+    expect(document.body.contains(failedAnchor)).toBe(false);
+
+    vi.advanceTimersByTime(999);
+    expect(revokeMock).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(1);
+    expect(revokeMock).toHaveBeenCalledTimes(2);
+    expect(revokeMock).toHaveBeenLastCalledWith("blob:econ-canon-click-throw");
   });
 });

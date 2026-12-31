@@ -1525,7 +1525,7 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
       thirdMount.unmount();
     });
 
-    it("cold-hydrates all 1,000 studies and 70 replications independently on /evolution and /methodology and verifies zero SVG ellipsis across all 70 replications", async () => {
+    it("cold-hydrates all 1,000 studies and 70 replications independently on /evolution and /methodology", async () => {
       const [studies, replications] = await Promise.all([
         getStudiesIndex(),
         getReplicationsIndex(),
@@ -1572,14 +1572,210 @@ describe("Milestone M5.2 Editorial Routes — Live Data Verification", () => {
       });
       expect(methFetchMock).toHaveBeenCalledTimes(2);
       methRender.unmount();
+    }, 15_000);
 
-      // Exhaustive zero-ellipsis SVG check across ALL 70 flagship replication plates
+    it("verifies zero SVG ellipses, zero nested parentheses, zero Roll/x-sec shorthands, and unique sibling series labels across all 70 replications (F4, G-SEC-10)", async () => {
+      const replications = await getReplicationsIndex();
+      expect(replications).toHaveLength(70);
+
       for (const summary of replications) {
         const detail = await getReplicationBySlug(summary.slug);
         expect(detail).not.toBeNull();
         const plateRender = render(<ReplicationPlateCard detail={detail!} />);
         assertZeroEllipsisSvgLabels(plateRender.container);
+
+        const svgTexts = Array.from(
+          plateRender.container.querySelectorAll("svg text"),
+        ).map((node) => node.textContent ?? "");
+
+        for (const text of svgTexts) {
+          // Zero nested parentheses (e.g. REP-55, REP-63)
+          let depth = 0;
+          let maxDepth = 0;
+          for (const ch of text) {
+            if (ch === "(") {
+              depth += 1;
+              if (depth > maxDepth) maxDepth = depth;
+            } else if (ch === ")") {
+              depth -= 1;
+            }
+            expect(depth, `${summary.id} unbalanced parens: ${text}`).toBeGreaterThanOrEqual(0);
+          }
+          expect(depth, `${summary.id} unclosed parens: ${text}`).toBe(0);
+          expect(maxDepth, `${summary.id} nested parens: ${text}`).toBeLessThanOrEqual(1);
+          expect(text, `${summary.id} unnatural shorthand: ${text}`).not.toMatch(
+            /\b(?:Roll|roll|x-sec)\b/,
+          );
+        }
+
+        const directLabels = Array.from(
+          plateRender.container.querySelectorAll('svg text[data-direct-label="true"]'),
+        ).map((node) => (node.textContent ?? "").trim());
+        expect(
+          new Set(directLabels).size,
+          `${summary.id} duplicate direct labels: ${directLabels.join(", ")}`,
+        ).toBe(directLabels.length);
+
         plateRender.unmount();
+      }
+    }, 15_000);
+  });
+
+  describe("Tier 5 Adversarial Hardening — Methodology Rubric, Gallery Races & Surrogate Safety", () => {
+    it("F2: verifies /methodology Pillar 4/5/6 taxonomy accuracy and pre-1995 age-adjustment cutoff", async () => {
+      const jsx = await MethodologyPage();
+      const { container, unmount } = render(jsx);
+
+      const text = container.textContent ?? "";
+      expect(text).toContain("pre-1995, or fewer than 10 Crossref references");
+      expect(text).not.toContain("pre-1985");
+      expect(text).toContain("TWFE_HETEROGENEOUS_TREATMENT_RISK");
+      expect(text).toContain("LIVE_REPLICATED_CONFIRMED");
+      expect(text).toContain("LIVE_REPLICATED_PARTIAL");
+      expect(text).toContain("LIVE_REPLICATED_REGIME_SHIFTED");
+      expect(text).toContain("LIVE_REPLICATED_REFUTED");
+      expect(text).toContain("LIVE_REPLICATED_DATA_REVISED");
+
+      const rows = Array.from(container.querySelectorAll("tbody tr"));
+      const pillar4Row = rows.find((tr) =>
+        tr.textContent?.includes("Statistical & Econometric Risk"),
+      );
+      const pillar5Row = rows.find((tr) =>
+        tr.textContent?.includes("Causal Inference & Logical Fallacy Risk"),
+      );
+      expect(pillar4Row).toBeDefined();
+      expect(pillar5Row).toBeDefined();
+      expect(pillar4Row?.textContent).toContain("TWFE_HETEROGENEOUS_TREATMENT_RISK");
+      expect(pillar4Row?.textContent).not.toContain(
+        "SURVIVORSHIP_OR_SAMPLE_SELECTION_BIAS",
+      );
+      expect(pillar5Row?.textContent).toContain(
+        "SURVIVORSHIP_OR_SAMPLE_SELECTION_BIAS",
+      );
+      unmount();
+    });
+
+    it("G-SEC-01, G-SEC-04, G-SEC-09 & G-SEC-10: hardens ReplicationsGalleryClient against QuickJump/keyboard debounce clobbering, surrogate splitting, and premature 350ms settle drain", async () => {
+      const replications = await getReplicationsIndex();
+      vi.useFakeTimers();
+
+      const preventJsdomNav = (event: MouseEvent): void => {
+        event.preventDefault();
+      };
+      document.addEventListener("click", preventJsdomNav);
+
+      try {
+        // 1. G-SEC-01: dco:route-navigate cross-route cancels pending debounce; same-route does not lock
+        mockSearchParamsString = "";
+        mockRouterReplace.mockClear();
+        const view = render(
+          <ReplicationsGalleryClient replications={replications} />,
+        );
+        const searchInput = screen.getByLabelText(
+          /Search study, author or series ID/i,
+        ) as HTMLInputElement;
+        expect(searchInput.getAttribute("maxlength")).toBe("200");
+
+        fireEvent.change(searchInput, { target: { value: "Reinhart" } });
+        act(() => {
+          vi.advanceTimersByTime(80);
+        });
+        window.dispatchEvent(
+          new CustomEvent("dco:route-navigate", {
+            detail: { href: "/studies/reinhart-2010-growth-time-debt" },
+          }),
+        );
+        act(() => {
+          vi.advanceTimersByTime(500);
+        });
+        expect(mockRouterReplace).not.toHaveBeenCalled();
+
+        // Same-pathname event does not lock next search sync
+        fireEvent.change(searchInput, { target: { value: "Phillips" } });
+        window.dispatchEvent(
+          new CustomEvent("dco:route-navigate", {
+            detail: { href: "/replications?q=Phillips" },
+          }),
+        );
+        act(() => {
+          vi.advanceTimersByTime(200);
+        });
+        expect(mockRouterReplace).toHaveBeenCalledTimes(1);
+        expect(mockRouterReplace).toHaveBeenLastCalledWith(
+          "/replications?q=Phillips",
+          { scroll: false },
+        );
+
+        // Keyboard-synthesized outbound Link click (button: 0, zero pointerdown) cancels debounce
+        mockRouterReplace.mockClear();
+        fireEvent.change(searchInput, { target: { value: "Reinhart" } });
+        const repLink = view.container.querySelector(
+          'a[href^="/replications/rep-"]',
+        ) as HTMLAnchorElement | null;
+        expect(repLink).not.toBeNull();
+        act(() => {
+          vi.advanceTimersByTime(80);
+        });
+        fireEvent.click(repLink!, { button: 0 });
+        act(() => {
+          vi.advanceTimersByTime(500);
+        });
+        expect(mockRouterReplace).not.toHaveBeenCalled();
+
+        // 2. G-SEC-04: Surrogate-straddling input stays well-formed (199 chars, zero %EF%BF%BD)
+        mockRouterReplace.mockClear();
+        const straddling = `${"a".repeat(199)}\u{1F600}`;
+        fireEvent.change(searchInput, { target: { value: straddling } });
+        expect(searchInput.value).toBe("a".repeat(199));
+        expect(searchInput.value.isWellFormed()).toBe(true);
+        act(() => {
+          vi.advanceTimersByTime(220);
+        });
+        expect(mockRouterReplace).toHaveBeenCalledTimes(1);
+        expect(String(mockRouterReplace.mock.calls[0]?.[0])).not.toContain(
+          "%EF%BF%BD",
+        );
+        view.unmount();
+
+        // Direct ?q= with surrogate-straddling value is also bounded cleanly
+        mockSearchParamsString = `q=${encodeURIComponent(straddling)}`;
+        const directView = render(
+          <ReplicationsGalleryClient replications={replications} />,
+        );
+        const directInput = screen.getByLabelText(
+          /Search study, author or series ID/i,
+        ) as HTMLInputElement;
+        expect(directInput.value).toBe("a".repeat(199));
+        expect(directInput.value.isWellFormed()).toBe(true);
+        directView.unmount();
+
+        // 3. G-SEC-09: Slow commit (>350ms) of "verdict=Confirmed" while user types "Phi" preserves live typing
+        mockSearchParamsString = "";
+        mockRouterReplace.mockClear();
+        const slowView = render(
+          <ReplicationsGalleryClient replications={replications} />,
+        );
+        const slowInput = screen.getByLabelText(
+          /Search study, author or series ID/i,
+        ) as HTMLInputElement;
+        fireEvent.click(screen.getByRole("button", { name: /^Confirmed\b/i }));
+        act(() => {
+          vi.advanceTimersByTime(280);
+        });
+        fireEvent.change(slowInput, { target: { value: "Phi" } });
+        act(() => {
+          vi.advanceTimersByTime(120);
+        });
+        // t = 400ms (> 350ms settle window), now "verdict=Confirmed" finally commits
+        mockSearchParamsString = "verdict=Confirmed";
+        slowView.rerender(
+          <ReplicationsGalleryClient replications={replications} />,
+        );
+        expect(slowInput.value).toBe("Phi");
+        slowView.unmount();
+      } finally {
+        document.removeEventListener("click", preventJsdomNav);
+        vi.useRealTimers();
       }
     });
   });

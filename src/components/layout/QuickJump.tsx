@@ -357,6 +357,11 @@ function QuickJumpDialog({
     didSelectRef.current = true;
     onSelect?.(item);
     requestClose(false);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("dco:route-navigate", { detail: { href: item.href } }),
+      );
+    }
     router.push(item.href);
   }
 

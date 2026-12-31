@@ -121,7 +121,7 @@ export function Masthead({
 
   return (
     <header className={headerClasses}>
-      <div className="mx-auto flex min-h-[4rem] w-full max-w-[1240px] items-center justify-between gap-3 px-[clamp(20px,5vw,72px)] lg:min-h-[4.5rem]">
+      <div className="mx-auto flex min-h-[4rem] w-full max-w-[1240px] items-center justify-between gap-1.5 px-[clamp(20px,5vw,72px)] sm:gap-3 lg:min-h-[4.5rem]">
         <Link
           href="/"
           className="inline-flex min-h-[44px] shrink-0 flex-col justify-center lg:min-h-[36px]"
@@ -132,7 +132,7 @@ export function Masthead({
           >
             Decentralised.co
           </span>
-          <span className="mt-0.5 whitespace-nowrap text-[1.125rem] font-semibold leading-tight tracking-[-0.015em] text-dco-ink-primary xl:text-[1.25rem]">
+          <span className="mt-0.5 whitespace-nowrap text-[1.0625rem] font-semibold leading-tight tracking-[-0.015em] text-dco-ink-primary sm:text-[1.125rem] xl:text-[1.25rem]">
             Economic Canon
           </span>
         </Link>
@@ -160,14 +160,14 @@ export function Masthead({
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Link
             href="/methodology"
             aria-current={methodologyActive ? "page" : undefined}
             className={
               methodologyActive
-                ? "inline-flex min-h-[44px] items-center whitespace-nowrap border-b-2 border-dco-sage-ink px-1.5 text-[0.9375rem] font-semibold text-dco-sage-ink transition-colors duration-150 lg:hidden"
-                : "inline-flex min-h-[44px] items-center whitespace-nowrap border-b-2 border-transparent px-1.5 text-[0.9375rem] font-normal text-dco-ink-contour transition-colors duration-150 hover:text-dco-ink-primary lg:hidden"
+                ? "inline-flex min-h-[44px] min-w-[44px] items-center whitespace-nowrap border-b-2 border-dco-sage-ink px-1 text-[0.875rem] font-semibold text-dco-sage-ink transition-colors duration-150 sm:px-1.5 sm:text-[0.9375rem] lg:hidden"
+                : "inline-flex min-h-[44px] min-w-[44px] items-center whitespace-nowrap border-b-2 border-transparent px-1 text-[0.875rem] font-normal text-dco-ink-contour transition-colors duration-150 hover:text-dco-ink-primary sm:px-1.5 sm:text-[0.9375rem] lg:hidden"
             }
           >
             Methodology
@@ -184,7 +184,7 @@ export function Masthead({
             aria-expanded={effectiveOpen}
             aria-keyshortcuts="Meta+K Control+K"
             aria-label="Search studies, replications and series"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-[2px] border border-dco-control-border bg-dco-canvas px-2.5 text-[0.9375rem] font-medium text-dco-ink-primary transition-colors duration-150 hover:border-dco-ink-contour hover:bg-dco-paper lg:min-h-[36px]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-[2px] border border-dco-control-border bg-dco-canvas px-2 text-[0.875rem] font-medium text-dco-ink-primary transition-colors duration-150 hover:border-dco-ink-contour hover:bg-dco-paper sm:gap-2 sm:px-2.5 sm:text-[0.9375rem] lg:min-h-[36px]"
           >
             <SearchGlyph />
             <span>Search</span>

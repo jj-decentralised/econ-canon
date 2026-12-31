@@ -17,12 +17,14 @@ import {
   EM_DASH,
   EN_DASH,
   formatDateUtc,
+  formatDoiHref,
   formatInteger,
   formatNumber,
   formatPValue,
   formatPercent,
   formatSignedPercent,
   formatWithUnit,
+  isSafeHttpUrl,
 } from "@/lib/format";
 import type {
   FlagSeverity,
@@ -53,16 +55,8 @@ const CRITIQUE_CATEGORY_LABELS: Readonly<
   erratum: "Formal erratum",
 };
 
-function isSafeHttpUrl(value: unknown): value is string {
-  return typeof value === "string" && /^https?:\/\//i.test(value.trim());
-}
-
 function isDoiString(value: string): boolean {
   return /^10\.\d{4,9}\/\S+$/i.test(value.trim());
-}
-
-function formatDoiHref(doi: string): string {
-  return `https://doi.org/${encodeURI(doi.trim())}`;
 }
 
 function humaniseEvidenceKey(rawKey: string): string {

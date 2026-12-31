@@ -23,6 +23,7 @@ import {
   AUDIT_STATUSES,
   DEFAULT_PAGE_SIZE,
   SEVERITY_RANK,
+  boundSearchInput,
   normalizeSearchText,
 } from "@/lib/search";
 import type {
@@ -451,9 +452,11 @@ export function AuditHubClient({
         pillarSet.has(pillar),
       );
       const orderedTiers = EPISTEMIC_TIERS.filter((tier) => tierSet.has(tier));
-      const severityRank = study.highest_severity
-        ? (SEVERITY_RANK[study.highest_severity] ?? 0)
-        : 0;
+      const severityRank =
+        study.highest_severity &&
+        Object.hasOwn(SEVERITY_RANK, study.highest_severity)
+          ? SEVERITY_RANK[study.highest_severity]
+          : 0;
 
       const searchBlob = normalizeSearchText(
         [
@@ -617,12 +620,33 @@ export function AuditHubClient({
       cancelPendingDebounce();
     };
 
+    const handleRouteNavigate = (event: Event): void => {
+      const detail = (event as CustomEvent<{ href?: unknown }>).detail;
+      const rawHref = typeof detail?.href === "string" ? detail.href : "";
+      if (!rawHref || rawHref.startsWith("#")) {
+        return;
+      }
+      try {
+        const destUrl = new URL(rawHref, window.location.href);
+        if (
+          destUrl.origin === window.location.origin &&
+          destUrl.pathname !== pathname
+        ) {
+          isNavigatingAwayRef.current = true;
+          cancelPendingDebounce();
+        }
+      } catch {
+        // Ignore malformed navigation detail URLs.
+      }
+    };
+
     document.addEventListener("pointerdown", handlePointerDownCapture, {
       capture: true,
     });
     document.addEventListener("click", handleClickCapture, {
       capture: true,
     });
+    window.addEventListener("dco:route-navigate", handleRouteNavigate);
 
     return () => {
       document.removeEventListener("pointerdown", handlePointerDownCapture, {
@@ -631,6 +655,7 @@ export function AuditHubClient({
       document.removeEventListener("click", handleClickCapture, {
         capture: true,
       });
+      window.removeEventListener("dco:route-navigate", handleRouteNavigate);
     };
   }, [pathname]);
 
@@ -701,8 +726,9 @@ export function AuditHubClient({
 
   const handleSearchChange = useCallback((nextRawValue: string) => {
     isNavigatingAwayRef.current = false;
-    setSearchInput(nextRawValue);
-    const nextTrimmed = normalizeAuditQueryText(nextRawValue);
+    const bounded = boundSearchInput(nextRawValue);
+    setSearchInput(bounded);
+    const nextTrimmed = normalizeAuditQueryText(bounded);
     setLocalQuery((prev) =>
       nextTrimmed === prev.q ? prev : { ...prev, q: nextTrimmed, page: 1 },
     );
@@ -837,6 +863,7 @@ export function AuditHubClient({
               id={`${idPrefix}-q`}
               name="q"
               type="search"
+              maxLength={200}
               value={searchInput}
               onChange={(event) => handleSearchChange(event.target.value)}
               placeholder="e.g. Reinhart, CITES_RETRACTED_WORK"
@@ -1087,7 +1114,11 @@ export function AuditHubClient({
                           <StatusBadge
                             severity={study.highest_severity}
                             label={
-                              study.highest_severity
+                              study.highest_severity &&
+                              Object.hasOwn(
+                                SEVERITY_DISPLAY_LABELS,
+                                study.highest_severity,
+                              )
                                 ? SEVERITY_DISPLAY_LABELS[study.highest_severity]
                                 : undefined
                             }
@@ -1146,9 +1177,13 @@ export function AuditHubClient({
                             const meta = getFlagMeta(code);
                             return (
                               <li key={code} className="text-xs">
-                                <span className="dco-mono-stat block text-dco-ink-primary">
+                                <Link
+                                  href={`/studies?flag=${encodeURIComponent(code)}`}
+                                  prefetch={false}
+                                  className="dco-mono-stat block text-dco-sage-ink underline decoration-dco-gridline underline-offset-4 transition-colors hover:text-dco-ink-primary hover:decoration-dco-ink-contour"
+                                >
                                   {code}
-                                </span>
+                                </Link>
                                 {meta ? (
                                   <span className="text-dco-ink-subtitle">
                                     {meta.label}

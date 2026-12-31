@@ -59,6 +59,8 @@ export interface DcoAlluvialFlowProps extends DcoPlateMetaProps {
   readonly sortNodes?: "value" | "input";
   /** Optional unit suffix appended to node totals (e.g. "papers", "citations"). */
   readonly valueUnit?: string;
+  /** Optional explicit singular form of `valueUnit` when count equals 1 (e.g. "flag"). */
+  readonly valueUnitSingular?: string;
   /** Compact formatting for large counts (e.g. 12.4k). Default: false */
   readonly compactValues?: boolean;
   readonly decimals?: number;
@@ -284,11 +286,34 @@ export function blastRadiusFlowsToAlluvialProps(
   };
 }
 
+function resolveNodeUnit(
+  value: number,
+  unit: string,
+  singularUnit?: string,
+): string {
+  if (unit.length === 0) {
+    return "";
+  }
+  if (Math.abs(value) === 1) {
+    if (singularUnit && singularUnit.trim().length > 0) {
+      return singularUnit.trim();
+    }
+    if (/ies$/i.test(unit) && unit.length > 3) {
+      return `${unit.slice(0, -3)}${unit.endsWith("IES") ? "Y" : "y"}`;
+    }
+    if (/s$/i.test(unit) && !/(ss|us|is)$/i.test(unit) && unit.length > 1) {
+      return unit.slice(0, -1);
+    }
+  }
+  return unit;
+}
+
 function formatNodeCount(
   value: number,
   compact: boolean,
   decimals: number | undefined,
   unit: string,
+  singularUnit?: string,
 ): string {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     return "";
@@ -305,7 +330,8 @@ function formatNodeCount(
   } else {
     numStr = formatNumber(value, { decimals: safeDec });
   }
-  return unit.length > 0 ? `${numStr}${NBSP}${unit}` : numStr;
+  const displayUnit = resolveNodeUnit(value, unit, singularUnit);
+  return displayUnit.length > 0 ? `${numStr}${NBSP}${displayUnit}` : numStr;
 }
 
 interface ActiveNodeState {
@@ -355,6 +381,7 @@ export function DcoAlluvialFlow({
   columnLabels,
   sortNodes = "value",
   valueUnit = "",
+  valueUnitSingular,
   compactValues = false,
   decimals,
   defaultTone = "peach",
@@ -376,6 +403,8 @@ export function DcoAlluvialFlow({
   const isPlateWrapped = Boolean(headline?.trim() && provenance?.trim());
   const safeDefaultTone = resolveTone(defaultTone, "peach");
   const trimmedUnit = typeof valueUnit === "string" ? valueUnit.trim() : "";
+  const trimmedSingularUnit =
+    typeof valueUnitSingular === "string" ? valueUnitSingular.trim() : undefined;
 
   const wrapPlateIfNeeded = (body: ReactNode, explicitEmpty?: string) => {
     if (isPlateWrapped && headline && provenance) {
@@ -888,7 +917,7 @@ export function DcoAlluvialFlow({
     const colNodes = columns[c];
     const solved = solveLabelCollisions(
       colNodes.map((n) => ({ id: n.id, y: n.y0 / 2 + n.y1 / 2 })),
-      28,
+      30,
       plotTop + 14,
       plotBottom - 14,
     );
@@ -1108,6 +1137,7 @@ export function DcoAlluvialFlow({
             compactValues,
             decimals,
             trimmedUnit,
+            trimmedSingularUnit,
           );
           const needsLeader = !isMiddle && Math.abs(solvedY - cy) > 2;
 

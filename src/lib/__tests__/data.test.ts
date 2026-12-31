@@ -959,4 +959,39 @@ describe("data loaders with isolated temp fixtures", () => {
       await fs.rm(probeDir, { recursive: true, force: true });
     }
   });
+
+  it("rejects prototype-key slugs cleanly even if a synthetic index allowlists 'constructor' (G-SEC-10)", async () => {
+    const protoSlugs = [
+      "__proto__",
+      "constructor",
+      "toString",
+      "valueOf",
+      "hasOwnProperty",
+      "prototype",
+    ];
+    for (const slug of protoSlugs) {
+      await expect(getStudyBySlug(slug, tmpDataDir)).resolves.toBeNull();
+      await expect(getReplicationBySlug(slug, tmpDataDir)).resolves.toBeNull();
+    }
+
+    const protoDir = await fs.mkdtemp(
+      path.join(os.tmpdir(), "econ-canon-proto-"),
+    );
+    try {
+      await fs.mkdir(path.join(protoDir, "studies-shards"), {
+        recursive: true,
+      });
+      await fs.writeFile(
+        path.join(protoDir, "studies-index.json"),
+        JSON.stringify([{ ...s0a, slug: "constructor", shard: 0 }]),
+      );
+      await fs.writeFile(
+        path.join(protoDir, "studies-shards", "shard-0.json"),
+        JSON.stringify({ [s0a.slug]: s0a }),
+      );
+      await expect(getStudyBySlug("constructor", protoDir)).resolves.toBeNull();
+    } finally {
+      await fs.rm(protoDir, { recursive: true, force: true });
+    }
+  });
 });

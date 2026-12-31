@@ -311,8 +311,22 @@ export function QuickJumpProvider({
   const isOpenRef = useRef(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<FocusableElement | null>(null);
+  const prevInitialDataRef = useRef<{
+    studies: QuickJumpDataInput["studies"];
+    replications: QuickJumpDataInput["replications"];
+  }>({ studies: initialStudies, replications: initialReplications });
 
   useEffect(() => {
+    if (
+      Object.is(prevInitialDataRef.current.studies, initialStudies) &&
+      Object.is(prevInitialDataRef.current.replications, initialReplications)
+    ) {
+      return;
+    }
+    prevInitialDataRef.current = {
+      studies: initialStudies,
+      replications: initialReplications,
+    };
     store.setBaseData({
       studies: initialStudies,
       replications: initialReplications,

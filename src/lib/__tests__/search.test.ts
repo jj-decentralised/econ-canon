@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   CANONICAL_ROUTES,
   DEFAULT_STUDY_QUERY,
+  boundSearchInput,
   buildStudySearchIndex,
   filterAndSortStudies,
   normalizeSearchText,
@@ -613,5 +614,63 @@ describe("searchQuickJump", () => {
       .map((i) => i.id);
     expect(studyIds).toEqual([`study:${s1.slug}`, `study:${s2.slug}`]);
     expect(nonEmpty.filter((i) => i.kind === "replication")).toHaveLength(1);
+  });
+
+  it("bounds raw search input without splitting UTF-16 surrogate pairs or stripping trailing spaces (G-SEC-04)", () => {
+    const straddling = `${"a".repeat(199)}\u{1F600}`;
+    const bounded = boundSearchInput(straddling);
+    expect(bounded).toBe("a".repeat(199));
+    expect(bounded.length).toBe(199);
+    expect(bounded.isWellFormed()).toBe(true);
+
+    expect(boundSearchInput("debt ")).toBe("debt ");
+    expect(boundSearchInput("test\uD83D")).toBe("test\uFFFD");
+    expect(boundSearchInput("W".repeat(1000))).toBe("W".repeat(200));
+    expect(boundSearchInput(null as unknown as string)).toBe("");
+    expect(boundSearchInput("abcdef", 0)).toBe("");
+  });
+
+  it("bounds searchQuickJump queries, deduplicates repeated tokens for fast execution, and tolerates nullish runtime inputs (G-SEC-05)", () => {
+    const studies = Array.from({ length: 250 }, (_, idx) =>
+      makeStudy({
+        rank: idx + 1,
+        slug: `study-${idx + 1}`,
+        title: `Empirical growth study ${idx + 1}`,
+      }),
+    );
+    const replications: ReplicationSummary[] = [
+      makeReplication({
+        id: "REP-01",
+        slug: "rep-01-solow-growth",
+        title: "Solow empirical growth",
+        series_ids: ["FRED:GDPC1"],
+      }),
+    ];
+
+    const startedAt = performance.now();
+    const results = searchQuickJump("e ".repeat(10_000), {
+      studies,
+      replications,
+    });
+    const elapsedMs = performance.now() - startedAt;
+    expect(results.length).toBeGreaterThan(0);
+    expect(elapsedMs).toBeLessThan(100);
+
+    const undefRes = searchQuickJump(undefined as unknown as string, {
+      studies,
+      replications,
+    });
+    const nullRes = searchQuickJump(null as unknown as string, {
+      studies,
+      replications,
+    });
+    expect(undefRes.some((item) => item.kind === "route")).toBe(true);
+    expect(nullRes.some((item) => item.kind === "route")).toBe(true);
+
+    const surrogateRes = searchQuickJump(`${"a".repeat(199)}\u{1F600}extra`, {
+      studies,
+      replications,
+    });
+    expect(Array.isArray(surrogateRes)).toBe(true);
   });
 });

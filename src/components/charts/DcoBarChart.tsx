@@ -214,7 +214,27 @@ export function DcoBarChart({
     const barHeight = 22;
     const hasNeg = minVal < 0;
     const categoryRight = 200;
-    const negGutter = hasNeg && showDirectLabels ? 72 : 12;
+    let negGutter = 12;
+    if (hasNeg && showDirectLabels) {
+      let maxNegLabelW = 0;
+      for (const item of validItems) {
+        if (item.value >= 0) continue;
+        const valText = formatVal(
+          item.value,
+          Math.abs(item.value - Math.round(item.value)) < 1e-6
+            ? 0
+            : Math.max(1, tickDecimals),
+        );
+        const fullText = item.secondaryLabel
+          ? `${valText} (${item.secondaryLabel})`
+          : valText;
+        const estW = Math.ceil(fullText.length * 7.0) + 18;
+        if (estW > maxNegLabelW) {
+          maxNegLabelW = estW;
+        }
+      }
+      negGutter = Math.min(220, Math.max(72, maxNegLabelW));
+    }
     const plotLeft = categoryRight + negGutter;
     const plotRight = showDirectLabels ? 844 : 912;
     const plotTop = 24;

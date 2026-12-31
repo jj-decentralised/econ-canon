@@ -1960,3 +1960,84 @@ describe("BroadsheetShell, RootLayout & Barrel Exports", () => {
     }
   });
 });
+
+describe("Tier 5 Layout & QuickJump Hardening (F5 & G-SEC-01)", () => {
+  it("dispatches synchronous dco:route-navigate strictly before router.push on both click and Enter selection in QuickJump (G-SEC-01)", async () => {
+    const user = userEvent.setup();
+    const events: string[] = [];
+    const onRouteNav = (event: Event): void => {
+      const detail = (event as CustomEvent<{ href?: string }>).detail;
+      events.push(`event:${detail?.href ?? ""}`);
+    };
+    window.addEventListener("dco:route-navigate", onRouteNav);
+    navMocks.push.mockImplementation((href: string) => {
+      events.push(`push:${href}`);
+    });
+
+    try {
+      const first = render(
+        <QuickJump
+          open
+          studies={SAMPLE_STUDIES}
+          replications={SAMPLE_REPLICATIONS}
+        />,
+      );
+      const combobox = screen.getByRole("combobox");
+      fireEvent.change(combobox, { target: { value: "Reinhart" } });
+      const options = within(screen.getByRole("listbox")).getAllByRole(
+        "option",
+      );
+      expect(options.length).toBeGreaterThan(0);
+
+      // 1. Mouse click selection dispatches event BEFORE router.push
+      await user.click(options[0]);
+      expect(events.length).toBe(2);
+      expect(events[0].startsWith("event:/")).toBe(true);
+      expect(events[1]).toBe(`push:${events[0].slice("event:".length)}`);
+      first.unmount();
+
+      // 2. Keyboard Enter selection dispatches event BEFORE router.push
+      events.length = 0;
+      const second = render(
+        <QuickJump
+          open
+          studies={SAMPLE_STUDIES}
+          replications={SAMPLE_REPLICATIONS}
+        />,
+      );
+      const combobox2 = screen.getByRole("combobox");
+      fireEvent.change(combobox2, { target: { value: "Reinhart" } });
+      fireEvent.keyDown(combobox2, { key: "Enter" });
+      expect(events.length).toBe(2);
+      expect(events[0].startsWith("event:/")).toBe(true);
+      expect(events[1]).toBe(`push:${events[0].slice("event:".length)}`);
+      second.unmount();
+    } finally {
+      window.removeEventListener("dco:route-navigate", onRouteNav);
+    }
+  });
+
+  it("maintains compact below-sm mobile spacing and >=44px touch targets on Masthead across / and /methodology (F5)", () => {
+    for (const routePath of ["/", "/methodology"]) {
+      navMocks.pathname = routePath;
+      const view = render(<Masthead />);
+      const header = view.container.querySelector("header")!;
+      const inner = header.firstElementChild as HTMLElement;
+      expect(inner.className).toContain("gap-1.5");
+      expect(inner.className).toContain("sm:gap-3");
+
+      const methLinks = screen.getAllByRole("link", { name: /Methodology/i });
+      const mobileMeth = methLinks.find((el) => el.className.includes("lg:hidden"));
+      expect(mobileMeth).toBeDefined();
+      expect(mobileMeth?.className).toContain("min-h-[44px]");
+      expect(mobileMeth?.className).toContain("min-w-[44px]");
+
+      const searchBtn = screen.getByRole("button", {
+        name: /Search studies, replications and series/i,
+      });
+      expect(searchBtn.className).toContain("min-h-[44px]");
+      expect(searchBtn.className).toContain("min-w-[44px]");
+      view.unmount();
+    }
+  });
+});

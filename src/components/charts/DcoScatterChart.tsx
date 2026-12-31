@@ -475,10 +475,10 @@ export function DcoScatterChart({
           })}
         </g>
 
-        {/* Optional italic trend line labels placed cleanly inside plot bounds */}
-        {trendLines.some((tl) => Boolean(tl.label && tl.label.trim().length > 0)) ? (
-          <g data-trend-labels="true">
-            {trendLines.map((tl) => {
+        {/* Optional italic trend line labels placed cleanly inside plot bounds with pairwise vertical separation */}
+        {(() => {
+          const rawTrendLabels = trendLines
+            .map((tl) => {
               const labelText = tl.label?.trim();
               if (!labelText) return null;
               const validTl =
@@ -496,7 +496,7 @@ export function DcoScatterChart({
               const rightEnd =
                 px2 >= px1 ? { x: px2, y: py2 } : { x: px1, y: py1 };
               const flipToStart = rightEnd.x < plotLeft + plotW * 0.38;
-              const textAnchor = flipToStart ? "start" : "end";
+              const textAnchor = flipToStart ? ("start" as const) : ("end" as const);
               const lx = flipToStart
                 ? Math.max(plotLeft + 6, Math.min(plotRight - 60, rightEnd.x))
                 : Math.min(plotRight - 6, Math.max(plotLeft + 60, rightEnd.x));
@@ -504,24 +504,75 @@ export function DcoScatterChart({
                 plotBottom - 8,
                 Math.max(plotTop + 14, rightEnd.y - 6),
               );
-              return (
+              const display = truncateLabel(labelText, 28);
+              const estW = display.length * 6.5 + 8;
+              const x0 = flipToStart ? lx : lx - estW;
+              const x1 = flipToStart ? lx + estW : lx;
+              return { id: tl.id, display, textAnchor, lx, ly, x0, x1 };
+            })
+            .filter((item): item is NonNullable<typeof item> => item !== null);
+
+          if (rawTrendLabels.length === 0) {
+            return null;
+          }
+
+          const solvedTrendY = new Map<string, number>(
+            rawTrendLabels.map((item) => [item.id, item.ly]),
+          );
+          if (rawTrendLabels.length >= 2) {
+            // Check whether any two trend labels overlap horizontally; if so,
+            // solve their vertical spacing with PAVA to avoid collisions.
+            const overlapping = new Set<string>();
+            for (let i = 0; i < rawTrendLabels.length; i += 1) {
+              for (let j = i + 1; j < rawTrendLabels.length; j += 1) {
+                const a = rawTrendLabels[i];
+                const b = rawTrendLabels[j];
+                if (a.x0 < b.x1 + 6 && b.x0 < a.x1 + 6) {
+                  overlapping.add(a.id);
+                  overlapping.add(b.id);
+                }
+              }
+            }
+            if (overlapping.size >= 2) {
+              const subset = rawTrendLabels.filter((item) =>
+                overlapping.has(item.id),
+              );
+              const solved = solveLabelCollisions(
+                subset.map((item) => ({ id: item.id, y: item.ly })),
+                16,
+                plotTop + 14,
+                plotBottom - 8,
+              );
+              for (const [id, y] of solved.entries()) {
+                solvedTrendY.set(id, y);
+              }
+            }
+          }
+
+          return (
+            <g data-trend-labels="true">
+              {rawTrendLabels.map((item) => (
                 <text
-                  key={`trend-lbl-${tl.id}`}
-                  x={r1(lx)}
-                  y={r1(ly)}
-                  textAnchor={textAnchor}
+                  key={`trend-lbl-${item.id}`}
+                  x={r1(item.lx)}
+                  y={r1(solvedTrendY.get(item.id) ?? item.ly)}
+                  textAnchor={item.textAnchor}
                   fontFamily={DCO_SVG_FONT_FAMILY}
                   fontSize={11.5}
                   fontStyle="italic"
                   fill={DCO_PALETTE.inkQuiet}
-                  data-trend-label={tl.id}
+                  paintOrder="stroke"
+                  stroke={DCO_PALETTE.canvas}
+                  strokeWidth={3.5}
+                  strokeLinejoin="round"
+                  data-trend-label={item.id}
                 >
-                  {truncateLabel(labelText, 28)}
+                  {item.display}
                 </text>
-              );
-            })}
-          </g>
-        ) : null}
+              ))}
+            </g>
+          );
+        })()}
 
         {/* Arrow-tipped axes (↑ with horizontal italic yUnit, → x-axis) */}
         <g data-axes="true">
@@ -690,6 +741,10 @@ export function DcoScatterChart({
                     fontSize={12}
                     fontWeight={600}
                     fill={DCO_PALETTE.inkPrimary}
+                    paintOrder="stroke"
+                    stroke={DCO_PALETTE.canvas}
+                    strokeWidth={3.5}
+                    strokeLinejoin="round"
                     data-scatter-label={m.pt.id}
                   >
                     {truncateLabel(m.pt.label, 28)}
@@ -730,6 +785,10 @@ export function DcoScatterChart({
                     fontSize={12}
                     fontWeight={600}
                     fill={DCO_PALETTE.inkPrimary}
+                    paintOrder="stroke"
+                    stroke={DCO_PALETTE.canvas}
+                    strokeWidth={3.5}
+                    strokeLinejoin="round"
                     data-scatter-label={m.pt.id}
                   >
                     {truncateLabel(m.pt.label, 28)}

@@ -29,6 +29,7 @@ import {
   formatDateUtc,
   formatInteger,
   formatPercent,
+  isSafeHttpUrl,
 } from "@/lib/format";
 import { AUDIT_STATUSES } from "@/lib/search";
 import type {
@@ -197,21 +198,21 @@ function buildPillarMetadata(counts: {
     {
       pillar: "Statistical & Econometric Risk",
       flagCodes:
-        "MULTIPLE_TESTING_DECAY_RISK · SURVIVORSHIP_OR_SAMPLE_SELECTION_BIAS · SMALL_N_OR_SINGLE_REGIME_POWER · PRE_MANDATORY_DATA_POLICY_ERA",
+        "MULTIPLE_TESTING_DECAY_RISK · SMALL_N_OR_SINGLE_REGIME_POWER · TWFE_HETEROGENEOUS_TREATMENT_RISK · PRE_MANDATORY_DATA_POLICY_ERA",
       scopeNote:
         "Evidence-grounded econometric risk indicators; pre-2005 data-availability era carries INFO severity and never escalates status.",
     },
     {
       pillar: "Causal Inference & Logical Fallacy Risk",
       flagCodes:
-        "REGIME_EXTRAPOLATION_FALLACY · CORRELATION_CAUSATION_GAP · REVERSE_CAUSALITY_ENDOGENEITY",
+        "REGIME_EXTRAPOLATION_FALLACY · SURVIVORSHIP_OR_SAMPLE_SELECTION_BIAS · CORRELATION_CAUSATION_GAP · REVERSE_CAUSALITY_ENDOGENEITY",
       scopeNote:
         "Documents structural extrapolation hazards and published identification critiques without inferring author intent.",
     },
     {
       pillar: "Live Replication Outcome",
       flagCodes:
-        "LIVE_REPLICATED_CONFIRMED · PARTIAL · REGIME_SHIFTED · REFUTED · DATA_REVISED",
+        "LIVE_REPLICATED_CONFIRMED · LIVE_REPLICATED_PARTIAL · LIVE_REPLICATED_REGIME_SHIFTED · LIVE_REPLICATED_REFUTED · LIVE_REPLICATED_DATA_REVISED",
       scopeNote: `Links all ${formatInteger(counts.replicationsCount)} out-of-sample live empirical replications back into the ${formatInteger(counts.corpusCount)}-study audit ledger with exact parameter evidence.`,
     },
   ];
@@ -246,7 +247,7 @@ function buildEpistemicTiers(counts: {
       sourceBasis:
         "Crossref reference lists, OpenAlex works, Retraction Watch DOI join",
       boundaryNote:
-        "Pre-digital articles (pre-1985) are age-adjusted so incomplete OCR DOI capture is never misclassified as error.",
+        "Pre-digital articles (pre-1995, or fewer than 10 Crossref references) are age-adjusted so incomplete OCR DOI capture is never misclassified as error.",
     },
     {
       tier: "Evidence-Grounded Methodological Risk",
@@ -649,7 +650,9 @@ export default async function MethodologyPage() {
       latestObservation:
         summary?.data_freshness.providers?.[spec.provider] ?? EM_DASH,
       endpointKey: spec.endpointKey,
-      url: sourceUrls[spec.endpointKey] ?? spec.fallbackUrl,
+      url: isSafeHttpUrl(sourceUrls[spec.endpointKey])
+        ? sourceUrls[spec.endpointKey].trim()
+        : spec.fallbackUrl,
       coverageNote: spec.coverageNote,
     }),
   );
@@ -680,16 +683,21 @@ export default async function MethodologyPage() {
         key: "url",
         header: "Official keyless endpoint",
         mono: true,
-        render: (row) => (
-          <a
-            href={row.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
-          >
-            {row.url.replace(/^https?:\/\//, "")} ↗
-          </a>
-        ),
+        render: (row) =>
+          isSafeHttpUrl(row.url) ? (
+            <a
+              href={row.url.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+            >
+              {row.url.trim().replace(/^https?:\/\//, "")} ↗
+            </a>
+          ) : (
+            <span className="dco-mono-stat text-dco-ink-quiet">
+              {row.url || EM_DASH}
+            </span>
+          ),
       },
       {
         key: "coverageNote",
@@ -703,43 +711,49 @@ export default async function MethodologyPage() {
     {
       name: "OpenAlex",
       role: "Primary citation index, yearly citation curves, open-access status",
-      url: sourceUrls.openalex ?? "https://api.openalex.org/works",
+      url: isSafeHttpUrl(sourceUrls.openalex)
+        ? sourceUrls.openalex.trim()
+        : "https://api.openalex.org/works",
       note: `Keyless polite pool; anchors top-${formatInteger(corpusCount)} ranking across ${formatInteger(fieldsCount)} economics & finance fields`,
     },
     {
       name: "Crossref",
       role: "DOI verification, reference DOI lists, publisher errata & update-to notices",
-      url: sourceUrls.crossref ?? "https://api.crossref.org/works",
+      url: isSafeHttpUrl(sourceUrls.crossref)
+        ? sourceUrls.crossref.trim()
+        : "https://api.crossref.org/works",
       note: "Supplies raw bibliographic reference lists and authoritative publisher correction metadata",
     },
     {
       name: "IDEAS / RePEc",
       role: "Economics working-paper handles, citation rankings & journal impact factors",
-      url:
-        sourceUrls.ideas_repec ??
-        "https://ideas.repec.org/top/top.item.nbcites.html",
+      url: isSafeHttpUrl(sourceUrls.ideas_repec)
+        ? sourceUrls.ideas_repec.trim()
+        : "https://ideas.repec.org/top/top.item.nbcites.html",
       note: "Cross-validates economics canon prominence alongside OpenAlex",
     },
     {
       name: "Retraction Watch (Crossref)",
       role: "Direct retraction and retracted-reference DOI matching",
-      url:
-        sourceUrls.retraction_watch ??
-        "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv",
+      url: isSafeHttpUrl(sourceUrls.retraction_watch)
+        ? sourceUrls.retraction_watch.trim()
+        : "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv",
       note: `${formatInteger(rwRows)} official retraction records screened against all ${formatInteger(corpusCount)} papers and their references`,
     },
     {
       name: "OpenCitations",
       role: "Open citation graph cross-verification",
-      url: sourceUrls.opencitations ?? "https://opencitations.net/index/api/v2",
+      url: isSafeHttpUrl(sourceUrls.opencitations)
+        ? sourceUrls.opencitations.trim()
+        : "https://opencitations.net/index/api/v2",
       note: "Public citation metadata verification feed",
     },
     {
       name: "Semantic Scholar",
       role: "Supplementary bibliographic cross-reference API",
-      url:
-        sourceUrls.semantic_scholar ??
-        "https://api.semanticscholar.org/graph/v1",
+      url: isSafeHttpUrl(sourceUrls.semantic_scholar)
+        ? sourceUrls.semantic_scholar.trim()
+        : "https://api.semanticscholar.org/graph/v1",
       note: "Keyless supplementary graph metadata endpoint",
     },
   ];
@@ -751,16 +765,21 @@ export default async function MethodologyPage() {
       key: "url",
       header: "Public endpoint",
       mono: true,
-      render: (row) => (
-        <a
-          href={row.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
-        >
-          {row.url.replace(/^https?:\/\//, "")} ↗
-        </a>
-      ),
+      render: (row) =>
+        isSafeHttpUrl(row.url) ? (
+          <a
+            href={row.url.trim()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+          >
+            {row.url.trim().replace(/^https?:\/\//, "")} ↗
+          </a>
+        ) : (
+          <span className="dco-mono-stat text-dco-ink-quiet">
+            {row.url || EM_DASH}
+          </span>
+        ),
     },
     { key: "note", header: "Coverage note", marginalia: true, accessor: "note" },
   ];

@@ -12,11 +12,13 @@ import { getReplicationBySlug, getReplicationsIndex } from "@/lib/data";
 import {
   EM_DASH,
   formatDateUtc,
+  formatDoiHref,
   formatInteger,
   formatNumber,
   formatPValue,
   formatSignedPercent,
   formatWithUnit,
+  isSafeHttpUrl,
 } from "@/lib/format";
 import type {
   ReplicationDataSource,
@@ -242,16 +244,21 @@ export default async function ReplicationDetailPage({
         key: "series_id",
         header: "Series ID & live endpoint",
         mono: true,
-        render: (src) => (
-          <a
-            href={src.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
-          >
-            {src.series_id} ↗
-          </a>
-        ),
+        render: (src) =>
+          isSafeHttpUrl(src.url) ? (
+            <a
+              href={src.url.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
+            >
+              {src.series_id} ↗
+            </a>
+          ) : (
+            <span className="dco-mono-stat text-dco-ink-quiet">
+              {src.series_id}
+            </span>
+          ),
       },
       {
         key: "label",
@@ -354,7 +361,7 @@ export default async function ReplicationDetailPage({
           Anchor paper: <strong>{detail.paper_authors}</strong> (
           {detail.paper_year}), “{detail.paper_title}”{" "}
           <a
-            href={`https://doi.org/${detail.paper_doi}`}
+            href={formatDoiHref(detail.paper_doi)}
             target="_blank"
             rel="noopener noreferrer"
             className="dco-mono-stat ml-1 break-all text-sm text-dco-sage-ink underline underline-offset-4 transition-colors hover:text-dco-ink-primary focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-dco-sage-ink focus-visible:outline-offset-2"
