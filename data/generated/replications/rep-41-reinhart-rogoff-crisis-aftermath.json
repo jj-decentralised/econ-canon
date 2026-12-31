@@ -1,0 +1,479 @@
+{
+  "id": "REP-41",
+  "slug": "rep-41-reinhart-rogoff-crisis-aftermath",
+  "title": "Housing, unemployment and debt aftermaths of banking crises",
+  "paper_title": "The Aftermath of Financial Crises",
+  "paper_authors": "Carmen M. Reinhart & Kenneth S. Rogoff",
+  "paper_year": 2009,
+  "paper_doi": "10.1257/aer.99.2.466",
+  "paper_slug": "reinhart-2009-aftermath-financial-crises",
+  "theme": "Banking Crises & Credit Cycles",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "JST Macrohistory",
+    "BIS",
+    "FRED"
+  ],
+  "series_ids": [
+    "JST Macrohistory:JSTdatasetR6",
+    "BIS:WS_SPP",
+    "FRED:CSUSHPINSA",
+    "FRED:CPIAUCSL",
+    "FRED:UNRATE",
+    "FRED:GFDEGDQ188S"
+  ],
+  "original_window": "1929–2006",
+  "modern_window": "2007–2008",
+  "metric_name": "Peak-to-trough real house price decline following systemic banking crises",
+  "metric_unit": "%",
+  "original_estimate": -21.950593,
+  "modern_estimate": -18.654741,
+  "delta_abs": 3.295852,
+  "delta_pct": 15.01,
+  "p_value_modern": 0.0013789212564561996,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The modern estimate of −18.655 % (2007–2008, p = 0.0014) preserves the original sign and retains 85.0% of the 1929–2006 magnitude (−21.951 %), inside the 65%–135% confirmation band (break p = 0.567).",
+  "headline_takeaway": "GFC confirmed banking-crisis busts while pandemic policy reversed housing",
+  "sparkline": [
+    {
+      "x": "t−4",
+      "y": 89.45
+    },
+    {
+      "x": "t−3",
+      "y": 95.22
+    },
+    {
+      "x": "t−2",
+      "y": 101.05
+    },
+    {
+      "x": "t−1",
+      "y": 103.56
+    },
+    {
+      "x": "t0",
+      "y": 100.0
+    },
+    {
+      "x": "t+1",
+      "y": 95.73
+    },
+    {
+      "x": "t+2",
+      "y": 94.59
+    },
+    {
+      "x": "t+3",
+      "y": 91.75
+    },
+    {
+      "x": "t+4",
+      "y": 88.17
+    },
+    {
+      "x": "t+5",
+      "y": 87.78
+    },
+    {
+      "x": "t+6",
+      "y": 90.28
+    },
+    {
+      "x": "t+7",
+      "y": 93.96
+    },
+    {
+      "x": "t+8",
+      "y": 98.26
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Systemic banking crises are followed by deep multi-year declines in real house prices (~35%), sharp unemployment surges (+7pp), and dramatic rises in real public debt (+86%).",
+  "methodology_summary": "Direct event-study replication of Reinhart & Rogoff (2009) across systemic banking crises (crisisJST = 1) in the 18-country JST Macrohistory panel, comparing peak-to-trough real house price declines [min(t..t+4) / max(t−2..t) − 1] in pre-2007 crises (1929–2006, n = 22) against the 2007–2008 Global Financial Crisis wave (n = 13) via one-sample t-tests and Welch break tests. Event trajectories span 13 annual horizons (t−4..t+8, indexed to t0 = 100), supplemented by unemployment rises, 3-year aggregate total real public debt surges (debtgdp × rgdpmad × pop), BIS WS_SPP checks, and the 2020–2026 US pandemic episode (t−4..t+6, nulls for t+7/+8).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1929–2006",
+      "n_obs": 22,
+      "estimate": -21.950593,
+      "std_error": 3.453219,
+      "p_value": 2.656384916914386e-06,
+      "r_squared": null,
+      "extra": {
+        "median_rhp_drop_pct": -23.22,
+        "unemp_peak_rise_pp": 5.4,
+        "unemp_n": 24.0,
+        "real_debt_3yr_surge_pct": 22.64,
+        "debt_gdp_3yr_rise_pp": 4.81
+      }
+    },
+    "modern": {
+      "window": "2007–2008",
+      "n_obs": 13,
+      "estimate": -18.654741,
+      "std_error": 4.509573,
+      "p_value": 0.0013789212564561996,
+      "r_squared": null,
+      "extra": {
+        "median_rhp_drop_pct": -19.3,
+        "bis_18cty_gfc_rhp_drop_pct": -19.41,
+        "unemp_peak_rise_pp": 4.45,
+        "real_debt_3yr_surge_pct": 36.83,
+        "debt_gdp_3yr_rise_pp": 20.23,
+        "covid_2020_us_rhp_gain_2019_2022_pct": 19.99,
+        "covid_2020_bis18_rhp_gain_pct": 11.32,
+        "covid_2020_us_debt_jump_pp": 26.88,
+        "us_debt_gdp_2026q3_pct": 121.48
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 0.580268,
+      "p_value": 0.566878503277547,
+      "break_year": 2007
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Years relative to crisis onset (t0 = 100)",
+    "y_label": "Real house price index",
+    "y_unit": "index (t0 = 100)",
+    "zero_baseline": false,
+    "original_window_band": [
+      "t−4",
+      "t0"
+    ],
+    "regime_markers": [
+      {
+        "x": "t0",
+        "label": "Crisis onset"
+      },
+      {
+        "x": "t+4",
+        "label": "4-year trough horizon"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "t+5",
+        "y": 87.8,
+        "title": "GFC housing trough (87.8)",
+        "subtitle": "Peak-to-trough drop averaged 18.7% across 13 GFC crises"
+      },
+      {
+        "x": "t+6",
+        "y": 117.0,
+        "title": "Pandemic divergence (117.0)",
+        "subtitle": "Fiscal transfers lifted real US home prices instead of busting"
+      }
+    ],
+    "series": [
+      {
+        "id": "gfc_2007_2008",
+        "label": "2007–2008 GFC banking crises (JST, n = 13)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "t−4",
+            "y": 89.45
+          },
+          {
+            "x": "t−3",
+            "y": 95.22
+          },
+          {
+            "x": "t−2",
+            "y": 101.05
+          },
+          {
+            "x": "t−1",
+            "y": 103.56
+          },
+          {
+            "x": "t0",
+            "y": 100.0
+          },
+          {
+            "x": "t+1",
+            "y": 95.73
+          },
+          {
+            "x": "t+2",
+            "y": 94.59
+          },
+          {
+            "x": "t+3",
+            "y": 91.75
+          },
+          {
+            "x": "t+4",
+            "y": 88.17
+          },
+          {
+            "x": "t+5",
+            "y": 87.78
+          },
+          {
+            "x": "t+6",
+            "y": 90.28
+          },
+          {
+            "x": "t+7",
+            "y": 93.96
+          },
+          {
+            "x": "t+8",
+            "y": 98.26
+          }
+        ]
+      },
+      {
+        "id": "pre2007_crises",
+        "label": "Pre-2007 banking crises (JST 1929–2006, n = 22)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "t−4",
+            "y": 91.41
+          },
+          {
+            "x": "t−3",
+            "y": 96.86
+          },
+          {
+            "x": "t−2",
+            "y": 102.78
+          },
+          {
+            "x": "t−1",
+            "y": 101.18
+          },
+          {
+            "x": "t0",
+            "y": 100.0
+          },
+          {
+            "x": "t+1",
+            "y": 95.53
+          },
+          {
+            "x": "t+2",
+            "y": 92.14
+          },
+          {
+            "x": "t+3",
+            "y": 89.18
+          },
+          {
+            "x": "t+4",
+            "y": 88.26
+          },
+          {
+            "x": "t+5",
+            "y": 88.66
+          },
+          {
+            "x": "t+6",
+            "y": 87.82
+          },
+          {
+            "x": "t+7",
+            "y": 88.08
+          },
+          {
+            "x": "t+8",
+            "y": 86.54
+          }
+        ]
+      },
+      {
+        "id": "us_2020_pandemic",
+        "label": "2020–2026 US pandemic episode (FRED, t0 = 2020)",
+        "role": "context",
+        "points": [
+          {
+            "x": "t−4",
+            "y": 87.86
+          },
+          {
+            "x": "t−3",
+            "y": 91.01
+          },
+          {
+            "x": "t−2",
+            "y": 93.98
+          },
+          {
+            "x": "t−1",
+            "y": 95.49
+          },
+          {
+            "x": "t0",
+            "y": 100.0
+          },
+          {
+            "x": "t+1",
+            "y": 111.77
+          },
+          {
+            "x": "t+2",
+            "y": 118.85
+          },
+          {
+            "x": "t+3",
+            "y": 116.95
+          },
+          {
+            "x": "t+4",
+            "y": 119.41
+          },
+          {
+            "x": "t+5",
+            "y": 118.96
+          },
+          {
+            "x": "t+6",
+            "y": 116.98
+          },
+          {
+            "x": "t+7",
+            "y": null
+          },
+          {
+            "x": "t+8",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "onset_100",
+        "label": "Crisis onset benchmark (100)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "t−4",
+            "y": 100.0
+          },
+          {
+            "x": "t−3",
+            "y": 100.0
+          },
+          {
+            "x": "t−2",
+            "y": 100.0
+          },
+          {
+            "x": "t−1",
+            "y": 100.0
+          },
+          {
+            "x": "t0",
+            "y": 100.0
+          },
+          {
+            "x": "t+1",
+            "y": 100.0
+          },
+          {
+            "x": "t+2",
+            "y": 100.0
+          },
+          {
+            "x": "t+3",
+            "y": 100.0
+          },
+          {
+            "x": "t+4",
+            "y": 100.0
+          },
+          {
+            "x": "t+5",
+            "y": 100.0
+          },
+          {
+            "x": "t+6",
+            "y": 100.0
+          },
+          {
+            "x": "t+7",
+            "y": 100.0
+          },
+          {
+            "x": "t+8",
+            "y": 100.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Reinhart & Rogoff (2009) warned that systemic banking crises leave deep, protracted macroeconomic scars across housing markets, unemployment, and sovereign debt. Across pre-2007 advanced-economy banking crises in JST Macrohistory (1929–2006, n = 22), real house prices fell by an average of 21.95% from pre-crisis peak to four-year trough (mean change −21.95%, median drop 23.2%, SE = 3.45, p < 0.0001), unemployment jumped +5.40 percentage points, and aggregate total real public debt (debtgdp × rgdpmad × pop) rose +22.6% within three years.\n\nThe 2007–2008 Global Financial Crisis wave (n = 13 JST crises) confirmed every core pillar of their banking-crisis template. Real house prices fell by 18.65% peak-to-trough (mean change −18.65%, median drop 19.3%, SE = 4.51, p = 0.0014; Welch break t = +0.58, p = 0.567), corroborated almost identically by BIS WS_SPP real property prices across the 18 economies (−19.4%). GFC unemployment surged +4.45 pp (p = 0.0053), aggregate total real public debt climbed +36.8%, and public debt-to-GDP jumped +20.2 pp—confirming severe fiscal fallout while clarifying that Reinhart & Rogoff's +86% headline also included emerging-market currency crashes.\n\nBy contrast, the 2020–2026 pandemic shock underscores why banking-crisis regularities cannot be extrapolated mechanically to non-banking recessions. Although US federal debt jumped +26.9 pp in 2020 (settling at 121.5% of GDP in 2026-Q3) and unemployment briefly spiked +11.2 pp before falling back to 4.0%, aggressive fiscal transfers and ultra-low rates drove real US house prices up +20.0% by end-2022 (+20.8% latest; 18-country BIS mean +11.3%). Banking crises still inflict deep housing busts, whereas policy-insulated non-banking shocks follow a wholly different path.",
+  "data_sources": [
+    {
+      "provider": "JST Macrohistory",
+      "series_id": "JSTdatasetR6",
+      "label": "JST Macrohistory R6 banking crises, house prices, CPI, unemployment and public debt",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "fetched_at": "2026-12-30T19:24:11Z",
+      "start_date": "1870",
+      "end_date": "2020",
+      "observation_count": 2718,
+      "transformation": "Event study across 1929–2006 (n=22) vs 2007–2008 GFC (n=13) crises; real house prices hpnom/cpi, aggregate total real public debt debtgdp × rgdpmad × pop, debtgdp multiplied by 100 for pp changes"
+    },
+    {
+      "provider": "BIS",
+      "series_id": "WS_SPP",
+      "label": "BIS selected residential property prices, real index (WS_SPP)",
+      "url": "https://data.bis.org/static/bulk/WS_SPP_csv_col.zip",
+      "fetched_at": "2026-12-30T19:49:02Z",
+      "start_date": "1927-Q1",
+      "end_date": "2026-Q3",
+      "observation_count": 36012,
+      "transformation": "Filtered to VALUE=R, UNIT_MEASURE=628 across 18 JST economies verifying GFC drop and 2019–2022 pandemic rise"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "CSUSHPINSA",
+      "label": "FRED S&P CoreLogic Case-Shiller US home price index (CSUSHPINSA)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA",
+      "fetched_at": "2026-12-30T19:26:45Z",
+      "start_date": "1987-01-01",
+      "end_date": "2026-10-01",
+      "observation_count": 478,
+      "transformation": "Deflated by CPIAUCSL for 2016–2026 (t−4..t+6) US pandemic real house-price trajectory"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "CPIAUCSL",
+      "label": "FRED US Consumer Price Index (CPIAUCSL)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+      "fetched_at": "2026-12-30T19:26:13Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 958,
+      "transformation": "Deflator for US real house prices (2016–2026)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "UNRATE",
+      "label": "FRED US unemployment rate (UNRATE)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "fetched_at": "2026-12-30T19:26:11Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Tracked 2020 pandemic unemployment spike and recovery (2025-10-01 gap omitted cleanly)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GFDEGDQ188S",
+      "label": "FRED US federal public debt to GDP (GFDEGDQ188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
+      "fetched_at": "2026-12-30T19:26:25Z",
+      "start_date": "1966-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 243,
+      "transformation": "Tracked 2020 pandemic public-debt jump and 2026-Q3 persistence"
+    }
+  ]
+}

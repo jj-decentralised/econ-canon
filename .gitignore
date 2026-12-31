@@ -1,0 +1,56 @@
+# Dependencies & Node / Next.js build outputs
+node_modules/
+.next/
+out/
+build/
+.swc/
+coverage/
+*.tsbuildinfo
+
+# Python virtual environments, packaging & caches
+.venv/
+pipeline/**/.venv/
+tests/e2e/.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Raw & intermediate pipeline caches (large / regenerable)
+data/raw/
+data/intermediate/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Compiled web artefacts & public bulk bundles MUST remain tracked in git
+!data/generated/
+!public/data/downloads/
+
+# Environment secrets & OS clutter
+.env*
+.DS_Store
+Thumbs.db
+
+# Next.js auto-generated TypeScript declarations (created by `next build` / `next dev`)
+next-env.d.ts
+
+# Vercel CLI local link metadata & Playwright test outputs
+.vercel/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Logs, additional SQLite journals & local agent coordination metadata
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite-journal
+.agents/

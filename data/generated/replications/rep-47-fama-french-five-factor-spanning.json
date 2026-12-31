@@ -1,0 +1,1106 @@
+{
+  "id": "REP-47",
+  "slug": "rep-47-fama-french-five-factor-spanning",
+  "title": "Five-factor equity premia and value factor redundancy",
+  "paper_title": "A five-factor asset pricing model",
+  "paper_authors": "Eugene F. Fama & Kenneth R. French",
+  "paper_year": 2015,
+  "paper_doi": "10.1016/j.jfineco.2014.10.010",
+  "paper_slug": "fama-2015-five-factor-asset-pricing-model",
+  "theme": "Asset Pricing & Market Efficiency",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "Ken French"
+  ],
+  "series_ids": [
+    "Ken French:ff5"
+  ],
+  "original_window": "1963–2013",
+  "modern_window": "2014–2026",
+  "metric_name": "HML spanning regression loading on Investment factor (β_CMA)",
+  "metric_unit": "slope β",
+  "original_estimate": 1.00811,
+  "modern_estimate": 0.899206,
+  "delta_abs": -0.108904,
+  "delta_pct": -10.8,
+  "p_value_modern": 1.2156325441842979e-18,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The modern estimate of +0.899 slope β (2014–2026, p < 0.0001) preserves the original sign and retains 89.2% of the 1963–2013 magnitude (+1.008 slope β), inside the 65%–135% confirmation band (break p = 0.362).",
+  "headline_takeaway": "Investment factor still spans value while standalone premia faded",
+  "sparkline": [
+    {
+      "x": "1973",
+      "y": 0.591
+    },
+    {
+      "x": "1976",
+      "y": 0.863
+    },
+    {
+      "x": "1979",
+      "y": 0.873
+    },
+    {
+      "x": "1982",
+      "y": 0.753
+    },
+    {
+      "x": "1985",
+      "y": 1.117
+    },
+    {
+      "x": "1989",
+      "y": 0.867
+    },
+    {
+      "x": "1992",
+      "y": 0.876
+    },
+    {
+      "x": "1995",
+      "y": 0.783
+    },
+    {
+      "x": "1998",
+      "y": 1.038
+    },
+    {
+      "x": "2001",
+      "y": 1.019
+    },
+    {
+      "x": "2004",
+      "y": 0.771
+    },
+    {
+      "x": "2007",
+      "y": 0.71
+    },
+    {
+      "x": "2011",
+      "y": 0.528
+    },
+    {
+      "x": "2014",
+      "y": 0.842
+    },
+    {
+      "x": "2017",
+      "y": 0.966
+    },
+    {
+      "x": "2020",
+      "y": 0.953
+    },
+    {
+      "x": "2023",
+      "y": 0.991
+    },
+    {
+      "x": "2026",
+      "y": 0.886
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Adding operating profitability (RMW) and investment (CMA) factors renders the value factor (HML) statistically redundant in spanning regressions.",
+  "methodology_summary": "Direct replication of Fama & French (2015) spanning tests using Kenneth French monthly five-factor returns (ff5). Newey-West HAC OLS regresses HML on CMA, RMW, SMB, and Mkt-RF across the original 1963–2013 sample (n = 606 months) versus strictly post-publication 2014–2026 (n = 154 months through 2026-10). Primary metric tracks the investment-factor spanning loading β_CMA absorbing HML (preventing spurious zero-crossing noise from null-centred alphas), accompanied by HML spanning alphas, joint Chow F-tests, and standalone RMW/CMA factor premia.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1963–2013",
+      "n_obs": 606,
+      "estimate": 1.00811,
+      "std_error": 0.061835,
+      "p_value": 9.348909242215266e-60,
+      "r_squared": 0.501128,
+      "extra": {
+        "hml_spanning_ann_alpha_pct": -0.094,
+        "hml_spanning_alpha_se": 1.26,
+        "hml_spanning_alpha_p": 0.9404,
+        "beta_rmw": 0.1588,
+        "beta_smb": 0.0333,
+        "rmw_ann_mean_pct": 3.22,
+        "rmw_p": 0.0094,
+        "cma_ann_mean_pct": 3.89,
+        "cma_p": 0.00044,
+        "hml_ann_mean_pct": 4.58,
+        "rmw_spanning_alpha_pct": 5.22,
+        "cma_spanning_alpha_pct": 3.06
+      }
+    },
+    "modern": {
+      "window": "2014–2026",
+      "n_obs": 154,
+      "estimate": 0.899206,
+      "std_error": 0.102029,
+      "p_value": 1.2156325441842979e-18,
+      "r_squared": 0.503518,
+      "extra": {
+        "hml_spanning_ann_alpha_pct": 0.322,
+        "hml_spanning_alpha_se": 2.981,
+        "hml_spanning_alpha_p": 0.9139,
+        "beta_rmw": 0.1377,
+        "beta_smb": 0.3895,
+        "rmw_ann_mean_pct": 1.77,
+        "rmw_p": 0.4383,
+        "cma_ann_mean_pct": -0.4,
+        "cma_p": 0.8706,
+        "hml_ann_mean_pct": -0.36,
+        "hml_p": 0.9277,
+        "rmw_spanning_alpha_pct": 0.74,
+        "cma_spanning_alpha_pct": 0.74,
+        "chow_f_joint_stat": 6.638,
+        "chow_f_joint_p": 5e-06
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -0.912827,
+      "p_value": 0.3621284648355294,
+      "break_year": 2014
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "End year of 10-year rolling window (2026 through October)",
+    "y_label": "HML spanning regression loading",
+    "y_unit": "slope β",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1973",
+      "2013"
+    ],
+    "regime_markers": [
+      {
+        "x": "2000",
+        "label": "Dot-com rotation"
+      },
+      {
+        "x": "2014",
+        "label": "Post-publication era"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2013",
+        "y": 0.7,
+        "title": "2013 rolling β_CMA (0.70)",
+        "subtitle": "1963–2013 full-sample β_CMA = 1.01 (α_HML p = 0.940)"
+      },
+      {
+        "x": "2026",
+        "y": 0.89,
+        "title": "2026 rolling β_CMA (0.89)",
+        "subtitle": "2014–2026 full-sample β_CMA = 0.90 (α_HML p = 0.914)"
+      }
+    ],
+    "series": [
+      {
+        "id": "beta_cma",
+        "label": "HML loading on Investment (β_CMA)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1973",
+            "y": 0.591
+          },
+          {
+            "x": "1974",
+            "y": 0.669
+          },
+          {
+            "x": "1975",
+            "y": 0.775
+          },
+          {
+            "x": "1976",
+            "y": 0.863
+          },
+          {
+            "x": "1977",
+            "y": 0.865
+          },
+          {
+            "x": "1978",
+            "y": 0.868
+          },
+          {
+            "x": "1979",
+            "y": 0.873
+          },
+          {
+            "x": "1980",
+            "y": 0.783
+          },
+          {
+            "x": "1981",
+            "y": 0.784
+          },
+          {
+            "x": "1982",
+            "y": 0.753
+          },
+          {
+            "x": "1983",
+            "y": 0.884
+          },
+          {
+            "x": "1984",
+            "y": 1.057
+          },
+          {
+            "x": "1985",
+            "y": 1.117
+          },
+          {
+            "x": "1986",
+            "y": 0.949
+          },
+          {
+            "x": "1987",
+            "y": 0.944
+          },
+          {
+            "x": "1988",
+            "y": 0.896
+          },
+          {
+            "x": "1989",
+            "y": 0.867
+          },
+          {
+            "x": "1990",
+            "y": 0.753
+          },
+          {
+            "x": "1991",
+            "y": 0.748
+          },
+          {
+            "x": "1992",
+            "y": 0.876
+          },
+          {
+            "x": "1993",
+            "y": 0.908
+          },
+          {
+            "x": "1994",
+            "y": 0.867
+          },
+          {
+            "x": "1995",
+            "y": 0.783
+          },
+          {
+            "x": "1996",
+            "y": 0.92
+          },
+          {
+            "x": "1997",
+            "y": 1.011
+          },
+          {
+            "x": "1998",
+            "y": 1.038
+          },
+          {
+            "x": "1999",
+            "y": 1.045
+          },
+          {
+            "x": "2000",
+            "y": 1.022
+          },
+          {
+            "x": "2001",
+            "y": 1.019
+          },
+          {
+            "x": "2002",
+            "y": 0.815
+          },
+          {
+            "x": "2003",
+            "y": 0.794
+          },
+          {
+            "x": "2004",
+            "y": 0.771
+          },
+          {
+            "x": "2005",
+            "y": 0.744
+          },
+          {
+            "x": "2006",
+            "y": 0.714
+          },
+          {
+            "x": "2007",
+            "y": 0.71
+          },
+          {
+            "x": "2008",
+            "y": 0.724
+          },
+          {
+            "x": "2009",
+            "y": 0.817
+          },
+          {
+            "x": "2010",
+            "y": 0.742
+          },
+          {
+            "x": "2011",
+            "y": 0.528
+          },
+          {
+            "x": "2012",
+            "y": 0.716
+          },
+          {
+            "x": "2013",
+            "y": 0.699
+          },
+          {
+            "x": "2014",
+            "y": 0.842
+          },
+          {
+            "x": "2015",
+            "y": 0.919
+          },
+          {
+            "x": "2016",
+            "y": 0.981
+          },
+          {
+            "x": "2017",
+            "y": 0.966
+          },
+          {
+            "x": "2018",
+            "y": 1.014
+          },
+          {
+            "x": "2019",
+            "y": 0.953
+          },
+          {
+            "x": "2020",
+            "y": 0.953
+          },
+          {
+            "x": "2021",
+            "y": 0.902
+          },
+          {
+            "x": "2022",
+            "y": 0.996
+          },
+          {
+            "x": "2023",
+            "y": 0.991
+          },
+          {
+            "x": "2024",
+            "y": 0.983
+          },
+          {
+            "x": "2025",
+            "y": 0.921
+          },
+          {
+            "x": "2026",
+            "y": 0.886
+          }
+        ]
+      },
+      {
+        "id": "beta_rmw",
+        "label": "HML loading on Profitability (β_RMW)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1973",
+            "y": -0.448
+          },
+          {
+            "x": "1974",
+            "y": -0.307
+          },
+          {
+            "x": "1975",
+            "y": -0.204
+          },
+          {
+            "x": "1976",
+            "y": -0.162
+          },
+          {
+            "x": "1977",
+            "y": -0.206
+          },
+          {
+            "x": "1978",
+            "y": -0.333
+          },
+          {
+            "x": "1979",
+            "y": -0.35
+          },
+          {
+            "x": "1980",
+            "y": -0.48
+          },
+          {
+            "x": "1981",
+            "y": -0.477
+          },
+          {
+            "x": "1982",
+            "y": -0.488
+          },
+          {
+            "x": "1983",
+            "y": -0.373
+          },
+          {
+            "x": "1984",
+            "y": -0.341
+          },
+          {
+            "x": "1985",
+            "y": -0.349
+          },
+          {
+            "x": "1986",
+            "y": -0.413
+          },
+          {
+            "x": "1987",
+            "y": -0.375
+          },
+          {
+            "x": "1988",
+            "y": -0.413
+          },
+          {
+            "x": "1989",
+            "y": -0.397
+          },
+          {
+            "x": "1990",
+            "y": -0.325
+          },
+          {
+            "x": "1991",
+            "y": -0.21
+          },
+          {
+            "x": "1992",
+            "y": -0.129
+          },
+          {
+            "x": "1993",
+            "y": -0.144
+          },
+          {
+            "x": "1994",
+            "y": -0.229
+          },
+          {
+            "x": "1995",
+            "y": -0.311
+          },
+          {
+            "x": "1996",
+            "y": -0.09
+          },
+          {
+            "x": "1997",
+            "y": -0.078
+          },
+          {
+            "x": "1998",
+            "y": -0.033
+          },
+          {
+            "x": "1999",
+            "y": 0.112
+          },
+          {
+            "x": "2000",
+            "y": 0.373
+          },
+          {
+            "x": "2001",
+            "y": 0.378
+          },
+          {
+            "x": "2002",
+            "y": 0.412
+          },
+          {
+            "x": "2003",
+            "y": 0.471
+          },
+          {
+            "x": "2004",
+            "y": 0.492
+          },
+          {
+            "x": "2005",
+            "y": 0.486
+          },
+          {
+            "x": "2006",
+            "y": 0.511
+          },
+          {
+            "x": "2007",
+            "y": 0.55
+          },
+          {
+            "x": "2008",
+            "y": 0.558
+          },
+          {
+            "x": "2009",
+            "y": 0.596
+          },
+          {
+            "x": "2010",
+            "y": 0.404
+          },
+          {
+            "x": "2011",
+            "y": 0.273
+          },
+          {
+            "x": "2012",
+            "y": 0.129
+          },
+          {
+            "x": "2013",
+            "y": 0.001
+          },
+          {
+            "x": "2014",
+            "y": -0.111
+          },
+          {
+            "x": "2015",
+            "y": -0.145
+          },
+          {
+            "x": "2016",
+            "y": -0.241
+          },
+          {
+            "x": "2017",
+            "y": -0.248
+          },
+          {
+            "x": "2018",
+            "y": -0.216
+          },
+          {
+            "x": "2019",
+            "y": -0.123
+          },
+          {
+            "x": "2020",
+            "y": 0.1
+          },
+          {
+            "x": "2021",
+            "y": 0.257
+          },
+          {
+            "x": "2022",
+            "y": 0.286
+          },
+          {
+            "x": "2023",
+            "y": 0.285
+          },
+          {
+            "x": "2024",
+            "y": 0.296
+          },
+          {
+            "x": "2025",
+            "y": 0.223
+          },
+          {
+            "x": "2026",
+            "y": 0.161
+          }
+        ]
+      },
+      {
+        "id": "beta_smb",
+        "label": "HML loading on Size (β_SMB)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1973",
+            "y": -0.051
+          },
+          {
+            "x": "1974",
+            "y": 0.092
+          },
+          {
+            "x": "1975",
+            "y": 0.161
+          },
+          {
+            "x": "1976",
+            "y": 0.172
+          },
+          {
+            "x": "1977",
+            "y": 0.165
+          },
+          {
+            "x": "1978",
+            "y": 0.144
+          },
+          {
+            "x": "1979",
+            "y": 0.15
+          },
+          {
+            "x": "1980",
+            "y": 0.165
+          },
+          {
+            "x": "1981",
+            "y": 0.158
+          },
+          {
+            "x": "1982",
+            "y": 0.177
+          },
+          {
+            "x": "1983",
+            "y": 0.206
+          },
+          {
+            "x": "1984",
+            "y": 0.117
+          },
+          {
+            "x": "1985",
+            "y": -0.066
+          },
+          {
+            "x": "1986",
+            "y": -0.124
+          },
+          {
+            "x": "1987",
+            "y": -0.132
+          },
+          {
+            "x": "1988",
+            "y": -0.199
+          },
+          {
+            "x": "1989",
+            "y": -0.187
+          },
+          {
+            "x": "1990",
+            "y": -0.164
+          },
+          {
+            "x": "1991",
+            "y": -0.149
+          },
+          {
+            "x": "1992",
+            "y": -0.073
+          },
+          {
+            "x": "1993",
+            "y": -0.055
+          },
+          {
+            "x": "1994",
+            "y": -0.076
+          },
+          {
+            "x": "1995",
+            "y": -0.089
+          },
+          {
+            "x": "1996",
+            "y": -0.071
+          },
+          {
+            "x": "1997",
+            "y": -0.06
+          },
+          {
+            "x": "1998",
+            "y": 0.005
+          },
+          {
+            "x": "1999",
+            "y": 0.007
+          },
+          {
+            "x": "2000",
+            "y": -0.061
+          },
+          {
+            "x": "2001",
+            "y": -0.052
+          },
+          {
+            "x": "2002",
+            "y": -0.046
+          },
+          {
+            "x": "2003",
+            "y": -0.007
+          },
+          {
+            "x": "2004",
+            "y": 0.017
+          },
+          {
+            "x": "2005",
+            "y": 0.013
+          },
+          {
+            "x": "2006",
+            "y": 0.035
+          },
+          {
+            "x": "2007",
+            "y": 0.06
+          },
+          {
+            "x": "2008",
+            "y": 0.073
+          },
+          {
+            "x": "2009",
+            "y": 0.107
+          },
+          {
+            "x": "2010",
+            "y": 0.178
+          },
+          {
+            "x": "2011",
+            "y": 0.219
+          },
+          {
+            "x": "2012",
+            "y": 0.111
+          },
+          {
+            "x": "2013",
+            "y": 0.148
+          },
+          {
+            "x": "2014",
+            "y": 0.125
+          },
+          {
+            "x": "2015",
+            "y": 0.155
+          },
+          {
+            "x": "2016",
+            "y": 0.161
+          },
+          {
+            "x": "2017",
+            "y": 0.147
+          },
+          {
+            "x": "2018",
+            "y": 0.053
+          },
+          {
+            "x": "2019",
+            "y": 0.1
+          },
+          {
+            "x": "2020",
+            "y": 0.312
+          },
+          {
+            "x": "2021",
+            "y": 0.398
+          },
+          {
+            "x": "2022",
+            "y": 0.402
+          },
+          {
+            "x": "2023",
+            "y": 0.443
+          },
+          {
+            "x": "2024",
+            "y": 0.478
+          },
+          {
+            "x": "2025",
+            "y": 0.459
+          },
+          {
+            "x": "2026",
+            "y": 0.453
+          }
+        ]
+      },
+      {
+        "id": "zero_line",
+        "label": "Zero loading",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          },
+          {
+            "x": "2026",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Fama & French (2015) expanded their classic three-factor framework with operating profitability (RMW) and corporate investment (CMA), showing that the value factor (HML) becomes statistically redundant once CMA and RMW enter the spanning regression. On their exact 1963–2013 sample (n = 606 months), HML loads one-for-one on CMA (β_CMA = 1.008, HAC SE = 0.062, p < 0.0001, R² = 0.501), leaving an annualised HML spanning alpha indistinguishable from zero (−0.09%/yr, p = 0.940).\n\nOut of sample over 2014–2026-10 (n = 154 months), HML redundancy held remarkably steady. The investment loading stayed near unity at β_CMA = 0.899 (SE = 0.102, p < 0.0001, R² = 0.504; Welch break t = −0.91, p = 0.362), and the annualised HML spanning alpha remained statistically null at +0.32%/yr (p = 0.914).\n\nYet the broader five-factor landscape shifted substantially beneath that spanning identity. Standalone CMA excess returns fell from +3.89%/yr (p = 0.0004) in 1963–2013 to −0.40%/yr (p = 0.871) in 2014–2026, while RMW eased from +3.22%/yr to +1.77%/yr (p = 0.438) and HML slipped to −0.36%/yr. Simultaneously, HML's loading on small caps (β_SMB) jumped from 0.03 to 0.39 (joint Chow F = 6.64, p < 0.0001), showing that HML remains spanned by CMA even as all three defensive style premia struggled during the mega-cap growth cycle.",
+  "data_sources": [
+    {
+      "provider": "Ken French",
+      "series_id": "ff5",
+      "label": "Kenneth French Fama-French 5-Factor monthly series (ff5)",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "fetched_at": "2026-12-30T19:24:05Z",
+      "start_date": "1963-07-01",
+      "end_date": "2026-10-01",
+      "observation_count": 760,
+      "transformation": "Newey-West HAC spanning regressions of HML on CMA, RMW, SMB, and Mkt-RF across 1963-07..2013-12 and 2014-01..2026-10"
+    }
+  ]
+}

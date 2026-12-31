@@ -1,0 +1,1671 @@
+{
+  "id": "REP-09",
+  "slug": "rep-09-fernald-gordon-productivity-slowdown",
+  "title": "Secular productivity slowdown across advanced economies",
+  "paper_title": "Productivity and Potential Output before, during, and after the Great Recession",
+  "paper_authors": "John G. Fernald",
+  "paper_year": 2015,
+  "paper_doi": "10.1086/680580",
+  "paper_slug": "fernald-2015-productivity-potential-output-before-during",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "FRED",
+    "OWID"
+  ],
+  "series_ids": [
+    "FRED:RTFPNAUSA632NRUG",
+    "FRED:RTFPNADEA632NRUG",
+    "FRED:RTFPNAGBA632NRUG",
+    "FRED:RTFPNAJPA632NRUG",
+    "FRED:OPHNFB",
+    "OWID:labor-productivity-per-hour-pennworldtable"
+  ],
+  "original_window": "2005–2012 vs 1955–2004",
+  "modern_window": "2013–2023 vs 1955–2004",
+  "metric_name": "Post-2005 G4 TFP slowdown step vs 1955–2004",
+  "metric_unit": "pp/yr",
+  "original_estimate": -0.9996798833027303,
+  "modern_estimate": -0.8562486999075807,
+  "delta_abs": 0.1434311833951496,
+  "delta_pct": 14.347711281463763,
+  "p_value_modern": 0.00011146240290426683,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The post-2005 G4 TFP slowdown identified by Fernald (2015) and Gordon (2012) persisted nearly unchanged after publication (−1.000 pp/yr in 2005–2012 vs −0.856 pp/yr in 2013–2023 relative to 1955–2004, p = 0.0001, ratio 0.86, post-2005 FE contrast p = 0.6857).",
+  "headline_takeaway": "Advanced-economy TFP slowdown persisted despite US post-COVID uptick",
+  "sparkline": [
+    {
+      "x": "1959",
+      "y": 2.3786
+    },
+    {
+      "x": "1963",
+      "y": 3.1302
+    },
+    {
+      "x": "1967",
+      "y": 2.9037
+    },
+    {
+      "x": "1971",
+      "y": 2.1389
+    },
+    {
+      "x": "1975",
+      "y": 2.2441
+    },
+    {
+      "x": "1979",
+      "y": 1.8068
+    },
+    {
+      "x": "1982",
+      "y": 0.3651
+    },
+    {
+      "x": "1987",
+      "y": 2.2834
+    },
+    {
+      "x": "1991",
+      "y": 1.2676
+    },
+    {
+      "x": "1994",
+      "y": 1.6903
+    },
+    {
+      "x": "1998",
+      "y": 1.8093
+    },
+    {
+      "x": "2003",
+      "y": 3.4283
+    },
+    {
+      "x": "2006",
+      "y": 2.7782
+    },
+    {
+      "x": "2010",
+      "y": 2.1927
+    },
+    {
+      "x": "2014",
+      "y": 1.1233
+    },
+    {
+      "x": "2018",
+      "y": 1.1526
+    },
+    {
+      "x": "2022",
+      "y": 1.8853
+    },
+    {
+      "x": "2026",
+      "y": 1.6329
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "US and advanced-economy TFP and labour productivity growth slowed structurally after 2005 relative to both the 1954–1973 golden age and the 1995–2004 ICT boom.",
+  "methodology_summary": "Country fixed-effects OLS (HC1 SEs) of G4 (USA, DEU, GBR, JPN) Penn World Table annual TFP log growth on a post-2005 step indicator comparing Fernald's 2005–2012 window against post-publication 2013–2023 (relative to 1955–2004), supplemented by US BLS OPHNFB sub-periods through 2026 and OWID OECD-17 PWT labour productivity.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "2005–2012 vs 1955–2004",
+      "n_obs": 232,
+      "estimate": -0.9996798833027303,
+      "std_error": 0.315670479418824,
+      "p_value": 0.0015410175409888754,
+      "r_squared": 0.04706641761106267,
+      "extra": {
+        "us_oph_1954_1973_pct": 2.575,
+        "us_oph_1974_1994_pct": 1.512,
+        "us_oph_1995_2004_pct": 2.873,
+        "oecd17_lp_slowdown_2005_2012": -1.19,
+        "oecd17_lp_slowdown_2005_2012_p": 0.00041
+      }
+    },
+    "modern": {
+      "window": "2013–2023 vs 1955–2004",
+      "n_obs": 244,
+      "estimate": -0.8562486999075807,
+      "std_error": 0.22158605621638958,
+      "p_value": 0.00011146240290426683,
+      "r_squared": 0.046558507458750564,
+      "extra": {
+        "full_2005_2023_slowdown_pp": -0.9166,
+        "full_2005_2023_p": 4.1829311666145995e-06,
+        "us_oph_2005_2019_pct": 1.539,
+        "us_oph_2020_2026_pct": 2.247,
+        "us_oph_post2005_vs_ict_pp": -1.114,
+        "us_oph_post2005_vs_ict_p": 0.0237,
+        "usa_tfp_2005_2023_pct": 0.391,
+        "deu_tfp_2005_2023_pct": 0.319,
+        "gbr_tfp_2005_2023_pct": -0.223,
+        "jpn_tfp_2005_2023_pct": 0.006,
+        "oecd17_lp_slowdown_2013_2023": -2.57,
+        "oecd17_lp_slowdown_2013_2023_p": 3.781415032071019e-25,
+        "post_contrast_diff_pp": 0.1434,
+        "post_contrast_se": 0.3544,
+        "welch_shared_baseline_p": 0.7101610856099878
+      }
+    },
+    "structural_break_test": {
+      "test_name": "G4 Country-FE Post-2005 Contrast (2013–2023 vs 2005–2012)",
+      "statistic": 0.4047,
+      "p_value": 0.6856800628323099,
+      "break_year": 2013
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "5-year rolling productivity growth",
+    "y_unit": "% per year",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1959",
+      "2012"
+    ],
+    "regime_markers": [
+      {
+        "x": "1973",
+        "label": "Golden age ends"
+      },
+      {
+        "x": "1995",
+        "label": "ICT boom"
+      },
+      {
+        "x": "2005",
+        "label": "Slowdown onset"
+      },
+      {
+        "x": "2020",
+        "label": "Post-COVID / AI"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2004",
+        "y": 3.2468,
+        "title": "ICT boom peak (3.25%/yr)",
+        "subtitle": "G4 TFP slowed −1.00 pp/yr in 2005–2012"
+      },
+      {
+        "x": "2026",
+        "y": 1.6329,
+        "title": "US OPHNFB rebounds (1.63%/yr)",
+        "subtitle": "2013–2023 G4 TFP still −0.86 pp/yr below baseline"
+      }
+    ],
+    "series": [
+      {
+        "id": "us_ophnfb_5y",
+        "label": "US output per hour (BLS OPHNFB, 5-yr rolling, through 2026)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1959",
+            "y": 2.3786
+          },
+          {
+            "x": "1960",
+            "y": 1.7714
+          },
+          {
+            "x": "1961",
+            "y": 2.5303
+          },
+          {
+            "x": "1962",
+            "y": 2.9127
+          },
+          {
+            "x": "1963",
+            "y": 3.1302
+          },
+          {
+            "x": "1964",
+            "y": 2.9615
+          },
+          {
+            "x": "1965",
+            "y": 3.3568
+          },
+          {
+            "x": "1966",
+            "y": 3.4246
+          },
+          {
+            "x": "1967",
+            "y": 2.9037
+          },
+          {
+            "x": "1968",
+            "y": 2.9209
+          },
+          {
+            "x": "1969",
+            "y": 2.4267
+          },
+          {
+            "x": "1970",
+            "y": 2.0826
+          },
+          {
+            "x": "1971",
+            "y": 2.1389
+          },
+          {
+            "x": "1972",
+            "y": 2.4514
+          },
+          {
+            "x": "1973",
+            "y": 2.3734
+          },
+          {
+            "x": "1974",
+            "y": 2.0005
+          },
+          {
+            "x": "1975",
+            "y": 2.2441
+          },
+          {
+            "x": "1976",
+            "y": 2.1626
+          },
+          {
+            "x": "1977",
+            "y": 1.8237
+          },
+          {
+            "x": "1978",
+            "y": 1.4952
+          },
+          {
+            "x": "1979",
+            "y": 1.8068
+          },
+          {
+            "x": "1980",
+            "y": 1.2682
+          },
+          {
+            "x": "1981",
+            "y": 0.8726
+          },
+          {
+            "x": "1982",
+            "y": 0.3651
+          },
+          {
+            "x": "1983",
+            "y": 0.887
+          },
+          {
+            "x": "1984",
+            "y": 1.3579
+          },
+          {
+            "x": "1985",
+            "y": 1.7136
+          },
+          {
+            "x": "1986",
+            "y": 2.011
+          },
+          {
+            "x": "1987",
+            "y": 2.2834
+          },
+          {
+            "x": "1988",
+            "y": 1.8103
+          },
+          {
+            "x": "1989",
+            "y": 1.542
+          },
+          {
+            "x": "1990",
+            "y": 1.5291
+          },
+          {
+            "x": "1991",
+            "y": 1.2676
+          },
+          {
+            "x": "1992",
+            "y": 2.0324
+          },
+          {
+            "x": "1993",
+            "y": 1.7277
+          },
+          {
+            "x": "1994",
+            "y": 1.6903
+          },
+          {
+            "x": "1995",
+            "y": 1.5739
+          },
+          {
+            "x": "1996",
+            "y": 1.664
+          },
+          {
+            "x": "1997",
+            "y": 1.1739
+          },
+          {
+            "x": "1998",
+            "y": 1.8093
+          },
+          {
+            "x": "1999",
+            "y": 2.4394
+          },
+          {
+            "x": "2000",
+            "y": 2.8139
+          },
+          {
+            "x": "2001",
+            "y": 2.9087
+          },
+          {
+            "x": "2002",
+            "y": 3.3631
+          },
+          {
+            "x": "2003",
+            "y": 3.4283
+          },
+          {
+            "x": "2004",
+            "y": 3.2468
+          },
+          {
+            "x": "2005",
+            "y": 3.0895
+          },
+          {
+            "x": "2006",
+            "y": 2.7782
+          },
+          {
+            "x": "2007",
+            "y": 2.257
+          },
+          {
+            "x": "2008",
+            "y": 1.7932
+          },
+          {
+            "x": "2009",
+            "y": 2.0039
+          },
+          {
+            "x": "2010",
+            "y": 2.1927
+          },
+          {
+            "x": "2011",
+            "y": 1.9894
+          },
+          {
+            "x": "2012",
+            "y": 1.8609
+          },
+          {
+            "x": "2013",
+            "y": 1.7207
+          },
+          {
+            "x": "2014",
+            "y": 1.1233
+          },
+          {
+            "x": "2015",
+            "y": 0.7544
+          },
+          {
+            "x": "2016",
+            "y": 0.8822
+          },
+          {
+            "x": "2017",
+            "y": 0.9921
+          },
+          {
+            "x": "2018",
+            "y": 1.1526
+          },
+          {
+            "x": "2019",
+            "y": 1.3742
+          },
+          {
+            "x": "2020",
+            "y": 2.1558
+          },
+          {
+            "x": "2021",
+            "y": 2.4874
+          },
+          {
+            "x": "2022",
+            "y": 1.8853
+          },
+          {
+            "x": "2023",
+            "y": 2.0201
+          },
+          {
+            "x": "2024",
+            "y": 2.2151
+          },
+          {
+            "x": "2025",
+            "y": 1.6636
+          },
+          {
+            "x": "2026",
+            "y": 1.6329
+          }
+        ]
+      },
+      {
+        "id": "us_pwt_tfp_5y",
+        "label": "US PWT TFP growth (5-yr rolling, ends 2023)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1959",
+            "y": 1.3809
+          },
+          {
+            "x": "1960",
+            "y": 0.8196
+          },
+          {
+            "x": "1961",
+            "y": 1.1163
+          },
+          {
+            "x": "1962",
+            "y": 1.3261
+          },
+          {
+            "x": "1963",
+            "y": 1.5754
+          },
+          {
+            "x": "1964",
+            "y": 1.3195
+          },
+          {
+            "x": "1965",
+            "y": 1.5495
+          },
+          {
+            "x": "1966",
+            "y": 1.6709
+          },
+          {
+            "x": "1967",
+            "y": 1.1486
+          },
+          {
+            "x": "1968",
+            "y": 1.1243
+          },
+          {
+            "x": "1969",
+            "y": 0.6938
+          },
+          {
+            "x": "1970",
+            "y": 0.2736
+          },
+          {
+            "x": "1971",
+            "y": 0.2901
+          },
+          {
+            "x": "1972",
+            "y": 0.6415
+          },
+          {
+            "x": "1973",
+            "y": 0.6055
+          },
+          {
+            "x": "1974",
+            "y": 0.1628
+          },
+          {
+            "x": "1975",
+            "y": 0.259
+          },
+          {
+            "x": "1976",
+            "y": 0.3035
+          },
+          {
+            "x": "1977",
+            "y": 0.1514
+          },
+          {
+            "x": "1978",
+            "y": 0.0119
+          },
+          {
+            "x": "1979",
+            "y": 0.413
+          },
+          {
+            "x": "1980",
+            "y": 0.0338
+          },
+          {
+            "x": "1981",
+            "y": -0.2309
+          },
+          {
+            "x": "1982",
+            "y": -0.7496
+          },
+          {
+            "x": "1983",
+            "y": -0.4702
+          },
+          {
+            "x": "1984",
+            "y": 0.1132
+          },
+          {
+            "x": "1985",
+            "y": 0.6385
+          },
+          {
+            "x": "1986",
+            "y": 0.7301
+          },
+          {
+            "x": "1987",
+            "y": 1.1457
+          },
+          {
+            "x": "1988",
+            "y": 0.956
+          },
+          {
+            "x": "1989",
+            "y": 0.6387
+          },
+          {
+            "x": "1990",
+            "y": 0.5693
+          },
+          {
+            "x": "1991",
+            "y": 0.2788
+          },
+          {
+            "x": "1992",
+            "y": 0.7335
+          },
+          {
+            "x": "1993",
+            "y": 0.552
+          },
+          {
+            "x": "1994",
+            "y": 0.5659
+          },
+          {
+            "x": "1995",
+            "y": 0.4602
+          },
+          {
+            "x": "1996",
+            "y": 0.7635
+          },
+          {
+            "x": "1997",
+            "y": 0.5122
+          },
+          {
+            "x": "1998",
+            "y": 0.7482
+          },
+          {
+            "x": "1999",
+            "y": 0.9478
+          },
+          {
+            "x": "2000",
+            "y": 1.2013
+          },
+          {
+            "x": "2001",
+            "y": 1.0147
+          },
+          {
+            "x": "2002",
+            "y": 1.0629
+          },
+          {
+            "x": "2003",
+            "y": 1.1637
+          },
+          {
+            "x": "2004",
+            "y": 1.1762
+          },
+          {
+            "x": "2005",
+            "y": 1.1293
+          },
+          {
+            "x": "2006",
+            "y": 1.0684
+          },
+          {
+            "x": "2007",
+            "y": 0.7887
+          },
+          {
+            "x": "2008",
+            "y": 0.3518
+          },
+          {
+            "x": "2009",
+            "y": 0.0657
+          },
+          {
+            "x": "2010",
+            "y": 0.2147
+          },
+          {
+            "x": "2011",
+            "y": 0.2037
+          },
+          {
+            "x": "2012",
+            "y": 0.2559
+          },
+          {
+            "x": "2013",
+            "y": 0.4
+          },
+          {
+            "x": "2014",
+            "y": 0.4061
+          },
+          {
+            "x": "2015",
+            "y": 0.1763
+          },
+          {
+            "x": "2016",
+            "y": 0.2148
+          },
+          {
+            "x": "2017",
+            "y": 0.2892
+          },
+          {
+            "x": "2018",
+            "y": 0.3425
+          },
+          {
+            "x": "2019",
+            "y": 0.425
+          },
+          {
+            "x": "2020",
+            "y": 0.5053
+          },
+          {
+            "x": "2021",
+            "y": 1.0594
+          },
+          {
+            "x": "2022",
+            "y": 0.6331
+          },
+          {
+            "x": "2023",
+            "y": 0.7134
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "deu_pwt_tfp_5y",
+        "label": "Germany PWT TFP growth (5-yr rolling, ends 2023)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1959",
+            "y": 4.0592
+          },
+          {
+            "x": "1960",
+            "y": 3.9104
+          },
+          {
+            "x": "1961",
+            "y": 3.4649
+          },
+          {
+            "x": "1962",
+            "y": 3.4005
+          },
+          {
+            "x": "1963",
+            "y": 3.0867
+          },
+          {
+            "x": "1964",
+            "y": 2.5545
+          },
+          {
+            "x": "1965",
+            "y": 2.0686
+          },
+          {
+            "x": "1966",
+            "y": 1.8492
+          },
+          {
+            "x": "1967",
+            "y": 1.4632
+          },
+          {
+            "x": "1968",
+            "y": 1.9397
+          },
+          {
+            "x": "1969",
+            "y": 2.3247
+          },
+          {
+            "x": "1970",
+            "y": 2.136
+          },
+          {
+            "x": "1971",
+            "y": 2.3242
+          },
+          {
+            "x": "1972",
+            "y": 2.6734
+          },
+          {
+            "x": "1973",
+            "y": 2.618
+          },
+          {
+            "x": "1974",
+            "y": 1.8975
+          },
+          {
+            "x": "1975",
+            "y": 1.5802
+          },
+          {
+            "x": "1976",
+            "y": 1.8029
+          },
+          {
+            "x": "1977",
+            "y": 1.733
+          },
+          {
+            "x": "1978",
+            "y": 1.3718
+          },
+          {
+            "x": "1979",
+            "y": 1.501
+          },
+          {
+            "x": "1980",
+            "y": 1.2914
+          },
+          {
+            "x": "1981",
+            "y": 0.669
+          },
+          {
+            "x": "1982",
+            "y": 0.0906
+          },
+          {
+            "x": "1983",
+            "y": 0.0908
+          },
+          {
+            "x": "1984",
+            "y": 0.1069
+          },
+          {
+            "x": "1985",
+            "y": 0.4908
+          },
+          {
+            "x": "1986",
+            "y": 0.7293
+          },
+          {
+            "x": "1987",
+            "y": 0.9677
+          },
+          {
+            "x": "1988",
+            "y": 1.1176
+          },
+          {
+            "x": "1989",
+            "y": 1.3075
+          },
+          {
+            "x": "1990",
+            "y": 1.95
+          },
+          {
+            "x": "1991",
+            "y": 2.9839
+          },
+          {
+            "x": "1992",
+            "y": 3.0974
+          },
+          {
+            "x": "1993",
+            "y": 2.7278
+          },
+          {
+            "x": "1994",
+            "y": 2.5701
+          },
+          {
+            "x": "1995",
+            "y": 1.7588
+          },
+          {
+            "x": "1996",
+            "y": 0.6541
+          },
+          {
+            "x": "1997",
+            "y": 0.6917
+          },
+          {
+            "x": "1998",
+            "y": 0.7558
+          },
+          {
+            "x": "1999",
+            "y": 0.5065
+          },
+          {
+            "x": "2000",
+            "y": 0.6534
+          },
+          {
+            "x": "2001",
+            "y": 0.7639
+          },
+          {
+            "x": "2002",
+            "y": 0.484
+          },
+          {
+            "x": "2003",
+            "y": 0.3682
+          },
+          {
+            "x": "2004",
+            "y": 0.3452
+          },
+          {
+            "x": "2005",
+            "y": 0.2592
+          },
+          {
+            "x": "2006",
+            "y": 0.3954
+          },
+          {
+            "x": "2007",
+            "y": 0.6569
+          },
+          {
+            "x": "2008",
+            "y": 0.5932
+          },
+          {
+            "x": "2009",
+            "y": -0.3709
+          },
+          {
+            "x": "2010",
+            "y": -0.0469
+          },
+          {
+            "x": "2011",
+            "y": 0.0633
+          },
+          {
+            "x": "2012",
+            "y": -0.0909
+          },
+          {
+            "x": "2013",
+            "y": 0.0259
+          },
+          {
+            "x": "2014",
+            "y": 1.0977
+          },
+          {
+            "x": "2015",
+            "y": 0.7252
+          },
+          {
+            "x": "2016",
+            "y": 0.4943
+          },
+          {
+            "x": "2017",
+            "y": 0.7428
+          },
+          {
+            "x": "2018",
+            "y": 0.7169
+          },
+          {
+            "x": "2019",
+            "y": 0.5698
+          },
+          {
+            "x": "2020",
+            "y": 0.228
+          },
+          {
+            "x": "2021",
+            "y": 0.3113
+          },
+          {
+            "x": "2022",
+            "y": 0.0584
+          },
+          {
+            "x": "2023",
+            "y": -0.0633
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "gbr_pwt_tfp_5y",
+        "label": "UK PWT TFP growth (5-yr rolling, ends 2023)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1959",
+            "y": -0.0665
+          },
+          {
+            "x": "1960",
+            "y": 0.1115
+          },
+          {
+            "x": "1961",
+            "y": 0.3762
+          },
+          {
+            "x": "1962",
+            "y": 0.5862
+          },
+          {
+            "x": "1963",
+            "y": 0.9538
+          },
+          {
+            "x": "1964",
+            "y": 0.8597
+          },
+          {
+            "x": "1965",
+            "y": 0.6738
+          },
+          {
+            "x": "1966",
+            "y": 0.9039
+          },
+          {
+            "x": "1967",
+            "y": 0.9712
+          },
+          {
+            "x": "1968",
+            "y": 1.5844
+          },
+          {
+            "x": "1969",
+            "y": 0.691
+          },
+          {
+            "x": "1970",
+            "y": 1.0317
+          },
+          {
+            "x": "1971",
+            "y": 1.5357
+          },
+          {
+            "x": "1972",
+            "y": 1.623
+          },
+          {
+            "x": "1973",
+            "y": 1.2391
+          },
+          {
+            "x": "1974",
+            "y": 1.008
+          },
+          {
+            "x": "1975",
+            "y": 0.3879
+          },
+          {
+            "x": "1976",
+            "y": 0.0779
+          },
+          {
+            "x": "1977",
+            "y": -0.088
+          },
+          {
+            "x": "1978",
+            "y": -0.2701
+          },
+          {
+            "x": "1979",
+            "y": 0.8277
+          },
+          {
+            "x": "1980",
+            "y": 0.766
+          },
+          {
+            "x": "1981",
+            "y": 0.6332
+          },
+          {
+            "x": "1982",
+            "y": 0.9772
+          },
+          {
+            "x": "1983",
+            "y": 1.2673
+          },
+          {
+            "x": "1984",
+            "y": 0.7974
+          },
+          {
+            "x": "1985",
+            "y": 1.4814
+          },
+          {
+            "x": "1986",
+            "y": 1.4637
+          },
+          {
+            "x": "1987",
+            "y": 1.4375
+          },
+          {
+            "x": "1988",
+            "y": 0.95
+          },
+          {
+            "x": "1989",
+            "y": 0.7883
+          },
+          {
+            "x": "1990",
+            "y": 0.1861
+          },
+          {
+            "x": "1991",
+            "y": -0.1502
+          },
+          {
+            "x": "1992",
+            "y": -0.4856
+          },
+          {
+            "x": "1993",
+            "y": -0.388
+          },
+          {
+            "x": "1994",
+            "y": 0.1713
+          },
+          {
+            "x": "1995",
+            "y": 0.4534
+          },
+          {
+            "x": "1996",
+            "y": 0.5257
+          },
+          {
+            "x": "1997",
+            "y": 0.8653
+          },
+          {
+            "x": "1998",
+            "y": 0.741
+          },
+          {
+            "x": "1999",
+            "y": 0.6522
+          },
+          {
+            "x": "2000",
+            "y": 1.1156
+          },
+          {
+            "x": "2001",
+            "y": 1.2122
+          },
+          {
+            "x": "2002",
+            "y": 0.8936
+          },
+          {
+            "x": "2003",
+            "y": 1.0123
+          },
+          {
+            "x": "2004",
+            "y": 0.9944
+          },
+          {
+            "x": "2005",
+            "y": 0.6863
+          },
+          {
+            "x": "2006",
+            "y": 0.719
+          },
+          {
+            "x": "2007",
+            "y": 0.7475
+          },
+          {
+            "x": "2008",
+            "y": 0.0935
+          },
+          {
+            "x": "2009",
+            "y": -0.783
+          },
+          {
+            "x": "2010",
+            "y": -0.7239
+          },
+          {
+            "x": "2011",
+            "y": -0.7677
+          },
+          {
+            "x": "2012",
+            "y": -0.9786
+          },
+          {
+            "x": "2013",
+            "y": -0.6408
+          },
+          {
+            "x": "2014",
+            "y": 0.2444
+          },
+          {
+            "x": "2015",
+            "y": 0.1099
+          },
+          {
+            "x": "2016",
+            "y": 0.0423
+          },
+          {
+            "x": "2017",
+            "y": 0.2844
+          },
+          {
+            "x": "2018",
+            "y": 0.2737
+          },
+          {
+            "x": "2019",
+            "y": 0.081
+          },
+          {
+            "x": "2020",
+            "y": -0.8764
+          },
+          {
+            "x": "2021",
+            "y": -0.3133
+          },
+          {
+            "x": "2022",
+            "y": -0.2569
+          },
+          {
+            "x": "2023",
+            "y": -0.464
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "jpn_pwt_tfp_5y",
+        "label": "Japan PWT TFP growth (5-yr rolling, ends 2023)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1959",
+            "y": 1.558
+          },
+          {
+            "x": "1960",
+            "y": 2.2415
+          },
+          {
+            "x": "1961",
+            "y": 2.6513
+          },
+          {
+            "x": "1962",
+            "y": 2.7372
+          },
+          {
+            "x": "1963",
+            "y": 2.9452
+          },
+          {
+            "x": "1964",
+            "y": 2.9067
+          },
+          {
+            "x": "1965",
+            "y": 1.9149
+          },
+          {
+            "x": "1966",
+            "y": 1.8092
+          },
+          {
+            "x": "1967",
+            "y": 2.0573
+          },
+          {
+            "x": "1968",
+            "y": 2.4734
+          },
+          {
+            "x": "1969",
+            "y": 2.5741
+          },
+          {
+            "x": "1970",
+            "y": 3.0546
+          },
+          {
+            "x": "1971",
+            "y": 2.0954
+          },
+          {
+            "x": "1972",
+            "y": 1.9726
+          },
+          {
+            "x": "1973",
+            "y": 1.4528
+          },
+          {
+            "x": "1974",
+            "y": -0.041
+          },
+          {
+            "x": "1975",
+            "y": -0.3269
+          },
+          {
+            "x": "1976",
+            "y": -0.0229
+          },
+          {
+            "x": "1977",
+            "y": -0.3271
+          },
+          {
+            "x": "1978",
+            "y": -0.2991
+          },
+          {
+            "x": "1979",
+            "y": 0.7172
+          },
+          {
+            "x": "1980",
+            "y": 0.4067
+          },
+          {
+            "x": "1981",
+            "y": 0.748
+          },
+          {
+            "x": "1982",
+            "y": 0.7633
+          },
+          {
+            "x": "1983",
+            "y": 0.6486
+          },
+          {
+            "x": "1984",
+            "y": 0.656
+          },
+          {
+            "x": "1985",
+            "y": 1.3901
+          },
+          {
+            "x": "1986",
+            "y": 1.2778
+          },
+          {
+            "x": "1987",
+            "y": 1.502
+          },
+          {
+            "x": "1988",
+            "y": 1.877
+          },
+          {
+            "x": "1989",
+            "y": 1.9262
+          },
+          {
+            "x": "1990",
+            "y": 1.6785
+          },
+          {
+            "x": "1991",
+            "y": 1.6608
+          },
+          {
+            "x": "1992",
+            "y": 1.1029
+          },
+          {
+            "x": "1993",
+            "y": 0.3464
+          },
+          {
+            "x": "1994",
+            "y": -0.0959
+          },
+          {
+            "x": "1995",
+            "y": -0.3527
+          },
+          {
+            "x": "1996",
+            "y": -0.345
+          },
+          {
+            "x": "1997",
+            "y": -0.2797
+          },
+          {
+            "x": "1998",
+            "y": -0.4104
+          },
+          {
+            "x": "1999",
+            "y": -0.4552
+          },
+          {
+            "x": "2000",
+            "y": -0.2773
+          },
+          {
+            "x": "2001",
+            "y": -0.4224
+          },
+          {
+            "x": "2002",
+            "y": -0.2223
+          },
+          {
+            "x": "2003",
+            "y": 0.2369
+          },
+          {
+            "x": "2004",
+            "y": 0.5344
+          },
+          {
+            "x": "2005",
+            "y": 0.4459
+          },
+          {
+            "x": "2006",
+            "y": 0.4195
+          },
+          {
+            "x": "2007",
+            "y": 0.4674
+          },
+          {
+            "x": "2008",
+            "y": 0.1031
+          },
+          {
+            "x": "2009",
+            "y": -0.834
+          },
+          {
+            "x": "2010",
+            "y": -0.3336
+          },
+          {
+            "x": "2011",
+            "y": -0.2946
+          },
+          {
+            "x": "2012",
+            "y": -0.2565
+          },
+          {
+            "x": "2013",
+            "y": 0.3145
+          },
+          {
+            "x": "2014",
+            "y": 0.966
+          },
+          {
+            "x": "2015",
+            "y": 0.4632
+          },
+          {
+            "x": "2016",
+            "y": 0.4295
+          },
+          {
+            "x": "2017",
+            "y": 0.3871
+          },
+          {
+            "x": "2018",
+            "y": 0.0118
+          },
+          {
+            "x": "2019",
+            "y": 0.0715
+          },
+          {
+            "x": "2020",
+            "y": -0.6591
+          },
+          {
+            "x": "2021",
+            "y": -0.3242
+          },
+          {
+            "x": "2022",
+            "y": -0.4631
+          },
+          {
+            "x": "2023",
+            "y": -0.2589
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "John Fernald (2015) and Robert Gordon (2012, 2016) argued that advanced-economy productivity growth downshifted structurally around 2005—before the Global Financial Crisis—once the one-off gains from the 1995–2004 information-technology boom faded. Estimating a G4 country fixed-effects step-change regression (USA, Germany, United Kingdom, and Japan) on Penn World Table TFP growth confirms their diagnosis on the original 2005–2012 window: annual TFP growth stepped down by −1.00 percentage points relative to 1955–2004 (SE 0.32, p = 0.0015, n = 232).\n\nRather than proving a temporary crisis hangover, the slowdown endured throughout the post-publication decade. Over 2013–2023 (the latest PWT release, left explicitly null for 2024–2026), G4 TFP growth remained −0.86 percentage points per year below the 1955–2004 benchmark (SE 0.22, p = 0.0001; independent 2013–2023 vs 2005–2012 FE contrast p = 0.6857). Across the broader OECD-17 PWT labour-productivity panel, the slowdown deepened from −1.19 pp/yr in 2005–2012 to −2.57 pp/yr in 2013–2023 (p = 3.78e-25). European and Japanese stagnation drove much of the drag: UK TFP averaged −0.22% per year and Japan +0.01% over 2005–2023.\n\nHigh-frequency US data through 2026 introduce an intriguing transatlantic divergence. While US nonfarm output per hour (OPHNFB) slowed from 2.87% per year in 1995–2004 to 1.54% in 2005–2019, it accelerated to 2.25% across 2020–2026 amid pandemic reallocation and early AI-era capital deployment. Even so, cumulative post-2005 US labour productivity growth still trails the 1995–2004 ICT boom by −1.11 pp/yr (p = 0.0237), keeping Fernald and Gordon's secular slowdown firmly confirmed across the G4.",
+  "data_sources": [
+    {
+      "provider": "FRED",
+      "series_id": "RTFPNAUSA632NRUG",
+      "label": "FRED Penn World Table US TFP index (RTFPNAUSA632NRUG)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RTFPNAUSA632NRUG",
+      "fetched_at": "2026-12-30T19:26:09Z",
+      "start_date": "1954-01-01",
+      "end_date": "2023-01-01",
+      "observation_count": 70,
+      "transformation": "Annual log growth 1955–2023 (null 2024–2026) in G4 country-FE slowdown test"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RTFPNADEA632NRUG",
+      "label": "FRED Penn World Table Germany TFP index (RTFPNADEA632NRUG)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RTFPNADEA632NRUG",
+      "fetched_at": "2026-12-30T19:26:10Z",
+      "start_date": "1954-01-01",
+      "end_date": "2023-01-01",
+      "observation_count": 70,
+      "transformation": "Annual log growth 1955–2023 (null 2024–2026) in G4 country-FE slowdown test"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RTFPNAGBA632NRUG",
+      "label": "FRED Penn World Table UK TFP index (RTFPNAGBA632NRUG)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RTFPNAGBA632NRUG",
+      "fetched_at": "2026-12-30T19:26:11Z",
+      "start_date": "1954-01-01",
+      "end_date": "2023-01-01",
+      "observation_count": 70,
+      "transformation": "Annual log growth 1955–2023 (null 2024–2026) in G4 country-FE slowdown test"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RTFPNAJPA632NRUG",
+      "label": "FRED Penn World Table Japan TFP index (RTFPNAJPA632NRUG)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RTFPNAJPA632NRUG",
+      "fetched_at": "2026-12-30T19:26:11Z",
+      "start_date": "1954-01-01",
+      "end_date": "2023-01-01",
+      "observation_count": 70,
+      "transformation": "Annual log growth 1955–2023 (null 2024–2026) in G4 country-FE slowdown test"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "OPHNFB",
+      "label": "FRED US nonfarm business output per hour (OPHNFB)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB",
+      "fetched_at": "2026-12-30T19:26:09Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Quarterly annualised log growth & 5-yr rolling annual mean through 2026"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "labor-productivity-per-hour-pennworldtable",
+      "label": "OWID PWT labour productivity per hour (labor-productivity-per-hour-pennworldtable)",
+      "url": "https://ourworldindata.org/grapher/labor-productivity-per-hour-pennworldtable.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:32Z",
+      "start_date": "1950",
+      "end_date": "2023",
+      "observation_count": 4965,
+      "transformation": "Filtered to OECD-17 economies; country-FE post-2005 slowdown cross-check 1955–2023"
+    }
+  ]
+}

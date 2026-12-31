@@ -1,0 +1,727 @@
+{
+  "id": "REP-58",
+  "slug": "rep-58-balassa-samuelson-penn-effect",
+  "title": "Balassa-Samuelson Penn effect in national price levels",
+  "paper_title": "The Purchasing-Power Parity Doctrine: A Reappraisal",
+  "paper_authors": "Bela Balassa",
+  "paper_year": 1964,
+  "paper_doi": "10.1086/258965",
+  "paper_slug": "balassa-1964-purchasing-power-parity-doctrine-reappraisal",
+  "theme": "Trade, Exchange Rates & Globalisation",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "IMF"
+  ],
+  "series_ids": [
+    "World Bank:NY.GDP.PCAP.CD",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "World Bank:PA.NUS.PPP",
+    "World Bank:PA.NUS.FCRF",
+    "World Bank:SP.POP.TOTL",
+    "IMF:PPPEX",
+    "IMF:PPPPC"
+  ],
+  "original_window": "1990",
+  "modern_window": "2025",
+  "metric_name": "Cross-country Penn Effect elasticity β (ln PLI on ln GDPpc_PPP)",
+  "metric_unit": "slope β",
+  "original_estimate": 0.198653,
+  "modern_estimate": 0.189931,
+  "delta_abs": -0.008722000000000008,
+  "delta_pct": -4.390570492265412,
+  "p_value_modern": 9.53328029900425e-16,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The cross-country Penn Effect elasticity holds steady at β = 0.19 across 194 economies in 2025 (p < 0.001) versus 0.20 in 1990 (Welch p = 0.846, ratio 0.96), confirming Balassa (1964) and Samuelson (1964).",
+  "headline_takeaway": "Richer economies still command higher domestic price levels",
+  "sparkline": [
+    {
+      "x": "1990",
+      "y": 0.1987
+    },
+    {
+      "x": "1992",
+      "y": 0.2393
+    },
+    {
+      "x": "1994",
+      "y": 0.263
+    },
+    {
+      "x": "1996",
+      "y": 0.2575
+    },
+    {
+      "x": "1998",
+      "y": 0.2468
+    },
+    {
+      "x": "2000",
+      "y": 0.2521
+    },
+    {
+      "x": "2003",
+      "y": 0.2715
+    },
+    {
+      "x": "2004",
+      "y": 0.2703
+    },
+    {
+      "x": "2006",
+      "y": 0.2605
+    },
+    {
+      "x": "2009",
+      "y": 0.2345
+    },
+    {
+      "x": "2011",
+      "y": 0.2277
+    },
+    {
+      "x": "2013",
+      "y": 0.2226
+    },
+    {
+      "x": "2015",
+      "y": 0.2069
+    },
+    {
+      "x": "2017",
+      "y": 0.2156
+    },
+    {
+      "x": "2019",
+      "y": 0.2177
+    },
+    {
+      "x": "2021",
+      "y": 0.2155
+    },
+    {
+      "x": "2023",
+      "y": 0.2111
+    },
+    {
+      "x": "2025",
+      "y": 0.1899
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Higher real GDP per capita systematically raises a country's price level relative to market exchange-rate parity (β ≈ +0.35).",
+  "methodology_summary": "Cross-country HC1 OLS of log US-normalised national price level index ln[(NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.KD) / USA_t] on log real PPP GDP per capita across all real World Bank countries in 1990 versus 2025. Using the GDP-ratio price level eliminates historical currency-unit mismatches where World Bank PA.NUS.PPP back-casts eurozone entries in euros while PA.NUS.FCRF records legacy national currencies. Direct PA.NUS.PPP / PA.NUS.FCRF (2025) and IMF PPPEX / FCRF versus PPPPC (2000–2025) provide independent cross-checks.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1990",
+      "n_obs": 181,
+      "estimate": 0.198653,
+      "std_error": 0.038198,
+      "p_value": 1.9858540256976548e-07,
+      "r_squared": 0.142641,
+      "extra": {
+        "wb_2005_beta": 0.265957,
+        "wb_2005_r2": 0.353387,
+        "imf_2005_beta": 0.232468,
+        "pop1m_1990_beta": 0.236868,
+        "oecd_2005_beta": 0.600325
+      }
+    },
+    "modern": {
+      "window": "2025",
+      "n_obs": 194,
+      "estimate": 0.189931,
+      "std_error": 0.023645,
+      "p_value": 9.53328029900425e-16,
+      "r_squared": 0.250512,
+      "extra": {
+        "wb_2024_beta": 0.203671,
+        "wb_direct_ppp_fcrf_2025_beta": 0.184728,
+        "wb_direct_ppp_fcrf_2025_nobs": 179.0,
+        "imf_2024_beta": 0.172386,
+        "imf_2025_beta": 0.163648,
+        "imf_2025_pvalue": 4.951292506508882e-09,
+        "pop1m_2025_beta": 0.211023,
+        "pop1m_2025_r2": 0.370505,
+        "oecd_2025_beta": 0.508938
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -0.194137,
+      "p_value": 0.8461990851404867,
+      "break_year": 2005
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Penn Effect elasticity (β)",
+    "y_unit": "slope β",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1990",
+      "2005"
+    ],
+    "regime_markers": [
+      {
+        "x": "2005",
+        "label": "ICP benchmark peak"
+      },
+      {
+        "x": "2020",
+        "label": "COVID-19 dollar cycle"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2003",
+        "y": 0.2715,
+        "title": "Mid-2000s peak",
+        "subtitle": "β reached 0.27 in 2003"
+      },
+      {
+        "x": "2025",
+        "y": 0.19,
+        "title": "2025 Penn Effect",
+        "subtitle": "WB β = 0.19; IMF = 0.16"
+      }
+    ],
+    "series": [
+      {
+        "id": "wb_penn_beta",
+        "label": "World Bank US-normalised PLI elasticity (β)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1990",
+            "y": 0.1987
+          },
+          {
+            "x": "1991",
+            "y": 0.2026
+          },
+          {
+            "x": "1992",
+            "y": 0.2393
+          },
+          {
+            "x": "1993",
+            "y": 0.231
+          },
+          {
+            "x": "1994",
+            "y": 0.263
+          },
+          {
+            "x": "1995",
+            "y": 0.2631
+          },
+          {
+            "x": "1996",
+            "y": 0.2575
+          },
+          {
+            "x": "1997",
+            "y": 0.2509
+          },
+          {
+            "x": "1998",
+            "y": 0.2468
+          },
+          {
+            "x": "1999",
+            "y": 0.2615
+          },
+          {
+            "x": "2000",
+            "y": 0.2521
+          },
+          {
+            "x": "2001",
+            "y": 0.2579
+          },
+          {
+            "x": "2002",
+            "y": 0.2632
+          },
+          {
+            "x": "2003",
+            "y": 0.2715
+          },
+          {
+            "x": "2004",
+            "y": 0.2703
+          },
+          {
+            "x": "2005",
+            "y": 0.266
+          },
+          {
+            "x": "2006",
+            "y": 0.2605
+          },
+          {
+            "x": "2007",
+            "y": 0.2564
+          },
+          {
+            "x": "2008",
+            "y": 0.2484
+          },
+          {
+            "x": "2009",
+            "y": 0.2345
+          },
+          {
+            "x": "2010",
+            "y": 0.2306
+          },
+          {
+            "x": "2011",
+            "y": 0.2277
+          },
+          {
+            "x": "2012",
+            "y": 0.2196
+          },
+          {
+            "x": "2013",
+            "y": 0.2226
+          },
+          {
+            "x": "2014",
+            "y": 0.2201
+          },
+          {
+            "x": "2015",
+            "y": 0.2069
+          },
+          {
+            "x": "2016",
+            "y": 0.2157
+          },
+          {
+            "x": "2017",
+            "y": 0.2156
+          },
+          {
+            "x": "2018",
+            "y": 0.2212
+          },
+          {
+            "x": "2019",
+            "y": 0.2177
+          },
+          {
+            "x": "2020",
+            "y": 0.2151
+          },
+          {
+            "x": "2021",
+            "y": 0.2155
+          },
+          {
+            "x": "2022",
+            "y": 0.2073
+          },
+          {
+            "x": "2023",
+            "y": 0.2111
+          },
+          {
+            "x": "2024",
+            "y": 0.2037
+          },
+          {
+            "x": "2025",
+            "y": 0.1899
+          }
+        ]
+      },
+      {
+        "id": "imf_penn_beta",
+        "label": "IMF PPPEX/FX cross-check elasticity (2000–2025)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": null
+          },
+          {
+            "x": "1997",
+            "y": null
+          },
+          {
+            "x": "1998",
+            "y": null
+          },
+          {
+            "x": "1999",
+            "y": null
+          },
+          {
+            "x": "2000",
+            "y": 0.2172
+          },
+          {
+            "x": "2001",
+            "y": 0.2257
+          },
+          {
+            "x": "2002",
+            "y": 0.2224
+          },
+          {
+            "x": "2003",
+            "y": 0.2318
+          },
+          {
+            "x": "2004",
+            "y": 0.2309
+          },
+          {
+            "x": "2005",
+            "y": 0.2325
+          },
+          {
+            "x": "2006",
+            "y": 0.2275
+          },
+          {
+            "x": "2007",
+            "y": 0.2207
+          },
+          {
+            "x": "2008",
+            "y": 0.2072
+          },
+          {
+            "x": "2009",
+            "y": 0.1904
+          },
+          {
+            "x": "2010",
+            "y": 0.1881
+          },
+          {
+            "x": "2011",
+            "y": 0.1818
+          },
+          {
+            "x": "2012",
+            "y": 0.1676
+          },
+          {
+            "x": "2013",
+            "y": 0.1726
+          },
+          {
+            "x": "2014",
+            "y": 0.1688
+          },
+          {
+            "x": "2015",
+            "y": 0.1552
+          },
+          {
+            "x": "2016",
+            "y": 0.172
+          },
+          {
+            "x": "2017",
+            "y": 0.1704
+          },
+          {
+            "x": "2018",
+            "y": 0.1654
+          },
+          {
+            "x": "2019",
+            "y": 0.1655
+          },
+          {
+            "x": "2020",
+            "y": 0.1682
+          },
+          {
+            "x": "2021",
+            "y": 0.1685
+          },
+          {
+            "x": "2022",
+            "y": 0.1637
+          },
+          {
+            "x": "2023",
+            "y": 0.1703
+          },
+          {
+            "x": "2024",
+            "y": 0.1724
+          },
+          {
+            "x": "2025",
+            "y": 0.1636
+          }
+        ]
+      },
+      {
+        "id": "balassa_benchmark",
+        "label": "Classic OECD benchmark (0.35)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1990",
+            "y": 0.35
+          },
+          {
+            "x": "1991",
+            "y": 0.35
+          },
+          {
+            "x": "1992",
+            "y": 0.35
+          },
+          {
+            "x": "1993",
+            "y": 0.35
+          },
+          {
+            "x": "1994",
+            "y": 0.35
+          },
+          {
+            "x": "1995",
+            "y": 0.35
+          },
+          {
+            "x": "1996",
+            "y": 0.35
+          },
+          {
+            "x": "1997",
+            "y": 0.35
+          },
+          {
+            "x": "1998",
+            "y": 0.35
+          },
+          {
+            "x": "1999",
+            "y": 0.35
+          },
+          {
+            "x": "2000",
+            "y": 0.35
+          },
+          {
+            "x": "2001",
+            "y": 0.35
+          },
+          {
+            "x": "2002",
+            "y": 0.35
+          },
+          {
+            "x": "2003",
+            "y": 0.35
+          },
+          {
+            "x": "2004",
+            "y": 0.35
+          },
+          {
+            "x": "2005",
+            "y": 0.35
+          },
+          {
+            "x": "2006",
+            "y": 0.35
+          },
+          {
+            "x": "2007",
+            "y": 0.35
+          },
+          {
+            "x": "2008",
+            "y": 0.35
+          },
+          {
+            "x": "2009",
+            "y": 0.35
+          },
+          {
+            "x": "2010",
+            "y": 0.35
+          },
+          {
+            "x": "2011",
+            "y": 0.35
+          },
+          {
+            "x": "2012",
+            "y": 0.35
+          },
+          {
+            "x": "2013",
+            "y": 0.35
+          },
+          {
+            "x": "2014",
+            "y": 0.35
+          },
+          {
+            "x": "2015",
+            "y": 0.35
+          },
+          {
+            "x": "2016",
+            "y": 0.35
+          },
+          {
+            "x": "2017",
+            "y": 0.35
+          },
+          {
+            "x": "2018",
+            "y": 0.35
+          },
+          {
+            "x": "2019",
+            "y": 0.35
+          },
+          {
+            "x": "2020",
+            "y": 0.35
+          },
+          {
+            "x": "2021",
+            "y": 0.35
+          },
+          {
+            "x": "2022",
+            "y": 0.35
+          },
+          {
+            "x": "2023",
+            "y": 0.35
+          },
+          {
+            "x": "2024",
+            "y": 0.35
+          },
+          {
+            "x": "2025",
+            "y": 0.35
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Balassa (1964) and Samuelson (1964) explained why wealthier nations systematically exhibit higher market-exchange-rate price levels: faster productivity gains in tradable goods raise economy-wide wages and push up the relative price of non-tradable services. Across 181 World Bank countries in 1990, a 10% increase in real PPP GDP per capita corresponded to a 1.99% higher domestic price level (β = 0.20, p < 0.001, R² = 0.14).\n\nOver the next three and a half decades, the slope cycled alongside the US dollar and globalisation waves—peaking near 0.27 in 2003 (2005 β = 0.27, R² = 0.35)—before settling at β = 0.19 across 194 countries in 2025 (p < 0.001, Welch break p = 0.846). Independent checks deliver the exact same answer: direct World Bank PA.NUS.PPP / PA.NUS.FCRF in 2025 gives β = 0.18 (n = 179), and IMF DataMapper PPPEX / FCRF against PPPPC yields β = 0.16 (p < 0.001).\n\nSubsample patterns illuminate why the global slope sits below the classic 0.35 industrial-country benchmark. Restricting to countries with populations above one million lifts the 2025 elasticity to 0.21 (R² = 0.37), and within the 38 OECD economies the Penn Effect reaches 0.51 in 2025 (down modestly from 0.60 in 2005). Even in a digitised world economy, non-tradable service costs remain firmly anchored to domestic productivity.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.CD",
+      "label": "World Bank GDP per Capita, Current USD (NY.GDP.PCAP.CD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14816,
+      "transformation": "Numerator for US-normalised price level index across 217 real countries"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Denominator for US-normalised PLI and natural-log income regressor"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "PA.NUS.PPP",
+      "label": "World Bank PPP Conversion Factor (PA.NUS.PPP)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPP?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:19Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 7052,
+      "transformation": "Direct 2025 PA.NUS.PPP / PA.NUS.FCRF cross-check (zero currency mismatches)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "PA.NUS.FCRF",
+      "label": "World Bank Official Exchange Rate (PA.NUS.FCRF)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:23Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 12641,
+      "transformation": "Denominator for 2025 WB and 2000–2025 IMF price-level cross-checks"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.POP.TOTL",
+      "label": "World Bank Total Population (SP.POP.TOTL)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:51Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 17460,
+      "transformation": "Population ≥ 1 million subsample robustness filter"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "PPPEX",
+      "label": "IMF Implied PPP Conversion Rate (PPPEX)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/PPPEX",
+      "fetched_at": "2026-12-30T19:24:44Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 9392,
+      "transformation": "Filtered to canonical countries, year ≤ 2025; divided by PA.NUS.FCRF"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "PPPPC",
+      "label": "IMF GDP per Capita, PPP Current Int-$ (PPPPC)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/PPPPC",
+      "fetched_at": "2026-12-30T19:24:45Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10856,
+      "transformation": "Filtered to canonical countries, year ≤ 2025; natural-log regressor"
+    }
+  ]
+}

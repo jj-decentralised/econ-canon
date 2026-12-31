@@ -1,0 +1,1546 @@
+{
+  "id": "REP-37",
+  "slug": "rep-37-jorda-schularick-taylor-great-mortgaging",
+  "title": "Mortgage credit share, house prices and deeper recessions",
+  "paper_title": "The great mortgaging: housing finance, crises and business cycles",
+  "paper_authors": "Òscar Jordà, Moritz Schularick & Alan M. Taylor",
+  "paper_year": 2016,
+  "paper_doi": "10.1093/epolic/eiv017",
+  "paper_slug": "jorda-2016-great-mortgaging-housing-finance-crises",
+  "theme": "Banking Crises & Credit Cycles",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "JST Macrohistory",
+    "BIS",
+    "FRED"
+  ],
+  "series_ids": [
+    "JST Macrohistory:JSTdatasetR6",
+    "BIS:WS_SPP",
+    "FRED:REALLN",
+    "FRED:TOTBKCR",
+    "FRED:CSUSHPINSA",
+    "FRED:GDPC1"
+  ],
+  "original_window": "1950–2011",
+  "modern_window": "2012–2020",
+  "metric_name": "Decade trend in mortgage share of total bank loans (18 advanced economies)",
+  "metric_unit": "pp/decade",
+  "original_estimate": 3.891023,
+  "modern_estimate": 4.565879,
+  "delta_abs": 0.674856,
+  "delta_pct": 17.34,
+  "p_value_modern": 0.010104893233297682,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The modern estimate of +4.566 pp/decade (2012–2020, p = 0.010) preserves the original sign and retains 117.3% of the 1950–2011 magnitude (+3.891 pp/decade), inside the 65%–135% confirmation band (break p = 0.722).",
+  "headline_takeaway": "Bank mortgaging surpassed 62% while US banks shifted",
+  "sparkline": [
+    {
+      "x": "1870",
+      "y": 31.7
+    },
+    {
+      "x": "1879",
+      "y": 35.2
+    },
+    {
+      "x": "1888",
+      "y": 34.8
+    },
+    {
+      "x": "1896",
+      "y": 31.7
+    },
+    {
+      "x": "1905",
+      "y": 30.4
+    },
+    {
+      "x": "1914",
+      "y": 29.4
+    },
+    {
+      "x": "1920",
+      "y": 15.5
+    },
+    {
+      "x": "1932",
+      "y": 36.1
+    },
+    {
+      "x": "1941",
+      "y": 42.8
+    },
+    {
+      "x": "1949",
+      "y": 32.2
+    },
+    {
+      "x": "1958",
+      "y": 36.7
+    },
+    {
+      "x": "1967",
+      "y": 36.1
+    },
+    {
+      "x": "1976",
+      "y": 37.5
+    },
+    {
+      "x": "1985",
+      "y": 38.5
+    },
+    {
+      "x": "1994",
+      "y": 45.9
+    },
+    {
+      "x": "2002",
+      "y": 50.8
+    },
+    {
+      "x": "2011",
+      "y": 56.7
+    },
+    {
+      "x": "2020",
+      "y": 62.2
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Mortgage lending rose from roughly 30% to 60% of bank balance sheets over the 20th century, and real-estate-fuelled credit booms trigger deeper recessions.",
+  "methodology_summary": "Entity fixed-effects panel OLS (`panel_fe_ols`, country-clustered SEs) measuring the decade pace of the Great Mortgaging—mortgage loans as a share of total bank loans (100·tmort/tloans)—across 18 JST Macrohistory economies over 1950–2011 (n = 1,105) versus 2012–2020 (n = 155). Secondary tests evaluate US commercial bank real estate shares (FRED REALLN and TOTBKCR resampled to quarterly means through 2026), JST mortgage-boom growth drags, and BIS WS_SPP real house-price appreciation through 2026.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1950–2011",
+      "n_obs": 1105,
+      "estimate": 3.891023,
+      "std_error": 0.666234,
+      "p_value": 5.209962773580629e-09,
+      "r_squared": 0.485247,
+      "extra": {
+        "n_countries": 18.0,
+        "mean_mort_share_1950_pct": 32.36,
+        "mean_mort_share_2011_pct": 56.74,
+        "us_bank_re_slope_1973_2011_pp_dec": 6.841,
+        "jst_mort_boom_gdp_beta_1950_2011": -0.3021,
+        "jst_mort_boom_gdp_p_1950_2011": 6e-06
+      }
+    },
+    "modern": {
+      "window": "2012–2020",
+      "n_obs": 155,
+      "estimate": 4.565879,
+      "std_error": 1.775074,
+      "p_value": 0.010104893233297682,
+      "r_squared": 0.22773,
+      "extra": {
+        "n_countries": 18.0,
+        "mean_mort_share_2020_pct": 62.2,
+        "us_bank_re_slope_2012_2026_pp_dec": -5.166,
+        "us_bank_re_share_2026_pct": 29.14,
+        "jst_mort_boom_gdp_beta_2012_2017": 0.0781,
+        "bis_18cty_real_hp_gain_2012_2026_pct": 37.64,
+        "us_caseshiller_gain_2012_2026_pct": 149.3
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 0.35594,
+      "p_value": 0.7222611989591761,
+      "break_year": 2012
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Mortgage or real estate share of bank loans",
+    "y_unit": "% of bank loans",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1870",
+      "2011"
+    ],
+    "regime_markers": [
+      {
+        "x": "1950",
+        "label": "Post-war mortgage boom"
+      },
+      {
+        "x": "1980",
+        "label": "Financial deregulation"
+      },
+      {
+        "x": "2008",
+        "label": "Global Financial Crisis"
+      },
+      {
+        "x": "2012",
+        "label": "Post-sample era"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2006",
+        "y": 41.9,
+        "title": "US bank peak (41.9% avg)",
+        "subtitle": "Quarterly peak 43.0% in 2006-Q4"
+      },
+      {
+        "x": "2020",
+        "y": 62.2,
+        "title": "18-country peak (62.2%)",
+        "subtitle": "Climbed from 32.4% in 1950 to 62.2% in 2020"
+      },
+      {
+        "x": "2026",
+        "y": 29.5,
+        "title": "US bank share (29.5% avg)",
+        "subtitle": "2026-Q4 fell to 29.1%; mortgages moved to non-banks"
+      }
+    ],
+    "series": [
+      {
+        "id": "jst_mort_share",
+        "label": "18-country mean mortgage share of bank loans (JST)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1870",
+            "y": 31.7
+          },
+          {
+            "x": "1871",
+            "y": 33.8
+          },
+          {
+            "x": "1872",
+            "y": 30.8
+          },
+          {
+            "x": "1873",
+            "y": 29.6
+          },
+          {
+            "x": "1874",
+            "y": 25.1
+          },
+          {
+            "x": "1875",
+            "y": 28.3
+          },
+          {
+            "x": "1876",
+            "y": 29.0
+          },
+          {
+            "x": "1877",
+            "y": 30.7
+          },
+          {
+            "x": "1878",
+            "y": 32.8
+          },
+          {
+            "x": "1879",
+            "y": 35.2
+          },
+          {
+            "x": "1880",
+            "y": 35.1
+          },
+          {
+            "x": "1881",
+            "y": 34.4
+          },
+          {
+            "x": "1882",
+            "y": 33.9
+          },
+          {
+            "x": "1883",
+            "y": 34.8
+          },
+          {
+            "x": "1884",
+            "y": 34.3
+          },
+          {
+            "x": "1885",
+            "y": 33.5
+          },
+          {
+            "x": "1886",
+            "y": 34.2
+          },
+          {
+            "x": "1887",
+            "y": 34.6
+          },
+          {
+            "x": "1888",
+            "y": 34.8
+          },
+          {
+            "x": "1889",
+            "y": 34.7
+          },
+          {
+            "x": "1890",
+            "y": 34.4
+          },
+          {
+            "x": "1891",
+            "y": 34.4
+          },
+          {
+            "x": "1892",
+            "y": 34.0
+          },
+          {
+            "x": "1893",
+            "y": 32.0
+          },
+          {
+            "x": "1894",
+            "y": 32.6
+          },
+          {
+            "x": "1895",
+            "y": 32.3
+          },
+          {
+            "x": "1896",
+            "y": 31.7
+          },
+          {
+            "x": "1897",
+            "y": 31.5
+          },
+          {
+            "x": "1898",
+            "y": 30.8
+          },
+          {
+            "x": "1899",
+            "y": 29.5
+          },
+          {
+            "x": "1900",
+            "y": 31.6
+          },
+          {
+            "x": "1901",
+            "y": 31.7
+          },
+          {
+            "x": "1902",
+            "y": 31.6
+          },
+          {
+            "x": "1903",
+            "y": 31.7
+          },
+          {
+            "x": "1904",
+            "y": 30.7
+          },
+          {
+            "x": "1905",
+            "y": 30.4
+          },
+          {
+            "x": "1906",
+            "y": 29.2
+          },
+          {
+            "x": "1907",
+            "y": 29.5
+          },
+          {
+            "x": "1908",
+            "y": 29.4
+          },
+          {
+            "x": "1909",
+            "y": 29.4
+          },
+          {
+            "x": "1910",
+            "y": 29.2
+          },
+          {
+            "x": "1911",
+            "y": 28.8
+          },
+          {
+            "x": "1912",
+            "y": 29.4
+          },
+          {
+            "x": "1913",
+            "y": 29.1
+          },
+          {
+            "x": "1914",
+            "y": 29.4
+          },
+          {
+            "x": "1915",
+            "y": 29.5
+          },
+          {
+            "x": "1916",
+            "y": 26.7
+          },
+          {
+            "x": "1917",
+            "y": 23.3
+          },
+          {
+            "x": "1918",
+            "y": 20.2
+          },
+          {
+            "x": "1919",
+            "y": 16.9
+          },
+          {
+            "x": "1920",
+            "y": 15.5
+          },
+          {
+            "x": "1921",
+            "y": 17.6
+          },
+          {
+            "x": "1922",
+            "y": 20.5
+          },
+          {
+            "x": "1923",
+            "y": 21.6
+          },
+          {
+            "x": "1924",
+            "y": 22.9
+          },
+          {
+            "x": "1925",
+            "y": 24.4
+          },
+          {
+            "x": "1926",
+            "y": 25.7
+          },
+          {
+            "x": "1927",
+            "y": 27.7
+          },
+          {
+            "x": "1928",
+            "y": 28.3
+          },
+          {
+            "x": "1929",
+            "y": 28.5
+          },
+          {
+            "x": "1930",
+            "y": 30.7
+          },
+          {
+            "x": "1931",
+            "y": 34.0
+          },
+          {
+            "x": "1932",
+            "y": 36.1
+          },
+          {
+            "x": "1933",
+            "y": 36.7
+          },
+          {
+            "x": "1934",
+            "y": 38.5
+          },
+          {
+            "x": "1935",
+            "y": 39.6
+          },
+          {
+            "x": "1936",
+            "y": 40.8
+          },
+          {
+            "x": "1937",
+            "y": 40.2
+          },
+          {
+            "x": "1938",
+            "y": 40.8
+          },
+          {
+            "x": "1939",
+            "y": 41.1
+          },
+          {
+            "x": "1940",
+            "y": 40.9
+          },
+          {
+            "x": "1941",
+            "y": 42.8
+          },
+          {
+            "x": "1942",
+            "y": 42.5
+          },
+          {
+            "x": "1943",
+            "y": 43.4
+          },
+          {
+            "x": "1944",
+            "y": 41.8
+          },
+          {
+            "x": "1945",
+            "y": 39.7
+          },
+          {
+            "x": "1946",
+            "y": 33.6
+          },
+          {
+            "x": "1947",
+            "y": 32.4
+          },
+          {
+            "x": "1948",
+            "y": 32.9
+          },
+          {
+            "x": "1949",
+            "y": 32.2
+          },
+          {
+            "x": "1950",
+            "y": 32.4
+          },
+          {
+            "x": "1951",
+            "y": 32.2
+          },
+          {
+            "x": "1952",
+            "y": 31.8
+          },
+          {
+            "x": "1953",
+            "y": 32.8
+          },
+          {
+            "x": "1954",
+            "y": 33.2
+          },
+          {
+            "x": "1955",
+            "y": 34.4
+          },
+          {
+            "x": "1956",
+            "y": 35.0
+          },
+          {
+            "x": "1957",
+            "y": 36.1
+          },
+          {
+            "x": "1958",
+            "y": 36.7
+          },
+          {
+            "x": "1959",
+            "y": 35.0
+          },
+          {
+            "x": "1960",
+            "y": 34.3
+          },
+          {
+            "x": "1961",
+            "y": 34.3
+          },
+          {
+            "x": "1962",
+            "y": 34.7
+          },
+          {
+            "x": "1963",
+            "y": 34.9
+          },
+          {
+            "x": "1964",
+            "y": 35.4
+          },
+          {
+            "x": "1965",
+            "y": 35.5
+          },
+          {
+            "x": "1966",
+            "y": 35.6
+          },
+          {
+            "x": "1967",
+            "y": 36.1
+          },
+          {
+            "x": "1968",
+            "y": 36.0
+          },
+          {
+            "x": "1969",
+            "y": 36.6
+          },
+          {
+            "x": "1970",
+            "y": 36.9
+          },
+          {
+            "x": "1971",
+            "y": 37.6
+          },
+          {
+            "x": "1972",
+            "y": 38.1
+          },
+          {
+            "x": "1973",
+            "y": 37.9
+          },
+          {
+            "x": "1974",
+            "y": 36.8
+          },
+          {
+            "x": "1975",
+            "y": 37.0
+          },
+          {
+            "x": "1976",
+            "y": 37.5
+          },
+          {
+            "x": "1977",
+            "y": 38.4
+          },
+          {
+            "x": "1978",
+            "y": 39.3
+          },
+          {
+            "x": "1979",
+            "y": 39.0
+          },
+          {
+            "x": "1980",
+            "y": 39.0
+          },
+          {
+            "x": "1981",
+            "y": 39.0
+          },
+          {
+            "x": "1982",
+            "y": 38.4
+          },
+          {
+            "x": "1983",
+            "y": 38.8
+          },
+          {
+            "x": "1984",
+            "y": 38.5
+          },
+          {
+            "x": "1985",
+            "y": 38.5
+          },
+          {
+            "x": "1986",
+            "y": 39.4
+          },
+          {
+            "x": "1987",
+            "y": 40.3
+          },
+          {
+            "x": "1988",
+            "y": 40.2
+          },
+          {
+            "x": "1989",
+            "y": 40.0
+          },
+          {
+            "x": "1990",
+            "y": 40.2
+          },
+          {
+            "x": "1991",
+            "y": 40.7
+          },
+          {
+            "x": "1992",
+            "y": 41.9
+          },
+          {
+            "x": "1993",
+            "y": 44.0
+          },
+          {
+            "x": "1994",
+            "y": 45.9
+          },
+          {
+            "x": "1995",
+            "y": 46.3
+          },
+          {
+            "x": "1996",
+            "y": 47.2
+          },
+          {
+            "x": "1997",
+            "y": 47.7
+          },
+          {
+            "x": "1998",
+            "y": 48.4
+          },
+          {
+            "x": "1999",
+            "y": 48.8
+          },
+          {
+            "x": "2000",
+            "y": 48.7
+          },
+          {
+            "x": "2001",
+            "y": 49.1
+          },
+          {
+            "x": "2002",
+            "y": 50.8
+          },
+          {
+            "x": "2003",
+            "y": 52.9
+          },
+          {
+            "x": "2004",
+            "y": 54.1
+          },
+          {
+            "x": "2005",
+            "y": 55.1
+          },
+          {
+            "x": "2006",
+            "y": 55.1
+          },
+          {
+            "x": "2007",
+            "y": 54.1
+          },
+          {
+            "x": "2008",
+            "y": 53.0
+          },
+          {
+            "x": "2009",
+            "y": 55.0
+          },
+          {
+            "x": "2010",
+            "y": 56.6
+          },
+          {
+            "x": "2011",
+            "y": 56.7
+          },
+          {
+            "x": "2012",
+            "y": 57.4
+          },
+          {
+            "x": "2013",
+            "y": 57.8
+          },
+          {
+            "x": "2014",
+            "y": 57.6
+          },
+          {
+            "x": "2015",
+            "y": 58.5
+          },
+          {
+            "x": "2016",
+            "y": 58.9
+          },
+          {
+            "x": "2017",
+            "y": 59.9
+          },
+          {
+            "x": "2018",
+            "y": 60.7
+          },
+          {
+            "x": "2019",
+            "y": 61.1
+          },
+          {
+            "x": "2020",
+            "y": 62.2
+          },
+          {
+            "x": "2021",
+            "y": null
+          },
+          {
+            "x": "2022",
+            "y": null
+          },
+          {
+            "x": "2023",
+            "y": null
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "us_bank_re_share",
+        "label": "US commercial bank real estate share (FRED)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1870",
+            "y": null
+          },
+          {
+            "x": "1871",
+            "y": null
+          },
+          {
+            "x": "1872",
+            "y": null
+          },
+          {
+            "x": "1873",
+            "y": null
+          },
+          {
+            "x": "1874",
+            "y": null
+          },
+          {
+            "x": "1875",
+            "y": null
+          },
+          {
+            "x": "1876",
+            "y": null
+          },
+          {
+            "x": "1877",
+            "y": null
+          },
+          {
+            "x": "1878",
+            "y": null
+          },
+          {
+            "x": "1879",
+            "y": null
+          },
+          {
+            "x": "1880",
+            "y": null
+          },
+          {
+            "x": "1881",
+            "y": null
+          },
+          {
+            "x": "1882",
+            "y": null
+          },
+          {
+            "x": "1883",
+            "y": null
+          },
+          {
+            "x": "1884",
+            "y": null
+          },
+          {
+            "x": "1885",
+            "y": null
+          },
+          {
+            "x": "1886",
+            "y": null
+          },
+          {
+            "x": "1887",
+            "y": null
+          },
+          {
+            "x": "1888",
+            "y": null
+          },
+          {
+            "x": "1889",
+            "y": null
+          },
+          {
+            "x": "1890",
+            "y": null
+          },
+          {
+            "x": "1891",
+            "y": null
+          },
+          {
+            "x": "1892",
+            "y": null
+          },
+          {
+            "x": "1893",
+            "y": null
+          },
+          {
+            "x": "1894",
+            "y": null
+          },
+          {
+            "x": "1895",
+            "y": null
+          },
+          {
+            "x": "1896",
+            "y": null
+          },
+          {
+            "x": "1897",
+            "y": null
+          },
+          {
+            "x": "1898",
+            "y": null
+          },
+          {
+            "x": "1899",
+            "y": null
+          },
+          {
+            "x": "1900",
+            "y": null
+          },
+          {
+            "x": "1901",
+            "y": null
+          },
+          {
+            "x": "1902",
+            "y": null
+          },
+          {
+            "x": "1903",
+            "y": null
+          },
+          {
+            "x": "1904",
+            "y": null
+          },
+          {
+            "x": "1905",
+            "y": null
+          },
+          {
+            "x": "1906",
+            "y": null
+          },
+          {
+            "x": "1907",
+            "y": null
+          },
+          {
+            "x": "1908",
+            "y": null
+          },
+          {
+            "x": "1909",
+            "y": null
+          },
+          {
+            "x": "1910",
+            "y": null
+          },
+          {
+            "x": "1911",
+            "y": null
+          },
+          {
+            "x": "1912",
+            "y": null
+          },
+          {
+            "x": "1913",
+            "y": null
+          },
+          {
+            "x": "1914",
+            "y": null
+          },
+          {
+            "x": "1915",
+            "y": null
+          },
+          {
+            "x": "1916",
+            "y": null
+          },
+          {
+            "x": "1917",
+            "y": null
+          },
+          {
+            "x": "1918",
+            "y": null
+          },
+          {
+            "x": "1919",
+            "y": null
+          },
+          {
+            "x": "1920",
+            "y": null
+          },
+          {
+            "x": "1921",
+            "y": null
+          },
+          {
+            "x": "1922",
+            "y": null
+          },
+          {
+            "x": "1923",
+            "y": null
+          },
+          {
+            "x": "1924",
+            "y": null
+          },
+          {
+            "x": "1925",
+            "y": null
+          },
+          {
+            "x": "1926",
+            "y": null
+          },
+          {
+            "x": "1927",
+            "y": null
+          },
+          {
+            "x": "1928",
+            "y": null
+          },
+          {
+            "x": "1929",
+            "y": null
+          },
+          {
+            "x": "1930",
+            "y": null
+          },
+          {
+            "x": "1931",
+            "y": null
+          },
+          {
+            "x": "1932",
+            "y": null
+          },
+          {
+            "x": "1933",
+            "y": null
+          },
+          {
+            "x": "1934",
+            "y": null
+          },
+          {
+            "x": "1935",
+            "y": null
+          },
+          {
+            "x": "1936",
+            "y": null
+          },
+          {
+            "x": "1937",
+            "y": null
+          },
+          {
+            "x": "1938",
+            "y": null
+          },
+          {
+            "x": "1939",
+            "y": null
+          },
+          {
+            "x": "1940",
+            "y": null
+          },
+          {
+            "x": "1941",
+            "y": null
+          },
+          {
+            "x": "1942",
+            "y": null
+          },
+          {
+            "x": "1943",
+            "y": null
+          },
+          {
+            "x": "1944",
+            "y": null
+          },
+          {
+            "x": "1945",
+            "y": null
+          },
+          {
+            "x": "1946",
+            "y": null
+          },
+          {
+            "x": "1947",
+            "y": null
+          },
+          {
+            "x": "1948",
+            "y": null
+          },
+          {
+            "x": "1949",
+            "y": null
+          },
+          {
+            "x": "1950",
+            "y": null
+          },
+          {
+            "x": "1951",
+            "y": null
+          },
+          {
+            "x": "1952",
+            "y": null
+          },
+          {
+            "x": "1953",
+            "y": null
+          },
+          {
+            "x": "1954",
+            "y": null
+          },
+          {
+            "x": "1955",
+            "y": null
+          },
+          {
+            "x": "1956",
+            "y": null
+          },
+          {
+            "x": "1957",
+            "y": null
+          },
+          {
+            "x": "1958",
+            "y": null
+          },
+          {
+            "x": "1959",
+            "y": null
+          },
+          {
+            "x": "1960",
+            "y": null
+          },
+          {
+            "x": "1961",
+            "y": null
+          },
+          {
+            "x": "1962",
+            "y": null
+          },
+          {
+            "x": "1963",
+            "y": null
+          },
+          {
+            "x": "1964",
+            "y": null
+          },
+          {
+            "x": "1965",
+            "y": null
+          },
+          {
+            "x": "1966",
+            "y": null
+          },
+          {
+            "x": "1967",
+            "y": null
+          },
+          {
+            "x": "1968",
+            "y": null
+          },
+          {
+            "x": "1969",
+            "y": null
+          },
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": 17.9
+          },
+          {
+            "x": "1974",
+            "y": 18.4
+          },
+          {
+            "x": "1975",
+            "y": 18.6
+          },
+          {
+            "x": "1976",
+            "y": 18.8
+          },
+          {
+            "x": "1977",
+            "y": 19.4
+          },
+          {
+            "x": "1978",
+            "y": 20.7
+          },
+          {
+            "x": "1979",
+            "y": 21.3
+          },
+          {
+            "x": "1980",
+            "y": 22.0
+          },
+          {
+            "x": "1981",
+            "y": 21.8
+          },
+          {
+            "x": "1982",
+            "y": 21.9
+          },
+          {
+            "x": "1983",
+            "y": 21.5
+          },
+          {
+            "x": "1984",
+            "y": 21.9
+          },
+          {
+            "x": "1985",
+            "y": 22.6
+          },
+          {
+            "x": "1986",
+            "y": 23.3
+          },
+          {
+            "x": "1987",
+            "y": 25.5
+          },
+          {
+            "x": "1988",
+            "y": 27.3
+          },
+          {
+            "x": "1989",
+            "y": 29.2
+          },
+          {
+            "x": "1990",
+            "y": 30.8
+          },
+          {
+            "x": "1991",
+            "y": 31.8
+          },
+          {
+            "x": "1992",
+            "y": 31.3
+          },
+          {
+            "x": "1993",
+            "y": 30.9
+          },
+          {
+            "x": "1994",
+            "y": 30.8
+          },
+          {
+            "x": "1995",
+            "y": 31.3
+          },
+          {
+            "x": "1996",
+            "y": 31.2
+          },
+          {
+            "x": "1997",
+            "y": 31.5
+          },
+          {
+            "x": "1998",
+            "y": 31.1
+          },
+          {
+            "x": "1999",
+            "y": 31.5
+          },
+          {
+            "x": "2000",
+            "y": 33.3
+          },
+          {
+            "x": "2001",
+            "y": 34.2
+          },
+          {
+            "x": "2002",
+            "y": 35.7
+          },
+          {
+            "x": "2003",
+            "y": 38.1
+          },
+          {
+            "x": "2004",
+            "y": 39.2
+          },
+          {
+            "x": "2005",
+            "y": 40.6
+          },
+          {
+            "x": "2006",
+            "y": 41.9
+          },
+          {
+            "x": "2007",
+            "y": 42.5
+          },
+          {
+            "x": "2008",
+            "y": 42.0
+          },
+          {
+            "x": "2009",
+            "y": 42.7
+          },
+          {
+            "x": "2010",
+            "y": 41.3
+          },
+          {
+            "x": "2011",
+            "y": 39.2
+          },
+          {
+            "x": "2012",
+            "y": 37.6
+          },
+          {
+            "x": "2013",
+            "y": 36.4
+          },
+          {
+            "x": "2014",
+            "y": 35.3
+          },
+          {
+            "x": "2015",
+            "y": 34.2
+          },
+          {
+            "x": "2016",
+            "y": 34.1
+          },
+          {
+            "x": "2017",
+            "y": 34.2
+          },
+          {
+            "x": "2018",
+            "y": 34.2
+          },
+          {
+            "x": "2019",
+            "y": 33.4
+          },
+          {
+            "x": "2020",
+            "y": 31.8
+          },
+          {
+            "x": "2021",
+            "y": 29.9
+          },
+          {
+            "x": "2022",
+            "y": 29.5
+          },
+          {
+            "x": "2023",
+            "y": 31.5
+          },
+          {
+            "x": "2024",
+            "y": 31.6
+          },
+          {
+            "x": "2025",
+            "y": 30.7
+          },
+          {
+            "x": "2026",
+            "y": 29.5
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Jordà, Schularick & Taylor (2016) coined 'the great mortgaging' to describe the twentieth-century transformation of banking from business finance into real estate lending. Across 18 advanced economies in the JST panel over 1950–2011 (n = 1105), mortgage loans expanded at +3.89 percentage points of total bank loans per decade (SE = 0.67, p < 0.0001), lifting the cross-country average from 32.4% in 1950 to 56.7% by 2011.\n\nFar from retreating after the Global Financial Crisis, balance-sheet mortgaging across the 18 advanced economies continued apace through 2020: over 2012–2020 (n = 155), the panel trend held at +4.57 percentage points per decade (SE = 1.78, p = 0.010; Welch break t = +0.36, p = 0.722), pushing the 18-country average to 62.2% by 2020. Simultaneously, BIS real residential property prices across these economies climbed an average of +37.6% between 2012 and 2026.\n\nYet US commercial banks diverged sharply from European peers in institutional structure. After climbing at +6.84 pp/decade during 1973–2011 to a 2006 peak of 43.0%, US commercial bank real estate lending fell at −5.17 pp/decade across 2012–2026 down to 29.1%—even as US Case-Shiller home prices rose 149.3% and real GDP grew 42.0%. Securitisation and non-bank originators absorbed US mortgage risk off commercial bank balance sheets, while the historical JST mortgage-boom output drag (β = −0.302, p < 0.0001 in 1950–2011) paused in 2012–2017 (+0.078, p = 0.307).",
+  "data_sources": [
+    {
+      "provider": "JST Macrohistory",
+      "series_id": "JSTdatasetR6",
+      "label": "JST Macrohistory R6 mortgage loans, total loans and real GDP",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "fetched_at": "2026-12-30T19:24:11Z",
+      "start_date": "1870",
+      "end_date": "2020",
+      "observation_count": 2718,
+      "transformation": "18-country panel (1950–2020); entity FE decade trend in 100 * tmort / tloans and 5-year mortgage-boom GDP local projection"
+    },
+    {
+      "provider": "BIS",
+      "series_id": "WS_SPP",
+      "label": "BIS selected residential property prices, real index (WS_SPP)",
+      "url": "https://data.bis.org/static/bulk/WS_SPP_csv_col.zip",
+      "fetched_at": "2026-12-30T19:49:02Z",
+      "start_date": "1927-Q1",
+      "end_date": "2026-Q3",
+      "observation_count": 36012,
+      "transformation": "Filtered to VALUE=R, UNIT_MEASURE=628 (2010=100) across JST economies for 2012–2026 real house-price appreciation"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "REALLN",
+      "label": "FRED US commercial bank real estate loans (REALLN)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=REALLN",
+      "fetched_at": "2026-12-30T19:26:44Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 959,
+      "transformation": "Monthly billions USD resampled to quarterly mean (QS) for US bank balance-sheet share"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "TOTBKCR",
+      "label": "FRED US commercial bank total credit (TOTBKCR)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TOTBKCR",
+      "fetched_at": "2026-12-30T19:26:45Z",
+      "start_date": "1973-01-03",
+      "end_date": "2026-12-16",
+      "observation_count": 2816,
+      "transformation": "Weekly billions USD resampled to quarterly mean (QS) as denominator of US bank real estate share (1973–2026)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "CSUSHPINSA",
+      "label": "FRED S&P CoreLogic Case-Shiller US national home price index (CSUSHPINSA)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA",
+      "fetched_at": "2026-12-30T19:26:45Z",
+      "start_date": "1987-01-01",
+      "end_date": "2026-10-01",
+      "observation_count": 478,
+      "transformation": "Cumulative US nominal home-price appreciation over 2012–2026"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDPC1",
+      "label": "FRED US real GDP (GDPC1)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "fetched_at": "2026-12-30T19:26:08Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Cumulative US real output expansion context over 2012–2026"
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "id": "REP-65",
+  "slug": "rep-65-grossman-krueger-environmental-kuznets",
+  "title": "Environmental Kuznets curve for territorial and consumption CO₂",
+  "paper_title": "Economic Growth and the Environment",
+  "paper_authors": "Gene M. Grossman & Alan B. Krueger",
+  "paper_year": 1995,
+  "paper_doi": "10.2307/2118443",
+  "paper_slug": "grossman-1995-economic-growth-environment",
+  "theme": "Energy, Climate & Structural Change",
+  "replication_scope": "Aggregate Macro Structural Replication",
+  "providers": [
+    "OWID",
+    "World Bank"
+  ],
+  "series_ids": [
+    "OWID:co2-emissions-vs-gdp",
+    "OWID:consumption-co2-per-capita-vs-gdppc",
+    "OWID:co2-emissions-and-gdp",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "World Bank:EN.GHG.CO2.PC.CE.AR5"
+  ],
+  "original_window": "1990",
+  "modern_window": "2024",
+  "metric_name": "Territorial CO₂/capita EKC quadratic curvature β₂",
+  "metric_unit": "curvature β₂",
+  "original_estimate": -0.10786,
+  "modern_estimate": -0.215601,
+  "delta_abs": -0.10774099999999999,
+  "delta_pct": -99.88967179677358,
+  "p_value_modern": 2.519950053859199e-10,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "Territorial CO₂/capita concavity doubled from β₂ = −0.1079 (1990) to −0.2156 (2024, p < 0.001, ratio 2.00×, Welch break p = 0.044), triggering Regime Shifted / Evolved—yet consumption-based CO₂ curvature remains statistically weak (p = 0.059).",
+  "headline_takeaway": "Consumption emissions resist the environmental Kuznets curve",
+  "sparkline": [
+    {
+      "x": "1990",
+      "y": -0.1079
+    },
+    {
+      "x": "1992",
+      "y": -0.108
+    },
+    {
+      "x": "1994",
+      "y": -0.0852
+    },
+    {
+      "x": "1996",
+      "y": -0.1116
+    },
+    {
+      "x": "1998",
+      "y": -0.1555
+    },
+    {
+      "x": "2000",
+      "y": -0.1687
+    },
+    {
+      "x": "2002",
+      "y": -0.1757
+    },
+    {
+      "x": "2004",
+      "y": -0.1766
+    },
+    {
+      "x": "2006",
+      "y": -0.1747
+    },
+    {
+      "x": "2009",
+      "y": -0.191
+    },
+    {
+      "x": "2011",
+      "y": -0.1976
+    },
+    {
+      "x": "2013",
+      "y": -0.2027
+    },
+    {
+      "x": "2015",
+      "y": -0.2018
+    },
+    {
+      "x": "2017",
+      "y": -0.2039
+    },
+    {
+      "x": "2019",
+      "y": -0.2018
+    },
+    {
+      "x": "2021",
+      "y": -0.1977
+    },
+    {
+      "x": "2023",
+      "y": -0.2076
+    },
+    {
+      "x": "2025",
+      "y": -0.2157
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Environmental degradation follows an inverted-U trajectory with per-capita income, turning downward once economies pass a middle-income threshold.",
+  "methodology_summary": "Cross-sectional HC1 quadratic OLS of log territorial CO₂ per capita (OWID co2-emissions-vs-gdp) on log real PPP GDP per capita (World Bank NY.GDP.PCAP.PP.KD) and its square in 1990 versus 2024, testing curvature β₂ < 0 and implied turning points. Stern (2004) robustness checks contrast consumption-based CO₂ per capita (OWID consumption-co2-per-capita-vs-gdppc, which ends in 2024 and emits null at 2025), World Bank EDGAR CO₂ (EN.GHG.CO2.PC.CE.AR5), high-income imported-carbon wedges, and two-way fixed-effects panels.",
+  "scope_caveat": "OA primary DOI alias: NBER w4634 10.3386/w4634 (same W2164451921). Aggregate macro structural replication tests country-level territorial and consumption CO₂/GHG emissions per capita rather than GEMS city monitoring-station local pollutants.",
+  "statistics": {
+    "original": {
+      "window": "1990",
+      "n_obs": 180,
+      "estimate": -0.10786,
+      "std_error": 0.040924,
+      "p_value": 0.008397917369844732,
+      "r_squared": 0.798572,
+      "extra": {
+        "b1_linear_1990": 3.284595,
+        "territorial_turning_point_1990_usd": 4098749.129047,
+        "countries_above_tp_1990": 0.0,
+        "consumption_b2_1990": -0.073317,
+        "consumption_p_1990": 0.123512,
+        "consumption_tp_1990_usd": 80695440.084084,
+        "matched_terr_b2_1990": -0.098129,
+        "wb_edgar_b2_1990": -0.117265,
+        "high_income_imported_wedge_1990_pct": 1.855928
+      }
+    },
+    "modern": {
+      "window": "2024",
+      "n_obs": 192,
+      "estimate": -0.215601,
+      "std_error": 0.034083,
+      "p_value": 2.519950053859199e-10,
+      "r_squared": 0.821154,
+      "extra": {
+        "b1_linear_2024": 5.15797,
+        "territorial_turning_point_2024_usd": 156661.634121,
+        "max_country_gdppc_2024_usd": 134548.764138,
+        "countries_above_tp_2024": 0.0,
+        "territorial_b2_2025": -0.215726,
+        "territorial_tp_2025_usd": 157886.561718,
+        "consumption_b2_2024": -0.085728,
+        "consumption_p_2024": 0.058862,
+        "consumption_tp_2024_usd": 8165961.342671,
+        "matched_terr_b2_2024": -0.170422,
+        "wb_edgar_b2_2024": -0.189731,
+        "high_income_imported_wedge_2024_pct": 13.721394,
+        "gbr_terr_co2_2024": 4.592929,
+        "gbr_cons_co2_2024": 7.148597,
+        "usa_terr_co2_2024": 14.21929,
+        "usa_cons_co2_2024": 15.767972,
+        "twfe_terr_b2": -0.174644,
+        "twfe_terr_tp_usd": 50174.752847,
+        "twfe_cons_b2": -0.185392,
+        "twfe_cons_tp_usd": 60444.987685
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -2.023005,
+      "p_value": 0.04382411893267994,
+      "break_year": 2005
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "EKC quadratic curvature (β₂)",
+    "y_unit": "curvature β₂",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1990",
+      "1995"
+    ],
+    "regime_markers": [
+      {
+        "x": "1995",
+        "label": "Grossman & Krueger (1995)"
+      },
+      {
+        "x": "2005",
+        "label": "Kyoto Protocol entry"
+      },
+      {
+        "x": "2015",
+        "label": "Paris Agreement"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2024",
+        "y": -0.2156,
+        "title": "Territorial CO₂",
+        "subtitle": "β₂ = −0.216 (TP $156,662)"
+      },
+      {
+        "x": "2024",
+        "y": -0.0857,
+        "title": "Consumption CO₂",
+        "subtitle": "β₂ = −0.086 (p = 0.059; +13.7% rich-world wedge)"
+      }
+    ],
+    "series": [
+      {
+        "id": "territorial_ekc_b2",
+        "label": "Territorial CO₂/capita curvature β₂ (1990–2025)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1990",
+            "y": -0.1079
+          },
+          {
+            "x": "1991",
+            "y": -0.0977
+          },
+          {
+            "x": "1992",
+            "y": -0.108
+          },
+          {
+            "x": "1993",
+            "y": -0.0999
+          },
+          {
+            "x": "1994",
+            "y": -0.0852
+          },
+          {
+            "x": "1995",
+            "y": -0.1018
+          },
+          {
+            "x": "1996",
+            "y": -0.1116
+          },
+          {
+            "x": "1997",
+            "y": -0.143
+          },
+          {
+            "x": "1998",
+            "y": -0.1555
+          },
+          {
+            "x": "1999",
+            "y": -0.1644
+          },
+          {
+            "x": "2000",
+            "y": -0.1687
+          },
+          {
+            "x": "2001",
+            "y": -0.1742
+          },
+          {
+            "x": "2002",
+            "y": -0.1757
+          },
+          {
+            "x": "2003",
+            "y": -0.1696
+          },
+          {
+            "x": "2004",
+            "y": -0.1766
+          },
+          {
+            "x": "2005",
+            "y": -0.1803
+          },
+          {
+            "x": "2006",
+            "y": -0.1747
+          },
+          {
+            "x": "2007",
+            "y": -0.1775
+          },
+          {
+            "x": "2008",
+            "y": -0.1814
+          },
+          {
+            "x": "2009",
+            "y": -0.191
+          },
+          {
+            "x": "2010",
+            "y": -0.1929
+          },
+          {
+            "x": "2011",
+            "y": -0.1976
+          },
+          {
+            "x": "2012",
+            "y": -0.2005
+          },
+          {
+            "x": "2013",
+            "y": -0.2027
+          },
+          {
+            "x": "2014",
+            "y": -0.1997
+          },
+          {
+            "x": "2015",
+            "y": -0.2018
+          },
+          {
+            "x": "2016",
+            "y": -0.206
+          },
+          {
+            "x": "2017",
+            "y": -0.2039
+          },
+          {
+            "x": "2018",
+            "y": -0.2102
+          },
+          {
+            "x": "2019",
+            "y": -0.2018
+          },
+          {
+            "x": "2020",
+            "y": -0.1896
+          },
+          {
+            "x": "2021",
+            "y": -0.1977
+          },
+          {
+            "x": "2022",
+            "y": -0.1811
+          },
+          {
+            "x": "2023",
+            "y": -0.2076
+          },
+          {
+            "x": "2024",
+            "y": -0.2156
+          },
+          {
+            "x": "2025",
+            "y": -0.2157
+          }
+        ]
+      },
+      {
+        "id": "consumption_ekc_b2",
+        "label": "Consumption CO₂/capita curvature β₂ (1990–2024)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1990",
+            "y": -0.0733
+          },
+          {
+            "x": "1991",
+            "y": -0.0714
+          },
+          {
+            "x": "1992",
+            "y": -0.0675
+          },
+          {
+            "x": "1993",
+            "y": -0.0687
+          },
+          {
+            "x": "1994",
+            "y": -0.054
+          },
+          {
+            "x": "1995",
+            "y": -0.0734
+          },
+          {
+            "x": "1996",
+            "y": -0.0668
+          },
+          {
+            "x": "1997",
+            "y": -0.0752
+          },
+          {
+            "x": "1998",
+            "y": -0.0798
+          },
+          {
+            "x": "1999",
+            "y": -0.0915
+          },
+          {
+            "x": "2000",
+            "y": -0.0696
+          },
+          {
+            "x": "2001",
+            "y": -0.0815
+          },
+          {
+            "x": "2002",
+            "y": -0.0858
+          },
+          {
+            "x": "2003",
+            "y": -0.075
+          },
+          {
+            "x": "2004",
+            "y": -0.0788
+          },
+          {
+            "x": "2005",
+            "y": -0.0693
+          },
+          {
+            "x": "2006",
+            "y": -0.0739
+          },
+          {
+            "x": "2007",
+            "y": -0.0703
+          },
+          {
+            "x": "2008",
+            "y": -0.0802
+          },
+          {
+            "x": "2009",
+            "y": -0.085
+          },
+          {
+            "x": "2010",
+            "y": -0.1022
+          },
+          {
+            "x": "2011",
+            "y": -0.0902
+          },
+          {
+            "x": "2012",
+            "y": -0.0928
+          },
+          {
+            "x": "2013",
+            "y": -0.0824
+          },
+          {
+            "x": "2014",
+            "y": -0.0786
+          },
+          {
+            "x": "2015",
+            "y": -0.0973
+          },
+          {
+            "x": "2016",
+            "y": -0.1007
+          },
+          {
+            "x": "2017",
+            "y": -0.0949
+          },
+          {
+            "x": "2018",
+            "y": -0.072
+          },
+          {
+            "x": "2019",
+            "y": -0.077
+          },
+          {
+            "x": "2020",
+            "y": -0.0891
+          },
+          {
+            "x": "2021",
+            "y": -0.0885
+          },
+          {
+            "x": "2022",
+            "y": -0.0787
+          },
+          {
+            "x": "2023",
+            "y": -0.0821
+          },
+          {
+            "x": "2024",
+            "y": -0.0857
+          },
+          {
+            "x": "2025",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "zero_curvature",
+        "label": "Monotonic threshold (β₂ = 0)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Grossman and Krueger (1995) popularised the inverted-U environmental Kuznets curve for local urban pollutants, while David Stern (2004) cautioned that global carbon dioxide resists automatic post-industrial downturns. On territorial CO₂ per capita joined to World Bank PPP incomes, cross-sectional concavity doubled between 1990 (β₂ = −0.1079, p = 0.0084, n = 180) and 2024 (β₂ = −0.2156, p < 0.001, n = 192; Welch break p = 0.044; 2025 β₂ = −0.2157). World Bank EDGAR data trace the same deepening (−0.1173 to −0.1897).\n\nYet even on territorial emissions, the implied cross-country turning point sits at $156,662 PPP in 2024—still above the richest economy in the sample ($134,549, leaving zero countries beyond the cross-sectional peak). More tellingly, switching to consumption-based emissions sharply undercuts the EKC narrative: consumption curvature barely moved from −0.0733 in 1990 (p = 0.124) to −0.0857 in 2024 (p = 0.059, implied turning point $8.17 million), even on the exact matched sample where territorial concavity deepened from −0.0981 to −0.1704.\n\nTrade-embodied carbon explains much of the gap. Across high-income economies, consumption CO₂ exceeded territorial output by +1.9% in 1990 and +13.7% by 2024 (in 2024, UK consumption reached 7.15 vs 4.59 t/cap territorial; US 15.77 vs 14.22 t/cap). Within-country two-way fixed-effects panels do find statistically significant curvature for both territorial (−0.1746, turning point $50,175) and consumption emissions (−0.1854, turning point $60,445), showing that policy and clean technology—not income growth alone—drive modern carbon downturns.",
+  "data_sources": [
+    {
+      "provider": "OWID",
+      "series_id": "co2-emissions-vs-gdp",
+      "label": "OWID Territorial CO₂ Emissions per Capita",
+      "url": "https://ourworldindata.org/grapher/co2-emissions-vs-gdp.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:36Z",
+      "start_date": "0001",
+      "end_date": "2025",
+      "observation_count": 33576,
+      "transformation": "Filtered to ISO-3 countries; joined to WB PPP GDPpc for 1990–2025 quadratic OLS"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "consumption-co2-per-capita-vs-gdppc",
+      "label": "OWID Consumption-Based CO₂ Emissions per Capita",
+      "url": "https://ourworldindata.org/grapher/consumption-co2-per-capita-vs-gdppc.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:36Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 7900,
+      "transformation": "Filtered to ISO-3 countries (1990–2024; 2025 retained as null)"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "co2-emissions-and-gdp",
+      "label": "OWID CO₂ Emissions and GDP",
+      "url": "https://ourworldindata.org/grapher/co2-emissions-and-gdp.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:36Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 9408,
+      "transformation": "High-income countries consumption-over-territorial imported-carbon wedge"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Filtered to 217 real countries; ln(y) and [ln(y)]² EKC regressors"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "EN.GHG.CO2.PC.CE.AR5",
+      "label": "World Bank EDGAR CO₂ Emissions per Capita (EN.GHG.CO2.PC.CE.AR5)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EN.GHG.CO2.PC.CE.AR5?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:29Z",
+      "start_date": "1970",
+      "end_date": "2024",
+      "observation_count": 13805,
+      "transformation": "Filtered to 217 real countries for 1990 vs 2024 independent EKC check"
+    }
+  ]
+}

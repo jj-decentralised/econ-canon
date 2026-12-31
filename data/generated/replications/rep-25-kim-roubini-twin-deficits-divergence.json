@@ -1,0 +1,1202 @@
+{
+  "id": "REP-25",
+  "slug": "rep-25-kim-roubini-twin-deficits-divergence",
+  "title": "Twin fiscal and current account deficits versus divergence",
+  "paper_title": "Twin deficit or twin divergence? Fiscal policy, current account, and real exchange rate in the U.S.",
+  "paper_authors": "Soyoung Kim & Nouriel Roubini",
+  "paper_year": 2008,
+  "paper_doi": "10.1016/j.jinteco.2007.05.012",
+  "paper_slug": "kim-2008-twin-deficit-or-twin-divergence",
+  "theme": "Fiscal Policy & Sovereign Debt",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "FRED",
+    "IMF",
+    "World Bank"
+  ],
+  "series_ids": [
+    "FRED:NETEXP",
+    "FRED:FGRECPT",
+    "FRED:FGEXPND",
+    "FRED:GDP",
+    "FRED:IEABC",
+    "FRED:FYFSGDA188S",
+    "IMF:GGXCNL_NGDP",
+    "IMF:BCA_NGDPD",
+    "World Bank:BN.CAB.XOKA.GD.ZS"
+  ],
+  "original_window": "1973–2004",
+  "modern_window": "2005–2026",
+  "metric_name": "US external-to-fiscal balance slope β (twin divergence < 0)",
+  "metric_unit": "slope β",
+  "original_estimate": -0.25701485369554317,
+  "modern_estimate": -0.0758480948314078,
+  "delta_abs": 0.18116675886413536,
+  "delta_pct": 70.48882827556085,
+  "p_value_modern": 0.10594940609742114,
+  "verdict": "Partially Confirmed / Attenuated",
+  "verdict_rationale": "Kim & Roubini's US 'twin divergence' slope retained its negative sign but attenuated by 70.5% and lost 5% significance (−0.257, p = 0.0081 in 1973–2004 vs −0.076, p = 0.1059 in 2005–2026; Welch break p = 0.0946), while the 196-country IMF panel confirms strong positive twin deficits globally.",
+  "headline_takeaway": "US twin divergence weakened while global twin deficits persisted",
+  "sparkline": [
+    {
+      "x": "1973",
+      "y": 0.532
+    },
+    {
+      "x": "1975",
+      "y": 1.061
+    },
+    {
+      "x": "1979",
+      "y": -0.006
+    },
+    {
+      "x": "1982",
+      "y": -0.347
+    },
+    {
+      "x": "1985",
+      "y": -2.868
+    },
+    {
+      "x": "1989",
+      "y": -1.764
+    },
+    {
+      "x": "1992",
+      "y": -0.791
+    },
+    {
+      "x": "1995",
+      "y": -1.486
+    },
+    {
+      "x": "1998",
+      "y": -2.373
+    },
+    {
+      "x": "2001",
+      "y": -3.583
+    },
+    {
+      "x": "2004",
+      "y": -5.091
+    },
+    {
+      "x": "2006",
+      "y": -5.815
+    },
+    {
+      "x": "2010",
+      "y": -2.746
+    },
+    {
+      "x": "2014",
+      "y": -1.991
+    },
+    {
+      "x": "2017",
+      "y": -1.779
+    },
+    {
+      "x": "2020",
+      "y": -2.761
+    },
+    {
+      "x": "2023",
+      "y": -3.346
+    },
+    {
+      "x": "2026",
+      "y": -3.41
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Expansionary US fiscal deficits often improve rather than worsen the current account ('twin divergence') via private saving offsets and investment crowding-out, challenging the simple twin-deficits link.",
+  "methodology_summary": "Quarterly US HAC OLS of NIPA net exports % GDP (NETEXP/GDP) on NIPA federal fiscal balance % GDP ((FGRECPT − FGEXPND)/GDP) across 1973–2004 vs 2005–2026, cross-checked with annualised US current account (IEABC * 4 / (GDP * 1000) * 100, verified against IMF BCA_NGDPD and WB BN.CAB.XOKA.GD.ZS) and a 196-country IMF 2-way FE panel.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1973–2004",
+      "n_obs": 128,
+      "estimate": -0.25701485369554317,
+      "std_error": 0.09706824854521225,
+      "p_value": 0.008102350048556596,
+      "r_squared": 0.1029015296650887,
+      "extra": {
+        "us_imf_ca_annual_beta": -0.2064,
+        "us_wb_ca_annual_beta": -0.1419,
+        "global_imf_fe_all_beta": 0.8649,
+        "global_imf_fe_trimmed_beta": 0.4255,
+        "global_imf_fe_trimmed_p": 1.3498201951342048e-05,
+        "global_imf_fe_n": 2323.0
+      }
+    },
+    "modern": {
+      "window": "2005–2026",
+      "n_obs": 87,
+      "estimate": -0.0758480948314078,
+      "std_error": 0.04691623353728605,
+      "p_value": 0.10594940609742114,
+      "r_squared": 0.08203699624798044,
+      "extra": {
+        "us_ieabc_quarterly_beta": -0.0541,
+        "us_ieabc_quarterly_p": 0.3481,
+        "us_ca_ieabc_2024_pct": -4.075,
+        "us_ca_ieabc_2025_pct": -3.83,
+        "us_ca_ieabc_mean_2020_2025_pct": -3.558,
+        "us_imf_ca_2024_pct": -4.1,
+        "us_wb_ca_2024_pct": -4.091,
+        "us_imf_ca_annual_beta": -0.0726,
+        "us_wb_ca_annual_beta": -0.0741,
+        "global_imf_fe_all_beta": 0.6947,
+        "global_imf_fe_trimmed_beta": 0.6015,
+        "global_imf_fe_trimmed_p": 3.949310687700339e-19,
+        "global_imf_fe_n": 3947.0,
+        "ae21_imf_fe_beta": 0.4237,
+        "ae21_imf_fe_p": 0.0035
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 1.6803986997731644,
+      "p_value": 0.09462545481604064,
+      "break_year": 2005
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "US current account, net exports & federal balance",
+    "y_unit": "% of GDP",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1973",
+      "2004"
+    ],
+    "regime_markers": [
+      {
+        "x": "1985",
+        "label": "1980s twin deficits debate"
+      },
+      {
+        "x": "2005",
+        "label": "Post-2004 sample start"
+      },
+      {
+        "x": "2020",
+        "label": "Pandemic fiscal shock"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2000",
+        "y": 2.305,
+        "title": "2000 twin divergence (+2.3% budget)",
+        "subtitle": "Current account fell to −3.8% GDP (1973–2004 β = −0.26)"
+      },
+      {
+        "x": "2025",
+        "y": -3.83,
+        "title": "2025 US CA (−3.83% GDP)",
+        "subtitle": "US β faded to −0.08; global IMF panel stays +0.60"
+      }
+    ],
+    "series": [
+      {
+        "id": "us_current_account_gdp",
+        "label": "US current account % GDP (WB 1973–1998 / FRED IEABC×4 1999–2026)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1973",
+            "y": 0.532
+          },
+          {
+            "x": "1974",
+            "y": 0.11
+          },
+          {
+            "x": "1975",
+            "y": 1.061
+          },
+          {
+            "x": "1976",
+            "y": 0.205
+          },
+          {
+            "x": "1977",
+            "y": -0.725
+          },
+          {
+            "x": "1978",
+            "y": -0.67
+          },
+          {
+            "x": "1979",
+            "y": -0.006
+          },
+          {
+            "x": "1980",
+            "y": 0.074
+          },
+          {
+            "x": "1981",
+            "y": 0.15
+          },
+          {
+            "x": "1982",
+            "y": -0.347
+          },
+          {
+            "x": "1983",
+            "y": -1.217
+          },
+          {
+            "x": "1984",
+            "y": -2.452
+          },
+          {
+            "x": "1985",
+            "y": -2.868
+          },
+          {
+            "x": "1986",
+            "y": -3.214
+          },
+          {
+            "x": "1987",
+            "y": -3.309
+          },
+          {
+            "x": "1988",
+            "y": -2.316
+          },
+          {
+            "x": "1989",
+            "y": -1.764
+          },
+          {
+            "x": "1990",
+            "y": -1.324
+          },
+          {
+            "x": "1991",
+            "y": 0.046
+          },
+          {
+            "x": "1992",
+            "y": -0.791
+          },
+          {
+            "x": "1993",
+            "y": -1.236
+          },
+          {
+            "x": "1994",
+            "y": -1.669
+          },
+          {
+            "x": "1995",
+            "y": -1.486
+          },
+          {
+            "x": "1996",
+            "y": -1.545
+          },
+          {
+            "x": "1997",
+            "y": -1.641
+          },
+          {
+            "x": "1998",
+            "y": -2.373
+          },
+          {
+            "x": "1999",
+            "y": -2.847
+          },
+          {
+            "x": "2000",
+            "y": -3.778
+          },
+          {
+            "x": "2001",
+            "y": -3.583
+          },
+          {
+            "x": "2002",
+            "y": -4.07
+          },
+          {
+            "x": "2003",
+            "y": -4.46
+          },
+          {
+            "x": "2004",
+            "y": -5.091
+          },
+          {
+            "x": "2005",
+            "y": -5.637
+          },
+          {
+            "x": "2006",
+            "y": -5.815
+          },
+          {
+            "x": "2007",
+            "y": -4.989
+          },
+          {
+            "x": "2008",
+            "y": -4.579
+          },
+          {
+            "x": "2009",
+            "y": -2.509
+          },
+          {
+            "x": "2010",
+            "y": -2.746
+          },
+          {
+            "x": "2011",
+            "y": -2.784
+          },
+          {
+            "x": "2012",
+            "y": -2.434
+          },
+          {
+            "x": "2013",
+            "y": -1.909
+          },
+          {
+            "x": "2014",
+            "y": -1.991
+          },
+          {
+            "x": "2015",
+            "y": -2.136
+          },
+          {
+            "x": "2016",
+            "y": -2.022
+          },
+          {
+            "x": "2017",
+            "y": -1.779
+          },
+          {
+            "x": "2018",
+            "y": -2.028
+          },
+          {
+            "x": "2019",
+            "y": -1.879
+          },
+          {
+            "x": "2020",
+            "y": -2.761
+          },
+          {
+            "x": "2021",
+            "y": -3.596
+          },
+          {
+            "x": "2022",
+            "y": -3.74
+          },
+          {
+            "x": "2023",
+            "y": -3.346
+          },
+          {
+            "x": "2024",
+            "y": -4.075
+          },
+          {
+            "x": "2025",
+            "y": -3.83
+          },
+          {
+            "x": "2026",
+            "y": -3.41
+          }
+        ]
+      },
+      {
+        "id": "us_federal_balance_gdp",
+        "label": "US federal fiscal balance % GDP (FYFSGDA188S, ends 2025)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1973",
+            "y": -1.046
+          },
+          {
+            "x": "1974",
+            "y": -0.397
+          },
+          {
+            "x": "1975",
+            "y": -3.16
+          },
+          {
+            "x": "1976",
+            "y": -3.936
+          },
+          {
+            "x": "1977",
+            "y": -2.578
+          },
+          {
+            "x": "1978",
+            "y": -2.517
+          },
+          {
+            "x": "1979",
+            "y": -1.55
+          },
+          {
+            "x": "1980",
+            "y": -2.584
+          },
+          {
+            "x": "1981",
+            "y": -2.462
+          },
+          {
+            "x": "1982",
+            "y": -3.827
+          },
+          {
+            "x": "1983",
+            "y": -5.718
+          },
+          {
+            "x": "1984",
+            "y": -4.591
+          },
+          {
+            "x": "1985",
+            "y": -4.893
+          },
+          {
+            "x": "1986",
+            "y": -4.831
+          },
+          {
+            "x": "1987",
+            "y": -3.084
+          },
+          {
+            "x": "1988",
+            "y": -2.963
+          },
+          {
+            "x": "1989",
+            "y": -2.706
+          },
+          {
+            "x": "1990",
+            "y": -3.707
+          },
+          {
+            "x": "1991",
+            "y": -4.372
+          },
+          {
+            "x": "1992",
+            "y": -4.453
+          },
+          {
+            "x": "1993",
+            "y": -3.719
+          },
+          {
+            "x": "1994",
+            "y": -2.788
+          },
+          {
+            "x": "1995",
+            "y": -2.146
+          },
+          {
+            "x": "1996",
+            "y": -1.331
+          },
+          {
+            "x": "1997",
+            "y": -0.255
+          },
+          {
+            "x": "1998",
+            "y": 0.764
+          },
+          {
+            "x": "1999",
+            "y": 1.304
+          },
+          {
+            "x": "2000",
+            "y": 2.305
+          },
+          {
+            "x": "2001",
+            "y": 1.212
+          },
+          {
+            "x": "2002",
+            "y": -1.443
+          },
+          {
+            "x": "2003",
+            "y": -3.296
+          },
+          {
+            "x": "2004",
+            "y": -3.378
+          },
+          {
+            "x": "2005",
+            "y": -2.441
+          },
+          {
+            "x": "2006",
+            "y": -1.796
+          },
+          {
+            "x": "2007",
+            "y": -1.11
+          },
+          {
+            "x": "2008",
+            "y": -3.105
+          },
+          {
+            "x": "2009",
+            "y": -9.757
+          },
+          {
+            "x": "2010",
+            "y": -8.601
+          },
+          {
+            "x": "2011",
+            "y": -8.331
+          },
+          {
+            "x": "2012",
+            "y": -6.623
+          },
+          {
+            "x": "2013",
+            "y": -4.027
+          },
+          {
+            "x": "2014",
+            "y": -2.753
+          },
+          {
+            "x": "2015",
+            "y": -2.399
+          },
+          {
+            "x": "2016",
+            "y": -3.124
+          },
+          {
+            "x": "2017",
+            "y": -3.394
+          },
+          {
+            "x": "2018",
+            "y": -3.771
+          },
+          {
+            "x": "2019",
+            "y": -4.57
+          },
+          {
+            "x": "2020",
+            "y": -14.652
+          },
+          {
+            "x": "2021",
+            "y": -11.674
+          },
+          {
+            "x": "2022",
+            "y": -5.278
+          },
+          {
+            "x": "2023",
+            "y": -6.092
+          },
+          {
+            "x": "2024",
+            "y": -6.238
+          },
+          {
+            "x": "2025",
+            "y": -5.753
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "us_net_exports_gdp",
+        "label": "US NIPA net exports % GDP (NETEXP / GDP)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1973",
+            "y": 0.282
+          },
+          {
+            "x": "1974",
+            "y": -0.048
+          },
+          {
+            "x": "1975",
+            "y": 0.953
+          },
+          {
+            "x": "1976",
+            "y": -0.082
+          },
+          {
+            "x": "1977",
+            "y": -1.107
+          },
+          {
+            "x": "1978",
+            "y": -1.095
+          },
+          {
+            "x": "1979",
+            "y": -0.856
+          },
+          {
+            "x": "1980",
+            "y": -0.465
+          },
+          {
+            "x": "1981",
+            "y": -0.391
+          },
+          {
+            "x": "1982",
+            "y": -0.595
+          },
+          {
+            "x": "1983",
+            "y": -1.406
+          },
+          {
+            "x": "1984",
+            "y": -2.543
+          },
+          {
+            "x": "1985",
+            "y": -2.623
+          },
+          {
+            "x": "1986",
+            "y": -2.879
+          },
+          {
+            "x": "1987",
+            "y": -2.983
+          },
+          {
+            "x": "1988",
+            "y": -2.093
+          },
+          {
+            "x": "1989",
+            "y": -1.54
+          },
+          {
+            "x": "1990",
+            "y": -1.306
+          },
+          {
+            "x": "1991",
+            "y": -0.467
+          },
+          {
+            "x": "1992",
+            "y": -0.53
+          },
+          {
+            "x": "1993",
+            "y": -0.949
+          },
+          {
+            "x": "1994",
+            "y": -1.268
+          },
+          {
+            "x": "1995",
+            "y": -1.178
+          },
+          {
+            "x": "1996",
+            "y": -1.194
+          },
+          {
+            "x": "1997",
+            "y": -1.189
+          },
+          {
+            "x": "1998",
+            "y": -1.793
+          },
+          {
+            "x": "1999",
+            "y": -2.689
+          },
+          {
+            "x": "2000",
+            "y": -3.715
+          },
+          {
+            "x": "2001",
+            "y": -3.561
+          },
+          {
+            "x": "2002",
+            "y": -4.021
+          },
+          {
+            "x": "2003",
+            "y": -4.558
+          },
+          {
+            "x": "2004",
+            "y": -5.185
+          },
+          {
+            "x": "2005",
+            "y": -5.671
+          },
+          {
+            "x": "2006",
+            "y": -5.695
+          },
+          {
+            "x": "2007",
+            "y": -5.086
+          },
+          {
+            "x": "2008",
+            "y": -5.013
+          },
+          {
+            "x": "2009",
+            "y": -2.893
+          },
+          {
+            "x": "2010",
+            "y": -3.537
+          },
+          {
+            "x": "2011",
+            "y": -3.715
+          },
+          {
+            "x": "2012",
+            "y": -3.396
+          },
+          {
+            "x": "2013",
+            "y": -2.837
+          },
+          {
+            "x": "2014",
+            "y": -2.891
+          },
+          {
+            "x": "2015",
+            "y": -2.866
+          },
+          {
+            "x": "2016",
+            "y": -2.676
+          },
+          {
+            "x": "2017",
+            "y": -2.771
+          },
+          {
+            "x": "2018",
+            "y": -2.87
+          },
+          {
+            "x": "2019",
+            "y": -2.683
+          },
+          {
+            "x": "2020",
+            "y": -2.887
+          },
+          {
+            "x": "2021",
+            "y": -3.539
+          },
+          {
+            "x": "2022",
+            "y": -3.532
+          },
+          {
+            "x": "2023",
+            "y": -2.742
+          },
+          {
+            "x": "2024",
+            "y": -2.998
+          },
+          {
+            "x": "2025",
+            "y": -2.994
+          },
+          {
+            "x": "2026",
+            "y": -2.972
+          }
+        ]
+      },
+      {
+        "id": "zero_balance",
+        "label": "Balanced external/fiscal line (0% GDP)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          },
+          {
+            "x": "2026",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Martin Feldstein (1985) warned that fiscal deficits automatically spawn twin current-account deficits (β > 0), whereas Soyoung Kim and Nouriel Roubini (2008) overturned that textbook wisdom for the United States by showing that post-1973 US fiscal expansions often coincided with improved external balances ('twin divergence', β < 0) through private saving offsets and investment crowding-out. Regressing quarterly US NIPA net exports (NETEXP / GDP) on the federal fiscal balance ((FGRECPT − FGEXPND) / GDP) over 1973–2004 (n = 128) confirms Kim and Roubini's original finding: β = −0.257 (HAC SE 0.097, p = 0.0081, R² = 0.103).\n\nAcross 2005–2026 (n = 87), US twin divergence softened considerably. The quarterly NIPA slope kept its negative sign but shrank by 70.5% to β = −0.076 (HAC SE 0.047, p = 0.1059, Welch break p = 0.0946). Measuring the true quarterly US current account by properly annualising FRED's quarterly-rate millions series (IEABC × 4 / (GDP × 1000) × 100, matching IMF and World Bank 2024 figures within 0.025pp: −4.07% vs IMF −4.10% and WB −4.09%) yields a similarly muted −0.054 (p = 0.3481), with both US deficits running deeply negative simultaneously in 2020–2025 (current account averaging −3.56% of GDP).\n\nLooking beyond the US reserve-currency safe haven resolves the Feldstein versus Kim–Roubini debate decisively. In a two-way fixed-effects panel across 196 IMF countries (trimmed to |CA| < 50% and |FB| < 50%, covering 179 countries in 1980–2004 and 196 in 2005–2025, n = 3947), fiscal deficits strongly worsen current accounts: β = +0.425 (p = 1.35e-05) in 1980–2004, strengthening to +0.601 (p = 3.95e-19; 21 OECD AEs: +0.424, p = 0.0035) in 2005–2025. Twin divergence was always an American safe-haven exception—and even in the United States, its protective cushion has thinned.",
+  "data_sources": [
+    {
+      "provider": "FRED",
+      "series_id": "NETEXP",
+      "label": "FRED US net exports of goods and services (NETEXP)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NETEXP",
+      "fetched_at": "2026-12-30T19:26:30Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Divided by nominal GDP * 100 for continuous quarterly US external balance 1973–2026"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "FGRECPT",
+      "label": "FRED US federal government current receipts (FGRECPT)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FGRECPT",
+      "fetched_at": "2026-12-30T19:26:29Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Combined with FGEXPND for quarterly NIPA federal balance % GDP"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "FGEXPND",
+      "label": "FRED US federal government current expenditures (FGEXPND)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FGEXPND",
+      "fetched_at": "2026-12-30T19:26:29Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Subtracted from FGRECPT to form quarterly NIPA federal balance % GDP"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDP",
+      "label": "FRED US nominal GDP (GDP)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+      "fetched_at": "2026-12-30T19:26:26Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Billions USD SAAR denominator (multiplied by 1000 when scaling IEABC)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "IEABC",
+      "label": "FRED US balance on current account (IEABC)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IEABC",
+      "fetched_at": "2026-12-30T19:26:30Z",
+      "start_date": "1999-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 111,
+      "transformation": "Annualised quarterly millions USD via IEABC * 4.0 / (GDP * 1000.0) * 100.0 (verified <= 0.05pp vs IMF/WB)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "FYFSGDA188S",
+      "label": "FRED US federal surplus or deficit % GDP (FYFSGDA188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYFSGDA188S",
+      "fetched_at": "2026-12-30T19:26:27Z",
+      "start_date": "1929-01-01",
+      "end_date": "2025-01-01",
+      "observation_count": 97,
+      "transformation": "Annual US fiscal balance cross-check (1973–2025; null in 2026)"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "GGXCNL_NGDP",
+      "label": "IMF WEO general government balance % GDP (GGXCNL_NGDP)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP",
+      "fetched_at": "2026-12-30T19:24:41Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 8813,
+      "transformation": "Filtered to 196 real countries, clipped <= 2025 for global 2-way FE panel"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "BCA_NGDPD",
+      "label": "IMF WEO current account balance % GDP (BCA_NGDPD)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD",
+      "fetched_at": "2026-12-30T19:24:42Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10555,
+      "transformation": "Filtered to 196 real countries, clipped <= 2025 for global twin-deficits panel & USA cross-check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "BN.CAB.XOKA.GD.ZS",
+      "label": "World Bank current account balance % GDP (BN.CAB.XOKA.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/BN.CAB.XOKA.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:04Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 7797,
+      "transformation": "Filtered to real countries; USA historical 1973–1998 external balance & 2024 unit verification"
+    }
+  ]
+}

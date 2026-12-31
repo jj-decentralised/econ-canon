@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "econ-canon-export"
+version = "1.0.0"
+description = "Milestone M2B: Offline Cross-Link (M1+M2A+M3), Pillar 6 & Split-JSON/CSV Bundle Compiler"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.8.0",
+]
+
+[project.scripts]
+econ-export = "compile_web_data:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools]
+py-modules = [
+    "aggregates",
+    "compile_web_data",
+    "downloads",
+    "linker",
+    "models",
+    "validate_schemas",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

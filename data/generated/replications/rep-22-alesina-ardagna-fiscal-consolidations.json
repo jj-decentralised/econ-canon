@@ -1,0 +1,949 @@
+{
+  "id": "REP-22",
+  "slug": "rep-22-alesina-ardagna-fiscal-consolidations",
+  "title": "Expenditure-based versus tax-based fiscal consolidations",
+  "paper_title": "Large Changes in Fiscal Policy: Taxes versus Spending",
+  "paper_authors": "Alberto Alesina & Silvia Ardagna",
+  "paper_year": 2010,
+  "paper_doi": "10.1086/649828",
+  "paper_slug": "alesina-2010-large-changes-fiscal-policy-taxes",
+  "theme": "Fiscal Policy & Sovereign Debt",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "IMF"
+  ],
+  "series_ids": [
+    "IMF:GGXONLB_G01_GDP_PT",
+    "IMF:GGR_G01_GDP_PT",
+    "IMF:G_X_G01_GDP_PT",
+    "IMF:NGDP_RPCH"
+  ],
+  "original_window": "1990–2007",
+  "modern_window": "2008–2025",
+  "metric_name": "3-yr cumulative GDP growth gap (spending- vs tax-led)",
+  "metric_unit": "pp",
+  "original_estimate": 2.8877337390476105,
+  "modern_estimate": 8.865788725862068,
+  "delta_abs": 5.978054986814457,
+  "delta_pct": 207.01544972723318,
+  "p_value_modern": 0.0027673518020558127,
+  "verdict": "Partially Confirmed / Attenuated",
+  "verdict_rationale": "Expenditure-led fiscal consolidations outperformed tax-led adjustments across 21 OECD advanced economies (+2.89pp in 1990–2007 vs +8.87pp in 2008–2025, p = 0.0028; ex-Ireland +7.48pp), but the advantage vanishes across the broader 186-country IMF global sample (+0.53pp trimmed, p = 0.5300), triggering subset-specific Partial Confirmation.",
+  "headline_takeaway": "Spending-led consolidations outperform tax hikes mainly in OECD economies",
+  "sparkline": [
+    {
+      "x": "1991",
+      "y": 2.161
+    },
+    {
+      "x": "1993",
+      "y": 16.535
+    },
+    {
+      "x": "1995",
+      "y": 8.172
+    },
+    {
+      "x": "1996",
+      "y": 11.182
+    },
+    {
+      "x": "1997",
+      "y": 11.714
+    },
+    {
+      "x": "1999",
+      "y": 5.499
+    },
+    {
+      "x": "2000",
+      "y": 8.72
+    },
+    {
+      "x": "2004",
+      "y": 7.967
+    },
+    {
+      "x": "2006",
+      "y": 6.383
+    },
+    {
+      "x": "2007",
+      "y": -1.884
+    },
+    {
+      "x": "2011",
+      "y": 3.04
+    },
+    {
+      "x": "2012",
+      "y": 5.663
+    },
+    {
+      "x": "2014",
+      "y": 37.948
+    },
+    {
+      "x": "2015",
+      "y": 6.607
+    },
+    {
+      "x": "2016",
+      "y": 8.055
+    },
+    {
+      "x": "2018",
+      "y": -0.904
+    },
+    {
+      "x": "2022",
+      "y": 7.042
+    },
+    {
+      "x": "2023",
+      "y": 4.323
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Large fiscal adjustments relying primarily on spending cuts are markedly less contractionary—and more often expansionary—than tax-hike consolidations.",
+  "methodology_summary": "Event-study HC1 OLS comparing 3-year compounded real GDP growth after large primary fiscal consolidations (Δprimary balance >= 1.5% GDP) classified as spending-led (−Δexp > Δrev) vs tax-led on realised IMF Fiscal Monitor & WEO series (<= 2025). Estimated on 21 OECD AEs (1990–2007 vs 2008–2025, with ex-Ireland IP-relocation check) and tested for generality across 186 IMF countries.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1990–2007",
+      "n_obs": 52,
+      "estimate": 2.8877337390476105,
+      "std_error": 1.8234948789018022,
+      "p_value": 0.113278873856732,
+      "r_squared": 0.06312552634517121,
+      "extra": {
+        "oecd_exp_led_mean_pct": 9.759,
+        "oecd_tax_led_mean_pct": 6.871,
+        "oecd_exp_led_n": 42.0,
+        "oecd_tax_led_n": 10.0,
+        "global_raw_diff_pp": 2.747,
+        "global_raw_p": 0.2342,
+        "global_trimmed_diff_pp": -1.097,
+        "global_trimmed_p": 0.2064,
+        "global_trimmed_n": 539.0
+      }
+    },
+    "modern": {
+      "window": "2008–2025",
+      "n_obs": 70,
+      "estimate": 8.865788725862068,
+      "std_error": 2.962705089694053,
+      "p_value": 0.0027673518020558127,
+      "r_squared": 0.1481671208148887,
+      "extra": {
+        "oecd_exp_led_mean_pct": 8.353,
+        "oecd_tax_led_mean_pct": -0.513,
+        "oecd_exp_led_n": 58.0,
+        "oecd_tax_led_n": 12.0,
+        "pre_covid_2008_2019_diff_pp": 7.824,
+        "pre_covid_2008_2019_p": 0.0354,
+        "ex_2021_diff_pp": 7.683,
+        "ex_2021_p": 0.0194,
+        "ex_ireland_diff_pp": 7.475,
+        "ex_ireland_p": 0.0092,
+        "ex_ireland_n": 64.0,
+        "ireland_2014_cumg3_pct": 37.948,
+        "global_raw_diff_pp": 1.257,
+        "global_raw_p": 0.2196,
+        "global_trimmed_diff_pp": 0.532,
+        "global_trimmed_p": 0.53,
+        "global_trimmed_n": 704.0,
+        "global_unique_countries": 186.0
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 1.7183743607363677,
+      "p_value": 0.08854556469111408,
+      "break_year": 2008
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Consolidation start year (3-year forward cumulative growth)",
+    "y_label": "3-year cumulative real GDP growth",
+    "y_unit": "%",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1991",
+      "2007"
+    ],
+    "regime_markers": [
+      {
+        "x": "2008",
+        "label": "Post-GFC austerity wave"
+      },
+      {
+        "x": "2012",
+        "label": "Eurozone sovereign crisis"
+      },
+      {
+        "x": "2021",
+        "label": "Post-COVID normalisation"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2010",
+        "y": -6.729,
+        "title": "Tax-led OECD dip (−6.7%)",
+        "subtitle": "2008–2023 tax-led mean −0.5% vs exp-led +8.4%"
+      },
+      {
+        "x": "2014",
+        "y": 37.948,
+        "title": "Ireland 2014 IP outlier (+37.9%)",
+        "subtitle": "Ex-Ireland OECD gap remains +7.48 pp (p = 0.0092); global +0.53 pp"
+      }
+    ],
+    "series": [
+      {
+        "id": "oecd_exp_led_cumg3",
+        "label": "OECD 21-AE expenditure-led consolidations (3-yr cumulative growth)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1991",
+            "y": 2.161
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": 16.535
+          },
+          {
+            "x": "1994",
+            "y": 11.237
+          },
+          {
+            "x": "1995",
+            "y": 8.172
+          },
+          {
+            "x": "1996",
+            "y": 11.182
+          },
+          {
+            "x": "1997",
+            "y": 11.714
+          },
+          {
+            "x": "1998",
+            "y": 15.051
+          },
+          {
+            "x": "1999",
+            "y": 5.499
+          },
+          {
+            "x": "2000",
+            "y": 8.72
+          },
+          {
+            "x": "2001",
+            "y": null
+          },
+          {
+            "x": "2002",
+            "y": null
+          },
+          {
+            "x": "2003",
+            "y": null
+          },
+          {
+            "x": "2004",
+            "y": 7.967
+          },
+          {
+            "x": "2005",
+            "y": 9.494
+          },
+          {
+            "x": "2006",
+            "y": 6.383
+          },
+          {
+            "x": "2007",
+            "y": -1.884
+          },
+          {
+            "x": "2008",
+            "y": null
+          },
+          {
+            "x": "2009",
+            "y": null
+          },
+          {
+            "x": "2010",
+            "y": 6.743
+          },
+          {
+            "x": "2011",
+            "y": 3.04
+          },
+          {
+            "x": "2012",
+            "y": 5.663
+          },
+          {
+            "x": "2013",
+            "y": 10.826
+          },
+          {
+            "x": "2014",
+            "y": 37.948
+          },
+          {
+            "x": "2015",
+            "y": 6.607
+          },
+          {
+            "x": "2016",
+            "y": 8.055
+          },
+          {
+            "x": "2017",
+            "y": null
+          },
+          {
+            "x": "2018",
+            "y": -0.904
+          },
+          {
+            "x": "2019",
+            "y": null
+          },
+          {
+            "x": "2020",
+            "y": null
+          },
+          {
+            "x": "2021",
+            "y": 12.418
+          },
+          {
+            "x": "2022",
+            "y": 7.042
+          },
+          {
+            "x": "2023",
+            "y": 4.323
+          }
+        ]
+      },
+      {
+        "id": "oecd_tax_led_cumg3",
+        "label": "OECD 21-AE tax-led consolidations (3-yr cumulative growth)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": 3.002
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": 14.99
+          },
+          {
+            "x": "1996",
+            "y": 8.21
+          },
+          {
+            "x": "1997",
+            "y": null
+          },
+          {
+            "x": "1998",
+            "y": 11.079
+          },
+          {
+            "x": "1999",
+            "y": null
+          },
+          {
+            "x": "2000",
+            "y": 5.781
+          },
+          {
+            "x": "2001",
+            "y": null
+          },
+          {
+            "x": "2002",
+            "y": null
+          },
+          {
+            "x": "2003",
+            "y": null
+          },
+          {
+            "x": "2004",
+            "y": 9.267
+          },
+          {
+            "x": "2005",
+            "y": 11.076
+          },
+          {
+            "x": "2006",
+            "y": 7.146
+          },
+          {
+            "x": "2007",
+            "y": -4.841
+          },
+          {
+            "x": "2008",
+            "y": null
+          },
+          {
+            "x": "2009",
+            "y": null
+          },
+          {
+            "x": "2010",
+            "y": -6.729
+          },
+          {
+            "x": "2011",
+            "y": -5.265
+          },
+          {
+            "x": "2012",
+            "y": null
+          },
+          {
+            "x": "2013",
+            "y": 7.687
+          },
+          {
+            "x": "2014",
+            "y": 5.034
+          },
+          {
+            "x": "2015",
+            "y": null
+          },
+          {
+            "x": "2016",
+            "y": 3.631
+          },
+          {
+            "x": "2017",
+            "y": null
+          },
+          {
+            "x": "2018",
+            "y": null
+          },
+          {
+            "x": "2019",
+            "y": 6.361
+          },
+          {
+            "x": "2020",
+            "y": null
+          },
+          {
+            "x": "2021",
+            "y": 2.076
+          },
+          {
+            "x": "2022",
+            "y": null
+          },
+          {
+            "x": "2023",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "global_exp_led_cumg3",
+        "label": "Global IMF expenditure-led consolidations (trimmed, 186 countries)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1991",
+            "y": 12.403
+          },
+          {
+            "x": "1992",
+            "y": 10.758
+          },
+          {
+            "x": "1993",
+            "y": 13.968
+          },
+          {
+            "x": "1994",
+            "y": 11.731
+          },
+          {
+            "x": "1995",
+            "y": 12.875
+          },
+          {
+            "x": "1996",
+            "y": 10.771
+          },
+          {
+            "x": "1997",
+            "y": 11.952
+          },
+          {
+            "x": "1998",
+            "y": 11.187
+          },
+          {
+            "x": "1999",
+            "y": 7.015
+          },
+          {
+            "x": "2000",
+            "y": 12.156
+          },
+          {
+            "x": "2001",
+            "y": 7.386
+          },
+          {
+            "x": "2002",
+            "y": 24.771
+          },
+          {
+            "x": "2003",
+            "y": 14.113
+          },
+          {
+            "x": "2004",
+            "y": 20.62
+          },
+          {
+            "x": "2005",
+            "y": 16.16
+          },
+          {
+            "x": "2006",
+            "y": 11.698
+          },
+          {
+            "x": "2007",
+            "y": 6.342
+          },
+          {
+            "x": "2008",
+            "y": 7.285
+          },
+          {
+            "x": "2009",
+            "y": 10.363
+          },
+          {
+            "x": "2010",
+            "y": 13.83
+          },
+          {
+            "x": "2011",
+            "y": 11.8
+          },
+          {
+            "x": "2012",
+            "y": 8.772
+          },
+          {
+            "x": "2013",
+            "y": 8.567
+          },
+          {
+            "x": "2014",
+            "y": 10.541
+          },
+          {
+            "x": "2015",
+            "y": 8.695
+          },
+          {
+            "x": "2016",
+            "y": 10.973
+          },
+          {
+            "x": "2017",
+            "y": 7.588
+          },
+          {
+            "x": "2018",
+            "y": 1.042
+          },
+          {
+            "x": "2019",
+            "y": 2.901
+          },
+          {
+            "x": "2020",
+            "y": -4.787
+          },
+          {
+            "x": "2021",
+            "y": 14.126
+          },
+          {
+            "x": "2022",
+            "y": 11.873
+          },
+          {
+            "x": "2023",
+            "y": 12.562
+          }
+        ]
+      },
+      {
+        "id": "global_tax_led_cumg3",
+        "label": "Global IMF tax-led consolidations (trimmed, 186 countries)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1991",
+            "y": 8.877
+          },
+          {
+            "x": "1992",
+            "y": 6.933
+          },
+          {
+            "x": "1993",
+            "y": 10.738
+          },
+          {
+            "x": "1994",
+            "y": 14.565
+          },
+          {
+            "x": "1995",
+            "y": 12.364
+          },
+          {
+            "x": "1996",
+            "y": 10.378
+          },
+          {
+            "x": "1997",
+            "y": 7.167
+          },
+          {
+            "x": "1998",
+            "y": 15.403
+          },
+          {
+            "x": "1999",
+            "y": 11.259
+          },
+          {
+            "x": "2000",
+            "y": 9.73
+          },
+          {
+            "x": "2001",
+            "y": 17.9
+          },
+          {
+            "x": "2002",
+            "y": 11.114
+          },
+          {
+            "x": "2003",
+            "y": 14.015
+          },
+          {
+            "x": "2004",
+            "y": 17.597
+          },
+          {
+            "x": "2005",
+            "y": 19.723
+          },
+          {
+            "x": "2006",
+            "y": 17.813
+          },
+          {
+            "x": "2007",
+            "y": 12.099
+          },
+          {
+            "x": "2008",
+            "y": 11.795
+          },
+          {
+            "x": "2009",
+            "y": 18.548
+          },
+          {
+            "x": "2010",
+            "y": 12.992
+          },
+          {
+            "x": "2011",
+            "y": 12.56
+          },
+          {
+            "x": "2012",
+            "y": 12.487
+          },
+          {
+            "x": "2013",
+            "y": 13.831
+          },
+          {
+            "x": "2014",
+            "y": 9.994
+          },
+          {
+            "x": "2015",
+            "y": 10.248
+          },
+          {
+            "x": "2016",
+            "y": 7.754
+          },
+          {
+            "x": "2017",
+            "y": 10.108
+          },
+          {
+            "x": "2018",
+            "y": -3.902
+          },
+          {
+            "x": "2019",
+            "y": 1.659
+          },
+          {
+            "x": "2020",
+            "y": -0.264
+          },
+          {
+            "x": "2021",
+            "y": 12.881
+          },
+          {
+            "x": "2022",
+            "y": 9.648
+          },
+          {
+            "x": "2023",
+            "y": 11.895
+          }
+        ]
+      },
+      {
+        "id": "zero_growth",
+        "label": "Zero cumulative growth (0%)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Alberto Alesina and Silvia Ardagna (2010) shaped post-crisis fiscal policy by arguing that large deficit reductions anchored in spending cuts are markedly less recessionary—and sometimes even expansionary—than tax-hike consolidations. Identifying large fiscal adjustments (annual primary-balance improvements ≥ 1.5% of GDP) on realised IMF Fiscal Monitor data (clipped strictly through 2025) across 21 OECD advanced economies over 1990–2007 (n = 52 episodes) shows expenditure-led adjustments delivered +9.76% three-year cumulative real GDP growth versus +6.87% for tax-led episodes—a +2.89 percentage-point edge (SE 1.82pp, p = 0.1133).\n\nIn the post-2007 OECD sample (episodes initiated 2008–2023 with fully realised three-year growth through 2025, n = 70), that advanced-economy gap widened to +8.87 percentage points (SE 2.96pp, p = 0.0028; +8.35% spending-led vs −0.51% tax-led), and survives restricting to pre-COVID 2008–2019 (+7.82pp, p = 0.0354), dropping the 2021 reopening rebound (+7.68pp, p = 0.0194), and excluding Ireland—whose 2015 multinational intellectual-property relocation surge (+24.6% real GDP) pushed its sole 2014 consolidation episode to +37.95%—which still leaves a robust ex-Ireland OECD advantage of +7.48pp (p = 0.0092, n = 64).\n\nExpanding beyond rich OECD economies reveals why the finding is strictly subset-specific rather than a universal macro law. Across all 186 IMF economies (trimmed to exclude extreme war/crisis swings >50%, n = 704), the spending-versus-tax differential collapses to a statistically insignificant +0.53pp (p = 0.5300; −1.10pp in 1990–2007). In emerging and low-income states with thin tax bases and high public-investment multipliers, cutting capital outlays hurts growth just as much as raising revenue.",
+  "data_sources": [
+    {
+      "provider": "IMF",
+      "series_id": "GGXONLB_G01_GDP_PT",
+      "label": "IMF Fiscal Monitor primary balance % GDP (GGXONLB_G01_GDP_PT)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGXONLB_G01_GDP_PT",
+      "fetched_at": "2026-12-30T19:24:42Z",
+      "start_date": "1990",
+      "end_date": "2031",
+      "observation_count": 7606,
+      "transformation": "Filtered to real countries, clipped <= 2025; Δprimary balance >= +1.5% GDP episode trigger"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "GGR_G01_GDP_PT",
+      "label": "IMF Fiscal Monitor revenue % GDP (GGR_G01_GDP_PT)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGR_G01_GDP_PT",
+      "fetched_at": "2026-12-30T19:24:42Z",
+      "start_date": "1990",
+      "end_date": "2031",
+      "observation_count": 8012,
+      "transformation": "Filtered to real countries, clipped <= 2025; classifies tax-led vs spending-led share"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "G_X_G01_GDP_PT",
+      "label": "IMF Fiscal Monitor expenditure % GDP (G_X_G01_GDP_PT)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/G_X_G01_GDP_PT",
+      "fetched_at": "2026-12-30T19:24:42Z",
+      "start_date": "1990",
+      "end_date": "2031",
+      "observation_count": 7952,
+      "transformation": "Filtered to real countries, clipped <= 2025; classifies spending-led episodes (−Δexp > Δrev)"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "NGDP_RPCH",
+      "label": "IMF WEO annual real GDP growth % (NGDP_RPCH)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+      "fetched_at": "2026-12-30T19:24:41Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10921,
+      "transformation": "Filtered to real countries, clipped <= 2025; compounded 3-year cumulative growth (t, t+1, t+2)"
+    }
+  ]
+}

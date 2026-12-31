@@ -1,0 +1,1110 @@
+{
+  "id": "REP-29",
+  "slug": "rep-29-katz-murphy-college-wage-premium",
+  "title": "College-to-high-school earnings premium in the United States",
+  "paper_title": "Changes in Relative Wages, 1963-1987: Supply and Demand Factors",
+  "paper_authors": "Lawrence F. Katz & Kevin M. Murphy",
+  "paper_year": 1992,
+  "paper_doi": "10.2307/2118323",
+  "paper_slug": "katz-1992-changes-relative-wages-1963-1987",
+  "theme": "Inequality & Capital-Labour Share",
+  "replication_scope": "Aggregate Macro Structural Replication",
+  "providers": [
+    "FRED"
+  ],
+  "series_ids": [
+    "FRED:LEU0252918500Q",
+    "FRED:LEU0252917300Q",
+    "FRED:LES1252881600Q",
+    "FRED:ECIWAG"
+  ],
+  "original_window": "2000–2012",
+  "modern_window": "2013–2026",
+  "metric_name": "US college-to-high-school log earnings premium trend",
+  "metric_unit": "log pts/yr",
+  "original_estimate": 0.303686,
+  "modern_estimate": -0.085472,
+  "delta_abs": -0.389158,
+  "delta_pct": -128.14,
+  "p_value_modern": 0.0698866634700218,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "The parameter shifted from +0.304 log pts/yr (2000–2012) to −0.085 log pts/yr (2013–2026, p = 0.070; magnitude ratio 0.28×), with a statistically significant structural break (p < 0.0001) outside the ±35% stability band.",
+  "headline_takeaway": "US college wage premium peaked in 2013 and compressed",
+  "sparkline": [
+    {
+      "x": "2000-Q1",
+      "y": 1.7614
+    },
+    {
+      "x": "2001-Q3",
+      "y": 1.7778
+    },
+    {
+      "x": "2003-Q1",
+      "y": 1.7505
+    },
+    {
+      "x": "2004-Q2",
+      "y": 1.6892
+    },
+    {
+      "x": "2006-Q2",
+      "y": 1.7716
+    },
+    {
+      "x": "2007-Q4",
+      "y": 1.7803
+    },
+    {
+      "x": "2009-Q2",
+      "y": 1.8095
+    },
+    {
+      "x": "2010-Q4",
+      "y": 1.7994
+    },
+    {
+      "x": "2012-Q2",
+      "y": 1.7663
+    },
+    {
+      "x": "2013-Q4",
+      "y": 1.8812
+    },
+    {
+      "x": "2015-Q3",
+      "y": 1.8363
+    },
+    {
+      "x": "2017-Q1",
+      "y": 1.8234
+    },
+    {
+      "x": "2018-Q3",
+      "y": 1.8179
+    },
+    {
+      "x": "2020-Q1",
+      "y": 1.8047
+    },
+    {
+      "x": "2021-Q3",
+      "y": 1.8042
+    },
+    {
+      "x": "2023-Q2",
+      "y": 1.7863
+    },
+    {
+      "x": "2024-Q4",
+      "y": 1.7451
+    },
+    {
+      "x": "2026-Q3",
+      "y": 1.7644
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Secular skill-biased demand growth drove a sharp widening of the college-to-high-school relative wage premium when college supply growth slowed.",
+  "methodology_summary": "Aggregate macro structural replication of Katz & Murphy (1992) and Autor, Katz & Kearney (2008) using quarterly BLS median weekly earnings by educational attainment (FRED LEU0252918500Q and LEU0252917300Q, earliest public span 2000-Q1 through 2026-Q3). Newey-West HAC OLS regresses the log college-to-high-school premium 100·ln(BA/HS) on fractional year across the continuing widening phase (2000–2012, n = 52) versus the modern plateau and compression phase (2013–2026, n = 54, preserving the missing 2025-Q4 BLS observation as null).",
+  "scope_caveat": "Aggregate macro structural replication using BLS/FRED median weekly earnings by education (LEU0252918500Q vs LEU0252917300Q) rather than March CPS individual microdata.",
+  "statistics": {
+    "original": {
+      "window": "2000–2012",
+      "n_obs": 52,
+      "estimate": 0.303686,
+      "std_error": 0.080839,
+      "p_value": 0.00017219838949117082,
+      "r_squared": 0.276969,
+      "extra": {
+        "mean_ratio": 1.7725,
+        "start_ratio_2000q1": 1.7614,
+        "end_ratio_2012q4": 1.8053,
+        "ratio_slope_per_yr": 0.00541,
+        "real_median_wage_yoy_pct": 0.13,
+        "eci_nominal_yoy_pct": 2.46
+      }
+    },
+    "modern": {
+      "window": "2013–2026",
+      "n_obs": 54,
+      "estimate": -0.085472,
+      "std_error": 0.047153,
+      "p_value": 0.0698866634700218,
+      "r_squared": 0.038586,
+      "extra": {
+        "mean_ratio": 1.8084,
+        "peak_ratio": 1.8812,
+        "peak_quarter": "2013-Q4",
+        "end_ratio_2026q3": 1.7644,
+        "post2020_logprem_slope": -0.2219,
+        "post2020_p": 0.01783,
+        "chow_f_stat": 9.722,
+        "chow_f_p": 0.000137,
+        "real_median_wage_yoy_pct": 0.87,
+        "eci_nominal_yoy_pct": 3.18,
+        "eci_2021_2024_yoy_pct": 4.46
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -4.158269,
+      "p_value": 7.810711739583883e-05,
+      "break_year": 2013
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Quarter",
+    "y_label": "College-to-high-school weekly earnings ratio",
+    "y_unit": "×",
+    "zero_baseline": false,
+    "original_window_band": [
+      "2000-Q1",
+      "2012-Q4"
+    ],
+    "regime_markers": [
+      {
+        "x": "2013-Q4",
+        "label": "Premium peak (1.88×)"
+      },
+      {
+        "x": "2020-Q1",
+        "label": "Post-COVID compression"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2013-Q4",
+        "y": 1.881,
+        "title": "Secular peak (1.88×)",
+        "subtitle": "88% weekly earnings premium in 2013-Q4"
+      },
+      {
+        "x": "2026-Q3",
+        "y": 1.764,
+        "title": "Post-2020 compression (1.76×)",
+        "subtitle": "Returned near 2000 ratio despite tight labour market"
+      }
+    ],
+    "series": [
+      {
+        "id": "ba_hs_ratio",
+        "label": "Bachelor's+ / high-school weekly earnings ratio",
+        "role": "focal",
+        "points": [
+          {
+            "x": "2000-Q1",
+            "y": 1.7614
+          },
+          {
+            "x": "2000-Q2",
+            "y": 1.753
+          },
+          {
+            "x": "2000-Q3",
+            "y": 1.7708
+          },
+          {
+            "x": "2000-Q4",
+            "y": 1.7668
+          },
+          {
+            "x": "2001-Q1",
+            "y": 1.7891
+          },
+          {
+            "x": "2001-Q2",
+            "y": 1.7572
+          },
+          {
+            "x": "2001-Q3",
+            "y": 1.7778
+          },
+          {
+            "x": "2001-Q4",
+            "y": 1.7458
+          },
+          {
+            "x": "2002-Q1",
+            "y": 1.7636
+          },
+          {
+            "x": "2002-Q2",
+            "y": 1.765
+          },
+          {
+            "x": "2002-Q3",
+            "y": 1.7688
+          },
+          {
+            "x": "2002-Q4",
+            "y": 1.7399
+          },
+          {
+            "x": "2003-Q1",
+            "y": 1.7505
+          },
+          {
+            "x": "2003-Q2",
+            "y": 1.7715
+          },
+          {
+            "x": "2003-Q3",
+            "y": 1.7016
+          },
+          {
+            "x": "2003-Q4",
+            "y": 1.7392
+          },
+          {
+            "x": "2004-Q1",
+            "y": 1.7722
+          },
+          {
+            "x": "2004-Q2",
+            "y": 1.6892
+          },
+          {
+            "x": "2004-Q3",
+            "y": 1.7143
+          },
+          {
+            "x": "2004-Q4",
+            "y": 1.7143
+          },
+          {
+            "x": "2005-Q1",
+            "y": 1.7496
+          },
+          {
+            "x": "2005-Q2",
+            "y": 1.7055
+          },
+          {
+            "x": "2005-Q3",
+            "y": 1.7393
+          },
+          {
+            "x": "2005-Q4",
+            "y": 1.759
+          },
+          {
+            "x": "2006-Q1",
+            "y": 1.7213
+          },
+          {
+            "x": "2006-Q2",
+            "y": 1.7716
+          },
+          {
+            "x": "2006-Q3",
+            "y": 1.7392
+          },
+          {
+            "x": "2006-Q4",
+            "y": 1.7521
+          },
+          {
+            "x": "2007-Q1",
+            "y": 1.711
+          },
+          {
+            "x": "2007-Q2",
+            "y": 1.8291
+          },
+          {
+            "x": "2007-Q3",
+            "y": 1.7836
+          },
+          {
+            "x": "2007-Q4",
+            "y": 1.7803
+          },
+          {
+            "x": "2008-Q1",
+            "y": 1.8016
+          },
+          {
+            "x": "2008-Q2",
+            "y": 1.7823
+          },
+          {
+            "x": "2008-Q3",
+            "y": 1.8301
+          },
+          {
+            "x": "2008-Q4",
+            "y": 1.8013
+          },
+          {
+            "x": "2009-Q1",
+            "y": 1.8355
+          },
+          {
+            "x": "2009-Q2",
+            "y": 1.8095
+          },
+          {
+            "x": "2009-Q3",
+            "y": 1.8438
+          },
+          {
+            "x": "2009-Q4",
+            "y": 1.7571
+          },
+          {
+            "x": "2010-Q1",
+            "y": 1.8269
+          },
+          {
+            "x": "2010-Q2",
+            "y": 1.8092
+          },
+          {
+            "x": "2010-Q3",
+            "y": 1.8617
+          },
+          {
+            "x": "2010-Q4",
+            "y": 1.7994
+          },
+          {
+            "x": "2011-Q1",
+            "y": 1.8167
+          },
+          {
+            "x": "2011-Q2",
+            "y": 1.7745
+          },
+          {
+            "x": "2011-Q3",
+            "y": 1.8113
+          },
+          {
+            "x": "2011-Q4",
+            "y": 1.8066
+          },
+          {
+            "x": "2012-Q1",
+            "y": 1.7734
+          },
+          {
+            "x": "2012-Q2",
+            "y": 1.7663
+          },
+          {
+            "x": "2012-Q3",
+            "y": 1.8056
+          },
+          {
+            "x": "2012-Q4",
+            "y": 1.8053
+          },
+          {
+            "x": "2013-Q1",
+            "y": 1.8264
+          },
+          {
+            "x": "2013-Q2",
+            "y": 1.8439
+          },
+          {
+            "x": "2013-Q3",
+            "y": 1.7815
+          },
+          {
+            "x": "2013-Q4",
+            "y": 1.8812
+          },
+          {
+            "x": "2014-Q1",
+            "y": 1.8167
+          },
+          {
+            "x": "2014-Q2",
+            "y": 1.7823
+          },
+          {
+            "x": "2014-Q3",
+            "y": 1.7181
+          },
+          {
+            "x": "2014-Q4",
+            "y": 1.8434
+          },
+          {
+            "x": "2015-Q1",
+            "y": 1.8341
+          },
+          {
+            "x": "2015-Q2",
+            "y": 1.7847
+          },
+          {
+            "x": "2015-Q3",
+            "y": 1.8363
+          },
+          {
+            "x": "2015-Q4",
+            "y": 1.8043
+          },
+          {
+            "x": "2016-Q1",
+            "y": 1.8409
+          },
+          {
+            "x": "2016-Q2",
+            "y": 1.8101
+          },
+          {
+            "x": "2016-Q3",
+            "y": 1.8086
+          },
+          {
+            "x": "2016-Q4",
+            "y": 1.8195
+          },
+          {
+            "x": "2017-Q1",
+            "y": 1.8234
+          },
+          {
+            "x": "2017-Q2",
+            "y": 1.7967
+          },
+          {
+            "x": "2017-Q3",
+            "y": 1.7801
+          },
+          {
+            "x": "2017-Q4",
+            "y": 1.7899
+          },
+          {
+            "x": "2018-Q1",
+            "y": 1.8036
+          },
+          {
+            "x": "2018-Q2",
+            "y": 1.8044
+          },
+          {
+            "x": "2018-Q3",
+            "y": 1.8179
+          },
+          {
+            "x": "2018-Q4",
+            "y": 1.7962
+          },
+          {
+            "x": "2019-Q1",
+            "y": 1.8268
+          },
+          {
+            "x": "2019-Q2",
+            "y": 1.8069
+          },
+          {
+            "x": "2019-Q3",
+            "y": 1.8465
+          },
+          {
+            "x": "2019-Q4",
+            "y": 1.8501
+          },
+          {
+            "x": "2020-Q1",
+            "y": 1.8047
+          },
+          {
+            "x": "2020-Q2",
+            "y": 1.797
+          },
+          {
+            "x": "2020-Q3",
+            "y": 1.8373
+          },
+          {
+            "x": "2020-Q4",
+            "y": 1.8195
+          },
+          {
+            "x": "2021-Q1",
+            "y": 1.8005
+          },
+          {
+            "x": "2021-Q2",
+            "y": 1.8134
+          },
+          {
+            "x": "2021-Q3",
+            "y": 1.8042
+          },
+          {
+            "x": "2021-Q4",
+            "y": 1.7653
+          },
+          {
+            "x": "2022-Q1",
+            "y": 1.844
+          },
+          {
+            "x": "2022-Q2",
+            "y": 1.8461
+          },
+          {
+            "x": "2022-Q3",
+            "y": 1.7968
+          },
+          {
+            "x": "2022-Q4",
+            "y": 1.768
+          },
+          {
+            "x": "2023-Q1",
+            "y": 1.8337
+          },
+          {
+            "x": "2023-Q2",
+            "y": 1.7863
+          },
+          {
+            "x": "2023-Q3",
+            "y": 1.7901
+          },
+          {
+            "x": "2023-Q4",
+            "y": 1.7535
+          },
+          {
+            "x": "2024-Q1",
+            "y": 1.8646
+          },
+          {
+            "x": "2024-Q2",
+            "y": 1.8384
+          },
+          {
+            "x": "2024-Q3",
+            "y": 1.7939
+          },
+          {
+            "x": "2024-Q4",
+            "y": 1.7451
+          },
+          {
+            "x": "2025-Q1",
+            "y": 1.8405
+          },
+          {
+            "x": "2025-Q2",
+            "y": 1.8042
+          },
+          {
+            "x": "2025-Q3",
+            "y": 1.7827
+          },
+          {
+            "x": "2025-Q4",
+            "y": null
+          },
+          {
+            "x": "2026-Q1",
+            "y": 1.8045
+          },
+          {
+            "x": "2026-Q2",
+            "y": 1.7787
+          },
+          {
+            "x": "2026-Q3",
+            "y": 1.7644
+          }
+        ]
+      },
+      {
+        "id": "trend_2000_2012",
+        "label": "2000–2012 widening trend (extrapolated)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "2000-Q1",
+            "y": 1.7381
+          },
+          {
+            "x": "2000-Q2",
+            "y": 1.7394
+          },
+          {
+            "x": "2000-Q3",
+            "y": 1.7408
+          },
+          {
+            "x": "2000-Q4",
+            "y": 1.7421
+          },
+          {
+            "x": "2001-Q1",
+            "y": 1.7435
+          },
+          {
+            "x": "2001-Q2",
+            "y": 1.7448
+          },
+          {
+            "x": "2001-Q3",
+            "y": 1.7462
+          },
+          {
+            "x": "2001-Q4",
+            "y": 1.7475
+          },
+          {
+            "x": "2002-Q1",
+            "y": 1.7489
+          },
+          {
+            "x": "2002-Q2",
+            "y": 1.7502
+          },
+          {
+            "x": "2002-Q3",
+            "y": 1.7516
+          },
+          {
+            "x": "2002-Q4",
+            "y": 1.7529
+          },
+          {
+            "x": "2003-Q1",
+            "y": 1.7543
+          },
+          {
+            "x": "2003-Q2",
+            "y": 1.7556
+          },
+          {
+            "x": "2003-Q3",
+            "y": 1.757
+          },
+          {
+            "x": "2003-Q4",
+            "y": 1.7583
+          },
+          {
+            "x": "2004-Q1",
+            "y": 1.7597
+          },
+          {
+            "x": "2004-Q2",
+            "y": 1.761
+          },
+          {
+            "x": "2004-Q3",
+            "y": 1.7624
+          },
+          {
+            "x": "2004-Q4",
+            "y": 1.7637
+          },
+          {
+            "x": "2005-Q1",
+            "y": 1.7651
+          },
+          {
+            "x": "2005-Q2",
+            "y": 1.7664
+          },
+          {
+            "x": "2005-Q3",
+            "y": 1.7678
+          },
+          {
+            "x": "2005-Q4",
+            "y": 1.7691
+          },
+          {
+            "x": "2006-Q1",
+            "y": 1.7705
+          },
+          {
+            "x": "2006-Q2",
+            "y": 1.7718
+          },
+          {
+            "x": "2006-Q3",
+            "y": 1.7732
+          },
+          {
+            "x": "2006-Q4",
+            "y": 1.7746
+          },
+          {
+            "x": "2007-Q1",
+            "y": 1.7759
+          },
+          {
+            "x": "2007-Q2",
+            "y": 1.7773
+          },
+          {
+            "x": "2007-Q3",
+            "y": 1.7786
+          },
+          {
+            "x": "2007-Q4",
+            "y": 1.78
+          },
+          {
+            "x": "2008-Q1",
+            "y": 1.7813
+          },
+          {
+            "x": "2008-Q2",
+            "y": 1.7827
+          },
+          {
+            "x": "2008-Q3",
+            "y": 1.784
+          },
+          {
+            "x": "2008-Q4",
+            "y": 1.7854
+          },
+          {
+            "x": "2009-Q1",
+            "y": 1.7867
+          },
+          {
+            "x": "2009-Q2",
+            "y": 1.7881
+          },
+          {
+            "x": "2009-Q3",
+            "y": 1.7894
+          },
+          {
+            "x": "2009-Q4",
+            "y": 1.7908
+          },
+          {
+            "x": "2010-Q1",
+            "y": 1.7921
+          },
+          {
+            "x": "2010-Q2",
+            "y": 1.7935
+          },
+          {
+            "x": "2010-Q3",
+            "y": 1.7948
+          },
+          {
+            "x": "2010-Q4",
+            "y": 1.7962
+          },
+          {
+            "x": "2011-Q1",
+            "y": 1.7975
+          },
+          {
+            "x": "2011-Q2",
+            "y": 1.7989
+          },
+          {
+            "x": "2011-Q3",
+            "y": 1.8002
+          },
+          {
+            "x": "2011-Q4",
+            "y": 1.8016
+          },
+          {
+            "x": "2012-Q1",
+            "y": 1.8029
+          },
+          {
+            "x": "2012-Q2",
+            "y": 1.8043
+          },
+          {
+            "x": "2012-Q3",
+            "y": 1.8056
+          },
+          {
+            "x": "2012-Q4",
+            "y": 1.807
+          },
+          {
+            "x": "2013-Q1",
+            "y": 1.8084
+          },
+          {
+            "x": "2013-Q2",
+            "y": 1.8097
+          },
+          {
+            "x": "2013-Q3",
+            "y": 1.8111
+          },
+          {
+            "x": "2013-Q4",
+            "y": 1.8124
+          },
+          {
+            "x": "2014-Q1",
+            "y": 1.8138
+          },
+          {
+            "x": "2014-Q2",
+            "y": 1.8151
+          },
+          {
+            "x": "2014-Q3",
+            "y": 1.8165
+          },
+          {
+            "x": "2014-Q4",
+            "y": 1.8178
+          },
+          {
+            "x": "2015-Q1",
+            "y": 1.8192
+          },
+          {
+            "x": "2015-Q2",
+            "y": 1.8205
+          },
+          {
+            "x": "2015-Q3",
+            "y": 1.8219
+          },
+          {
+            "x": "2015-Q4",
+            "y": 1.8232
+          },
+          {
+            "x": "2016-Q1",
+            "y": 1.8246
+          },
+          {
+            "x": "2016-Q2",
+            "y": 1.8259
+          },
+          {
+            "x": "2016-Q3",
+            "y": 1.8273
+          },
+          {
+            "x": "2016-Q4",
+            "y": 1.8286
+          },
+          {
+            "x": "2017-Q1",
+            "y": 1.83
+          },
+          {
+            "x": "2017-Q2",
+            "y": 1.8313
+          },
+          {
+            "x": "2017-Q3",
+            "y": 1.8327
+          },
+          {
+            "x": "2017-Q4",
+            "y": 1.834
+          },
+          {
+            "x": "2018-Q1",
+            "y": 1.8354
+          },
+          {
+            "x": "2018-Q2",
+            "y": 1.8367
+          },
+          {
+            "x": "2018-Q3",
+            "y": 1.8381
+          },
+          {
+            "x": "2018-Q4",
+            "y": 1.8394
+          },
+          {
+            "x": "2019-Q1",
+            "y": 1.8408
+          },
+          {
+            "x": "2019-Q2",
+            "y": 1.8421
+          },
+          {
+            "x": "2019-Q3",
+            "y": 1.8435
+          },
+          {
+            "x": "2019-Q4",
+            "y": 1.8449
+          },
+          {
+            "x": "2020-Q1",
+            "y": 1.8462
+          },
+          {
+            "x": "2020-Q2",
+            "y": 1.8476
+          },
+          {
+            "x": "2020-Q3",
+            "y": 1.8489
+          },
+          {
+            "x": "2020-Q4",
+            "y": 1.8503
+          },
+          {
+            "x": "2021-Q1",
+            "y": 1.8516
+          },
+          {
+            "x": "2021-Q2",
+            "y": 1.853
+          },
+          {
+            "x": "2021-Q3",
+            "y": 1.8543
+          },
+          {
+            "x": "2021-Q4",
+            "y": 1.8557
+          },
+          {
+            "x": "2022-Q1",
+            "y": 1.857
+          },
+          {
+            "x": "2022-Q2",
+            "y": 1.8584
+          },
+          {
+            "x": "2022-Q3",
+            "y": 1.8597
+          },
+          {
+            "x": "2022-Q4",
+            "y": 1.8611
+          },
+          {
+            "x": "2023-Q1",
+            "y": 1.8624
+          },
+          {
+            "x": "2023-Q2",
+            "y": 1.8638
+          },
+          {
+            "x": "2023-Q3",
+            "y": 1.8651
+          },
+          {
+            "x": "2023-Q4",
+            "y": 1.8665
+          },
+          {
+            "x": "2024-Q1",
+            "y": 1.8678
+          },
+          {
+            "x": "2024-Q2",
+            "y": 1.8692
+          },
+          {
+            "x": "2024-Q3",
+            "y": 1.8705
+          },
+          {
+            "x": "2024-Q4",
+            "y": 1.8719
+          },
+          {
+            "x": "2025-Q1",
+            "y": 1.8732
+          },
+          {
+            "x": "2025-Q2",
+            "y": 1.8746
+          },
+          {
+            "x": "2025-Q3",
+            "y": 1.8759
+          },
+          {
+            "x": "2025-Q4",
+            "y": 1.8773
+          },
+          {
+            "x": "2026-Q1",
+            "y": 1.8787
+          },
+          {
+            "x": "2026-Q2",
+            "y": 1.88
+          },
+          {
+            "x": "2026-Q3",
+            "y": 1.8814
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Katz & Murphy (1992) traced the surging US college wage premium of 1963–1987 to steady skill-biased demand growth colliding with slower expansion in graduate supply. On quarterly BLS aggregate earnings beginning in 2000-Q1, that widening trend remained firmly intact through 2012: the log Bachelor's-to-high-school weekly earnings premium rose at +0.304 log points per year (SE = 0.081, p = 0.0002), lifting the raw earnings ratio from 1.76× in 2000-Q1 to a secular peak of 1.88× in 2013-Q4.\n\nSince 2013, the decades-long expansion of the aggregate college premium has halted and tilted gently downward. Over 2013–2026-Q3 (n = 54 quarters), the HAC trend turned negative at −0.085 log points per year (SE = 0.047, p = 0.070), producing a decisive structural break against 2000–2012 (Welch t = −4.16, p < 0.0001; Chow F = 9.72, p = 0.0001). Compression sharpened markedly after the pandemic: during 2020–2026, the log premium fell at −0.222 log points per year (p = 0.018), returning the earnings ratio to 1.76× by 2026-Q3.\n\nBroader wage indicators confirm why the post-2020 regime shifted. Aggregate nominal ECI wage growth averaged 4.5% year-on-year in 2021–2024 (compared with 2.5% in 2002–2012), while real median weekly earnings growth accelerated from 0.13% to 0.87% per year as acute service-sector shortages boosted non-college wages. Although graduates still earn roughly 76% more per week than high-school-only workers, the automatic widening of the late twentieth century has evolved into a high-level plateau with periodic lower-tail compression.",
+  "data_sources": [
+    {
+      "provider": "FRED",
+      "series_id": "LEU0252918500Q",
+      "label": "BLS median weekly earnings: Bachelor's degree and higher (FRED LEU0252918500Q)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LEU0252918500Q",
+      "fetched_at": "2026-12-30T19:26:34Z",
+      "start_date": "2000-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 106,
+      "transformation": "Quarterly nominal median usual weekly earnings (USD); genuine 2025-Q4 BLS gap preserved as null"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "LEU0252917300Q",
+      "label": "BLS median weekly earnings: High school graduates, no college (FRED LEU0252917300Q)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LEU0252917300Q",
+      "fetched_at": "2026-12-30T19:26:34Z",
+      "start_date": "2000-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 106,
+      "transformation": "Denominator of log earnings premium 100 * ln(BA / HS); genuine 2025-Q4 BLS gap preserved as null"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "LES1252881600Q",
+      "label": "BLS real median usual weekly earnings (FRED LES1252881600Q)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LES1252881600Q",
+      "fetched_at": "2026-12-30T19:26:35Z",
+      "start_date": "1979-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 190,
+      "transformation": "Four-quarter percentage change (fill_method=None) for real wage growth context"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "ECIWAG",
+      "label": "BLS Employment Cost Index: Wages and Salaries (FRED ECIWAG)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECIWAG",
+      "fetched_at": "2026-12-30T19:26:35Z",
+      "start_date": "2001-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 103,
+      "transformation": "Four-quarter percentage change (fill_method=None) for nominal wage-inflation context"
+    }
+  ]
+}

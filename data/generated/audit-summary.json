@@ -1,0 +1,689 @@
+{
+  "generated_at": "2026-12-31T00:11:57Z",
+  "total_audited": 1000,
+  "total_flagged": 583,
+  "total_flags_emitted": 865,
+  "flag_code_counts": {
+    "PRE_MANDATORY_DATA_POLICY_ERA": 400,
+    "CITATION_METADATA_DISCREPANCY": 203,
+    "LOW_REFERENCE_RESOLUTION": 41,
+    "PUBLISHED_COMMENT_REPLY_DEBATE": 39,
+    "REGIME_EXTRAPOLATION_FALLACY": 32,
+    "LIVE_REPLICATED_CONFIRMED": 29,
+    "CONTESTED_REPLICATION_RECORD": 28,
+    "LIVE_REPLICATED_REGIME_SHIFTED": 22,
+    "MULTIPLE_TESTING_DECAY_RISK": 21,
+    "LIVE_REPLICATED_REFUTED": 10,
+    "FORMAL_CORRIGENDUM_ERRATUM": 9,
+    "SURVIVORSHIP_OR_SAMPLE_SELECTION_BIAS": 9,
+    "LIVE_REPLICATED_PARTIAL": 8,
+    "SMALL_N_OR_SINGLE_REGIME_POWER": 4,
+    "CITES_RETRACTED_WORK": 3,
+    "CORRELATION_CAUSATION_GAP": 2,
+    "DOCUMENTED_DATA_CODING_ERROR": 2,
+    "REVERSE_CAUSALITY_ENDOGENEITY": 2,
+    "LIVE_REPLICATED_DATA_REVISED": 1
+  },
+  "pillar_counts": {
+    "Retraction & Correction": 9,
+    "Reference Integrity": 247,
+    "Published Critiques & Replications": 69,
+    "Statistical & Econometric Risk": 425,
+    "Causal Inference & Logical Fallacy Risk": 45,
+    "Live Replication Outcome": 70
+  },
+  "severity_counts": {
+    "CRITICAL": 2,
+    "HIGH": 42,
+    "MEDIUM": 142,
+    "LOW": 39,
+    "INFO": 640
+  },
+  "field_flag_rates": [
+    {
+      "field": "Energy, Climate & Structural Change",
+      "total": 22,
+      "flagged": 17,
+      "critical": 0,
+      "changes_needed": 2,
+      "regime_shifted": 1,
+      "verified": 19,
+      "flag_rate": 0.7727
+    },
+    {
+      "field": "Trade, FX & International Macro",
+      "total": 37,
+      "flagged": 28,
+      "critical": 0,
+      "changes_needed": 3,
+      "regime_shifted": 2,
+      "verified": 32,
+      "flag_rate": 0.7568
+    },
+    {
+      "field": "Fiscal Policy & Public Finance",
+      "total": 35,
+      "flagged": 26,
+      "critical": 1,
+      "changes_needed": 4,
+      "regime_shifted": 1,
+      "verified": 29,
+      "flag_rate": 0.7429
+    },
+    {
+      "field": "Labor Markets & Demographics",
+      "total": 50,
+      "flagged": 36,
+      "critical": 1,
+      "changes_needed": 1,
+      "regime_shifted": 2,
+      "verified": 46,
+      "flag_rate": 0.72
+    },
+    {
+      "field": "Inequality & Wealth Distribution",
+      "total": 38,
+      "flagged": 27,
+      "critical": 0,
+      "changes_needed": 2,
+      "regime_shifted": 3,
+      "verified": 33,
+      "flag_rate": 0.7105
+    },
+    {
+      "field": "Asset Pricing & Corporate Finance",
+      "total": 285,
+      "flagged": 194,
+      "critical": 0,
+      "changes_needed": 16,
+      "regime_shifted": 3,
+      "verified": 266,
+      "flag_rate": 0.6807
+    },
+    {
+      "field": "Macroeconomic Growth & Institutions",
+      "total": 100,
+      "flagged": 65,
+      "critical": 0,
+      "changes_needed": 6,
+      "regime_shifted": 3,
+      "verified": 91,
+      "flag_rate": 0.65
+    },
+    {
+      "field": "Banking, Credit & Financial Crises",
+      "total": 53,
+      "flagged": 33,
+      "critical": 0,
+      "changes_needed": 2,
+      "regime_shifted": 2,
+      "verified": 49,
+      "flag_rate": 0.6226
+    },
+    {
+      "field": "Industrial Organization & Behavioral",
+      "total": 106,
+      "flagged": 63,
+      "critical": 0,
+      "changes_needed": 3,
+      "regime_shifted": 0,
+      "verified": 103,
+      "flag_rate": 0.5943
+    },
+    {
+      "field": "Inflation, Monetary Policy & Cycles",
+      "total": 66,
+      "flagged": 39,
+      "critical": 0,
+      "changes_needed": 6,
+      "regime_shifted": 6,
+      "verified": 54,
+      "flag_rate": 0.5909
+    },
+    {
+      "field": "Econometrics & Methods",
+      "total": 132,
+      "flagged": 36,
+      "critical": 0,
+      "changes_needed": 2,
+      "regime_shifted": 0,
+      "verified": 130,
+      "flag_rate": 0.2727
+    },
+    {
+      "field": "Microeconomic Theory & Game Theory",
+      "total": 76,
+      "flagged": 19,
+      "critical": 0,
+      "changes_needed": 0,
+      "regime_shifted": 0,
+      "verified": 76,
+      "flag_rate": 0.25
+    }
+  ],
+  "decade_flag_rates": [
+    {
+      "decade": "1920s",
+      "total": 3,
+      "flagged": 1,
+      "critical": 0,
+      "changes_needed": 0,
+      "regime_shifted": 0,
+      "verified": 3,
+      "flag_rate": 0.3333
+    },
+    {
+      "decade": "1930s",
+      "total": 7,
+      "flagged": 2,
+      "critical": 0,
+      "changes_needed": 0,
+      "regime_shifted": 0,
+      "verified": 7,
+      "flag_rate": 0.2857
+    },
+    {
+      "decade": "1940s",
+      "total": 4,
+      "flagged": 1,
+      "critical": 0,
+      "changes_needed": 0,
+      "regime_shifted": 0,
+      "verified": 4,
+      "flag_rate": 0.25
+    },
+    {
+      "decade": "1950s",
+      "total": 28,
+      "flagged": 7,
+      "critical": 0,
+      "changes_needed": 2,
+      "regime_shifted": 1,
+      "verified": 25,
+      "flag_rate": 0.25
+    },
+    {
+      "decade": "1960s",
+      "total": 32,
+      "flagged": 15,
+      "critical": 0,
+      "changes_needed": 1,
+      "regime_shifted": 0,
+      "verified": 31,
+      "flag_rate": 0.4688
+    },
+    {
+      "decade": "1970s",
+      "total": 90,
+      "flagged": 47,
+      "critical": 0,
+      "changes_needed": 0,
+      "regime_shifted": 1,
+      "verified": 89,
+      "flag_rate": 0.5222
+    },
+    {
+      "decade": "1980s",
+      "total": 158,
+      "flagged": 113,
+      "critical": 0,
+      "changes_needed": 8,
+      "regime_shifted": 3,
+      "verified": 147,
+      "flag_rate": 0.7152
+    },
+    {
+      "decade": "1990s",
+      "total": 244,
+      "flagged": 193,
+      "critical": 0,
+      "changes_needed": 14,
+      "regime_shifted": 8,
+      "verified": 222,
+      "flag_rate": 0.791
+    },
+    {
+      "decade": "2000s",
+      "total": 305,
+      "flagged": 162,
+      "critical": 1,
+      "changes_needed": 14,
+      "regime_shifted": 5,
+      "verified": 285,
+      "flag_rate": 0.5311
+    },
+    {
+      "decade": "2010s",
+      "total": 108,
+      "flagged": 38,
+      "critical": 1,
+      "changes_needed": 8,
+      "regime_shifted": 5,
+      "verified": 94,
+      "flag_rate": 0.3519
+    },
+    {
+      "decade": "2020s",
+      "total": 21,
+      "flagged": 4,
+      "critical": 0,
+      "changes_needed": 0,
+      "regime_shifted": 0,
+      "verified": 21,
+      "flag_rate": 0.1905
+    }
+  ],
+  "blast_radius_flows": [
+    {
+      "source": "Data / Coding Error",
+      "intermediary": "Published Critiques",
+      "target": "Fiscal Policy & Public Finance",
+      "value": 1,
+      "severity": "CRITICAL",
+      "sample_slugs": [
+        "reinhart-2010-growth-time-debt"
+      ]
+    },
+    {
+      "source": "Data / Coding Error",
+      "intermediary": "Published Critiques",
+      "target": "Labor Markets & Demographics",
+      "value": 1,
+      "severity": "CRITICAL",
+      "sample_slugs": [
+        "miguel-2004-worms-identifying-impacts-education-health"
+      ]
+    },
+    {
+      "source": "Contested Replication",
+      "intermediary": "Published Critiques",
+      "target": "Asset Pricing & Corporate Finance",
+      "value": 12,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "fama-1993-common-risk-factors-returns-stocks",
+        "fama-1992-cross-section-expected-stock-returns",
+        "la-porta-1998-law-finance",
+        "la-porta-1997-legal-determinants-external-finance",
+        "deangelo-1981-auditor-size-audit-quality"
+      ]
+    },
+    {
+      "source": "Contested Replication",
+      "intermediary": "Published Critiques",
+      "target": "Macroeconomic Growth & Institutions",
+      "value": 5,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "solow-1957-technical-change-aggregate-production-function",
+        "acemoglu-2001-colonial-origins-comparative-development-empirical",
+        "barro-1992-convergence",
+        "sachs-1995-natural-resource-abundance-economic-growth",
+        "burnside-2000-aid-policies-growth"
+      ]
+    },
+    {
+      "source": "Contested Replication",
+      "intermediary": "Published Critiques",
+      "target": "Inflation, Monetary Policy & Cycles",
+      "value": 4,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "rajan-1996-financial-dependence-growth",
+        "nelson-1982-trends-random-walks-macroeconmic-time",
+        "barro-1983-positive-theory-monetary-policy-natural",
+        "bernanke-2005-what-explains-stock-markets-reaction"
+      ]
+    },
+    {
+      "source": "Cites Retracted Work",
+      "intermediary": "Reference Integrity",
+      "target": "Asset Pricing & Corporate Finance",
+      "value": 2,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "dechow-2010-understanding-earnings-quality-review-proxies",
+        "beyer-2010-financial-reporting-environment-review-recent"
+      ]
+    },
+    {
+      "source": "Contested Replication",
+      "intermediary": "Published Critiques",
+      "target": "Fiscal Policy & Public Finance",
+      "value": 2,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "tiebout-1956-pure-theory-local-expenditures",
+        "reinhart-2010-growth-time-debt"
+      ]
+    },
+    {
+      "source": "Contested Replication",
+      "intermediary": "Published Critiques",
+      "target": "Labor Markets & Demographics",
+      "value": 2,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "shimer-2005-cyclical-behavior-equilibrium-unemployment-vacancies",
+        "miguel-2004-worms-identifying-impacts-education-health"
+      ]
+    },
+    {
+      "source": "Contested Replication",
+      "intermediary": "Published Critiques",
+      "target": "Trade, FX & International Macro",
+      "value": 2,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "silva-2006-log-gravity",
+        "autor-2013-china-syndrome-local-labor-market"
+      ]
+    },
+    {
+      "source": "Live Rep: Refuted",
+      "intermediary": "Live Replications",
+      "target": "Banking, Credit & Financial Crises",
+      "value": 2,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "mian-2017-household-debt-business-cycles-worldwide",
+        "drehmann-2014-evaluating-early-warning-indicators-banking"
+      ]
+    },
+    {
+      "source": "Live Rep: Refuted",
+      "intermediary": "Live Replications",
+      "target": "Inequality & Wealth Distribution",
+      "value": 2,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "saez-2016-wealth-inequality-united-states-since",
+        "kuznets-1963-quantitative-aspects-economic-growth-nations"
+      ]
+    },
+    {
+      "source": "Live Rep: Refuted",
+      "intermediary": "Live Replications",
+      "target": "Trade, FX & International Macro",
+      "value": 2,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "autor-2013-china-syndrome-local-labor-market",
+        "caballero-2008-equilibrium-model-global-imbalances-low"
+      ]
+    },
+    {
+      "source": "Cites Retracted Work",
+      "intermediary": "Reference Integrity",
+      "target": "Industrial Organization & Behavioral",
+      "value": 1,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "harrison-2004-field-experiments"
+      ]
+    },
+    {
+      "source": "Contested Replication",
+      "intermediary": "Published Critiques",
+      "target": "Industrial Organization & Behavioral",
+      "value": 1,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "niederle-2007-do-women-shy-away-competition"
+      ]
+    },
+    {
+      "source": "Live Rep: Data Revised",
+      "intermediary": "Live Replications",
+      "target": "Fiscal Policy & Public Finance",
+      "value": 1,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "reinhart-2010-growth-time-debt"
+      ]
+    },
+    {
+      "source": "Live Rep: Refuted",
+      "intermediary": "Live Replications",
+      "target": "Energy, Climate & Structural Change",
+      "value": 1,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "acemoglu-2014-return-solow-paradox-it-productivity"
+      ]
+    },
+    {
+      "source": "Live Rep: Refuted",
+      "intermediary": "Live Replications",
+      "target": "Fiscal Policy & Public Finance",
+      "value": 1,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "bohn-1998-behavior-u-s-public-debt"
+      ]
+    },
+    {
+      "source": "Live Rep: Refuted",
+      "intermediary": "Live Replications",
+      "target": "Inflation, Monetary Policy & Cycles",
+      "value": 1,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "taylor-1993-discretion-versus-policy-rules-practice"
+      ]
+    },
+    {
+      "source": "Live Rep: Refuted",
+      "intermediary": "Live Replications",
+      "target": "Macroeconomic Growth & Institutions",
+      "value": 1,
+      "severity": "HIGH",
+      "sample_slugs": [
+        "sachs-2001-curse-natural-resources"
+      ]
+    },
+    {
+      "source": "Multiple Testing Risk",
+      "intermediary": "Statistical Risk",
+      "target": "Asset Pricing & Corporate Finance",
+      "value": 16,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "fama-1993-common-risk-factors-returns-stocks",
+        "fama-1992-cross-section-expected-stock-returns",
+        "carhart-1997-persistence-mutual-fund-performance",
+        "jegadeesh-1993-returns-buying-winners-selling-losers",
+        "fama-2015-five-factor-asset-pricing-model"
+      ]
+    },
+    {
+      "source": "Published Debate",
+      "intermediary": "Published Critiques",
+      "target": "Asset Pricing & Corporate Finance",
+      "value": 11,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "fama-1970-efficient-capital-markets-review-theory",
+        "fama-1973-risk-return-equilibrium-empirical-tests",
+        "lintner-1965-valuation-risk-assets-selection-risky",
+        "kaplan-1997-do-investment-cash-flow-sensitivities",
+        "merton-1971-optimum-consumption-portfolio-rules-continuous"
+      ]
+    },
+    {
+      "source": "Low Ref Resolution",
+      "intermediary": "Reference Integrity",
+      "target": "Industrial Organization & Behavioral",
+      "value": 9,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "fehr-1999-theory-fairness-competition-cooperation",
+        "frederick-2002-time-discounting-time-preference-critical",
+        "rochet-2003-platform-competition-two-sided-markets",
+        "laibson-1997-golden-eggs-hyperbolic-discounting",
+        "akerlof-2000-economics-identity"
+      ]
+    },
+    {
+      "source": "Low Ref Resolution",
+      "intermediary": "Reference Integrity",
+      "target": "Inequality & Wealth Distribution",
+      "value": 9,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "frey-2002-what-can-economists-learn-happiness",
+        "acemoglu-2002-technical-change-inequality-labor-market",
+        "acemoglu-2002-reversal-fortune-geography-institutions-making",
+        "piketty-2003-income-inequality-united-states-1913",
+        "alkire-2011-counting-multidimensional-poverty-measurement"
+      ]
+    },
+    {
+      "source": "Published Debate",
+      "intermediary": "Published Critiques",
+      "target": "Industrial Organization & Behavioral",
+      "value": 7,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "ellsberg-1961-risk-ambiguity-savage-axioms",
+        "banerjee-1992-simple-model-herd-behavior",
+        "holt-2002-risk-aversion-incentive-effects",
+        "rothschild-1970-increasing-risk-i-definition",
+        "hanemann-1984-welfare-evaluations-contingent-valuation-experiments"
+      ]
+    },
+    {
+      "source": "Regime Extrapolation",
+      "intermediary": "Causal & Regime Risk",
+      "target": "Inflation, Monetary Policy & Cycles",
+      "value": 7,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "taylor-1993-discretion-versus-policy-rules-practice",
+        "hamilton-1983-oil-macroeconomy-since-world-war",
+        "phillips-1958-relation-between-unemployment-rate-change",
+        "estrella-1998-predicting-u-s-recessions-financial",
+        "stock-2002-has-business-cycle-changed-why"
+      ]
+    },
+    {
+      "source": "Live Rep: Regime Shift",
+      "intermediary": "Live Replications",
+      "target": "Inflation, Monetary Policy & Cycles",
+      "value": 6,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "hamilton-1983-oil-macroeconomy-since-world-war",
+        "phillips-1958-relation-between-unemployment-rate-change",
+        "estrella-1998-predicting-u-s-recessions-financial",
+        "stock-2002-has-business-cycle-changed-why",
+        "lucas-1996-nobel-lecture-monetary-neutrality"
+      ]
+    },
+    {
+      "source": "Multiple Testing Risk",
+      "intermediary": "Statistical Risk",
+      "target": "Macroeconomic Growth & Institutions",
+      "value": 5,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "mankiw-1992-contribution-empirics-economic-growth",
+        "barro-1991-economic-growth-cross-section-countries",
+        "king-1993-finance-growth-schumpeter-might-be",
+        "easterly-1997-africas-growth-tragedy-policies-ethnic",
+        "knack-1995-institutions-economic-performance-cross-country"
+      ]
+    },
+    {
+      "source": "Regime Extrapolation",
+      "intermediary": "Causal & Regime Risk",
+      "target": "Inequality & Wealth Distribution",
+      "value": 5,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "katz-1992-changes-relative-wages-1963-1987",
+        "piketty-2003-income-inequality-united-states-1913",
+        "saez-2016-wealth-inequality-united-states-since",
+        "kuznets-1963-quantitative-aspects-economic-growth-nations",
+        "lakner-2016-global-income-distribution-fall-berlin"
+      ]
+    },
+    {
+      "source": "Published Debate",
+      "intermediary": "Published Critiques",
+      "target": "Econometrics & Methods",
+      "value": 4,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "heckman-1979-sample-selection-bias-specification-error",
+        "andrews-1991-heteroskedasticity-autocorrelation-consistent-covariance",
+        "islam-1995-growth-empirics-panel-data-approach",
+        "hausman-1984-specification-tests-multinomial-logit-model"
+      ]
+    },
+    {
+      "source": "Published Debate",
+      "intermediary": "Published Critiques",
+      "target": "Macroeconomic Growth & Institutions",
+      "value": 4,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "romer-1990-endogenous-technological-change",
+        "acemoglu-2001-colonial-origins-comparative-development-empirical",
+        "hotelling-1931-economics-exhaustible-resources",
+        "burnside-2000-aid-policies-growth"
+      ]
+    },
+    {
+      "source": "Published Debate",
+      "intermediary": "Published Critiques",
+      "target": "Microeconomic Theory & Game Theory",
+      "value": 4,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "lucas-1972-expectations-neutrality-money",
+        "peltzman-1976-toward-more-general-theory-regulation",
+        "williamson-1993-calculativeness-trust-economic-organization",
+        "demsetz-1983-structure-ownership-theory-firm"
+      ]
+    },
+    {
+      "source": "Corrigendum / Erratum",
+      "intermediary": "Retraction & Notice",
+      "target": "Asset Pricing & Corporate Finance",
+      "value": 2,
+      "severity": "MEDIUM",
+      "sample_slugs": [
+        "harris-1991-theory-capital-structure",
+        "ball-2000-effect-international-institutional-factors-properties"
+      ]
+    }
+  ],
+  "top_flagged_slugs": [
+    "reinhart-2010-growth-time-debt",
+    "miguel-2004-worms-identifying-impacts-education-health",
+    "autor-2013-china-syndrome-local-labor-market",
+    "fama-1992-cross-section-expected-stock-returns",
+    "solow-1957-technical-change-aggregate-production-function",
+    "burnside-2000-aid-policies-growth",
+    "feldstein-1980-domestic-saving-international-capital-flows",
+    "saez-2016-wealth-inequality-united-states-since",
+    "fama-1993-common-risk-factors-returns-stocks",
+    "acemoglu-2001-colonial-origins-comparative-development-empirical",
+    "taylor-1993-discretion-versus-policy-rules-practice",
+    "mehra-1985-equity-premium-puzzle",
+    "sachs-2001-curse-natural-resources",
+    "niederle-2007-do-women-shy-away-competition",
+    "benartzi-1995-myopic-loss-aversion-equity-premium",
+    "bohn-1998-behavior-u-s-public-debt",
+    "caballero-2008-equilibrium-model-global-imbalances-low",
+    "mian-2017-household-debt-business-cycles-worldwide",
+    "kuznets-1963-quantitative-aspects-economic-growth-nations",
+    "drehmann-2014-evaluating-early-warning-indicators-banking",
+    "acemoglu-2014-return-solow-paradox-it-productivity",
+    "la-porta-1998-law-finance",
+    "tiebout-1956-pure-theory-local-expenditures",
+    "la-porta-1997-legal-determinants-external-finance",
+    "silva-2006-log-gravity"
+  ]
+}

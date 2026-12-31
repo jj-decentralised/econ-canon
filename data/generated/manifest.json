@@ -1,0 +1,540 @@
+{
+  "generated_at": "2026-12-31T00:11:57Z",
+  "pipeline_version": "1.0.0",
+  "counts": {
+    "corpus_papers": 1000,
+    "study_shards": 10,
+    "flagged_papers": 583,
+    "audit_flags_total": 865,
+    "replications": 70,
+    "evolution_regimes": 4
+  },
+  "source_urls": {
+    "bis_bulk": "https://data.bis.org/static/bulk",
+    "crossref": "https://api.crossref.org/works",
+    "fred": "https://fred.stlouisfed.org/graph/fredgraph.csv",
+    "ideas_repec": "https://ideas.repec.org/top/top.item.nbcites.html",
+    "imf_datamapper": "https://www.imf.org/external/datamapper/api/v1",
+    "jst_macrohistory": "https://www.macrohistory.net/database/",
+    "ken_french": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+    "openalex": "https://api.openalex.org/works",
+    "opencitations": "https://opencitations.net/index/api/v2",
+    "owid": "https://ourworldindata.org/grapher",
+    "retraction_watch": "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv",
+    "semantic_scholar": "https://api.semanticscholar.org/graph/v1",
+    "shiller": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+    "world_bank": "https://api.worldbank.org/v2"
+  },
+  "artifacts": [
+    {
+      "path": "audit-summary.json",
+      "size_bytes": 20559,
+      "sha256": "3b9564191cc321d2b20945d1eeb0dad3326326ccd64aee7039ce5675c4b71a42",
+      "record_count": 865
+    },
+    {
+      "path": "evolution.json",
+      "size_bytes": 168240,
+      "sha256": "c6791ecdccc821747534d4d1da18e4556164682e35f24ec153756ff0c985f0f1",
+      "record_count": 4
+    },
+    {
+      "path": "replications-index.json",
+      "size_bytes": 184503,
+      "sha256": "efae18a22397b272cc32209cb4154444e0b324f306cef9a12fc39a775266d62c",
+      "record_count": 70
+    },
+    {
+      "path": "replications/rep-01-solow-tfp-growth.json",
+      "size_bytes": 33767,
+      "sha256": "510d8afce53c3a31d58a0b89e49350722305af4ccd3a02a077b3b52f2d54dfad",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-02-barro-cross-country-convergence.json",
+      "size_bytes": 15633,
+      "sha256": "312d7e4b179be9018f173147f0e557c31e2afefad15cbf84efe6f0be93032614",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-03-mankiw-romer-weil-augmented-solow.json",
+      "size_bytes": 25490,
+      "sha256": "f15c1d0809729971686c0a44b25c1bfb9b96fa93a69d21d025acb499d64c4358",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-04-jones-romer-rd-scale-effects.json",
+      "size_bytes": 28164,
+      "sha256": "3fd9cf0819f1ed385c95b1b810e7dbf75c1fb425178e0733db2d84605d4154c4",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-05-acemoglu-democracy-causes-growth.json",
+      "size_bytes": 15157,
+      "sha256": "c8dae6513954fa10e75fe5de1fb4b5f12d9aab1b491c88fed9973b96e080041c",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-06-sachs-warner-resource-curse.json",
+      "size_bytes": 17863,
+      "sha256": "b20c9c0cc15ae1d7bc4442fc23bc51a46a2902f4add20dbc1ecedc6f3028efb6",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-07-bloom-preston-health-growth-curve.json",
+      "size_bytes": 23802,
+      "sha256": "02dd2d6a0b32328ef6375f5a7b100595c760b691cd994f0f37318bcc8d15feb0",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-08-king-levine-finance-growth-nexus.json",
+      "size_bytes": 11828,
+      "sha256": "445ffbe648684f15c4d57b9412f3ba3287281002eb2263d73c33412b81cecd7e",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-09-fernald-gordon-productivity-slowdown.json",
+      "size_bytes": 36494,
+      "sha256": "0acdc331c7f2b7a32fe47eff1192c8c36d75e3019fb8a1d68ef3070035731ecb",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-10-phillips-curve-inflation-unemployment.json",
+      "size_bytes": 64569,
+      "sha256": "261574cf38b720ca1ba1874d2d30ab6e190ac86d5a81f9a62921aee5c5ab0e7d",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-11-friedman-expectations-phillips-curve.json",
+      "size_bytes": 230650,
+      "sha256": "5aa900d0b4428497e45847a537c5620ce6668d71e1dc246d32a9d1fd983d3ad3",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-12-taylor-rule-monetary-policy.json",
+      "size_bytes": 90525,
+      "sha256": "d029e54c6d0c19e747e9414d79bb1fdb239d38c954d432a415c365ec5007979d",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-13-lucas-quantity-theory-of-money.json",
+      "size_bytes": 66895,
+      "sha256": "bea9e3c3b588b59e212131599f8f5d5d558a35a7c316374230369418cb53a347",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-14-mishkin-fama-fisher-effect.json",
+      "size_bytes": 99748,
+      "sha256": "416d8d5bf5e5ac6729eb440cdc771680446d22de6020ac0696202fc0c328d0af",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-15-estrella-mishkin-yield-curve-recessions.json",
+      "size_bytes": 71896,
+      "sha256": "e9673dd425a80a4f3402835857c1d426eb62c9306ebb5c6452127f9970065b72",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-16-stock-watson-great-moderation.json",
+      "size_bytes": 72384,
+      "sha256": "b55a5d0a509a770a333e452a48973522d308bce8400282edc6112275b63bad27",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-17-hamilton-oil-shocks-macroeconomy.json",
+      "size_bytes": 40778,
+      "sha256": "48bd0655b1eebf24ce638b35815bb122e37a68b462ad3567dfde074cbf9c7602",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-18-baker-bloom-davis-policy-uncertainty.json",
+      "size_bytes": 48227,
+      "sha256": "6b2683d1d601b8097f7702aee288665a5831d86a06a26c538eca334ad7677d27",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-19-reinhart-rogoff-debt-growth-threshold.json",
+      "size_bytes": 28500,
+      "sha256": "177c0e8fca87e5c70825828b6f4daa3352a2098f1bb398cfb74deb5ce12f98c4",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-20-blanchard-public-debt-low-rates.json",
+      "size_bytes": 33261,
+      "sha256": "0db6956eb41774760bcf6f558e39458d7624e01ecfc85181842e2c1393c324ec",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-21-barro-ricardian-equivalence-saving.json",
+      "size_bytes": 35799,
+      "sha256": "71fb3d58e15e3db22c69ef7284614f8569011f659feb62d8fa1c2b060c569770",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-22-alesina-ardagna-fiscal-consolidations.json",
+      "size_bytes": 22451,
+      "sha256": "9c9b5a3575218c8e47425022c19bba2b88374c45904c05492e07ae6bd04901aa",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-23-rodrik-openness-government-size.json",
+      "size_bytes": 21820,
+      "sha256": "9ae67479b384eed73283e7ff0c21ad035aae108fada5c6e93786be01a5a37d9d",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-24-bohn-fiscal-sustainability-reaction.json",
+      "size_bytes": 20047,
+      "sha256": "8a70f76e30f4a6131e8d6ffa1eef57205d30f9629d7af20922132404666ca7df",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-25-kim-roubini-twin-deficits-divergence.json",
+      "size_bytes": 28421,
+      "sha256": "aef831c795948a14730c9f5cacfc330f368bef6776c414c895a2b2527b4f3087",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-26-kuznets-inverted-u-inequality-curve.json",
+      "size_bytes": 34523,
+      "sha256": "e17ee22d9fb3074196b6e46b92763f947ee6af78a4bdaad29a36e3924b9eb234",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-27-piketty-saez-top-income-shares.json",
+      "size_bytes": 34427,
+      "sha256": "54b5cd73fb1e144e459198e0697030149f42f0f7f6a1fb5cc51e436ebd58c3e7",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-28-karabarbounis-neiman-labour-share.json",
+      "size_bytes": 20603,
+      "sha256": "7dc42e6193f8cd8e414f434ee9cba879bc7dfc94dd21fb4b460d747d67693787",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-29-katz-murphy-college-wage-premium.json",
+      "size_bytes": 25842,
+      "sha256": "e6f0c1ecc846cb28445c8e26232ae203fbb203740fa8a56294c3e550f37c643e",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-30-dollar-kraay-growth-good-for-poor.json",
+      "size_bytes": 52363,
+      "sha256": "b6d02973233898e20698d483b7755ecb5b6440d6dfe29025035d5b8065188fb4",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-31-alesina-rodrik-inequality-growth.json",
+      "size_bytes": 18837,
+      "sha256": "942a2e90215cc13926f0957845ce9555bf0e1478aeeae48d3c962d5bb4c61fa3",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-32-lakner-milanovic-global-inequality.json",
+      "size_bytes": 15723,
+      "sha256": "3a38561f343b989ba1a325fad8d2b10531c6492979268851c2167a6c8be9b641",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-33-saez-zucman-us-wealth-inequality.json",
+      "size_bytes": 42928,
+      "sha256": "6adcbc775e3aa331fedad4778e2050f934be896e34973594139b4c54082e5ed9",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-34-schularick-taylor-credit-booms.json",
+      "size_bytes": 42662,
+      "sha256": "6576f789ee1f52aac39aec4a3316163fd7eedd52f94bf2cf35c3675fd1eba5a4",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-35-drehmann-juselius-credit-gdp-gap.json",
+      "size_bytes": 24774,
+      "sha256": "a9ec272b581c9eb2f5d81f4e74988cae9647ef0f18850c43eb38f13c7137dfce",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-36-mian-sufi-verner-household-debt.json",
+      "size_bytes": 23424,
+      "sha256": "8131ab239339b5cdb334857ccc6bf829a32043a1ec31c4559b7622370d00732f",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-37-jorda-schularick-taylor-great-mortgaging.json",
+      "size_bytes": 32867,
+      "sha256": "3fcb071f5297a752d378a71a5106fd7c87207f28337acb9a3f65bf19a3351d58",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-38-juselius-drehmann-debt-service-ratios.json",
+      "size_bytes": 44022,
+      "sha256": "67a75da89b12bac978c360283fe13842c25265067e569e178b1e96d17a9fd94a",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-39-gilchrist-zakrajsek-credit-spreads.json",
+      "size_bytes": 20762,
+      "sha256": "ef28f2b98f9467ad6d8ec5f9c020d71f03a5cb5bb3193a13c1bb3c521712101a",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-40-adrian-boyarchenko-giannone-vulnerable-growth.json",
+      "size_bytes": 56887,
+      "sha256": "a60c4822f39ef803856ca767246f73a64f0e44709653d8b6c7a3ab0f4d0728c9",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-41-reinhart-rogoff-crisis-aftermath.json",
+      "size_bytes": 14327,
+      "sha256": "76dff3a65ef86533cdcad7f5be5e65fcb0a284faaae9dd7ef4d6016b5d673c3b",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-42-mehra-prescott-equity-premium-puzzle.json",
+      "size_bytes": 35203,
+      "sha256": "f804bee731607ecf91a2608fd9e972f121c7a708dda7831172e39d04f7a2da66",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-43-shiller-excess-stock-volatility.json",
+      "size_bytes": 29967,
+      "sha256": "544d051598a57f7325fbcfbad218342d31c520009347699d9cd34fbea72e8435",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-44-campbell-shiller-cape-return-predictability.json",
+      "size_bytes": 39634,
+      "sha256": "c937c73d2b1c17942cbbb959b6ac259e1af55c7d4e2b391eaebf905fb4145d6e",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-45-fama-french-size-value-factors.json",
+      "size_bytes": 23047,
+      "sha256": "b95ba0f71b972175d765b0b4f09cfc39c52c01ae4d42d09e6cfd0a5ee9d83a83",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-46-jegadeesh-titman-momentum-factor.json",
+      "size_bytes": 20428,
+      "sha256": "602730609c6059327d5513679308d5b777500d2764a1e029440d2e537365ab06",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-47-fama-french-five-factor-spanning.json",
+      "size_bytes": 23672,
+      "sha256": "3d66e0d2dddcb043508fe8c473018b8588bd3624c0c2e29a276057894a2209bc",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-48-jorda-rate-of-return-on-everything.json",
+      "size_bytes": 47575,
+      "sha256": "459dfc3319b27c827084f8aa331a9dc4e122b67a8fcb73fbef49a82adef5e595",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-49-feldstein-horioka-saving-investment-puzzle.json",
+      "size_bytes": 22176,
+      "sha256": "56df0b90328a912c6973701715c0448bc57ddf609ab3043698c201a498ba810b",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-50-ball-okun-law-output-unemployment.json",
+      "size_bytes": 51287,
+      "sha256": "ebf83d43f7d81ec91253b2d84584446add568b01b37d2bd9642dbd9fac9f0ab1",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-51-blanchard-diamond-beveridge-curve.json",
+      "size_bytes": 78002,
+      "sha256": "77645da4316f8a27176544327672942bf9572951a44fc69ddaddb56f00189f47",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-52-goldin-female-labour-force-participation.json",
+      "size_bytes": 22078,
+      "sha256": "6d92935b8d89dfc72c85baff0c96ba450f9e1ce0e07c3c8e3eb34a303b6be389",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-53-galor-weil-demographic-transition.json",
+      "size_bytes": 29338,
+      "sha256": "1ce2203f9ba600a8d6472c29ee7f7b61d760ed6761716eff38826ae380f60141",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-54-feldstein-stansbury-productivity-pay.json",
+      "size_bytes": 68002,
+      "sha256": "cc28fe4ae1d61c48eb0e4ed73a6cec6f604402a48930db7f252b5ae1a223fba7",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-55-bick-prescott-working-hours-income.json",
+      "size_bytes": 31742,
+      "sha256": "fbee2822fc9db4011b8effdc4db16f8a9e197b84855405cfa9369b5aff870d9c",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-56-abraham-kearney-male-participation-decline.json",
+      "size_bytes": 25891,
+      "sha256": "7c1cb596ae34d8157ee8aaa2483c31be0ac36834f7241898d04088d772da6e28",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-57-blanchard-wolfers-unemployment-persistence.json",
+      "size_bytes": 24539,
+      "sha256": "99c2d9d94cfd0de33de09ad427cdf3641a21b78c1db080118fd70c5eda804177",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-58-balassa-samuelson-penn-effect.json",
+      "size_bytes": 18162,
+      "sha256": "846dff304137e6834bd2b43ecd6a47e7e7898c517bd194d112c5d35e71b63fc7",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-59-taylor-rogoff-ppp-puzzle.json",
+      "size_bytes": 21837,
+      "sha256": "ef62fc28d52fe145255d79069f24b0f0194799a7c4a1dac6948d35d644f20baf",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-60-frankel-romer-trade-causes-growth.json",
+      "size_bytes": 26842,
+      "sha256": "6b929ccbaf95133d915642409b053d2676ef1a126caa126053d2b1afbd207c06",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-61-autor-dorn-hanson-china-syndrome.json",
+      "size_bytes": 44818,
+      "sha256": "21d849a66761fe9d4cc671a8975c157aa9a4b015c48b3872cd8551ada643b60c",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-62-rodrik-premature-deindustrialisation.json",
+      "size_bytes": 24942,
+      "sha256": "96348c34235b0ad246998aba1f9014b10dc82f92393c692797de36752d01c50e",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-63-obstfeld-trilemma-global-financial-cycle.json",
+      "size_bytes": 22567,
+      "sha256": "5a9fe67e755fe9922ec59fa7ac5af98cbc51055a7cc5766247510fa8a59b55ba",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-64-caballero-global-imbalances-saving-glut.json",
+      "size_bytes": 24721,
+      "sha256": "f3429f588aeab67861747c36157e24595d4b7b9e104b5d510b5be5245e33f556",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-65-grossman-krueger-environmental-kuznets.json",
+      "size_bytes": 19014,
+      "sha256": "16331f73c3377a9d15400a73a0b27d90d7bc893807a2a9214122a49b780ef996",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-66-nordhaus-carbon-energy-intensity-decoupling.json",
+      "size_bytes": 21370,
+      "sha256": "a8f667578e78f6b9b8eaff8a20b1b36eb0a7497502a399f169f5a1ed223ed354",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-67-herrendorf-structural-transformation.json",
+      "size_bytes": 21377,
+      "sha256": "98e3c1a64337b1b2e8d2f8fc55499d9ccdea400fc3a8e3d95baf4c39ca9db5e5",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-68-nordhaus-baumol-cost-disease.json",
+      "size_bytes": 18362,
+      "sha256": "56f06d2ab44606d39a58671f91aedd8171e9e4c64aa8956d837ba864ac48e064",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-69-henderson-lucas-urbanisation-growth.json",
+      "size_bytes": 22003,
+      "sha256": "761e2d1aae0399665d76b25633e2997c45a1d01aedd97c3acb4072d8bb79be54",
+      "record_count": 1
+    },
+    {
+      "path": "replications/rep-70-solow-it-productivity-paradox.json",
+      "size_bytes": 22071,
+      "sha256": "840e3be0834cb7ded312c129f93ffce3722fa469efb348ad9ff3e85cd3ae1e56",
+      "record_count": 1
+    },
+    {
+      "path": "studies-index.json",
+      "size_bytes": 957604,
+      "sha256": "75317fac8363126be8656946e007ecc498b94bb589485d57e6c1bc1d46527c17",
+      "record_count": 1000
+    },
+    {
+      "path": "studies-shards/shard-0.json",
+      "size_bytes": 595858,
+      "sha256": "6313b9af7c61257fe5606166e364498d7af6450d2a9a67a7e694d03b9aeb4d3f",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-1.json",
+      "size_bytes": 587038,
+      "sha256": "66d7d189b2142c4143d2f0d7ba18685ab0de5d0ce539909effce6646848e7230",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-2.json",
+      "size_bytes": 580864,
+      "sha256": "bd3b56f4779cb272cb7b974202d8aab2d94f0a0ac9c822b74b412dfdff461690",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-3.json",
+      "size_bytes": 584731,
+      "sha256": "2c6aa08fa33aaf00ecbfa327f41c0cdcaff132d1f4883f51295eb429c4920523",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-4.json",
+      "size_bytes": 595688,
+      "sha256": "eb5653fdc373f67287614ea9711c3b102b700ece0c20024ae3fe7a1353b87bf1",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-5.json",
+      "size_bytes": 557497,
+      "sha256": "d33b2d73cba0726ee7dcceb72f27d7c640fc631030ffc118bf8815453ea3762a",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-6.json",
+      "size_bytes": 579461,
+      "sha256": "ec8e7d79121c9418e7f4c58b81138a50fd39deff1ed3870b3de1d01dfde44263",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-7.json",
+      "size_bytes": 569980,
+      "sha256": "ca270b64fe746a5dbdbd0a2885f2a789aa955e166151d48d9f92fc7f5bac4d1c",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-8.json",
+      "size_bytes": 555020,
+      "sha256": "441a5323fc74d53d29a4db2c43977f87536084ea89490c253d31f9f64e4e63c0",
+      "record_count": 100
+    },
+    {
+      "path": "studies-shards/shard-9.json",
+      "size_bytes": 709586,
+      "sha256": "c428a90a66c75b6885b07c1e45998ba90582f587b7f800bda1a7cd1c2dd65510",
+      "record_count": 100
+    },
+    {
+      "path": "summary.json",
+      "size_bytes": 2629,
+      "sha256": "ef0967361c2f3ed0195fabdf708ecaf39ea97018b5378e87c9863a5a1fac03c3",
+      "record_count": 1
+    }
+  ]
+}

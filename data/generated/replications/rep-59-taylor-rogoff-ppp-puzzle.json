@@ -1,0 +1,934 @@
+{
+  "id": "REP-59",
+  "slug": "rep-59-taylor-rogoff-ppp-puzzle",
+  "title": "Real exchange rate persistence and the PPP half-life puzzle",
+  "paper_title": "The Purchasing Power Parity Debate",
+  "paper_authors": "Alan M. Taylor & Mark P. Taylor",
+  "paper_year": 2004,
+  "paper_doi": "10.1257/0895330042632744",
+  "paper_slug": "taylor-2004-purchasing-power-parity-debate",
+  "theme": "Trade, Exchange Rates & Globalisation",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "BIS",
+    "FRED"
+  ],
+  "series_ids": [
+    "BIS:WS_EER",
+    "FRED:RBUSBIS",
+    "FRED:RBJPBIS",
+    "FRED:RBGBBIS",
+    "FRED:RBCNBIS"
+  ],
+  "original_window": "1973–1995",
+  "modern_window": "1996–2026",
+  "metric_name": "G10 Panel FE AR(1) real exchange rate half-life",
+  "metric_unit": "years",
+  "original_estimate": 4.630633,
+  "modern_estimate": 9.262104,
+  "delta_abs": 4.631471,
+  "delta_pct": 100.01809687789984,
+  "p_value_modern": 0.028967208643588517,
+  "verdict": "Partially Confirmed / Attenuated",
+  "verdict_rationale": "Statistically significant mean reversion persists across G10 currencies in 1996–2026 (error-correction γ = −0.0062, p = 0.029), but the pooled Panel FE half-life lengthened from 4.63 to 9.26 years outside the ±35% band without a statistically significant break (Welch p = 0.306), yielding Partially Confirmed / Attenuated.",
+  "headline_takeaway": "Real exchange rate reversion slowed past Rogoff's band",
+  "sparkline": [
+    {
+      "x": "1987",
+      "y": 3.9099
+    },
+    {
+      "x": "1989",
+      "y": 4.1796
+    },
+    {
+      "x": "1992",
+      "y": 3.4395
+    },
+    {
+      "x": "1994",
+      "y": 4.7104
+    },
+    {
+      "x": "1996",
+      "y": 3.5579
+    },
+    {
+      "x": "1999",
+      "y": 2.4787
+    },
+    {
+      "x": "2001",
+      "y": 4.6453
+    },
+    {
+      "x": "2003",
+      "y": 3.3689
+    },
+    {
+      "x": "2005",
+      "y": 2.9761
+    },
+    {
+      "x": "2008",
+      "y": 3.8743
+    },
+    {
+      "x": "2010",
+      "y": 3.1135
+    },
+    {
+      "x": "2012",
+      "y": 3.7531
+    },
+    {
+      "x": "2015",
+      "y": 3.2546
+    },
+    {
+      "x": "2017",
+      "y": 2.582
+    },
+    {
+      "x": "2019",
+      "y": 3.0918
+    },
+    {
+      "x": "2021",
+      "y": 3.0629
+    },
+    {
+      "x": "2024",
+      "y": 7.4135
+    },
+    {
+      "x": "2026",
+      "y": 3.6615
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Real exchange rate deviations from purchasing power parity mean-revert very slowly, with estimated consensus half-lives of 3 to 5 years.",
+  "methodology_summary": "Entity-clustered country fixed-effects error-correction AR(1) regression (Δq_it = α_i + γ q_{i,t−1} + ε_it) on monthly BIS WS_EER narrow real effective exchange rates across all 11 classic G10 economies (1973–1995 vs 1996–2026). Implied half-life is −ln(2) / [12 ln(1 + γ)] with delta-method standard errors; reported p-values explicitly test H₀: γ = 0 (unit root versus stationary mean reversion). Robustness checks report cross-country G10 medians, G10 excluding Japan, all 27 BIS narrow economies, and FRED broad REER series (RBUSBIS, RBJPBIS, RBGBBIS, RBCNBIS).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1973–1995",
+      "n_obs": 3025,
+      "estimate": 4.630633,
+      "std_error": 0.626754,
+      "p_value": 1.0492012090531975e-13,
+      "r_squared": 0.006865,
+      "extra": {
+        "n_entities": 11.0,
+        "ar1_rho": 0.987604,
+        "error_correction_gamma": -0.012396,
+        "gamma_se": 0.001667,
+        "p_value_hypothesis": "H0: gamma = 0 (unit root vs stationary mean reversion)",
+        "g10_median_hl_yrs": 4.689997,
+        "g10_ex_japan_fe_hl_yrs": 4.107906,
+        "all27_bis_fe_hl_yrs": 3.032563,
+        "jp_individual_hl_yrs": 6.005604,
+        "us_individual_hl_yrs": 4.689997
+      }
+    },
+    "modern": {
+      "window": "1996–2026",
+      "n_obs": 4070,
+      "estimate": 9.262104,
+      "std_error": 4.254273,
+      "p_value": 0.028967208643588517,
+      "r_squared": 0.002409,
+      "extra": {
+        "n_entities": 11.0,
+        "ar1_rho": 0.993783,
+        "error_correction_gamma": -0.006217,
+        "gamma_se": 0.002847,
+        "p_value_hypothesis": "H0: gamma = 0 (unit root vs stationary mean reversion)",
+        "gamma_welch_break_pvalue": 0.079285,
+        "g10_median_hl_yrs": 4.959562,
+        "g10_ex_japan_fe_hl_yrs": 5.225687,
+        "g10_ex_japan_gamma_p": 1.3757687111917954e-14,
+        "all27_bis_fe_hl_yrs": 5.357677,
+        "jp_individual_hl_yrs": 58.614391,
+        "us_individual_hl_yrs": 8.13828,
+        "fred_broad_us_hl_yrs": 9.809367,
+        "fred_broad_gb_hl_yrs": 5.691247,
+        "fred_broad_cn_hl_yrs": 4.702375,
+        "fred_broad_jp_hl_yrs": 40.525695
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 1.077038,
+      "p_value": 0.3057350760867877,
+      "break_year": 1996
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "15-year rolling window end year",
+    "y_label": "Implied PPP half-life (years)",
+    "y_unit": "years",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1987",
+      "1995"
+    ],
+    "regime_markers": [
+      {
+        "x": "1995",
+        "label": "Rogoff (1996) cutoff"
+      },
+      {
+        "x": "2008",
+        "label": "Global financial crisis"
+      },
+      {
+        "x": "2022",
+        "label": "Yen & dollar divergence"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2024",
+        "y": 7.413,
+        "title": "Peak rolling half-life",
+        "subtitle": "7.41 yrs in 15-year window ending 2024"
+      },
+      {
+        "x": "2026",
+        "y": 3.661,
+        "title": "2012–2026 window",
+        "subtitle": "G10 FE 3.66 yrs (full 1996–2026: 9.26 yrs)"
+      }
+    ],
+    "series": [
+      {
+        "id": "g10_fe_rolling_hl",
+        "label": "Rolling 15-year G10 Panel FE half-life",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1987",
+            "y": 3.91
+          },
+          {
+            "x": "1988",
+            "y": 5.132
+          },
+          {
+            "x": "1989",
+            "y": 4.18
+          },
+          {
+            "x": "1990",
+            "y": 3.725
+          },
+          {
+            "x": "1991",
+            "y": 3.377
+          },
+          {
+            "x": "1992",
+            "y": 3.44
+          },
+          {
+            "x": "1993",
+            "y": 4.333
+          },
+          {
+            "x": "1994",
+            "y": 4.71
+          },
+          {
+            "x": "1995",
+            "y": 4.445
+          },
+          {
+            "x": "1996",
+            "y": 3.558
+          },
+          {
+            "x": "1997",
+            "y": 3.358
+          },
+          {
+            "x": "1998",
+            "y": 3.158
+          },
+          {
+            "x": "1999",
+            "y": 2.479
+          },
+          {
+            "x": "2000",
+            "y": 3.091
+          },
+          {
+            "x": "2001",
+            "y": 4.645
+          },
+          {
+            "x": "2002",
+            "y": 4.385
+          },
+          {
+            "x": "2003",
+            "y": 3.369
+          },
+          {
+            "x": "2004",
+            "y": 2.939
+          },
+          {
+            "x": "2005",
+            "y": 2.976
+          },
+          {
+            "x": "2006",
+            "y": 2.804
+          },
+          {
+            "x": "2007",
+            "y": 5.783
+          },
+          {
+            "x": "2008",
+            "y": 3.874
+          },
+          {
+            "x": "2009",
+            "y": 3.339
+          },
+          {
+            "x": "2010",
+            "y": 3.114
+          },
+          {
+            "x": "2011",
+            "y": 3.938
+          },
+          {
+            "x": "2012",
+            "y": 3.753
+          },
+          {
+            "x": "2013",
+            "y": 3.82
+          },
+          {
+            "x": "2014",
+            "y": 3.267
+          },
+          {
+            "x": "2015",
+            "y": 3.255
+          },
+          {
+            "x": "2016",
+            "y": 2.733
+          },
+          {
+            "x": "2017",
+            "y": 2.582
+          },
+          {
+            "x": "2018",
+            "y": 3.114
+          },
+          {
+            "x": "2019",
+            "y": 3.092
+          },
+          {
+            "x": "2020",
+            "y": 3.158
+          },
+          {
+            "x": "2021",
+            "y": 3.063
+          },
+          {
+            "x": "2022",
+            "y": 4.049
+          },
+          {
+            "x": "2023",
+            "y": 5.206
+          },
+          {
+            "x": "2024",
+            "y": 7.413
+          },
+          {
+            "x": "2025",
+            "y": 4.953
+          },
+          {
+            "x": "2026",
+            "y": 3.661
+          }
+        ]
+      },
+      {
+        "id": "g10_median_rolling_hl",
+        "label": "Rolling 15-year G10 cross-country median",
+        "role": "context",
+        "points": [
+          {
+            "x": "1987",
+            "y": 3.621
+          },
+          {
+            "x": "1988",
+            "y": 4.18
+          },
+          {
+            "x": "1989",
+            "y": 4.002
+          },
+          {
+            "x": "1990",
+            "y": 3.372
+          },
+          {
+            "x": "1991",
+            "y": 2.914
+          },
+          {
+            "x": "1992",
+            "y": 2.451
+          },
+          {
+            "x": "1993",
+            "y": 3.06
+          },
+          {
+            "x": "1994",
+            "y": 2.009
+          },
+          {
+            "x": "1995",
+            "y": 3.196
+          },
+          {
+            "x": "1996",
+            "y": 2.295
+          },
+          {
+            "x": "1997",
+            "y": 2.869
+          },
+          {
+            "x": "1998",
+            "y": 2.213
+          },
+          {
+            "x": "1999",
+            "y": 2.139
+          },
+          {
+            "x": "2000",
+            "y": 3.871
+          },
+          {
+            "x": "2001",
+            "y": 4.133
+          },
+          {
+            "x": "2002",
+            "y": 3.707
+          },
+          {
+            "x": "2003",
+            "y": 3.462
+          },
+          {
+            "x": "2004",
+            "y": 3.295
+          },
+          {
+            "x": "2005",
+            "y": 2.955
+          },
+          {
+            "x": "2006",
+            "y": 2.724
+          },
+          {
+            "x": "2007",
+            "y": 3.366
+          },
+          {
+            "x": "2008",
+            "y": 3.916
+          },
+          {
+            "x": "2009",
+            "y": 3.544
+          },
+          {
+            "x": "2010",
+            "y": 2.827
+          },
+          {
+            "x": "2011",
+            "y": 3.645
+          },
+          {
+            "x": "2012",
+            "y": 3.459
+          },
+          {
+            "x": "2013",
+            "y": 4.269
+          },
+          {
+            "x": "2014",
+            "y": 3.111
+          },
+          {
+            "x": "2015",
+            "y": 3.167
+          },
+          {
+            "x": "2016",
+            "y": 2.11
+          },
+          {
+            "x": "2017",
+            "y": 2.09
+          },
+          {
+            "x": "2018",
+            "y": 2.746
+          },
+          {
+            "x": "2019",
+            "y": 3.202
+          },
+          {
+            "x": "2020",
+            "y": 2.994
+          },
+          {
+            "x": "2021",
+            "y": 2.961
+          },
+          {
+            "x": "2022",
+            "y": 2.599
+          },
+          {
+            "x": "2023",
+            "y": 2.5
+          },
+          {
+            "x": "2024",
+            "y": 2.005
+          },
+          {
+            "x": "2025",
+            "y": 2.853
+          },
+          {
+            "x": "2026",
+            "y": 2.48
+          }
+        ]
+      },
+      {
+        "id": "rogoff_lower",
+        "label": "Rogoff consensus lower bound (3 years)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1987",
+            "y": 3.0
+          },
+          {
+            "x": "1988",
+            "y": 3.0
+          },
+          {
+            "x": "1989",
+            "y": 3.0
+          },
+          {
+            "x": "1990",
+            "y": 3.0
+          },
+          {
+            "x": "1991",
+            "y": 3.0
+          },
+          {
+            "x": "1992",
+            "y": 3.0
+          },
+          {
+            "x": "1993",
+            "y": 3.0
+          },
+          {
+            "x": "1994",
+            "y": 3.0
+          },
+          {
+            "x": "1995",
+            "y": 3.0
+          },
+          {
+            "x": "1996",
+            "y": 3.0
+          },
+          {
+            "x": "1997",
+            "y": 3.0
+          },
+          {
+            "x": "1998",
+            "y": 3.0
+          },
+          {
+            "x": "1999",
+            "y": 3.0
+          },
+          {
+            "x": "2000",
+            "y": 3.0
+          },
+          {
+            "x": "2001",
+            "y": 3.0
+          },
+          {
+            "x": "2002",
+            "y": 3.0
+          },
+          {
+            "x": "2003",
+            "y": 3.0
+          },
+          {
+            "x": "2004",
+            "y": 3.0
+          },
+          {
+            "x": "2005",
+            "y": 3.0
+          },
+          {
+            "x": "2006",
+            "y": 3.0
+          },
+          {
+            "x": "2007",
+            "y": 3.0
+          },
+          {
+            "x": "2008",
+            "y": 3.0
+          },
+          {
+            "x": "2009",
+            "y": 3.0
+          },
+          {
+            "x": "2010",
+            "y": 3.0
+          },
+          {
+            "x": "2011",
+            "y": 3.0
+          },
+          {
+            "x": "2012",
+            "y": 3.0
+          },
+          {
+            "x": "2013",
+            "y": 3.0
+          },
+          {
+            "x": "2014",
+            "y": 3.0
+          },
+          {
+            "x": "2015",
+            "y": 3.0
+          },
+          {
+            "x": "2016",
+            "y": 3.0
+          },
+          {
+            "x": "2017",
+            "y": 3.0
+          },
+          {
+            "x": "2018",
+            "y": 3.0
+          },
+          {
+            "x": "2019",
+            "y": 3.0
+          },
+          {
+            "x": "2020",
+            "y": 3.0
+          },
+          {
+            "x": "2021",
+            "y": 3.0
+          },
+          {
+            "x": "2022",
+            "y": 3.0
+          },
+          {
+            "x": "2023",
+            "y": 3.0
+          },
+          {
+            "x": "2024",
+            "y": 3.0
+          },
+          {
+            "x": "2025",
+            "y": 3.0
+          },
+          {
+            "x": "2026",
+            "y": 3.0
+          }
+        ]
+      },
+      {
+        "id": "rogoff_upper",
+        "label": "Rogoff consensus upper bound (5 years)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1987",
+            "y": 5.0
+          },
+          {
+            "x": "1988",
+            "y": 5.0
+          },
+          {
+            "x": "1989",
+            "y": 5.0
+          },
+          {
+            "x": "1990",
+            "y": 5.0
+          },
+          {
+            "x": "1991",
+            "y": 5.0
+          },
+          {
+            "x": "1992",
+            "y": 5.0
+          },
+          {
+            "x": "1993",
+            "y": 5.0
+          },
+          {
+            "x": "1994",
+            "y": 5.0
+          },
+          {
+            "x": "1995",
+            "y": 5.0
+          },
+          {
+            "x": "1996",
+            "y": 5.0
+          },
+          {
+            "x": "1997",
+            "y": 5.0
+          },
+          {
+            "x": "1998",
+            "y": 5.0
+          },
+          {
+            "x": "1999",
+            "y": 5.0
+          },
+          {
+            "x": "2000",
+            "y": 5.0
+          },
+          {
+            "x": "2001",
+            "y": 5.0
+          },
+          {
+            "x": "2002",
+            "y": 5.0
+          },
+          {
+            "x": "2003",
+            "y": 5.0
+          },
+          {
+            "x": "2004",
+            "y": 5.0
+          },
+          {
+            "x": "2005",
+            "y": 5.0
+          },
+          {
+            "x": "2006",
+            "y": 5.0
+          },
+          {
+            "x": "2007",
+            "y": 5.0
+          },
+          {
+            "x": "2008",
+            "y": 5.0
+          },
+          {
+            "x": "2009",
+            "y": 5.0
+          },
+          {
+            "x": "2010",
+            "y": 5.0
+          },
+          {
+            "x": "2011",
+            "y": 5.0
+          },
+          {
+            "x": "2012",
+            "y": 5.0
+          },
+          {
+            "x": "2013",
+            "y": 5.0
+          },
+          {
+            "x": "2014",
+            "y": 5.0
+          },
+          {
+            "x": "2015",
+            "y": 5.0
+          },
+          {
+            "x": "2016",
+            "y": 5.0
+          },
+          {
+            "x": "2017",
+            "y": 5.0
+          },
+          {
+            "x": "2018",
+            "y": 5.0
+          },
+          {
+            "x": "2019",
+            "y": 5.0
+          },
+          {
+            "x": "2020",
+            "y": 5.0
+          },
+          {
+            "x": "2021",
+            "y": 5.0
+          },
+          {
+            "x": "2022",
+            "y": 5.0
+          },
+          {
+            "x": "2023",
+            "y": 5.0
+          },
+          {
+            "x": "2024",
+            "y": 5.0
+          },
+          {
+            "x": "2025",
+            "y": 5.0
+          },
+          {
+            "x": "2026",
+            "y": 5.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Kenneth Rogoff (1996) and Alan and Mark Taylor (2004) framed the purchasing power parity puzzle around a stubborn empirical regularity: real exchange rates mean-revert, yet at glacial half-lives of three to five years. On monthly BIS narrow real effective exchange rates across all 11 G10 economies during 1973–1995 (n = 3,025), our fixed-effects error-correction regression lands squarely inside that consensus: γ = −0.0124 (p < 0.001), implying a half-life of 4.63 ± 0.63 years (G10 cross-country median 4.69 years).\n\nExtending the sample through 1996–2026 (n = 4,070) shows that real exchange rate mean reversion still clears statistical significance (γ = −0.0062, p = 0.029), yet the pooled half-life doubled to 9.26 ± 4.25 years (Welch break p = 0.306 on half-life; p = 0.079 on γ). Disaggregating by currency reveals the exact culprit: Japan's three-decade real yen depreciation stretched its individual half-life to 58.6 years, dragging down the pooled reversion speed.\n\nOnce Japan's structural drift is separated, Rogoff's puzzle looks remarkably intact. Across the remaining 10 G10 currencies, the 1996–2026 Panel FE half-life stands at 5.23 years (p < 0.001, up from 4.11 years); the 11-country median sits at 4.96 years; all 27 BIS narrow economies average 5.36 years; and rolling 15-year G10 windows stayed within 2.48–7.41 years, ending at 3.66 years in 2026. PPP remains a slow long-run anchor rather than a short-run arbitrage law.",
+  "data_sources": [
+    {
+      "provider": "BIS",
+      "series_id": "WS_EER",
+      "label": "BIS Effective Exchange Rates (WS_EER)",
+      "url": "https://data.bis.org/static/bulk/WS_EER_csv_col.zip",
+      "fetched_at": "2026-12-30T19:49:15Z",
+      "start_date": "1964-01",
+      "end_date": "2026-12-21",
+      "observation_count": 896263,
+      "transformation": "Filtered to FREQ=M, EER_TYPE=R, EER_BASKET=N; G10-11 log Panel FE AR(1)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RBUSBIS",
+      "label": "FRED BIS Real Broad Effective Exchange Rate: United States (RBUSBIS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBUSBIS",
+      "fetched_at": "2026-12-30T19:26:59Z",
+      "start_date": "1994-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 395,
+      "transformation": "Monthly log AR(1) half-life cross-check (1994–2026)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RBJPBIS",
+      "label": "FRED BIS Real Broad Effective Exchange Rate: Japan (RBJPBIS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBJPBIS",
+      "fetched_at": "2026-12-30T19:26:59Z",
+      "start_date": "1994-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 395,
+      "transformation": "Monthly log AR(1) half-life cross-check highlighting near-unit-root yen drift"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RBGBBIS",
+      "label": "FRED BIS Real Broad Effective Exchange Rate: United Kingdom (RBGBBIS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBGBBIS",
+      "fetched_at": "2026-12-30T19:27:00Z",
+      "start_date": "1994-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 395,
+      "transformation": "Monthly log AR(1) half-life cross-check (1994–2026)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RBCNBIS",
+      "label": "FRED BIS Real Broad Effective Exchange Rate: China (RBCNBIS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RBCNBIS",
+      "fetched_at": "2026-12-30T19:27:00Z",
+      "start_date": "1994-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 395,
+      "transformation": "Monthly log AR(1) half-life cross-check (1994–2026)"
+    }
+  ]
+}

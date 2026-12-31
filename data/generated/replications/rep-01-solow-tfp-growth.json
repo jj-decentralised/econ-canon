@@ -1,0 +1,1575 @@
+{
+  "id": "REP-01",
+  "slug": "rep-01-solow-tfp-growth",
+  "title": "Solow residual and total factor productivity growth",
+  "paper_title": "Technical Change and the Aggregate Production Function",
+  "paper_authors": "Robert M. Solow",
+  "paper_year": 1957,
+  "paper_doi": "10.2307/1926047",
+  "paper_slug": "solow-1957-technical-change-aggregate-production-function",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "OWID",
+    "FRED"
+  ],
+  "series_ids": [
+    "OWID:capital-intensity-vs-labor-productivity",
+    "FRED:GDPC1",
+    "FRED:GPDIC1",
+    "FRED:OPHNFB",
+    "FRED:RTFPNAUSA632NRUG"
+  ],
+  "original_window": "1910–1949",
+  "modern_window": "1995–2026",
+  "metric_name": "TFP share of US labour productivity growth",
+  "metric_unit": "%",
+  "original_estimate": 80.07907138423249,
+  "modern_estimate": 47.7589013364256,
+  "delta_abs": -32.32017004780689,
+  "delta_pct": -40.360320729406844,
+  "p_value_modern": 5.3631600595478486e-14,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "The US Solow TFP share dropped from 80.1% in 1910–1949 to 47.8% in 1995–2026 (ratio 0.60 outside the 0.65–1.35 confirmation band), with a statistically significant Welch structural break (t = −2.31, p = 0.0255).",
+  "headline_takeaway": "Solow residual fell from four-fifths to half of growth",
+  "sparkline": [
+    {
+      "x": "1919",
+      "y": 2.9446
+    },
+    {
+      "x": "1925",
+      "y": 3.2124
+    },
+    {
+      "x": "1933",
+      "y": 0.1187
+    },
+    {
+      "x": "1938",
+      "y": 2.2719
+    },
+    {
+      "x": "1944",
+      "y": 5.5041
+    },
+    {
+      "x": "1950",
+      "y": 3.2899
+    },
+    {
+      "x": "1957",
+      "y": 2.3216
+    },
+    {
+      "x": "1963",
+      "y": 1.6294
+    },
+    {
+      "x": "1969",
+      "y": 1.7734
+    },
+    {
+      "x": "1976",
+      "y": 0.9509
+    },
+    {
+      "x": "1982",
+      "y": 0.1548
+    },
+    {
+      "x": "1988",
+      "y": 0.5913
+    },
+    {
+      "x": "1995",
+      "y": 0.8405
+    },
+    {
+      "x": "2001",
+      "y": 1.2063
+    },
+    {
+      "x": "2007",
+      "y": 1.3155
+    },
+    {
+      "x": "2013",
+      "y": 0.7591
+    },
+    {
+      "x": "2020",
+      "y": 0.5621
+    },
+    {
+      "x": "2026",
+      "y": 1.0752
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Over 80% of US output-per-worker growth is driven by total factor productivity (technical change) rather than capital deepening.",
+  "methodology_summary": "Standard Cobb-Douglas Solow (1957) growth accounting (alpha = 1/3) comparing 1910–1949 USA log-growth shares on OWID Bergeaud-Cette-Lecat against 1995–2026 FRED Perpetual Inventory Method (GDPC1, GPDIC1, OPHNFB; delta = 0.06) and PWT RTFPNAUSA632NRUG (1955–2023, strictly null 2024–2026). Standard errors via bivariate Delta method and split-sample Welch break test.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1910–1949",
+      "n_obs": 40,
+      "estimate": 80.07907138423249,
+      "std_error": 13.48879299441425,
+      "p_value": 6.341034855593133e-07,
+      "r_squared": null,
+      "extra": {
+        "g_y_pct": 2.7747,
+        "g_tfp_pct": 2.222,
+        "g_cap_pct": 0.5527,
+        "owid_1950_1973_share_pct": 75.59,
+        "pwt_1955_1973_share_pct": 40.84
+      }
+    },
+    "modern": {
+      "window": "1995–2026",
+      "n_obs": 32,
+      "estimate": 47.7589013364256,
+      "std_error": 3.703572134832494,
+      "p_value": 5.3631600595478486e-14,
+      "r_squared": null,
+      "extra": {
+        "g_y_pct": 2.0795,
+        "g_tfp_pct": 0.9932,
+        "g_cap_pct": 1.0864,
+        "owid_1995_2015_share_pct": 67.03,
+        "pwt_1995_2023_share_pct": 30.61,
+        "pwt_1995_2023_g_tfp_pct": 0.6221,
+        "pim_delta_005_share_pct": 47.55,
+        "pim_delta_008_share_pct": 48.04,
+        "pim_owid_overlap_corr": 0.9495
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -2.3105650089090726,
+      "p_value": 0.02552017958160878,
+      "break_year": 1995
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "10-year rolling TFP & labour productivity growth",
+    "y_unit": "% per year",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1919",
+      "1949"
+    ],
+    "regime_markers": [
+      {
+        "x": "1949",
+        "label": "End of Solow window"
+      },
+      {
+        "x": "1973",
+        "label": "Post-war slowdown"
+      },
+      {
+        "x": "1995",
+        "label": "ICT boom"
+      },
+      {
+        "x": "2005",
+        "label": "Post-2005 slowdown"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1944",
+        "y": 5.5041,
+        "title": "Solow era peak (5.50%/yr)",
+        "subtitle": "TFP supplied 80.1% of 1910–1949 growth"
+      },
+      {
+        "x": "2026",
+        "y": 1.0752,
+        "title": "Modern 10-yr TFP (1.08%/yr)",
+        "subtitle": "TFP share fell to 47.8% in 1995–2026"
+      }
+    ],
+    "series": [
+      {
+        "id": "us_solow_tfp_10y",
+        "label": "US Solow residual TFP growth (10-yr rolling, OWID/FRED-PIM)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1919",
+            "y": 2.9446
+          },
+          {
+            "x": "1920",
+            "y": 2.3741
+          },
+          {
+            "x": "1921",
+            "y": 2.9313
+          },
+          {
+            "x": "1922",
+            "y": 1.9752
+          },
+          {
+            "x": "1923",
+            "y": 2.5149
+          },
+          {
+            "x": "1924",
+            "y": 4.1038
+          },
+          {
+            "x": "1925",
+            "y": 3.2124
+          },
+          {
+            "x": "1926",
+            "y": 2.5419
+          },
+          {
+            "x": "1927",
+            "y": 2.4317
+          },
+          {
+            "x": "1928",
+            "y": 1.3842
+          },
+          {
+            "x": "1929",
+            "y": 0.9857
+          },
+          {
+            "x": "1930",
+            "y": 1.2116
+          },
+          {
+            "x": "1931",
+            "y": 0.5848
+          },
+          {
+            "x": "1932",
+            "y": 1.0922
+          },
+          {
+            "x": "1933",
+            "y": 0.1187
+          },
+          {
+            "x": "1934",
+            "y": 0.1536
+          },
+          {
+            "x": "1935",
+            "y": 1.0087
+          },
+          {
+            "x": "1936",
+            "y": 0.9554
+          },
+          {
+            "x": "1937",
+            "y": 1.4622
+          },
+          {
+            "x": "1938",
+            "y": 2.2719
+          },
+          {
+            "x": "1939",
+            "y": 2.0353
+          },
+          {
+            "x": "1940",
+            "y": 2.8443
+          },
+          {
+            "x": "1941",
+            "y": 3.563
+          },
+          {
+            "x": "1942",
+            "y": 4.744
+          },
+          {
+            "x": "1943",
+            "y": 5.3199
+          },
+          {
+            "x": "1944",
+            "y": 5.5041
+          },
+          {
+            "x": "1945",
+            "y": 5.3389
+          },
+          {
+            "x": "1946",
+            "y": 3.7086
+          },
+          {
+            "x": "1947",
+            "y": 3.2474
+          },
+          {
+            "x": "1948",
+            "y": 2.8373
+          },
+          {
+            "x": "1949",
+            "y": 2.9222
+          },
+          {
+            "x": "1950",
+            "y": 3.2899
+          },
+          {
+            "x": "1951",
+            "y": 2.8397
+          },
+          {
+            "x": "1952",
+            "y": 2.1771
+          },
+          {
+            "x": "1953",
+            "y": 2.0579
+          },
+          {
+            "x": "1954",
+            "y": 0.9059
+          },
+          {
+            "x": "1955",
+            "y": 1.1387
+          },
+          {
+            "x": "1956",
+            "y": 2.1524
+          },
+          {
+            "x": "1957",
+            "y": 2.3216
+          },
+          {
+            "x": "1958",
+            "y": 1.9876
+          },
+          {
+            "x": "1959",
+            "y": 2.3083
+          },
+          {
+            "x": "1960",
+            "y": 1.6025
+          },
+          {
+            "x": "1961",
+            "y": 1.5138
+          },
+          {
+            "x": "1962",
+            "y": 1.6405
+          },
+          {
+            "x": "1963",
+            "y": 1.6294
+          },
+          {
+            "x": "1964",
+            "y": 1.7982
+          },
+          {
+            "x": "1965",
+            "y": 1.6809
+          },
+          {
+            "x": "1966",
+            "y": 2.0441
+          },
+          {
+            "x": "1967",
+            "y": 1.9724
+          },
+          {
+            "x": "1968",
+            "y": 2.154
+          },
+          {
+            "x": "1969",
+            "y": 1.7734
+          },
+          {
+            "x": "1970",
+            "y": 1.7
+          },
+          {
+            "x": "1971",
+            "y": 1.724
+          },
+          {
+            "x": "1972",
+            "y": 1.5893
+          },
+          {
+            "x": "1973",
+            "y": 1.5616
+          },
+          {
+            "x": "1974",
+            "y": 1.0745
+          },
+          {
+            "x": "1975",
+            "y": 0.9269
+          },
+          {
+            "x": "1976",
+            "y": 0.9509
+          },
+          {
+            "x": "1977",
+            "y": 1.0077
+          },
+          {
+            "x": "1978",
+            "y": 0.8785
+          },
+          {
+            "x": "1979",
+            "y": 0.8545
+          },
+          {
+            "x": "1980",
+            "y": 0.751
+          },
+          {
+            "x": "1981",
+            "y": 0.5812
+          },
+          {
+            "x": "1982",
+            "y": 0.1548
+          },
+          {
+            "x": "1983",
+            "y": 0.2736
+          },
+          {
+            "x": "1984",
+            "y": 0.7617
+          },
+          {
+            "x": "1985",
+            "y": 0.7714
+          },
+          {
+            "x": "1986",
+            "y": 0.6633
+          },
+          {
+            "x": "1987",
+            "y": 0.5693
+          },
+          {
+            "x": "1988",
+            "y": 0.5913
+          },
+          {
+            "x": "1989",
+            "y": 0.717
+          },
+          {
+            "x": "1990",
+            "y": 0.9119
+          },
+          {
+            "x": "1991",
+            "y": 0.8907
+          },
+          {
+            "x": "1992",
+            "y": 1.4017
+          },
+          {
+            "x": "1993",
+            "y": 1.0767
+          },
+          {
+            "x": "1994",
+            "y": 0.9101
+          },
+          {
+            "x": "1995",
+            "y": 0.8405
+          },
+          {
+            "x": "1996",
+            "y": 0.7857
+          },
+          {
+            "x": "1997",
+            "y": 0.8751
+          },
+          {
+            "x": "1998",
+            "y": 0.9416
+          },
+          {
+            "x": "1999",
+            "y": 1.1116
+          },
+          {
+            "x": "2000",
+            "y": 1.1826
+          },
+          {
+            "x": "2001",
+            "y": 1.2063
+          },
+          {
+            "x": "2002",
+            "y": 1.0929
+          },
+          {
+            "x": "2003",
+            "y": 1.2992
+          },
+          {
+            "x": "2004",
+            "y": 1.4231
+          },
+          {
+            "x": "2005",
+            "y": 1.4923
+          },
+          {
+            "x": "2006",
+            "y": 1.3797
+          },
+          {
+            "x": "2007",
+            "y": 1.3155
+          },
+          {
+            "x": "2008",
+            "y": 1.1297
+          },
+          {
+            "x": "2009",
+            "y": 1.0624
+          },
+          {
+            "x": "2010",
+            "y": 1.168
+          },
+          {
+            "x": "2011",
+            "y": 1.1024
+          },
+          {
+            "x": "2012",
+            "y": 0.9499
+          },
+          {
+            "x": "2013",
+            "y": 0.7591
+          },
+          {
+            "x": "2014",
+            "y": 0.6262
+          },
+          {
+            "x": "2015",
+            "y": 0.5863
+          },
+          {
+            "x": "2016",
+            "y": 0.5726
+          },
+          {
+            "x": "2017",
+            "y": 0.5975
+          },
+          {
+            "x": "2018",
+            "y": 0.6698
+          },
+          {
+            "x": "2019",
+            "y": 0.6234
+          },
+          {
+            "x": "2020",
+            "y": 0.5621
+          },
+          {
+            "x": "2021",
+            "y": 0.8211
+          },
+          {
+            "x": "2022",
+            "y": 0.632
+          },
+          {
+            "x": "2023",
+            "y": 0.7481
+          },
+          {
+            "x": "2024",
+            "y": 0.9014
+          },
+          {
+            "x": "2025",
+            "y": 0.9683
+          },
+          {
+            "x": "2026",
+            "y": 1.0752
+          }
+        ]
+      },
+      {
+        "id": "us_oph_10y",
+        "label": "US output-per-hour growth (10-yr rolling)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1919",
+            "y": 4.2962
+          },
+          {
+            "x": "1920",
+            "y": 3.6291
+          },
+          {
+            "x": "1921",
+            "y": 4.634
+          },
+          {
+            "x": "1922",
+            "y": 2.9789
+          },
+          {
+            "x": "1923",
+            "y": 3.3624
+          },
+          {
+            "x": "1924",
+            "y": 5.2254
+          },
+          {
+            "x": "1925",
+            "y": 4.0046
+          },
+          {
+            "x": "1926",
+            "y": 3.5211
+          },
+          {
+            "x": "1927",
+            "y": 3.4496
+          },
+          {
+            "x": "1928",
+            "y": 2.1722
+          },
+          {
+            "x": "1929",
+            "y": 1.2974
+          },
+          {
+            "x": "1930",
+            "y": 1.916
+          },
+          {
+            "x": "1931",
+            "y": 1.1459
+          },
+          {
+            "x": "1932",
+            "y": 2.8609
+          },
+          {
+            "x": "1933",
+            "y": 1.8351
+          },
+          {
+            "x": "1934",
+            "y": 1.4248
+          },
+          {
+            "x": "1935",
+            "y": 2.2737
+          },
+          {
+            "x": "1936",
+            "y": 1.7592
+          },
+          {
+            "x": "1937",
+            "y": 2.1943
+          },
+          {
+            "x": "1938",
+            "y": 3.6039
+          },
+          {
+            "x": "1939",
+            "y": 3.0968
+          },
+          {
+            "x": "1940",
+            "y": 3.3354
+          },
+          {
+            "x": "1941",
+            "y": 3.3196
+          },
+          {
+            "x": "1942",
+            "y": 3.5829
+          },
+          {
+            "x": "1943",
+            "y": 3.8016
+          },
+          {
+            "x": "1944",
+            "y": 4.1728
+          },
+          {
+            "x": "1945",
+            "y": 4.438
+          },
+          {
+            "x": "1946",
+            "y": 3.1948
+          },
+          {
+            "x": "1947",
+            "y": 2.7414
+          },
+          {
+            "x": "1948",
+            "y": 1.8914
+          },
+          {
+            "x": "1949",
+            "y": 2.4084
+          },
+          {
+            "x": "1950",
+            "y": 3.0534
+          },
+          {
+            "x": "1951",
+            "y": 2.8397
+          },
+          {
+            "x": "1952",
+            "y": 2.5449
+          },
+          {
+            "x": "1953",
+            "y": 3.0008
+          },
+          {
+            "x": "1954",
+            "y": 1.8496
+          },
+          {
+            "x": "1955",
+            "y": 1.9687
+          },
+          {
+            "x": "1956",
+            "y": 2.9164
+          },
+          {
+            "x": "1957",
+            "y": 3.1575
+          },
+          {
+            "x": "1958",
+            "y": 2.8438
+          },
+          {
+            "x": "1959",
+            "y": 3.0801
+          },
+          {
+            "x": "1960",
+            "y": 2.3434
+          },
+          {
+            "x": "1961",
+            "y": 2.4819
+          },
+          {
+            "x": "1962",
+            "y": 2.6386
+          },
+          {
+            "x": "1963",
+            "y": 2.6375
+          },
+          {
+            "x": "1964",
+            "y": 2.67
+          },
+          {
+            "x": "1965",
+            "y": 2.5641
+          },
+          {
+            "x": "1966",
+            "y": 2.9775
+          },
+          {
+            "x": "1967",
+            "y": 2.9082
+          },
+          {
+            "x": "1968",
+            "y": 3.0256
+          },
+          {
+            "x": "1969",
+            "y": 2.6941
+          },
+          {
+            "x": "1970",
+            "y": 2.7197
+          },
+          {
+            "x": "1971",
+            "y": 2.7818
+          },
+          {
+            "x": "1972",
+            "y": 2.6775
+          },
+          {
+            "x": "1973",
+            "y": 2.6472
+          },
+          {
+            "x": "1974",
+            "y": 2.2136
+          },
+          {
+            "x": "1975",
+            "y": 2.1634
+          },
+          {
+            "x": "1976",
+            "y": 2.1508
+          },
+          {
+            "x": "1977",
+            "y": 2.1376
+          },
+          {
+            "x": "1978",
+            "y": 1.9343
+          },
+          {
+            "x": "1979",
+            "y": 1.9037
+          },
+          {
+            "x": "1980",
+            "y": 1.7562
+          },
+          {
+            "x": "1981",
+            "y": 1.5176
+          },
+          {
+            "x": "1982",
+            "y": 1.0944
+          },
+          {
+            "x": "1983",
+            "y": 1.1911
+          },
+          {
+            "x": "1984",
+            "y": 1.5823
+          },
+          {
+            "x": "1985",
+            "y": 1.4909
+          },
+          {
+            "x": "1986",
+            "y": 1.4418
+          },
+          {
+            "x": "1987",
+            "y": 1.3242
+          },
+          {
+            "x": "1988",
+            "y": 1.3486
+          },
+          {
+            "x": "1989",
+            "y": 1.4499
+          },
+          {
+            "x": "1990",
+            "y": 1.6213
+          },
+          {
+            "x": "1991",
+            "y": 1.6393
+          },
+          {
+            "x": "1992",
+            "y": 2.1579
+          },
+          {
+            "x": "1993",
+            "y": 1.769
+          },
+          {
+            "x": "1994",
+            "y": 1.6161
+          },
+          {
+            "x": "1995",
+            "y": 1.5515
+          },
+          {
+            "x": "1996",
+            "y": 1.4658
+          },
+          {
+            "x": "1997",
+            "y": 1.6032
+          },
+          {
+            "x": "1998",
+            "y": 1.7685
+          },
+          {
+            "x": "1999",
+            "y": 2.0648
+          },
+          {
+            "x": "2000",
+            "y": 2.1939
+          },
+          {
+            "x": "2001",
+            "y": 2.2863
+          },
+          {
+            "x": "2002",
+            "y": 2.2685
+          },
+          {
+            "x": "2003",
+            "y": 2.6188
+          },
+          {
+            "x": "2004",
+            "y": 2.8431
+          },
+          {
+            "x": "2005",
+            "y": 2.9517
+          },
+          {
+            "x": "2006",
+            "y": 2.8434
+          },
+          {
+            "x": "2007",
+            "y": 2.8101
+          },
+          {
+            "x": "2008",
+            "y": 2.6107
+          },
+          {
+            "x": "2009",
+            "y": 2.6254
+          },
+          {
+            "x": "2010",
+            "y": 2.6411
+          },
+          {
+            "x": "2011",
+            "y": 2.3838
+          },
+          {
+            "x": "2012",
+            "y": 2.059
+          },
+          {
+            "x": "2013",
+            "y": 1.7569
+          },
+          {
+            "x": "2014",
+            "y": 1.5636
+          },
+          {
+            "x": "2015",
+            "y": 1.4736
+          },
+          {
+            "x": "2016",
+            "y": 1.4358
+          },
+          {
+            "x": "2017",
+            "y": 1.4265
+          },
+          {
+            "x": "2018",
+            "y": 1.4366
+          },
+          {
+            "x": "2019",
+            "y": 1.2487
+          },
+          {
+            "x": "2020",
+            "y": 1.4551
+          },
+          {
+            "x": "2021",
+            "y": 1.6848
+          },
+          {
+            "x": "2022",
+            "y": 1.4387
+          },
+          {
+            "x": "2023",
+            "y": 1.5863
+          },
+          {
+            "x": "2024",
+            "y": 1.7946
+          },
+          {
+            "x": "2025",
+            "y": 1.9097
+          },
+          {
+            "x": "2026",
+            "y": 2.0602
+          }
+        ]
+      },
+      {
+        "id": "us_pwt_tfp_10y",
+        "label": "Quality-adjusted PWT TFP growth (1964–2023)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1919",
+            "y": null
+          },
+          {
+            "x": "1920",
+            "y": null
+          },
+          {
+            "x": "1921",
+            "y": null
+          },
+          {
+            "x": "1922",
+            "y": null
+          },
+          {
+            "x": "1923",
+            "y": null
+          },
+          {
+            "x": "1924",
+            "y": null
+          },
+          {
+            "x": "1925",
+            "y": null
+          },
+          {
+            "x": "1926",
+            "y": null
+          },
+          {
+            "x": "1927",
+            "y": null
+          },
+          {
+            "x": "1928",
+            "y": null
+          },
+          {
+            "x": "1929",
+            "y": null
+          },
+          {
+            "x": "1930",
+            "y": null
+          },
+          {
+            "x": "1931",
+            "y": null
+          },
+          {
+            "x": "1932",
+            "y": null
+          },
+          {
+            "x": "1933",
+            "y": null
+          },
+          {
+            "x": "1934",
+            "y": null
+          },
+          {
+            "x": "1935",
+            "y": null
+          },
+          {
+            "x": "1936",
+            "y": null
+          },
+          {
+            "x": "1937",
+            "y": null
+          },
+          {
+            "x": "1938",
+            "y": null
+          },
+          {
+            "x": "1939",
+            "y": null
+          },
+          {
+            "x": "1940",
+            "y": null
+          },
+          {
+            "x": "1941",
+            "y": null
+          },
+          {
+            "x": "1942",
+            "y": null
+          },
+          {
+            "x": "1943",
+            "y": null
+          },
+          {
+            "x": "1944",
+            "y": null
+          },
+          {
+            "x": "1945",
+            "y": null
+          },
+          {
+            "x": "1946",
+            "y": null
+          },
+          {
+            "x": "1947",
+            "y": null
+          },
+          {
+            "x": "1948",
+            "y": null
+          },
+          {
+            "x": "1949",
+            "y": null
+          },
+          {
+            "x": "1950",
+            "y": null
+          },
+          {
+            "x": "1951",
+            "y": null
+          },
+          {
+            "x": "1952",
+            "y": null
+          },
+          {
+            "x": "1953",
+            "y": null
+          },
+          {
+            "x": "1954",
+            "y": null
+          },
+          {
+            "x": "1955",
+            "y": null
+          },
+          {
+            "x": "1956",
+            "y": null
+          },
+          {
+            "x": "1957",
+            "y": null
+          },
+          {
+            "x": "1958",
+            "y": null
+          },
+          {
+            "x": "1959",
+            "y": null
+          },
+          {
+            "x": "1960",
+            "y": null
+          },
+          {
+            "x": "1961",
+            "y": null
+          },
+          {
+            "x": "1962",
+            "y": null
+          },
+          {
+            "x": "1963",
+            "y": null
+          },
+          {
+            "x": "1964",
+            "y": 1.3502
+          },
+          {
+            "x": "1965",
+            "y": 1.1846
+          },
+          {
+            "x": "1966",
+            "y": 1.3936
+          },
+          {
+            "x": "1967",
+            "y": 1.2373
+          },
+          {
+            "x": "1968",
+            "y": 1.3498
+          },
+          {
+            "x": "1969",
+            "y": 1.0067
+          },
+          {
+            "x": "1970",
+            "y": 0.9116
+          },
+          {
+            "x": "1971",
+            "y": 0.9805
+          },
+          {
+            "x": "1972",
+            "y": 0.895
+          },
+          {
+            "x": "1973",
+            "y": 0.8649
+          },
+          {
+            "x": "1974",
+            "y": 0.4283
+          },
+          {
+            "x": "1975",
+            "y": 0.2663
+          },
+          {
+            "x": "1976",
+            "y": 0.2968
+          },
+          {
+            "x": "1977",
+            "y": 0.3965
+          },
+          {
+            "x": "1978",
+            "y": 0.3087
+          },
+          {
+            "x": "1979",
+            "y": 0.2879
+          },
+          {
+            "x": "1980",
+            "y": 0.1464
+          },
+          {
+            "x": "1981",
+            "y": 0.0363
+          },
+          {
+            "x": "1982",
+            "y": -0.2991
+          },
+          {
+            "x": "1983",
+            "y": -0.2291
+          },
+          {
+            "x": "1984",
+            "y": 0.2631
+          },
+          {
+            "x": "1985",
+            "y": 0.3362
+          },
+          {
+            "x": "1986",
+            "y": 0.2496
+          },
+          {
+            "x": "1987",
+            "y": 0.1981
+          },
+          {
+            "x": "1988",
+            "y": 0.2429
+          },
+          {
+            "x": "1989",
+            "y": 0.376
+          },
+          {
+            "x": "1990",
+            "y": 0.6039
+          },
+          {
+            "x": "1991",
+            "y": 0.5045
+          },
+          {
+            "x": "1992",
+            "y": 0.9396
+          },
+          {
+            "x": "1993",
+            "y": 0.754
+          },
+          {
+            "x": "1994",
+            "y": 0.6023
+          },
+          {
+            "x": "1995",
+            "y": 0.5148
+          },
+          {
+            "x": "1996",
+            "y": 0.5211
+          },
+          {
+            "x": "1997",
+            "y": 0.6228
+          },
+          {
+            "x": "1998",
+            "y": 0.6501
+          },
+          {
+            "x": "1999",
+            "y": 0.7569
+          },
+          {
+            "x": "2000",
+            "y": 0.8308
+          },
+          {
+            "x": "2001",
+            "y": 0.8891
+          },
+          {
+            "x": "2002",
+            "y": 0.7875
+          },
+          {
+            "x": "2003",
+            "y": 0.956
+          },
+          {
+            "x": "2004",
+            "y": 1.062
+          },
+          {
+            "x": "2005",
+            "y": 1.1653
+          },
+          {
+            "x": "2006",
+            "y": 1.0415
+          },
+          {
+            "x": "2007",
+            "y": 0.9258
+          },
+          {
+            "x": "2008",
+            "y": 0.7578
+          },
+          {
+            "x": "2009",
+            "y": 0.621
+          },
+          {
+            "x": "2010",
+            "y": 0.672
+          },
+          {
+            "x": "2011",
+            "y": 0.636
+          },
+          {
+            "x": "2012",
+            "y": 0.5223
+          },
+          {
+            "x": "2013",
+            "y": 0.3759
+          },
+          {
+            "x": "2014",
+            "y": 0.2359
+          },
+          {
+            "x": "2015",
+            "y": 0.1955
+          },
+          {
+            "x": "2016",
+            "y": 0.2093
+          },
+          {
+            "x": "2017",
+            "y": 0.2726
+          },
+          {
+            "x": "2018",
+            "y": 0.3712
+          },
+          {
+            "x": "2019",
+            "y": 0.4155
+          },
+          {
+            "x": "2020",
+            "y": 0.3408
+          },
+          {
+            "x": "2021",
+            "y": 0.6371
+          },
+          {
+            "x": "2022",
+            "y": 0.4611
+          },
+          {
+            "x": "2023",
+            "y": 0.5279
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Robert Solow's 1957 growth accounting famously attributed more than four-fifths of early twentieth-century US output-per-worker growth to the disembodied technology residual rather than capital accumulation. Replicating Solow's Cobb–Douglas decomposition (α = 1/3) on the historical Bergeaud–Cette–Lecat USA series over 1910–1949 reproduces his headline figure closely: labour productivity expanded at 2.77% per year, of which 2.22 percentage points—or 80.1% (SE 13.5pp)—stemmed from total factor productivity and just 0.55 percentage points from capital deepening.\n\nOver the modern 1995–2026 era, the arithmetic of American growth looks markedly different. Using FRED nonfarm output per hour and a Perpetual Inventory Method capital stock constructed from real private domestic investment (verified across depreciation rates δ ∈ {0.05, 0.06, 0.08}, yielding 47.6%–48.0%, and tracking the OWID TFP series at r = 0.950 over 1955–2015), output per hour grew at 2.08% per year while the Solow residual contributed 0.99 percentage points—cutting the TFP share to 47.8% (SE 3.7pp, Welch break p = 0.0255). Capital deepening—particularly in software, servers, and intellectual property products—now accounts for slightly more than half of US labour productivity gains.\n\nQuality-adjusted Penn World Table TFP data (which conclude in 2023 and remain uninterpolated for 2024–2026) reinforce this structural shift even more starkly: once workforce educational attainment and capital composition are separated from raw residuals, pure US TFP averaged 0.62% per year in 1995–2023, or 30.6% of output-per-hour growth compared with 40.8% during 1955–1973. Technological progress remains vital, yet modern growth is far more embodied in tangible and intangible capital investment than in Solow's pre-war sample.",
+  "data_sources": [
+    {
+      "provider": "OWID",
+      "series_id": "capital-intensity-vs-labor-productivity",
+      "label": "OWID US capital intensity & labour productivity (Bergeaud-Cette-Lecat)",
+      "url": "https://ourworldindata.org/grapher/capital-intensity-vs-labor-productivity.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "1850",
+      "end_date": "2016",
+      "observation_count": 3294,
+      "transformation": "Filtered to USA; annual log differences 1910–1949 with alpha = 1/3 Cobb-Douglas residual"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDPC1",
+      "label": "FRED US real GDP (GDPC1)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "fetched_at": "2026-12-30T19:26:08Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Quarterly resampled to annual mean (YE) for implied capital-per-hour denominator"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GPDIC1",
+      "label": "FRED US real gross private domestic investment (GPDIC1)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GPDIC1",
+      "fetched_at": "2026-12-30T19:26:08Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Annual mean (YE) accumulated via Perpetual Inventory Method (delta = 0.06, g0 = 0.03)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "OPHNFB",
+      "label": "FRED US nonfarm business output per hour (OPHNFB)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB",
+      "fetched_at": "2026-12-30T19:26:09Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Annual mean (YE); log-difference labour productivity growth 1995–2026"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RTFPNAUSA632NRUG",
+      "label": "FRED Penn World Table US TFP index (RTFPNAUSA632NRUG)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RTFPNAUSA632NRUG",
+      "fetched_at": "2026-12-30T19:26:09Z",
+      "start_date": "1954-01-01",
+      "end_date": "2023-01-01",
+      "observation_count": 70,
+      "transformation": "Annual log-difference quality-adjusted TFP cross-check (1955–2023; null 2024–2026)"
+    }
+  ]
+}

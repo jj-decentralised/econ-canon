@@ -1,0 +1,29 @@
+[project]
+name = "econ-canon-e2e"
+version = "0.1.0"
+description = "Opaque-box 4-tier E2E test suite for Decentralised.co Economic Canon Audit & Live Replication Observatory"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pytest>=8.3.0,<9.0.0",
+  "playwright==1.65.2",
+  "pydantic>=2.10.0,<3.0.0",
+  "httpx>=0.27.0,<1.0.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["."]
+python_files = ["test_*.py"]
+norecursedirs = [".venv", "__pycache__", ".pytest_cache", "selftest"]
+addopts = "--strict-markers --tb=short -ra"
+markers = [
+  "tier1: Tier 1 — Feature, Schema, Provenance, DCO Visual & Bulk Download Verification",
+  "tier2: Tier 2 — Boundary, Corner-Case, Negative, Mobile/A11y & SVG Integrity Verification",
+  "tier3: Tier 3 — Pairwise Cross-Artifact & Cross-Feature Browser Interaction Verification",
+  "tier4: Tier 4 — Real-World End-User Journeys & Live Vercel Production Deployment Verification",
+  "data: Data-layer artifact verification (corpus, audit, replications, evolution, downloads)",
+  "data_public: Public bundle assertions executable over local disk OR remote HTTPS /data/downloads/*",
+  "data_internal_shards: Local server-side data/generated/* shard/manifest/evolution assertions",
+  "web: Website verification (HTTP routes, Playwright DOM/SVG/UX, static DCO src scan)",
+  "local_src_only: Static source scan of econ-canon/src/ (omitted in remote-only --mode live)",
+]

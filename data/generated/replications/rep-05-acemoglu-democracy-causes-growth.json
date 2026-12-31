@@ -1,0 +1,572 @@
+{
+  "id": "REP-05",
+  "slug": "rep-05-acemoglu-democracy-causes-growth",
+  "title": "Democratisation and long-run GDP per capita growth",
+  "paper_title": "Democracy Does Cause Growth",
+  "paper_authors": "Daron Acemoglu, Suresh Naidu, Pascual Restrepo & James A. Robinson",
+  "paper_year": 2019,
+  "paper_doi": "10.1086/700936",
+  "paper_slug": "acemoglu-2019-democracy-does-cause-growth",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "OWID",
+    "World Bank"
+  ],
+  "series_ids": [
+    "OWID:political-regime",
+    "OWID:electoral-democracy-index",
+    "OWID:gdp-per-capita-maddison-project-database",
+    "World Bank:NY.GDP.PCAP.KD"
+  ],
+  "original_window": "1960–2000",
+  "modern_window": "2001–2025",
+  "metric_name": "20-yr cumulative GDP per capita effect of democratisation",
+  "metric_unit": "%",
+  "original_estimate": 10.866088353008974,
+  "modern_estimate": 18.910725009493177,
+  "delta_abs": 8.044636656484203,
+  "delta_pct": 74.03433871634707,
+  "p_value_modern": 0.02483213074413175,
+  "verdict": "Partially Confirmed / Attenuated",
+  "verdict_rationale": "The 20-year semiparametric democratisation gain remains positive and significant (+10.87% in 1960–2000 vs +18.91% in 2001–2025, p = 0.0248, Welch break p = 0.4133), but the ratio (1.74) lies outside the 0.65–1.35 confirmation band amid wide uncertainty on 13 completed modern 20-year episodes and a weakened dynamic TWFE.",
+  "headline_takeaway": "Long-run democratisation gains persist though dynamic panel weakens",
+  "sparkline": [
+    {
+      "x": "-5",
+      "y": -2.2399
+    },
+    {
+      "x": "-4",
+      "y": -2.6256
+    },
+    {
+      "x": "-2",
+      "y": -2.5026
+    },
+    {
+      "x": "-1",
+      "y": 0.0
+    },
+    {
+      "x": "+1",
+      "y": 0.2133
+    },
+    {
+      "x": "+2",
+      "y": 1.1807
+    },
+    {
+      "x": "+4",
+      "y": 2.1211
+    },
+    {
+      "x": "+5",
+      "y": 2.0812
+    },
+    {
+      "x": "+7",
+      "y": 2.9803
+    },
+    {
+      "x": "+8",
+      "y": 3.0812
+    },
+    {
+      "x": "+10",
+      "y": 4.294
+    },
+    {
+      "x": "+11",
+      "y": 3.6005
+    },
+    {
+      "x": "+13",
+      "y": 6.0045
+    },
+    {
+      "x": "+14",
+      "y": 6.4881
+    },
+    {
+      "x": "+16",
+      "y": 5.1522
+    },
+    {
+      "x": "+17",
+      "y": 3.3472
+    },
+    {
+      "x": "+19",
+      "y": 14.7597
+    },
+    {
+      "x": "+20",
+      "y": 18.9107
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Transitions to democracy raise real GDP per capita by roughly 20% over the following 25 years compared with non-democratising peers.",
+  "methodology_summary": "ANRR (2019, Section IV) semiparametric local projection event study of 100*ln(GDPpc) on democratisation transitions (OWID political-regime) conditioned on autocracy at t-1, four consecutive pre-treatment GDP lags, and year fixed effects with country-clustered SEs (1960–2000 vs 2001–2025 non-overlapping windows), alongside dynamic 4-lag TWFE and V-Dem checks.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1960–2000",
+      "n_obs": 3194,
+      "estimate": 10.866088353008974,
+      "std_error": 5.056016621511678,
+      "p_value": 0.03162329137547566,
+      "r_squared": 0.13724197774340396,
+      "extra": {
+        "n_transitions": 66.0,
+        "full_1960_2010_h20_pct": 11.866,
+        "full_1960_2010_h20_p": 0.01036,
+        "full_1960_2010_transitions": 79.0,
+        "vdem_1960_2000_h20_pct": 9.978,
+        "maddison_1960_2000_h20_pct": 0.027,
+        "twfe_sr_1960_2010_pct": 0.2218,
+        "twfe_lr_1960_2010_pct": 6.039,
+        "twfe_1960_2010_p": 0.4341
+      }
+    },
+    "modern": {
+      "window": "2001–2025",
+      "n_obs": 392,
+      "estimate": 18.910725009493177,
+      "std_error": 8.427223514632137,
+      "p_value": 0.02483213074413175,
+      "r_squared": 0.2023479282472942,
+      "extra": {
+        "n_transitions": 13.0,
+        "h10_effect_pct": 4.294,
+        "h10_p_value": 0.2692,
+        "h10_transitions": 36.0,
+        "h15_effect_pct": 7.396,
+        "h15_p_value": 0.2157,
+        "twfe_sr_2001_2025_pct": -0.2805,
+        "twfe_lr_2001_2025_pct": -5.503,
+        "twfe_2001_2025_p": 0.5444
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 0.8185772769226758,
+      "p_value": 0.41330157267161743,
+      "break_year": 2001
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Years relative to democratisation (h)",
+    "y_label": "Cumulative log GDP per capita effect",
+    "y_unit": "%",
+    "zero_baseline": true,
+    "original_window_band": null,
+    "regime_markers": [
+      {
+        "x": "0",
+        "label": "Transition year (t = 0)"
+      },
+      {
+        "x": "+10",
+        "label": "10-year horizon"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "+10",
+        "y": 4.294,
+        "title": "10-yr modern gain (+4.3%)",
+        "subtitle": "36 modern transitions (p = 0.2692)"
+      },
+      {
+        "x": "+20",
+        "y": 18.9107,
+        "title": "20-yr modern gain (+18.9%)",
+        "subtitle": "vs +10.9% in 1960–2000 (66 episodes)"
+      }
+    ],
+    "series": [
+      {
+        "id": "anrr_lp_modern",
+        "label": "Modern democratisations (2001–2025, cumulative GDPpc effect)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "-5",
+            "y": -2.2399
+          },
+          {
+            "x": "-4",
+            "y": -2.6256
+          },
+          {
+            "x": "-3",
+            "y": -2.5314
+          },
+          {
+            "x": "-2",
+            "y": -2.5026
+          },
+          {
+            "x": "-1",
+            "y": 0.0
+          },
+          {
+            "x": "0",
+            "y": 0.3589
+          },
+          {
+            "x": "+1",
+            "y": 0.2133
+          },
+          {
+            "x": "+2",
+            "y": 1.1807
+          },
+          {
+            "x": "+3",
+            "y": 0.943
+          },
+          {
+            "x": "+4",
+            "y": 2.1211
+          },
+          {
+            "x": "+5",
+            "y": 2.0812
+          },
+          {
+            "x": "+6",
+            "y": 2.7016
+          },
+          {
+            "x": "+7",
+            "y": 2.9803
+          },
+          {
+            "x": "+8",
+            "y": 3.0812
+          },
+          {
+            "x": "+9",
+            "y": 3.3673
+          },
+          {
+            "x": "+10",
+            "y": 4.294
+          },
+          {
+            "x": "+11",
+            "y": 3.6005
+          },
+          {
+            "x": "+12",
+            "y": 4.0452
+          },
+          {
+            "x": "+13",
+            "y": 6.0045
+          },
+          {
+            "x": "+14",
+            "y": 6.4881
+          },
+          {
+            "x": "+15",
+            "y": 7.3961
+          },
+          {
+            "x": "+16",
+            "y": 5.1522
+          },
+          {
+            "x": "+17",
+            "y": 3.3472
+          },
+          {
+            "x": "+18",
+            "y": 8.4861
+          },
+          {
+            "x": "+19",
+            "y": 14.7597
+          },
+          {
+            "x": "+20",
+            "y": 18.9107
+          }
+        ]
+      },
+      {
+        "id": "anrr_lp_original",
+        "label": "Original-era democratisations (1960–2000, cumulative GDPpc effect)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "-5",
+            "y": -1.9396
+          },
+          {
+            "x": "-4",
+            "y": -0.0033
+          },
+          {
+            "x": "-3",
+            "y": -0.0586
+          },
+          {
+            "x": "-2",
+            "y": 0.1213
+          },
+          {
+            "x": "-1",
+            "y": 0.0
+          },
+          {
+            "x": "0",
+            "y": 0.3812
+          },
+          {
+            "x": "+1",
+            "y": 1.3406
+          },
+          {
+            "x": "+2",
+            "y": 1.6436
+          },
+          {
+            "x": "+3",
+            "y": 2.4931
+          },
+          {
+            "x": "+4",
+            "y": 2.3369
+          },
+          {
+            "x": "+5",
+            "y": 3.2691
+          },
+          {
+            "x": "+6",
+            "y": 3.4169
+          },
+          {
+            "x": "+7",
+            "y": 2.8064
+          },
+          {
+            "x": "+8",
+            "y": 3.0538
+          },
+          {
+            "x": "+9",
+            "y": 3.8598
+          },
+          {
+            "x": "+10",
+            "y": 4.5356
+          },
+          {
+            "x": "+11",
+            "y": 4.5654
+          },
+          {
+            "x": "+12",
+            "y": 5.0406
+          },
+          {
+            "x": "+13",
+            "y": 6.042
+          },
+          {
+            "x": "+14",
+            "y": 6.8041
+          },
+          {
+            "x": "+15",
+            "y": 6.9554
+          },
+          {
+            "x": "+16",
+            "y": 7.8354
+          },
+          {
+            "x": "+17",
+            "y": 8.3233
+          },
+          {
+            "x": "+18",
+            "y": 8.67
+          },
+          {
+            "x": "+19",
+            "y": 9.2596
+          },
+          {
+            "x": "+20",
+            "y": 10.8661
+          }
+        ]
+      },
+      {
+        "id": "zero_effect",
+        "label": "No-effect baseline (0%)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "-5",
+            "y": 0.0
+          },
+          {
+            "x": "-4",
+            "y": 0.0
+          },
+          {
+            "x": "-3",
+            "y": 0.0
+          },
+          {
+            "x": "-2",
+            "y": 0.0
+          },
+          {
+            "x": "-1",
+            "y": 0.0
+          },
+          {
+            "x": "0",
+            "y": 0.0
+          },
+          {
+            "x": "+1",
+            "y": 0.0
+          },
+          {
+            "x": "+2",
+            "y": 0.0
+          },
+          {
+            "x": "+3",
+            "y": 0.0
+          },
+          {
+            "x": "+4",
+            "y": 0.0
+          },
+          {
+            "x": "+5",
+            "y": 0.0
+          },
+          {
+            "x": "+6",
+            "y": 0.0
+          },
+          {
+            "x": "+7",
+            "y": 0.0
+          },
+          {
+            "x": "+8",
+            "y": 0.0
+          },
+          {
+            "x": "+9",
+            "y": 0.0
+          },
+          {
+            "x": "+10",
+            "y": 0.0
+          },
+          {
+            "x": "+11",
+            "y": 0.0
+          },
+          {
+            "x": "+12",
+            "y": 0.0
+          },
+          {
+            "x": "+13",
+            "y": 0.0
+          },
+          {
+            "x": "+14",
+            "y": 0.0
+          },
+          {
+            "x": "+15",
+            "y": 0.0
+          },
+          {
+            "x": "+16",
+            "y": 0.0
+          },
+          {
+            "x": "+17",
+            "y": 0.0
+          },
+          {
+            "x": "+18",
+            "y": 0.0
+          },
+          {
+            "x": "+19",
+            "y": 0.0
+          },
+          {
+            "x": "+20",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Acemoglu, Naidu, Restrepo, and Robinson (2019) challenged decades of scepticism by showing that transitions from autocracy to democracy lift real GDP per capita by roughly 20% over the subsequent quarter-century. Estimating their Section IV semiparametric local projection (controlling for four consecutive pre-transition GDP lags and year fixed effects with country-clustered standard errors) across 66 non-overlapping 1960–2000 transitions (n = 3194) yields a statistically significant 20-year cumulative gain of +10.87% (SE 5.06pp, p = 0.0316); extending to ANRR's full 1960–2010 window produces +11.87% (p = 0.0104, 79 transitions).\n\nTracking post-2000 transitions through 2025 reveals a nuanced picture that justifies a partially confirmed verdict. Across the 13 twenty-first-century democratisations with a complete 20-year post-transition horizon (2001–2005 transitions observed through 2021–2025, n = 392), cumulative GDP per capita stands +18.91% higher (SE 8.43pp, p = 0.0248; Welch break p = 0.4133), closely echoing ANRR's ~20% headline benchmark. However, intermediate post-2000 horizons with broader transition counts are smaller and statistically noisier: +4.29% at 10 years (p = 0.2692, 36 transitions) and +7.40% at 15 years (p = 0.2157).\n\nMoreover, a parametric four-lag dynamic two-way fixed-effects specification weakens sharply after 2000 (short-run effect −0.28%, p = 0.5444 vs +0.22% over 1960–2010), reflecting the wave of democratic backsliding and fast-growing autocracies during the 2000s–2020s. Democratisation still appears growth-positive over two-decade horizons, yet its modern confidence intervals remain substantially wider.",
+  "data_sources": [
+    {
+      "provider": "OWID",
+      "series_id": "political-regime",
+      "label": "OWID Regimes of the World classification (political-regime)",
+      "url": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:31Z",
+      "start_date": "1789",
+      "end_date": "2025",
+      "observation_count": 32569,
+      "transformation": "Filtered to ISO-3 countries; coded Electoral/Liberal democracy = 1 vs autocracy = 0"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "electoral-democracy-index",
+      "label": "OWID V-Dem electoral democracy index (electoral-democracy-index)",
+      "url": "https://ourworldindata.org/grapher/electoral-democracy-index.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:31Z",
+      "start_date": "1789",
+      "end_date": "2025",
+      "observation_count": 34415,
+      "transformation": "Filtered to ISO-3 countries; threshold >= 0.50 sensitivity check"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "gdp-per-capita-maddison-project-database",
+      "label": "OWID Maddison Project GDP per capita",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "0001",
+      "end_date": "2022",
+      "observation_count": 21586,
+      "transformation": "Filtered to ISO-3 countries; historical 100*ln(GDPpc) cross-check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank real GDP per capita (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Filtered to real countries; 100*ln(GDPpc) local projection event-study panel 1960–2025"
+    }
+  ]
+}

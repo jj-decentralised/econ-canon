@@ -1,0 +1,698 @@
+{
+  "id": "REP-68",
+  "slug": "rep-68-nordhaus-baumol-cost-disease",
+  "title": "Baumol's cost disease in healthcare and services shares",
+  "paper_title": "Baumol's Diseases: A Macroeconomic Perspective",
+  "paper_authors": "William D. Nordhaus",
+  "paper_year": 2008,
+  "paper_doi": "10.2202/1935-1690.1382",
+  "paper_slug": "nordhaus-2008-baumols-diseases-macroeconomic-perspective",
+  "theme": "Energy, Climate & Structural Change",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "FRED"
+  ],
+  "series_ids": [
+    "World Bank:SH.XPD.CHEX.GD.ZS",
+    "World Bank:NV.SRV.TOTL.ZS",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "FRED:PCE",
+    "FRED:GDP",
+    "FRED:GDPC1",
+    "FRED:OPHNFB"
+  ],
+  "original_window": "2000–2010",
+  "modern_window": "2011–2023",
+  "metric_name": "Global within-country healthcare share FE trend",
+  "metric_unit": "pp/yr",
+  "original_estimate": 0.07439,
+  "modern_estimate": 0.074192,
+  "delta_abs": -0.00019800000000000373,
+  "delta_pct": -0.2661648070977332,
+  "p_value_modern": 2.220329050363693e-08,
+  "verdict": "Confirmed",
+  "verdict_rationale": "Global within-country healthcare spending kept expanding at virtually the exact same rate in 2011–2023 (+0.0742 pp/yr, p < 0.001) as in 2000–2010 (+0.0744 pp/yr, ratio 0.997, Welch p = 0.992), confirming Nordhaus (2008) and Baumol (1967).",
+  "headline_takeaway": "Healthcare shares keep rising under Baumol cost disease",
+  "sparkline": [
+    {
+      "x": "2000",
+      "y": 12.49
+    },
+    {
+      "x": "2001",
+      "y": 13.17
+    },
+    {
+      "x": "2003",
+      "y": 14.51
+    },
+    {
+      "x": "2004",
+      "y": 14.55
+    },
+    {
+      "x": "2005",
+      "y": 14.58
+    },
+    {
+      "x": "2007",
+      "y": 14.92
+    },
+    {
+      "x": "2008",
+      "y": 15.21
+    },
+    {
+      "x": "2009",
+      "y": 16.2
+    },
+    {
+      "x": "2011",
+      "y": 16.14
+    },
+    {
+      "x": "2012",
+      "y": 16.12
+    },
+    {
+      "x": "2014",
+      "y": 16.14
+    },
+    {
+      "x": "2015",
+      "y": 16.4
+    },
+    {
+      "x": "2016",
+      "y": 16.69
+    },
+    {
+      "x": "2018",
+      "y": 16.51
+    },
+    {
+      "x": "2019",
+      "y": 16.54
+    },
+    {
+      "x": "2020",
+      "y": 18.52
+    },
+    {
+      "x": "2022",
+      "y": 16.53
+    },
+    {
+      "x": "2023",
+      "y": 16.69
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Industries with slower productivity growth—especially healthcare and personal services—experience rising relative prices and absorb a steadily expanding share of nominal GDP.",
+  "methodology_summary": "Entity-clustered country fixed-effects linear trend regression of current health expenditure (% of GDP, World Bank SH.XPD.CHEX.GD.ZS, strictly capped at year ≤ 2023 because 2024 reports only 22 countries) on calendar year across real countries in 2000–2010 versus 2011–2023. Companion checks examine OECD-38 healthcare trends, services value added (NV.SRV.TOTL.ZS), nominal US consumption share (FRED:PCE / FRED:GDP, keeping numerator and denominator in matching nominal billions), and US productivity growth (FRED:OPHNFB, FRED:GDPC1).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "2000–2010",
+      "n_obs": 2050,
+      "estimate": 0.07439,
+      "std_error": 0.014202,
+      "p_value": 1.624496791932487e-07,
+      "r_squared": 0.064252,
+      "extra": {
+        "n_entities": 188.0,
+        "oecd38_fe_trend_2000_2010": 0.132597,
+        "srv_va_fe_trend_2000_2010": 0.259759,
+        "srv_va_income_slope_2000": 5.635521,
+        "usa_health_2000_pct_gdp": 12.490021,
+        "oecd_health_2000_pct_gdp": 9.312751,
+        "world_health_2000_pct_gdp": 8.600151,
+        "us_pce_gdp_1959_pct": 60.793322,
+        "us_pce_gdp_2000_pct": 66.01457,
+        "us_oph_growth_2000_2010_pct_yr": 2.641126,
+        "us_gdpc1_growth_2000_2010_pct_yr": 1.748752
+      }
+    },
+    "modern": {
+      "window": "2011–2023",
+      "n_obs": 2490,
+      "estimate": 0.074192,
+      "std_error": 0.013263,
+      "p_value": 2.220329050363693e-08,
+      "r_squared": 0.074188,
+      "extra": {
+        "n_entities": 193.0,
+        "oecd38_fe_trend_2011_2023": 0.067633,
+        "srv_va_fe_trend_2011_2023": 0.117897,
+        "srv_va_income_slope_2023": 5.849108,
+        "usa_health_2023_pct_gdp": 16.694149,
+        "oecd_health_2023_pct_gdp": 12.747298,
+        "world_health_2023_pct_gdp": 10.058603,
+        "gbr_health_2023_pct_gdp": 10.991289,
+        "deu_health_2023_pct_gdp": 11.744287,
+        "jpn_health_2023_pct_gdp": 10.739795,
+        "usa_srv_va_2024_pct_gdp": 78.266912,
+        "us_pce_gdp_2026_pct": 67.509002,
+        "us_oph_growth_2011_2023_pct_yr": 1.449598,
+        "us_oph_growth_2011_2026_pct_yr": 1.667511,
+        "us_gdpc1_growth_2011_2026_pct_yr": 2.401872
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -0.010188,
+      "p_value": 0.9918764615777191,
+      "break_year": 2011
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Current health expenditure (% of GDP)",
+    "y_unit": "% of GDP",
+    "zero_baseline": true,
+    "original_window_band": [
+      "2000",
+      "2010"
+    ],
+    "regime_markers": [
+      {
+        "x": "2010",
+        "label": "Post-GFC / ACA"
+      },
+      {
+        "x": "2020",
+        "label": "COVID-19 surge"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2023",
+        "y": 16.69,
+        "title": "United States (2023)",
+        "subtitle": "16.69% of GDP (up from 12.49%)"
+      },
+      {
+        "x": "2023",
+        "y": 12.75,
+        "title": "OECD average",
+        "subtitle": "12.75% of GDP (World 10.06%)"
+      }
+    ],
+    "series": [
+      {
+        "id": "usa_health_gdp",
+        "label": "United States",
+        "role": "focal",
+        "points": [
+          {
+            "x": "2000",
+            "y": 12.49
+          },
+          {
+            "x": "2001",
+            "y": 13.17
+          },
+          {
+            "x": "2002",
+            "y": 14.0
+          },
+          {
+            "x": "2003",
+            "y": 14.51
+          },
+          {
+            "x": "2004",
+            "y": 14.55
+          },
+          {
+            "x": "2005",
+            "y": 14.58
+          },
+          {
+            "x": "2006",
+            "y": 14.71
+          },
+          {
+            "x": "2007",
+            "y": 14.92
+          },
+          {
+            "x": "2008",
+            "y": 15.21
+          },
+          {
+            "x": "2009",
+            "y": 16.2
+          },
+          {
+            "x": "2010",
+            "y": 16.2
+          },
+          {
+            "x": "2011",
+            "y": 16.14
+          },
+          {
+            "x": "2012",
+            "y": 16.12
+          },
+          {
+            "x": "2013",
+            "y": 15.95
+          },
+          {
+            "x": "2014",
+            "y": 16.14
+          },
+          {
+            "x": "2015",
+            "y": 16.4
+          },
+          {
+            "x": "2016",
+            "y": 16.69
+          },
+          {
+            "x": "2017",
+            "y": 16.64
+          },
+          {
+            "x": "2018",
+            "y": 16.51
+          },
+          {
+            "x": "2019",
+            "y": 16.54
+          },
+          {
+            "x": "2020",
+            "y": 18.52
+          },
+          {
+            "x": "2021",
+            "y": 17.35
+          },
+          {
+            "x": "2022",
+            "y": 16.53
+          },
+          {
+            "x": "2023",
+            "y": 16.69
+          }
+        ]
+      },
+      {
+        "id": "oecd_health_gdp",
+        "label": "OECD aggregate",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "2000",
+            "y": 9.31
+          },
+          {
+            "x": "2001",
+            "y": 9.8
+          },
+          {
+            "x": "2002",
+            "y": 10.23
+          },
+          {
+            "x": "2003",
+            "y": 10.44
+          },
+          {
+            "x": "2004",
+            "y": 10.4
+          },
+          {
+            "x": "2005",
+            "y": 10.45
+          },
+          {
+            "x": "2006",
+            "y": 10.51
+          },
+          {
+            "x": "2007",
+            "y": 10.5
+          },
+          {
+            "x": "2008",
+            "y": 10.68
+          },
+          {
+            "x": "2009",
+            "y": 11.61
+          },
+          {
+            "x": "2010",
+            "y": 11.5
+          },
+          {
+            "x": "2011",
+            "y": 11.54
+          },
+          {
+            "x": "2012",
+            "y": 11.68
+          },
+          {
+            "x": "2013",
+            "y": 11.67
+          },
+          {
+            "x": "2014",
+            "y": 11.82
+          },
+          {
+            "x": "2015",
+            "y": 12.17
+          },
+          {
+            "x": "2016",
+            "y": 12.33
+          },
+          {
+            "x": "2017",
+            "y": 12.28
+          },
+          {
+            "x": "2018",
+            "y": 12.24
+          },
+          {
+            "x": "2019",
+            "y": 12.42
+          },
+          {
+            "x": "2020",
+            "y": 13.81
+          },
+          {
+            "x": "2021",
+            "y": 13.35
+          },
+          {
+            "x": "2022",
+            "y": 12.88
+          },
+          {
+            "x": "2023",
+            "y": 12.75
+          }
+        ]
+      },
+      {
+        "id": "world_health_gdp",
+        "label": "World aggregate",
+        "role": "context",
+        "points": [
+          {
+            "x": "2000",
+            "y": 8.6
+          },
+          {
+            "x": "2001",
+            "y": 8.99
+          },
+          {
+            "x": "2002",
+            "y": 9.33
+          },
+          {
+            "x": "2003",
+            "y": 9.48
+          },
+          {
+            "x": "2004",
+            "y": 9.38
+          },
+          {
+            "x": "2005",
+            "y": 9.31
+          },
+          {
+            "x": "2006",
+            "y": 9.22
+          },
+          {
+            "x": "2007",
+            "y": 9.06
+          },
+          {
+            "x": "2008",
+            "y": 9.06
+          },
+          {
+            "x": "2009",
+            "y": 9.79
+          },
+          {
+            "x": "2010",
+            "y": 9.45
+          },
+          {
+            "x": "2011",
+            "y": 9.31
+          },
+          {
+            "x": "2012",
+            "y": 9.33
+          },
+          {
+            "x": "2013",
+            "y": 9.29
+          },
+          {
+            "x": "2014",
+            "y": 9.4
+          },
+          {
+            "x": "2015",
+            "y": 9.67
+          },
+          {
+            "x": "2016",
+            "y": 9.79
+          },
+          {
+            "x": "2017",
+            "y": 9.67
+          },
+          {
+            "x": "2018",
+            "y": 9.58
+          },
+          {
+            "x": "2019",
+            "y": 9.69
+          },
+          {
+            "x": "2020",
+            "y": 10.74
+          },
+          {
+            "x": "2021",
+            "y": 10.29
+          },
+          {
+            "x": "2022",
+            "y": 10.01
+          },
+          {
+            "x": "2023",
+            "y": 10.06
+          }
+        ]
+      },
+      {
+        "id": "gbr_health_gdp",
+        "label": "United Kingdom",
+        "role": "context",
+        "points": [
+          {
+            "x": "2000",
+            "y": 7.15
+          },
+          {
+            "x": "2001",
+            "y": 7.43
+          },
+          {
+            "x": "2002",
+            "y": 7.86
+          },
+          {
+            "x": "2003",
+            "y": 8.05
+          },
+          {
+            "x": "2004",
+            "y": 8.32
+          },
+          {
+            "x": "2005",
+            "y": 8.38
+          },
+          {
+            "x": "2006",
+            "y": 8.54
+          },
+          {
+            "x": "2007",
+            "y": 8.76
+          },
+          {
+            "x": "2008",
+            "y": 9.03
+          },
+          {
+            "x": "2009",
+            "y": 9.84
+          },
+          {
+            "x": "2010",
+            "y": 9.79
+          },
+          {
+            "x": "2011",
+            "y": 9.8
+          },
+          {
+            "x": "2012",
+            "y": 9.89
+          },
+          {
+            "x": "2013",
+            "y": 9.99
+          },
+          {
+            "x": "2014",
+            "y": 9.98
+          },
+          {
+            "x": "2015",
+            "y": 9.94
+          },
+          {
+            "x": "2016",
+            "y": 9.87
+          },
+          {
+            "x": "2017",
+            "y": 9.7
+          },
+          {
+            "x": "2018",
+            "y": 9.79
+          },
+          {
+            "x": "2019",
+            "y": 9.98
+          },
+          {
+            "x": "2020",
+            "y": 12.1
+          },
+          {
+            "x": "2021",
+            "y": 12.08
+          },
+          {
+            "x": "2022",
+            "y": 11.1
+          },
+          {
+            "x": "2023",
+            "y": 10.99
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "William Baumol (1967) and William Nordhaus (2008) demonstrated that labour-intensive services with slower productivity growth—above all healthcare—must absorb an ever-rising share of nominal GDP as economy-wide wages rise with manufacturing and digital productivity. Estimating a country fixed-effects trend across 188–193 real World Bank economies reveals uncanny persistence: healthcare's GDP share climbed by +0.0744 percentage points per year during 2000–2010 (188 countries, p < 0.001) and by +0.0742 pp/yr during 2011–2023 (193 countries, p < 0.001; Welch break p = 0.992).\n\nAcross major advanced economies, the cumulative expansion is dramatic. Between 2000 and 2023, healthcare expenditure rose from 12.49% to 16.69% of GDP in the United States, from 9.31% to 12.75% across the OECD, from 7.15% to 10.99% in the United Kingdom, from 9.76% to 11.74% in Germany, and from 7.03% to 10.74% in Japan (World average 8.60% to 10.06%). While the OECD-38 pace moderated from +0.133 to +0.068 pp/yr after 2010, middle-income catch-up held the global pace of increase virtually unchanged.\n\nBroader service-sector and productivity accounts match Nordhaus's (2008) macroeconomic growth-drag prediction. Global services value added kept rising inside countries (+0.260 pp/yr in 2000–2010 and +0.118 pp/yr in 2011–2023), reaching 78.27% of US GDP by 2024 while nominal US PCE/GDP expanded from 60.79% (1959) to 67.51% (2026). Over the same horizon, annualised US nonfarm labour productivity growth slowed from 2.64%/yr (2000–2010) to 1.45%/yr (2011–2023; 1.67%/yr through 2026)—confirming Baumol's cost disease as an enduring brake on mature-economy growth.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "SH.XPD.CHEX.GD.ZS",
+      "label": "World Bank Current Health Expenditure (% of GDP, SH.XPD.CHEX.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:41Z",
+      "start_date": "2000",
+      "end_date": "2024",
+      "observation_count": 5716,
+      "transformation": "Filtered to real countries, strictly ≤ 2023; entity-clustered FE time trends"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NV.SRV.TOTL.ZS",
+      "label": "World Bank Services Value Added (% of GDP, NV.SRV.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NV.SRV.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:29Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10840,
+      "transformation": "Within-country FE time trends (2000–2023) and income-slope cross-checks"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Log income regressor for services value-added cross-section checks"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "PCE",
+      "label": "US Nominal Personal Consumption Expenditures (PCE)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCE",
+      "fetched_at": "2026-12-30T19:27:07Z",
+      "start_date": "1959-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 815,
+      "transformation": "Resampled to quarterly means (QS) and divided by nominal FRED:GDP × 100"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDP",
+      "label": "US Nominal Gross Domestic Product (GDP)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+      "fetched_at": "2026-12-30T19:26:26Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Matching nominal denominator for US PCE/GDP consumption share"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDPC1",
+      "label": "US Real Gross Domestic Product (GDPC1)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "fetched_at": "2026-12-30T19:26:08Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Annualised log real GDP growth comparison across 2000–2010 vs 2011–2026"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "OPHNFB",
+      "label": "US Nonfarm Business Output per Hour (OPHNFB)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OPHNFB",
+      "fetched_at": "2026-12-30T19:26:09Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Annualised log productivity growth documenting Nordhaus (2008) slowdown"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-31T00:11:57Z",
+  "corpus_count": 1000,
+  "flagged_changes_needed_count": 49,
+  "critical_count": 2,
+  "replications_count": 70,
+  "verdict_counts": {
+    "Confirmed": 29,
+    "Partially Confirmed / Attenuated": 8,
+    "Regime Shifted / Evolved": 22,
+    "Refuted / Reversed": 10,
+    "Data Revised / Method Contested": 1
+  },
+  "audit_status_counts": {
+    "Retracted / Major Data Error": 2,
+    "Changes Needed / Contested": 47,
+    "Regime Shifted / Method Flags": 23,
+    "Verified / Low Risk": 928
+  },
+  "decade_counts": {
+    "1920s": 3,
+    "1930s": 7,
+    "1940s": 4,
+    "1950s": 28,
+    "1960s": 32,
+    "1970s": 90,
+    "1980s": 158,
+    "1990s": 244,
+    "2000s": 305,
+    "2010s": 108,
+    "2020s": 21
+  },
+  "field_counts": {
+    "Asset Pricing & Corporate Finance": 285,
+    "Econometrics & Methods": 132,
+    "Industrial Organization & Behavioral": 106,
+    "Macroeconomic Growth & Institutions": 100,
+    "Microeconomic Theory & Game Theory": 76,
+    "Inflation, Monetary Policy & Cycles": 66,
+    "Banking, Credit & Financial Crises": 53,
+    "Labor Markets & Demographics": 50,
+    "Inequality & Wealth Distribution": 38,
+    "Trade, FX & International Macro": 37,
+    "Fiscal Policy & Public Finance": 35,
+    "Energy, Climate & Structural Change": 22
+  },
+  "provider_counts": {
+    "FRED": 43,
+    "World Bank": 28,
+    "IMF": 13,
+    "BIS": 10,
+    "OWID": 21,
+    "Ken French": 4,
+    "Shiller": 3,
+    "JST Macrohistory": 11
+  },
+  "spotlight_audit_slugs": [
+    "reinhart-2010-growth-time-debt",
+    "miguel-2004-worms-identifying-impacts-education-health",
+    "fama-1993-common-risk-factors-returns-stocks",
+    "solow-1957-technical-change-aggregate-production-function",
+    "taylor-1993-discretion-versus-policy-rules-practice",
+    "silva-2006-log-gravity"
+  ],
+  "spotlight_replication_slugs": [
+    "rep-19-reinhart-rogoff-debt-growth-threshold",
+    "rep-12-taylor-rule-monetary-policy",
+    "rep-01-solow-tfp-growth",
+    "rep-47-fama-french-five-factor-spanning",
+    "rep-59-taylor-rogoff-ppp-puzzle",
+    "rep-31-alesina-rodrik-inequality-growth"
+  ],
+  "data_freshness": {
+    "corpus_as_of": "2026-12-30",
+    "audit_as_of": "2026-12-31",
+    "replications_as_of": "2026-12-30",
+    "retraction_watch_as_of": "2026-12-30",
+    "retraction_watch_rows": 75037,
+    "latest_observation_date": "2026-12-29",
+    "providers": {
+      "BIS": "2026-12-21",
+      "FRED": "2026-12-29",
+      "IMF": "2024",
+      "JST Macrohistory": "2020",
+      "Ken French": "2026-10-01",
+      "OWID": "2026",
+      "Shiller": "2026-12-01",
+      "World Bank": "2025"
+    }
+  }
+}

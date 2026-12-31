@@ -1,0 +1,1614 @@
+{
+  "id": "REP-26",
+  "slug": "rep-26-kuznets-inverted-u-inequality-curve",
+  "title": "Kuznets inverted-U curve of income inequality",
+  "paper_title": "Quantitative Aspects of the Economic Growth of Nations: VIII. Distribution of Income by Size",
+  "paper_authors": "Simon Kuznets",
+  "paper_year": 1963,
+  "paper_doi": "10.1086/450006",
+  "paper_slug": "kuznets-1963-quantitative-aspects-economic-growth-nations",
+  "theme": "Inequality & Capital-Labour Share",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "OWID",
+    "World Bank"
+  ],
+  "series_ids": [
+    "OWID:income-share-top-1-before-tax-wid-extrapolations",
+    "OWID:gdp-per-capita-maddison-project-database",
+    "OWID:gini-coefficient-wid",
+    "World Bank:SI.POV.GINI",
+    "World Bank:NY.GDP.PCAP.PP.KD"
+  ],
+  "original_window": "1913–1960",
+  "modern_window": "1980–2022",
+  "metric_name": "Within-country elasticity of Top 1% income share to log GDP per capita (advanced economies)",
+  "metric_unit": "pp per log point",
+  "original_estimate": -8.596155,
+  "modern_estimate": 5.70232,
+  "delta_abs": 14.298475,
+  "delta_pct": 166.34,
+  "p_value_modern": 1.1740686789987124e-07,
+  "verdict": "Refuted / Reversed",
+  "verdict_rationale": "The estimate reversed from −8.596 pp per log point (1913–1960) to +5.702 pp per log point (1980–2022, p < 0.0001), triggering the Refuted / Reversed rule (structural break p < 0.0001).",
+  "headline_takeaway": "Mature economies reversed the Kuznets decline after 1980",
+  "sparkline": [
+    {
+      "x": "1930",
+      "y": 15.93
+    },
+    {
+      "x": "1936",
+      "y": 17.71
+    },
+    {
+      "x": "1945",
+      "y": 12.07
+    },
+    {
+      "x": "1950",
+      "y": 12.78
+    },
+    {
+      "x": "1955",
+      "y": 10.69
+    },
+    {
+      "x": "1961",
+      "y": 9.98
+    },
+    {
+      "x": "1966",
+      "y": 9.38
+    },
+    {
+      "x": "1971",
+      "y": 8.78
+    },
+    {
+      "x": "1976",
+      "y": 8.16
+    },
+    {
+      "x": "1981",
+      "y": 7.32
+    },
+    {
+      "x": "1986",
+      "y": 8.54
+    },
+    {
+      "x": "1991",
+      "y": 8.62
+    },
+    {
+      "x": "1996",
+      "y": 10.24
+    },
+    {
+      "x": "2002",
+      "y": 10.75
+    },
+    {
+      "x": "2007",
+      "y": 11.96
+    },
+    {
+      "x": "2012",
+      "y": 11.21
+    },
+    {
+      "x": "2017",
+      "y": 11.51
+    },
+    {
+      "x": "2022",
+      "y": 11.56
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Income inequality rises during early industrialisation and then declines permanently in mature, high-income economies along an inverted-U trajectory.",
+  "methodology_summary": "Entity fixed-effects panel OLS (`panel_fe_ols`, country-clustered standard errors) regressing unextrapolated WID top 1% pre-tax income shares (%) on log Maddison real GDP per capita across 17 advanced economies in Kuznets's mature-industrialisation window (1913–1960, n = 237 across 8 economies) versus the modern post-1980 era (1980–2022, n = 586 across 17 economies, bounded by Maddison's 2022 endpoint). Supplementary checks estimate the same within-country slope on the balanced 8-country core and WID pre-tax Gini, alongside cross-country World Bank quadratic regressions (Gini on ln y and [ln y]²).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1913–1960",
+      "n_obs": 237,
+      "estimate": -8.596155,
+      "std_error": 0.752721,
+      "p_value": 3.318041275820291e-30,
+      "r_squared": 0.476023,
+      "extra": {
+        "n_entities": 8.0,
+        "wb_quad_b2_1990_2005": -1.6067,
+        "wb_quad_p_1990_2005": 0.000283,
+        "wb_turning_point_usd_1990_2005": 3313.1,
+        "wb_quad_n_1990_2005": 145.0,
+        "wid_gini_fe_1913_1979": -8.2052
+      }
+    },
+    "modern": {
+      "window": "1980–2022",
+      "n_obs": 586,
+      "estimate": 5.70232,
+      "std_error": 1.07642,
+      "p_value": 1.1740686789987124e-07,
+      "r_squared": 0.416407,
+      "extra": {
+        "n_entities": 17.0,
+        "core_8cty_fe_slope": 6.8601,
+        "wb_quad_b2_2010_2024": -0.936,
+        "wb_quad_p_2010_2024": 0.010689,
+        "wb_turning_point_usd_2010_2024": 4301.3,
+        "wb_quad_n_2010_2024": 163.0,
+        "wid_gini_fe_1980_2022": 6.3642
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 10.885828,
+      "p_value": 7.36281931138023e-26,
+      "break_year": 1980
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Top 1% pre-tax income share",
+    "y_unit": "%",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1913",
+      "1960"
+    ],
+    "regime_markers": [
+      {
+        "x": "1945",
+        "label": "Post-war compression"
+      },
+      {
+        "x": "1980",
+        "label": "Great U-turn"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1981",
+        "y": 7.32,
+        "title": "Post-war trough (7.3%)",
+        "subtitle": "Advanced-economy mean (n ≥ 5) in 1981"
+      },
+      {
+        "x": "2022",
+        "y": 11.56,
+        "title": "Re-concentration (11.6%)",
+        "subtitle": "Post-1980 Kuznets reversal across mature economies"
+      }
+    ],
+    "series": [
+      {
+        "id": "adv_mean",
+        "label": "Advanced-economy average (n ≥ 5)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1913",
+            "y": null
+          },
+          {
+            "x": "1914",
+            "y": null
+          },
+          {
+            "x": "1915",
+            "y": null
+          },
+          {
+            "x": "1916",
+            "y": null
+          },
+          {
+            "x": "1917",
+            "y": null
+          },
+          {
+            "x": "1918",
+            "y": null
+          },
+          {
+            "x": "1919",
+            "y": null
+          },
+          {
+            "x": "1920",
+            "y": null
+          },
+          {
+            "x": "1921",
+            "y": null
+          },
+          {
+            "x": "1922",
+            "y": null
+          },
+          {
+            "x": "1923",
+            "y": null
+          },
+          {
+            "x": "1924",
+            "y": null
+          },
+          {
+            "x": "1925",
+            "y": null
+          },
+          {
+            "x": "1926",
+            "y": null
+          },
+          {
+            "x": "1927",
+            "y": null
+          },
+          {
+            "x": "1928",
+            "y": null
+          },
+          {
+            "x": "1929",
+            "y": null
+          },
+          {
+            "x": "1930",
+            "y": 15.93
+          },
+          {
+            "x": "1931",
+            "y": null
+          },
+          {
+            "x": "1932",
+            "y": null
+          },
+          {
+            "x": "1933",
+            "y": 17.37
+          },
+          {
+            "x": "1934",
+            "y": 17.45
+          },
+          {
+            "x": "1935",
+            "y": 17.25
+          },
+          {
+            "x": "1936",
+            "y": 17.71
+          },
+          {
+            "x": "1937",
+            "y": null
+          },
+          {
+            "x": "1938",
+            "y": null
+          },
+          {
+            "x": "1939",
+            "y": 16.28
+          },
+          {
+            "x": "1940",
+            "y": 14.57
+          },
+          {
+            "x": "1941",
+            "y": 15.32
+          },
+          {
+            "x": "1942",
+            "y": null
+          },
+          {
+            "x": "1943",
+            "y": 13.74
+          },
+          {
+            "x": "1944",
+            "y": 12.62
+          },
+          {
+            "x": "1945",
+            "y": 12.07
+          },
+          {
+            "x": "1946",
+            "y": 12.42
+          },
+          {
+            "x": "1947",
+            "y": 12.35
+          },
+          {
+            "x": "1948",
+            "y": 12.44
+          },
+          {
+            "x": "1949",
+            "y": 12.12
+          },
+          {
+            "x": "1950",
+            "y": 12.78
+          },
+          {
+            "x": "1951",
+            "y": 11.3
+          },
+          {
+            "x": "1952",
+            "y": 11.24
+          },
+          {
+            "x": "1953",
+            "y": 10.91
+          },
+          {
+            "x": "1954",
+            "y": 10.91
+          },
+          {
+            "x": "1955",
+            "y": 10.69
+          },
+          {
+            "x": "1956",
+            "y": 10.59
+          },
+          {
+            "x": "1957",
+            "y": 10.36
+          },
+          {
+            "x": "1958",
+            "y": 9.95
+          },
+          {
+            "x": "1959",
+            "y": 10.18
+          },
+          {
+            "x": "1960",
+            "y": 9.91
+          },
+          {
+            "x": "1961",
+            "y": 9.98
+          },
+          {
+            "x": "1962",
+            "y": 9.77
+          },
+          {
+            "x": "1963",
+            "y": 9.89
+          },
+          {
+            "x": "1964",
+            "y": 9.8
+          },
+          {
+            "x": "1965",
+            "y": 9.61
+          },
+          {
+            "x": "1966",
+            "y": 9.38
+          },
+          {
+            "x": "1967",
+            "y": 9.44
+          },
+          {
+            "x": "1968",
+            "y": 9.19
+          },
+          {
+            "x": "1969",
+            "y": 9.12
+          },
+          {
+            "x": "1970",
+            "y": 8.62
+          },
+          {
+            "x": "1971",
+            "y": 8.78
+          },
+          {
+            "x": "1972",
+            "y": 8.66
+          },
+          {
+            "x": "1973",
+            "y": 8.93
+          },
+          {
+            "x": "1974",
+            "y": 8.41
+          },
+          {
+            "x": "1975",
+            "y": 8.27
+          },
+          {
+            "x": "1976",
+            "y": 8.16
+          },
+          {
+            "x": "1977",
+            "y": 7.99
+          },
+          {
+            "x": "1978",
+            "y": 7.6
+          },
+          {
+            "x": "1979",
+            "y": 7.97
+          },
+          {
+            "x": "1980",
+            "y": 7.48
+          },
+          {
+            "x": "1981",
+            "y": 7.32
+          },
+          {
+            "x": "1982",
+            "y": 8.03
+          },
+          {
+            "x": "1983",
+            "y": 8.17
+          },
+          {
+            "x": "1984",
+            "y": 8.5
+          },
+          {
+            "x": "1985",
+            "y": 8.47
+          },
+          {
+            "x": "1986",
+            "y": 8.54
+          },
+          {
+            "x": "1987",
+            "y": 8.95
+          },
+          {
+            "x": "1988",
+            "y": 9.61
+          },
+          {
+            "x": "1989",
+            "y": 9.73
+          },
+          {
+            "x": "1990",
+            "y": 9.57
+          },
+          {
+            "x": "1991",
+            "y": 8.62
+          },
+          {
+            "x": "1992",
+            "y": 8.87
+          },
+          {
+            "x": "1993",
+            "y": 9.03
+          },
+          {
+            "x": "1994",
+            "y": 9.57
+          },
+          {
+            "x": "1995",
+            "y": 9.81
+          },
+          {
+            "x": "1996",
+            "y": 10.24
+          },
+          {
+            "x": "1997",
+            "y": 10.71
+          },
+          {
+            "x": "1998",
+            "y": 11.08
+          },
+          {
+            "x": "1999",
+            "y": 11.32
+          },
+          {
+            "x": "2000",
+            "y": 11.3
+          },
+          {
+            "x": "2001",
+            "y": 10.88
+          },
+          {
+            "x": "2002",
+            "y": 10.75
+          },
+          {
+            "x": "2003",
+            "y": 11.03
+          },
+          {
+            "x": "2004",
+            "y": 12.22
+          },
+          {
+            "x": "2005",
+            "y": 11.85
+          },
+          {
+            "x": "2006",
+            "y": 11.78
+          },
+          {
+            "x": "2007",
+            "y": 11.96
+          },
+          {
+            "x": "2008",
+            "y": 11.79
+          },
+          {
+            "x": "2009",
+            "y": 11.29
+          },
+          {
+            "x": "2010",
+            "y": 11.96
+          },
+          {
+            "x": "2011",
+            "y": 11.75
+          },
+          {
+            "x": "2012",
+            "y": 11.21
+          },
+          {
+            "x": "2013",
+            "y": 11.58
+          },
+          {
+            "x": "2014",
+            "y": 11.32
+          },
+          {
+            "x": "2015",
+            "y": 11.22
+          },
+          {
+            "x": "2016",
+            "y": 11.12
+          },
+          {
+            "x": "2017",
+            "y": 11.51
+          },
+          {
+            "x": "2018",
+            "y": 11.38
+          },
+          {
+            "x": "2019",
+            "y": 11.38
+          },
+          {
+            "x": "2020",
+            "y": 11.27
+          },
+          {
+            "x": "2021",
+            "y": 11.9
+          },
+          {
+            "x": "2022",
+            "y": 11.56
+          },
+          {
+            "x": "2023",
+            "y": null
+          },
+          {
+            "x": "2024",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "usa_top1",
+        "label": "United States",
+        "role": "context",
+        "points": [
+          {
+            "x": "1913",
+            "y": 20.43
+          },
+          {
+            "x": "1914",
+            "y": 20.91
+          },
+          {
+            "x": "1915",
+            "y": 20.29
+          },
+          {
+            "x": "1916",
+            "y": 21.36
+          },
+          {
+            "x": "1917",
+            "y": 21.31
+          },
+          {
+            "x": "1918",
+            "y": 19.68
+          },
+          {
+            "x": "1919",
+            "y": 21.64
+          },
+          {
+            "x": "1920",
+            "y": 18.77
+          },
+          {
+            "x": "1921",
+            "y": 19.15
+          },
+          {
+            "x": "1922",
+            "y": 18.58
+          },
+          {
+            "x": "1923",
+            "y": 17.7
+          },
+          {
+            "x": "1924",
+            "y": 18.47
+          },
+          {
+            "x": "1925",
+            "y": 20.68
+          },
+          {
+            "x": "1926",
+            "y": 21.94
+          },
+          {
+            "x": "1927",
+            "y": 21.26
+          },
+          {
+            "x": "1928",
+            "y": 22.29
+          },
+          {
+            "x": "1929",
+            "y": 22.18
+          },
+          {
+            "x": "1930",
+            "y": 19.06
+          },
+          {
+            "x": "1931",
+            "y": 16.76
+          },
+          {
+            "x": "1932",
+            "y": 16.51
+          },
+          {
+            "x": "1933",
+            "y": 17.51
+          },
+          {
+            "x": "1934",
+            "y": 19.06
+          },
+          {
+            "x": "1935",
+            "y": 19.33
+          },
+          {
+            "x": "1936",
+            "y": 20.94
+          },
+          {
+            "x": "1937",
+            "y": 20.67
+          },
+          {
+            "x": "1938",
+            "y": 18.64
+          },
+          {
+            "x": "1939",
+            "y": 19.57
+          },
+          {
+            "x": "1940",
+            "y": 20.48
+          },
+          {
+            "x": "1941",
+            "y": 21.58
+          },
+          {
+            "x": "1942",
+            "y": 20.59
+          },
+          {
+            "x": "1943",
+            "y": 18.59
+          },
+          {
+            "x": "1944",
+            "y": 15.35
+          },
+          {
+            "x": "1945",
+            "y": 14.25
+          },
+          {
+            "x": "1946",
+            "y": 14.28
+          },
+          {
+            "x": "1947",
+            "y": 14.97
+          },
+          {
+            "x": "1948",
+            "y": 16.31
+          },
+          {
+            "x": "1949",
+            "y": 15.72
+          },
+          {
+            "x": "1950",
+            "y": 16.39
+          },
+          {
+            "x": "1951",
+            "y": 16.0
+          },
+          {
+            "x": "1952",
+            "y": 14.97
+          },
+          {
+            "x": "1953",
+            "y": 14.01
+          },
+          {
+            "x": "1954",
+            "y": 13.95
+          },
+          {
+            "x": "1955",
+            "y": 14.61
+          },
+          {
+            "x": "1956",
+            "y": 13.84
+          },
+          {
+            "x": "1957",
+            "y": 13.53
+          },
+          {
+            "x": "1958",
+            "y": 12.68
+          },
+          {
+            "x": "1959",
+            "y": 13.21
+          },
+          {
+            "x": "1960",
+            "y": 12.43
+          },
+          {
+            "x": "1961",
+            "y": 12.53
+          },
+          {
+            "x": "1962",
+            "y": 12.84
+          },
+          {
+            "x": "1963",
+            "y": 12.98
+          },
+          {
+            "x": "1964",
+            "y": 13.11
+          },
+          {
+            "x": "1965",
+            "y": 13.03
+          },
+          {
+            "x": "1966",
+            "y": 12.97
+          },
+          {
+            "x": "1967",
+            "y": 12.37
+          },
+          {
+            "x": "1968",
+            "y": 12.61
+          },
+          {
+            "x": "1969",
+            "y": 11.6
+          },
+          {
+            "x": "1970",
+            "y": 10.7
+          },
+          {
+            "x": "1971",
+            "y": 11.05
+          },
+          {
+            "x": "1972",
+            "y": 11.08
+          },
+          {
+            "x": "1973",
+            "y": 10.88
+          },
+          {
+            "x": "1974",
+            "y": 10.37
+          },
+          {
+            "x": "1975",
+            "y": 10.43
+          },
+          {
+            "x": "1976",
+            "y": 10.36
+          },
+          {
+            "x": "1977",
+            "y": 10.58
+          },
+          {
+            "x": "1978",
+            "y": 10.35
+          },
+          {
+            "x": "1979",
+            "y": 10.86
+          },
+          {
+            "x": "1980",
+            "y": 10.42
+          },
+          {
+            "x": "1981",
+            "y": 10.67
+          },
+          {
+            "x": "1982",
+            "y": 10.99
+          },
+          {
+            "x": "1983",
+            "y": 11.5
+          },
+          {
+            "x": "1984",
+            "y": 12.15
+          },
+          {
+            "x": "1985",
+            "y": 12.27
+          },
+          {
+            "x": "1986",
+            "y": 11.98
+          },
+          {
+            "x": "1987",
+            "y": 13.24
+          },
+          {
+            "x": "1988",
+            "y": 15.21
+          },
+          {
+            "x": "1989",
+            "y": 14.69
+          },
+          {
+            "x": "1990",
+            "y": 14.71
+          },
+          {
+            "x": "1991",
+            "y": 13.65
+          },
+          {
+            "x": "1992",
+            "y": 14.68
+          },
+          {
+            "x": "1993",
+            "y": 14.15
+          },
+          {
+            "x": "1994",
+            "y": 14.02
+          },
+          {
+            "x": "1995",
+            "y": 14.52
+          },
+          {
+            "x": "1996",
+            "y": 15.25
+          },
+          {
+            "x": "1997",
+            "y": 16.0
+          },
+          {
+            "x": "1998",
+            "y": 16.32
+          },
+          {
+            "x": "1999",
+            "y": 16.76
+          },
+          {
+            "x": "2000",
+            "y": 17.34
+          },
+          {
+            "x": "2001",
+            "y": 16.59
+          },
+          {
+            "x": "2002",
+            "y": 16.1
+          },
+          {
+            "x": "2003",
+            "y": 16.32
+          },
+          {
+            "x": "2004",
+            "y": 17.06
+          },
+          {
+            "x": "2005",
+            "y": 18.06
+          },
+          {
+            "x": "2006",
+            "y": 18.52
+          },
+          {
+            "x": "2007",
+            "y": 18.38
+          },
+          {
+            "x": "2008",
+            "y": 17.93
+          },
+          {
+            "x": "2009",
+            "y": 16.7
+          },
+          {
+            "x": "2010",
+            "y": 17.89
+          },
+          {
+            "x": "2011",
+            "y": 18.08
+          },
+          {
+            "x": "2012",
+            "y": 19.49
+          },
+          {
+            "x": "2013",
+            "y": 18.46
+          },
+          {
+            "x": "2014",
+            "y": 18.97
+          },
+          {
+            "x": "2015",
+            "y": 18.89
+          },
+          {
+            "x": "2016",
+            "y": 18.66
+          },
+          {
+            "x": "2017",
+            "y": 19.05
+          },
+          {
+            "x": "2018",
+            "y": 19.24
+          },
+          {
+            "x": "2019",
+            "y": 19.04
+          },
+          {
+            "x": "2020",
+            "y": 18.17
+          },
+          {
+            "x": "2021",
+            "y": 19.88
+          },
+          {
+            "x": "2022",
+            "y": 20.73
+          },
+          {
+            "x": "2023",
+            "y": 20.73
+          },
+          {
+            "x": "2024",
+            "y": 20.73
+          }
+        ]
+      },
+      {
+        "id": "fra_top1",
+        "label": "France",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1913",
+            "y": null
+          },
+          {
+            "x": "1914",
+            "y": null
+          },
+          {
+            "x": "1915",
+            "y": 19.89
+          },
+          {
+            "x": "1916",
+            "y": 22.93
+          },
+          {
+            "x": "1917",
+            "y": 22.66
+          },
+          {
+            "x": "1918",
+            "y": 20.14
+          },
+          {
+            "x": "1919",
+            "y": 21.04
+          },
+          {
+            "x": "1920",
+            "y": 20.13
+          },
+          {
+            "x": "1921",
+            "y": 19.19
+          },
+          {
+            "x": "1922",
+            "y": 21.0
+          },
+          {
+            "x": "1923",
+            "y": 23.34
+          },
+          {
+            "x": "1924",
+            "y": 21.64
+          },
+          {
+            "x": "1925",
+            "y": 21.02
+          },
+          {
+            "x": "1926",
+            "y": 20.65
+          },
+          {
+            "x": "1927",
+            "y": 21.35
+          },
+          {
+            "x": "1928",
+            "y": 21.49
+          },
+          {
+            "x": "1929",
+            "y": 20.12
+          },
+          {
+            "x": "1930",
+            "y": 17.33
+          },
+          {
+            "x": "1931",
+            "y": 16.55
+          },
+          {
+            "x": "1932",
+            "y": 16.96
+          },
+          {
+            "x": "1933",
+            "y": 17.75
+          },
+          {
+            "x": "1934",
+            "y": 17.72
+          },
+          {
+            "x": "1935",
+            "y": 18.47
+          },
+          {
+            "x": "1936",
+            "y": 17.39
+          },
+          {
+            "x": "1937",
+            "y": 17.55
+          },
+          {
+            "x": "1938",
+            "y": 16.61
+          },
+          {
+            "x": "1939",
+            "y": 16.51
+          },
+          {
+            "x": "1940",
+            "y": 16.88
+          },
+          {
+            "x": "1941",
+            "y": 16.12
+          },
+          {
+            "x": "1942",
+            "y": 14.75
+          },
+          {
+            "x": "1943",
+            "y": 11.92
+          },
+          {
+            "x": "1944",
+            "y": 10.06
+          },
+          {
+            "x": "1945",
+            "y": 8.54
+          },
+          {
+            "x": "1946",
+            "y": 10.51
+          },
+          {
+            "x": "1947",
+            "y": 10.79
+          },
+          {
+            "x": "1948",
+            "y": 9.99
+          },
+          {
+            "x": "1949",
+            "y": 10.35
+          },
+          {
+            "x": "1950",
+            "y": 10.43
+          },
+          {
+            "x": "1951",
+            "y": 10.79
+          },
+          {
+            "x": "1952",
+            "y": 11.05
+          },
+          {
+            "x": "1953",
+            "y": 10.94
+          },
+          {
+            "x": "1954",
+            "y": 11.14
+          },
+          {
+            "x": "1955",
+            "y": 11.36
+          },
+          {
+            "x": "1956",
+            "y": 11.06
+          },
+          {
+            "x": "1957",
+            "y": 11.33
+          },
+          {
+            "x": "1958",
+            "y": 10.46
+          },
+          {
+            "x": "1959",
+            "y": 11.32
+          },
+          {
+            "x": "1960",
+            "y": 11.53
+          },
+          {
+            "x": "1961",
+            "y": 11.65
+          },
+          {
+            "x": "1962",
+            "y": 11.05
+          },
+          {
+            "x": "1963",
+            "y": 10.82
+          },
+          {
+            "x": "1964",
+            "y": 10.94
+          },
+          {
+            "x": "1965",
+            "y": 11.03
+          },
+          {
+            "x": "1966",
+            "y": 10.82
+          },
+          {
+            "x": "1967",
+            "y": 10.81
+          },
+          {
+            "x": "1968",
+            "y": 10.26
+          },
+          {
+            "x": "1969",
+            "y": 10.0
+          },
+          {
+            "x": "1970",
+            "y": 9.76
+          },
+          {
+            "x": "1971",
+            "y": 9.78
+          },
+          {
+            "x": "1972",
+            "y": 9.6
+          },
+          {
+            "x": "1973",
+            "y": 10.2
+          },
+          {
+            "x": "1974",
+            "y": 9.84
+          },
+          {
+            "x": "1975",
+            "y": 9.2
+          },
+          {
+            "x": "1976",
+            "y": 9.22
+          },
+          {
+            "x": "1977",
+            "y": 8.65
+          },
+          {
+            "x": "1978",
+            "y": 8.4
+          },
+          {
+            "x": "1979",
+            "y": 8.75
+          },
+          {
+            "x": "1980",
+            "y": 7.54
+          },
+          {
+            "x": "1981",
+            "y": 7.34
+          },
+          {
+            "x": "1982",
+            "y": 7.03
+          },
+          {
+            "x": "1983",
+            "y": 6.98
+          },
+          {
+            "x": "1984",
+            "y": 7.01
+          },
+          {
+            "x": "1985",
+            "y": 7.27
+          },
+          {
+            "x": "1986",
+            "y": 7.84
+          },
+          {
+            "x": "1987",
+            "y": 8.22
+          },
+          {
+            "x": "1988",
+            "y": 8.44
+          },
+          {
+            "x": "1989",
+            "y": 8.91
+          },
+          {
+            "x": "1990",
+            "y": 8.97
+          },
+          {
+            "x": "1991",
+            "y": 9.03
+          },
+          {
+            "x": "1992",
+            "y": 8.72
+          },
+          {
+            "x": "1993",
+            "y": 8.66
+          },
+          {
+            "x": "1994",
+            "y": 9.13
+          },
+          {
+            "x": "1995",
+            "y": 9.29
+          },
+          {
+            "x": "1996",
+            "y": 10.22
+          },
+          {
+            "x": "1997",
+            "y": 10.67
+          },
+          {
+            "x": "1998",
+            "y": 11.18
+          },
+          {
+            "x": "1999",
+            "y": 11.05
+          },
+          {
+            "x": "2000",
+            "y": 11.33
+          },
+          {
+            "x": "2001",
+            "y": 11.5
+          },
+          {
+            "x": "2002",
+            "y": 11.08
+          },
+          {
+            "x": "2003",
+            "y": 11.2
+          },
+          {
+            "x": "2004",
+            "y": 11.71
+          },
+          {
+            "x": "2005",
+            "y": 11.52
+          },
+          {
+            "x": "2006",
+            "y": 11.17
+          },
+          {
+            "x": "2007",
+            "y": 11.85
+          },
+          {
+            "x": "2008",
+            "y": 12.09
+          },
+          {
+            "x": "2009",
+            "y": 10.36
+          },
+          {
+            "x": "2010",
+            "y": 11.02
+          },
+          {
+            "x": "2011",
+            "y": 11.24
+          },
+          {
+            "x": "2012",
+            "y": 10.24
+          },
+          {
+            "x": "2013",
+            "y": 9.55
+          },
+          {
+            "x": "2014",
+            "y": 9.79
+          },
+          {
+            "x": "2015",
+            "y": 10.34
+          },
+          {
+            "x": "2016",
+            "y": 10.39
+          },
+          {
+            "x": "2017",
+            "y": 10.79
+          },
+          {
+            "x": "2018",
+            "y": 11.75
+          },
+          {
+            "x": "2019",
+            "y": 11.39
+          },
+          {
+            "x": "2020",
+            "y": 11.15
+          },
+          {
+            "x": "2021",
+            "y": 12.72
+          },
+          {
+            "x": "2022",
+            "y": 12.1
+          },
+          {
+            "x": "2023",
+            "y": null
+          },
+          {
+            "x": "2024",
+            "y": null
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Simon Kuznets's classic inverted-U hypothesis predicted that once economies mature past early industrialisation, income inequality declines permanently as growth continues. During his 1913–1960 window, within-country fixed-effects estimation across advanced economies strongly validates that historical pattern: each log-point rise in real GDP per capita reduced the top 1% income share by 8.60 percentage points (β = −8.60, SE = 0.75, p < 0.0001). Compressed by wartime shocks, progressive taxation, and collective bargaining, the advanced-economy top 1% average fell to a post-war trough of 7.3% in 1981.\n\nSince 1980, however, the mature-economy relationship has inverted completely. Across 1980–2022 (586 country-years across 17 advanced economies), higher log GDP per capita is associated with a +5.70 percentage-point rise in the top 1% share (SE = 1.08, p < 0.0001; Welch break t = +10.89, p < 0.0001). Restricting the modern sample to the exact 8 economies observed in 1913–1960 yields an even steeper reversal (+6.86 pp per log point), and WID pre-tax Gini coefficients mirror the flip from −8.21 in 1913–1979 to +6.36 in 1980–2022.\n\nCross-sectional World Bank snapshots still display a shallow quadratic curvature (β₂ = −0.94, p = 0.011 across 163 countries in 2010–2024, attenuated from −1.61 in 1990–2005), largely reflecting Latin American middle-income outliers rather than a universal development law. In practice, the US top 1% share returned from 20.4% in 1913 to 20.7% in 2024, demonstrating that twentieth-century equalisation was an institutional regime rather than a self-sustaining consequence of growth.",
+  "data_sources": [
+    {
+      "provider": "OWID",
+      "series_id": "income-share-top-1-before-tax-wid-extrapolations",
+      "label": "WID Top 1% pre-tax income share (unextrapolated)",
+      "url": "https://ourworldindata.org/grapher/income-share-top-1-before-tax-wid-extrapolations.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:33Z",
+      "start_date": "1820",
+      "end_date": "2024",
+      "observation_count": 12383,
+      "transformation": "Filtered to 17 advanced ISO3 economies; unextrapolated column (% of national income); annual multi-country mean gated on n >= 5"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "gdp-per-capita-maddison-project-database",
+      "label": "Maddison Project Database real GDP per capita",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "0001",
+      "end_date": "2022",
+      "observation_count": 21586,
+      "transformation": "Log-transformed constant 2011 international dollars (ln GDP per capita) merged by ISO3 and year (1913–2022)"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "gini-coefficient-wid",
+      "label": "WID pre-tax Gini coefficient",
+      "url": "https://ourworldindata.org/grapher/gini-coefficient-wid.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:32Z",
+      "start_date": "1820",
+      "end_date": "2024",
+      "observation_count": 3765,
+      "transformation": "Multiplied by 100 to 0–100 Gini points for within-country fixed-effects robustness check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SI.POV.GINI",
+      "label": "World Bank Gini index (SI.POV.GINI)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.GINI?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:18Z",
+      "start_date": "1963",
+      "end_date": "2025",
+      "observation_count": 2434,
+      "transformation": "Filtered to 217 sovereign countries; country means over 1990–2005 and 2010–2024 for cross-country quadratic check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank PPP real GDP per capita (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Filtered to sovereign countries; log-transformed country means for cross-country Kuznets quadratic check"
+    }
+  ]
+}

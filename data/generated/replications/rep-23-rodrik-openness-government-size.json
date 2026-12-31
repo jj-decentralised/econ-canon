@@ -1,0 +1,935 @@
+{
+  "id": "REP-23",
+  "slug": "rep-23-rodrik-openness-government-size",
+  "title": "Trade openness, income growth and government size",
+  "paper_title": "Why do More Open Economies Have Bigger Governments?",
+  "paper_authors": "Dani Rodrik",
+  "paper_year": 1998,
+  "paper_doi": "10.1086/250038",
+  "paper_slug": "rodrik-1998-why-do-more-open-economies",
+  "theme": "Fiscal Policy & Sovereign Debt",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank"
+  ],
+  "series_ids": [
+    "World Bank:NE.CON.GOVT.ZS",
+    "World Bank:GC.XPN.TOTL.GD.ZS",
+    "World Bank:NE.TRD.GNFS.ZS",
+    "World Bank:NY.GDP.PCAP.KD"
+  ],
+  "original_window": "1970–1995",
+  "modern_window": "1996–2025",
+  "metric_name": "Log-log openness elasticity of government size β",
+  "metric_unit": "elasticity β",
+  "original_estimate": 0.20707049432861063,
+  "modern_estimate": 0.1640670454160031,
+  "delta_abs": -0.043003448912607545,
+  "delta_pct": -20.767540567302262,
+  "p_value_modern": 0.013112756767734466,
+  "verdict": "Confirmed",
+  "verdict_rationale": "Rodrik's log-log trade-openness elasticity persists intact across global economies (β = +0.207 in 1970–1995 vs +0.164 in 1996–2025, p = 0.0131, retention ratio 0.79 within 0.65–1.35, Welch break p = 0.6440).",
+  "headline_takeaway": "More trade-open economies still maintain larger public sectors",
+  "sparkline": [
+    {
+      "x": "1970",
+      "y": 0.1067
+    },
+    {
+      "x": "1973",
+      "y": 0.1755
+    },
+    {
+      "x": "1976",
+      "y": 0.2011
+    },
+    {
+      "x": "1980",
+      "y": 0.1562
+    },
+    {
+      "x": "1983",
+      "y": 0.2869
+    },
+    {
+      "x": "1986",
+      "y": 0.1744
+    },
+    {
+      "x": "1989",
+      "y": 0.1547
+    },
+    {
+      "x": "1993",
+      "y": 0.1276
+    },
+    {
+      "x": "1996",
+      "y": 0.1669
+    },
+    {
+      "x": "1999",
+      "y": 0.0217
+    },
+    {
+      "x": "2002",
+      "y": 0.1376
+    },
+    {
+      "x": "2006",
+      "y": 0.0515
+    },
+    {
+      "x": "2009",
+      "y": 0.148
+    },
+    {
+      "x": "2012",
+      "y": 0.1458
+    },
+    {
+      "x": "2015",
+      "y": 0.1203
+    },
+    {
+      "x": "2019",
+      "y": 0.1467
+    },
+    {
+      "x": "2022",
+      "y": 0.1505
+    },
+    {
+      "x": "2025",
+      "y": 0.1423
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "More trade-open and higher-income economies systematically maintain larger public sectors as a share of GDP to insure against external risk.",
+  "methodology_summary": "Rodrik (1998, Table 1) cross-country log-log HC1 OLS of government consumption % GDP (NE.CON.GOVT.ZS) on trade openness % GDP (NE.TRD.GNFS.ZS) and real GDP per capita (1970–1995 vs 1996–2025), cross-checked with central government expense (GC.XPN.TOTL.GD.ZS), year-by-year cross-sections (1970–2025), and 2-way entity+year FE panels.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1970–1995",
+      "n_obs": 154,
+      "estimate": 0.20707049432861063,
+      "std_error": 0.06533164192290115,
+      "p_value": 0.0015268653720524402,
+      "r_squared": 0.14786173054418306,
+      "extra": {
+        "wagner_ln_gdppc_gamma": 0.0591,
+        "wagner_ln_gdppc_p": 0.0074,
+        "exact_1970_1992_beta": 0.2443,
+        "exact_1970_1992_n": 141.0,
+        "central_gov_xpn_beta": 0.2291,
+        "twfe_within_beta": 0.1837,
+        "twfe_within_p": 0.0055
+      }
+    },
+    "modern": {
+      "window": "1996–2025",
+      "n_obs": 185,
+      "estimate": 0.1640670454160031,
+      "std_error": 0.06613760817892773,
+      "p_value": 0.013112756767734466,
+      "r_squared": 0.08847134113260724,
+      "extra": {
+        "wagner_ln_gdppc_gamma": 0.0485,
+        "wagner_ln_gdppc_p": 0.0795,
+        "central_gov_xpn_beta": 0.1958,
+        "central_gov_xpn_p": 0.135,
+        "central_gov_xpn_n": 148.0,
+        "twfe_within_beta": 0.0871,
+        "twfe_within_p": 0.1235,
+        "twfe_within_n": 4957.0
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -0.4625790278500465,
+      "p_value": 0.6439665876879138,
+      "break_year": 1996
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Cross-section year",
+    "y_label": "Log-log elasticity of government consumption % GDP",
+    "y_unit": "elasticity β",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1970",
+      "1995"
+    ],
+    "regime_markers": [
+      {
+        "x": "1992",
+        "label": "End of Rodrik sample"
+      },
+      {
+        "x": "2001",
+        "label": "China WTO entry"
+      },
+      {
+        "x": "2020",
+        "label": "COVID fiscal expansion"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1992",
+        "y": 0.1314,
+        "title": "1992 cross-section β (+0.13)",
+        "subtitle": "1970–1995 pooled Rodrik-era β = +0.21 (1970–1992: +0.24)"
+      },
+      {
+        "x": "2025",
+        "y": 0.1423,
+        "title": "2025 elasticity (+0.14)",
+        "subtitle": "1996–2025 pooled cross-section: +0.16 (p = 0.0131)"
+      }
+    ],
+    "series": [
+      {
+        "id": "rodrik_openness_beta",
+        "label": "Trade openness elasticity β (ln Gov/GDP on ln Trade/GDP)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.1067
+          },
+          {
+            "x": "1971",
+            "y": 0.1098
+          },
+          {
+            "x": "1972",
+            "y": 0.1311
+          },
+          {
+            "x": "1973",
+            "y": 0.1755
+          },
+          {
+            "x": "1974",
+            "y": 0.1583
+          },
+          {
+            "x": "1975",
+            "y": 0.1841
+          },
+          {
+            "x": "1976",
+            "y": 0.2011
+          },
+          {
+            "x": "1977",
+            "y": 0.2053
+          },
+          {
+            "x": "1978",
+            "y": 0.2081
+          },
+          {
+            "x": "1979",
+            "y": 0.1995
+          },
+          {
+            "x": "1980",
+            "y": 0.1562
+          },
+          {
+            "x": "1981",
+            "y": 0.2496
+          },
+          {
+            "x": "1982",
+            "y": 0.2332
+          },
+          {
+            "x": "1983",
+            "y": 0.2869
+          },
+          {
+            "x": "1984",
+            "y": 0.2366
+          },
+          {
+            "x": "1985",
+            "y": 0.1904
+          },
+          {
+            "x": "1986",
+            "y": 0.1744
+          },
+          {
+            "x": "1987",
+            "y": 0.1719
+          },
+          {
+            "x": "1988",
+            "y": 0.1702
+          },
+          {
+            "x": "1989",
+            "y": 0.1547
+          },
+          {
+            "x": "1990",
+            "y": 0.1618
+          },
+          {
+            "x": "1991",
+            "y": 0.1079
+          },
+          {
+            "x": "1992",
+            "y": 0.1314
+          },
+          {
+            "x": "1993",
+            "y": 0.1276
+          },
+          {
+            "x": "1994",
+            "y": 0.1669
+          },
+          {
+            "x": "1995",
+            "y": 0.1544
+          },
+          {
+            "x": "1996",
+            "y": 0.1669
+          },
+          {
+            "x": "1997",
+            "y": 0.1117
+          },
+          {
+            "x": "1998",
+            "y": 0.0767
+          },
+          {
+            "x": "1999",
+            "y": 0.0217
+          },
+          {
+            "x": "2000",
+            "y": 0.0928
+          },
+          {
+            "x": "2001",
+            "y": 0.1304
+          },
+          {
+            "x": "2002",
+            "y": 0.1376
+          },
+          {
+            "x": "2003",
+            "y": 0.0804
+          },
+          {
+            "x": "2004",
+            "y": 0.0914
+          },
+          {
+            "x": "2005",
+            "y": 0.0542
+          },
+          {
+            "x": "2006",
+            "y": 0.0515
+          },
+          {
+            "x": "2007",
+            "y": 0.1041
+          },
+          {
+            "x": "2008",
+            "y": 0.0855
+          },
+          {
+            "x": "2009",
+            "y": 0.148
+          },
+          {
+            "x": "2010",
+            "y": 0.1409
+          },
+          {
+            "x": "2011",
+            "y": 0.1413
+          },
+          {
+            "x": "2012",
+            "y": 0.1458
+          },
+          {
+            "x": "2013",
+            "y": 0.1324
+          },
+          {
+            "x": "2014",
+            "y": 0.1423
+          },
+          {
+            "x": "2015",
+            "y": 0.1203
+          },
+          {
+            "x": "2016",
+            "y": 0.126
+          },
+          {
+            "x": "2017",
+            "y": 0.1038
+          },
+          {
+            "x": "2018",
+            "y": 0.1118
+          },
+          {
+            "x": "2019",
+            "y": 0.1467
+          },
+          {
+            "x": "2020",
+            "y": 0.1022
+          },
+          {
+            "x": "2021",
+            "y": 0.1278
+          },
+          {
+            "x": "2022",
+            "y": 0.1505
+          },
+          {
+            "x": "2023",
+            "y": 0.1319
+          },
+          {
+            "x": "2024",
+            "y": 0.1696
+          },
+          {
+            "x": "2025",
+            "y": 0.1423
+          }
+        ]
+      },
+      {
+        "id": "wagner_income_gamma",
+        "label": "Wagner income elasticity γ (ln Gov/GDP on ln GDPpc)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.0401
+          },
+          {
+            "x": "1971",
+            "y": 0.0385
+          },
+          {
+            "x": "1972",
+            "y": 0.0258
+          },
+          {
+            "x": "1973",
+            "y": 0.042
+          },
+          {
+            "x": "1974",
+            "y": 0.0329
+          },
+          {
+            "x": "1975",
+            "y": 0.0502
+          },
+          {
+            "x": "1976",
+            "y": 0.0387
+          },
+          {
+            "x": "1977",
+            "y": 0.039
+          },
+          {
+            "x": "1978",
+            "y": 0.0311
+          },
+          {
+            "x": "1979",
+            "y": 0.0089
+          },
+          {
+            "x": "1980",
+            "y": 0.0164
+          },
+          {
+            "x": "1981",
+            "y": 0.0127
+          },
+          {
+            "x": "1982",
+            "y": 0.031
+          },
+          {
+            "x": "1983",
+            "y": 0.0227
+          },
+          {
+            "x": "1984",
+            "y": 0.0495
+          },
+          {
+            "x": "1985",
+            "y": 0.0568
+          },
+          {
+            "x": "1986",
+            "y": 0.0688
+          },
+          {
+            "x": "1987",
+            "y": 0.0637
+          },
+          {
+            "x": "1988",
+            "y": 0.0759
+          },
+          {
+            "x": "1989",
+            "y": 0.0659
+          },
+          {
+            "x": "1990",
+            "y": 0.0704
+          },
+          {
+            "x": "1991",
+            "y": 0.0881
+          },
+          {
+            "x": "1992",
+            "y": 0.0831
+          },
+          {
+            "x": "1993",
+            "y": 0.0889
+          },
+          {
+            "x": "1994",
+            "y": 0.1027
+          },
+          {
+            "x": "1995",
+            "y": 0.1158
+          },
+          {
+            "x": "1996",
+            "y": 0.1113
+          },
+          {
+            "x": "1997",
+            "y": 0.1003
+          },
+          {
+            "x": "1998",
+            "y": 0.1018
+          },
+          {
+            "x": "1999",
+            "y": 0.1045
+          },
+          {
+            "x": "2000",
+            "y": 0.0871
+          },
+          {
+            "x": "2001",
+            "y": 0.0828
+          },
+          {
+            "x": "2002",
+            "y": 0.0818
+          },
+          {
+            "x": "2003",
+            "y": 0.0945
+          },
+          {
+            "x": "2004",
+            "y": 0.0797
+          },
+          {
+            "x": "2005",
+            "y": 0.0796
+          },
+          {
+            "x": "2006",
+            "y": 0.0798
+          },
+          {
+            "x": "2007",
+            "y": 0.0637
+          },
+          {
+            "x": "2008",
+            "y": 0.0737
+          },
+          {
+            "x": "2009",
+            "y": 0.0765
+          },
+          {
+            "x": "2010",
+            "y": 0.0664
+          },
+          {
+            "x": "2011",
+            "y": 0.0587
+          },
+          {
+            "x": "2012",
+            "y": 0.0776
+          },
+          {
+            "x": "2013",
+            "y": 0.0709
+          },
+          {
+            "x": "2014",
+            "y": 0.0667
+          },
+          {
+            "x": "2015",
+            "y": 0.0766
+          },
+          {
+            "x": "2016",
+            "y": 0.0723
+          },
+          {
+            "x": "2017",
+            "y": 0.0599
+          },
+          {
+            "x": "2018",
+            "y": 0.0635
+          },
+          {
+            "x": "2019",
+            "y": 0.0628
+          },
+          {
+            "x": "2020",
+            "y": 0.0797
+          },
+          {
+            "x": "2021",
+            "y": 0.0792
+          },
+          {
+            "x": "2022",
+            "y": 0.0614
+          },
+          {
+            "x": "2023",
+            "y": 0.0649
+          },
+          {
+            "x": "2024",
+            "y": 0.0623
+          },
+          {
+            "x": "2025",
+            "y": 0.0753
+          }
+        ]
+      },
+      {
+        "id": "zero_elasticity",
+        "label": "Zero elasticity baseline",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.0
+          },
+          {
+            "x": "1971",
+            "y": 0.0
+          },
+          {
+            "x": "1972",
+            "y": 0.0
+          },
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Dani Rodrik (1998) solved a longstanding puzzle of globalisation—building on Adolph Wagner's (1883) law of expanding state capacity—by showing that more trade-open economies systematically maintain larger public sectors to insure citizens against external terms-of-trade volatility. Estimating Rodrik's log–log cross-country specification (ln Gov/GDP on ln Trade/GDP and ln GDPpc) across 154 real World Bank countries over 1970–1995 reproduces his Table 1 benchmark accurately: the trade-openness elasticity stands at β = +0.207 (SE 0.065, p = 0.0015; exact 1970–1992 sub-window: +0.244), alongside a significant Wagner income elasticity of +0.059.\n\nAcross 1996–2025 (185 countries), Rodrik's cross-country regularity holds firm. The openness elasticity settles at β = +0.164 (SE 0.066, p = 0.0131, retention 79.2%, Welch break p = 0.6440), while Wagner's income elasticity remains positive and marginally significant at the 10% level (+0.048, p = 0.0795). Replacing government consumption with broader central government expenditure (GC.XPN.TOTL.GD.ZS, n = 148) produces a slightly larger point estimate (β = +0.196) but with wider standard errors and loss of statistical significance at conventional thresholds (p = 0.1350).\n\nA subtle within-country nuance emerges from two-way fixed-effects panels: whereas rising trade exposure expanded domestic government shares within countries during 1970–1995 (β = +0.184, p = 0.0055), post-1996 within-country adjustment attenuated (+0.087, p = 0.1235) as hyper-globalised manufacturing hubs joined world markets without instantly building European-style welfare states. Even so, the cross-country structural equilibrium connecting openness, income, and public-sector insurance remains confirmed.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NE.CON.GOVT.ZS",
+      "label": "World Bank general government final consumption % GDP (NE.CON.GOVT.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.CON.GOVT.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:01Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10861,
+      "transformation": "Filtered to 217 real countries; log period-average and annual cross-sections 1970–2025"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "GC.XPN.TOTL.GD.ZS",
+      "label": "World Bank central government expense % GDP (GC.XPN.TOTL.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/GC.XPN.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:02Z",
+      "start_date": "1972",
+      "end_date": "2024",
+      "observation_count": 5227,
+      "transformation": "Filtered to real countries; log-log central fiscal size robustness check 1972–2024"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NE.TRD.GNFS.ZS",
+      "label": "World Bank trade openness % GDP (NE.TRD.GNFS.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:03Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 11197,
+      "transformation": "Filtered to real countries; log trade share regressor (Rodrik 1998 Table 1 specification)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank real GDP per capita (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Filtered to real countries; log income control testing Wagner's Law"
+    }
+  ]
+}

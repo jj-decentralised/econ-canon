@@ -1,0 +1,1159 @@
+{
+  "id": "REP-56",
+  "slug": "rep-56-abraham-kearney-male-participation-decline",
+  "title": "Secular decline in US male and prime-age labour participation",
+  "paper_title": "Explaining the Decline in the US Employment-to-Population Ratio: A Review of the Evidence",
+  "paper_authors": "Katharine G. Abraham & Melissa S. Kearney",
+  "paper_year": 2020,
+  "paper_doi": "10.1257/jel.20191480",
+  "paper_slug": "abraham-2020-explaining-decline-us-employment-population",
+  "theme": "Labour Markets & Demographics",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "FRED"
+  ],
+  "series_ids": [
+    "FRED:LNS11300001",
+    "FRED:LNS11300060",
+    "FRED:EMRATIO",
+    "FRED:UNRATE",
+    "FRED:JTSJOR"
+  ],
+  "original_window": "1954–1999",
+  "modern_window": "2000–2026",
+  "metric_name": "US Men 16+ LFPR secular trend slope (pp/yr)",
+  "metric_unit": "pp/yr",
+  "original_estimate": -0.234821,
+  "modern_estimate": -0.30696,
+  "delta_abs": -0.07213900000000001,
+  "delta_pct": -30.72084694299062,
+  "p_value_modern": 9.54190122755456e-245,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The secular decline in US Men 16+ participation persisted at −0.31 pp/yr in 2000–2026 (p < 0.001) versus −0.23 pp/yr in 1954–1999 (ratio 1.31, within the ±35% confirmation band despite a modest post-2000 steepening), yielding Confirmed.",
+  "headline_takeaway": "Male participation keeps falling while prime-age rates rebound",
+  "sparkline": [
+    {
+      "x": "1954",
+      "y": 85.6167
+    },
+    {
+      "x": "1958",
+      "y": 84.3
+    },
+    {
+      "x": "1962",
+      "y": 82.0167
+    },
+    {
+      "x": "1967",
+      "y": 80.425
+    },
+    {
+      "x": "1971",
+      "y": 79.125
+    },
+    {
+      "x": "1975",
+      "y": 77.8833
+    },
+    {
+      "x": "1979",
+      "y": 77.825
+    },
+    {
+      "x": "1984",
+      "y": 76.3333
+    },
+    {
+      "x": "1988",
+      "y": 76.1667
+    },
+    {
+      "x": "1992",
+      "y": 75.8167
+    },
+    {
+      "x": "1996",
+      "y": 74.925
+    },
+    {
+      "x": "2001",
+      "y": 74.4833
+    },
+    {
+      "x": "2005",
+      "y": 73.2917
+    },
+    {
+      "x": "2009",
+      "y": 71.9667
+    },
+    {
+      "x": "2013",
+      "y": 69.7333
+    },
+    {
+      "x": "2018",
+      "y": 69.05
+    },
+    {
+      "x": "2022",
+      "y": 67.9583
+    },
+    {
+      "x": "2026",
+      "y": 67.1091
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "US prime-age and overall male labour force participation experienced a persistent multi-decade secular decline driven primarily by labour-demand shifts alongside structural supply factors.",
+  "methodology_summary": "HAC-robust monthly linear time-trend OLS of US Men 16+ labour force participation (FRED:LNS11300001) on continuous calendar years across non-overlapping 1954–1999 and 2000–2026 windows (omitting the single missing October 2025 BLS observation without interpolation). Companion trends distinguish Men 16+ LFPR from Prime-Age 25–54 Total LFPR across both sexes (FRED:LNS11300060), the overall 16+ employment-population ratio (FRED:EMRATIO), and Shimer log tightness volatility (FRED:JTSJOR / FRED:UNRATE).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1954–1999",
+      "n_obs": 552,
+      "estimate": -0.234821,
+      "std_error": 0.00814,
+      "p_value": 5.407174841107626e-183,
+      "r_squared": 0.923993,
+      "extra": {
+        "men16_1954_pct": 85.616667,
+        "men16_1999_pct": 74.716667,
+        "men16_1954_2018_slope": -0.227345,
+        "prime25_54_total_1954_1999_slope": 0.448426,
+        "emratio_1954_1999_slope": 0.190478,
+        "shimer_log_theta_sd_2001_2019": 0.499666
+      }
+    },
+    "modern": {
+      "window": "2000–2026",
+      "n_obs": 322,
+      "estimate": -0.30696,
+      "std_error": 0.009187,
+      "p_value": 9.54190122755456e-245,
+      "r_squared": 0.9332,
+      "extra": {
+        "men16_2026_pct": 67.109091,
+        "men16_2019_2026_slope": -0.144807,
+        "men16_2019_2026_pvalue": 0.004325,
+        "prime25_54_total_2000_2018_slope": -0.150583,
+        "prime25_54_total_2015_2026_slope": 0.247597,
+        "prime25_54_total_2015_pct": 80.858333,
+        "prime25_54_total_2026_pct": 83.672727,
+        "emratio_2000_2026_slope": -0.170373,
+        "emratio_2000_pct": 64.408333,
+        "emratio_2026_pct": 59.181818,
+        "shimer_log_theta_sd_2020_2026": 0.417795
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -5.876994,
+      "p_value": 6.27464126848537e-09,
+      "break_year": 2000
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Participation and employment rate (%)",
+    "y_unit": "%",
+    "zero_baseline": false,
+    "original_window_band": [
+      "1954",
+      "1999"
+    ],
+    "regime_markers": [
+      {
+        "x": "2000",
+        "label": "Participation peak"
+      },
+      {
+        "x": "2008",
+        "label": "Global financial crisis"
+      },
+      {
+        "x": "2020",
+        "label": "COVID-19 shock"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1954",
+        "y": 85.62,
+        "title": "1954 Men 16+ LFPR",
+        "subtitle": "85.62% baseline"
+      },
+      {
+        "x": "2026",
+        "y": 67.11,
+        "title": "Men 16+ (2026)",
+        "subtitle": "67.11% (−0.31 pp/yr since 2000)"
+      },
+      {
+        "x": "2026",
+        "y": 83.67,
+        "title": "Prime-age 25–54 total",
+        "subtitle": "Rebounded to 83.67% from 80.86% in 2015"
+      }
+    ],
+    "series": [
+      {
+        "id": "men16_lfpr",
+        "label": "Men 16+ LFPR (LNS11300001)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1954",
+            "y": 85.62
+          },
+          {
+            "x": "1955",
+            "y": 85.3
+          },
+          {
+            "x": "1956",
+            "y": 85.52
+          },
+          {
+            "x": "1957",
+            "y": 84.79
+          },
+          {
+            "x": "1958",
+            "y": 84.3
+          },
+          {
+            "x": "1959",
+            "y": 83.73
+          },
+          {
+            "x": "1960",
+            "y": 83.38
+          },
+          {
+            "x": "1961",
+            "y": 82.87
+          },
+          {
+            "x": "1962",
+            "y": 82.02
+          },
+          {
+            "x": "1963",
+            "y": 81.34
+          },
+          {
+            "x": "1964",
+            "y": 81.0
+          },
+          {
+            "x": "1965",
+            "y": 80.68
+          },
+          {
+            "x": "1966",
+            "y": 80.4
+          },
+          {
+            "x": "1967",
+            "y": 80.42
+          },
+          {
+            "x": "1968",
+            "y": 80.08
+          },
+          {
+            "x": "1969",
+            "y": 79.83
+          },
+          {
+            "x": "1970",
+            "y": 79.7
+          },
+          {
+            "x": "1971",
+            "y": 79.12
+          },
+          {
+            "x": "1972",
+            "y": 78.92
+          },
+          {
+            "x": "1973",
+            "y": 78.8
+          },
+          {
+            "x": "1974",
+            "y": 78.73
+          },
+          {
+            "x": "1975",
+            "y": 77.88
+          },
+          {
+            "x": "1976",
+            "y": 77.51
+          },
+          {
+            "x": "1977",
+            "y": 77.64
+          },
+          {
+            "x": "1978",
+            "y": 77.83
+          },
+          {
+            "x": "1979",
+            "y": 77.83
+          },
+          {
+            "x": "1980",
+            "y": 77.46
+          },
+          {
+            "x": "1981",
+            "y": 76.98
+          },
+          {
+            "x": "1982",
+            "y": 76.65
+          },
+          {
+            "x": "1983",
+            "y": 76.34
+          },
+          {
+            "x": "1984",
+            "y": 76.33
+          },
+          {
+            "x": "1985",
+            "y": 76.25
+          },
+          {
+            "x": "1986",
+            "y": 76.24
+          },
+          {
+            "x": "1987",
+            "y": 76.17
+          },
+          {
+            "x": "1988",
+            "y": 76.17
+          },
+          {
+            "x": "1989",
+            "y": 76.41
+          },
+          {
+            "x": "1990",
+            "y": 76.38
+          },
+          {
+            "x": "1991",
+            "y": 75.77
+          },
+          {
+            "x": "1992",
+            "y": 75.82
+          },
+          {
+            "x": "1993",
+            "y": 75.42
+          },
+          {
+            "x": "1994",
+            "y": 75.02
+          },
+          {
+            "x": "1995",
+            "y": 74.99
+          },
+          {
+            "x": "1996",
+            "y": 74.92
+          },
+          {
+            "x": "1997",
+            "y": 74.98
+          },
+          {
+            "x": "1998",
+            "y": 74.88
+          },
+          {
+            "x": "1999",
+            "y": 74.72
+          },
+          {
+            "x": "2000",
+            "y": 74.8
+          },
+          {
+            "x": "2001",
+            "y": 74.48
+          },
+          {
+            "x": "2002",
+            "y": 74.09
+          },
+          {
+            "x": "2003",
+            "y": 73.51
+          },
+          {
+            "x": "2004",
+            "y": 73.31
+          },
+          {
+            "x": "2005",
+            "y": 73.29
+          },
+          {
+            "x": "2006",
+            "y": 73.45
+          },
+          {
+            "x": "2007",
+            "y": 73.23
+          },
+          {
+            "x": "2008",
+            "y": 72.97
+          },
+          {
+            "x": "2009",
+            "y": 71.97
+          },
+          {
+            "x": "2010",
+            "y": 71.17
+          },
+          {
+            "x": "2011",
+            "y": 70.46
+          },
+          {
+            "x": "2012",
+            "y": 70.16
+          },
+          {
+            "x": "2013",
+            "y": 69.73
+          },
+          {
+            "x": "2014",
+            "y": 69.21
+          },
+          {
+            "x": "2015",
+            "y": 69.05
+          },
+          {
+            "x": "2016",
+            "y": 69.17
+          },
+          {
+            "x": "2017",
+            "y": 69.08
+          },
+          {
+            "x": "2018",
+            "y": 69.05
+          },
+          {
+            "x": "2019",
+            "y": 69.15
+          },
+          {
+            "x": "2020",
+            "y": 67.67
+          },
+          {
+            "x": "2021",
+            "y": 67.6
+          },
+          {
+            "x": "2022",
+            "y": 67.96
+          },
+          {
+            "x": "2023",
+            "y": 68.11
+          },
+          {
+            "x": "2024",
+            "y": 67.96
+          },
+          {
+            "x": "2025",
+            "y": 67.81
+          },
+          {
+            "x": "2026",
+            "y": 67.11
+          }
+        ]
+      },
+      {
+        "id": "prime_age_total_lfpr",
+        "label": "Prime-age 25–54 total LFPR, both sexes (LNS11300060)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1954",
+            "y": 67.07
+          },
+          {
+            "x": "1955",
+            "y": 67.59
+          },
+          {
+            "x": "1956",
+            "y": 68.15
+          },
+          {
+            "x": "1957",
+            "y": 68.33
+          },
+          {
+            "x": "1958",
+            "y": 68.62
+          },
+          {
+            "x": "1959",
+            "y": 68.69
+          },
+          {
+            "x": "1960",
+            "y": 68.97
+          },
+          {
+            "x": "1961",
+            "y": 69.03
+          },
+          {
+            "x": "1962",
+            "y": 69.03
+          },
+          {
+            "x": "1963",
+            "y": 69.42
+          },
+          {
+            "x": "1964",
+            "y": 69.58
+          },
+          {
+            "x": "1965",
+            "y": 69.89
+          },
+          {
+            "x": "1966",
+            "y": 70.31
+          },
+          {
+            "x": "1967",
+            "y": 70.88
+          },
+          {
+            "x": "1968",
+            "y": 71.1
+          },
+          {
+            "x": "1969",
+            "y": 71.58
+          },
+          {
+            "x": "1970",
+            "y": 72.08
+          },
+          {
+            "x": "1971",
+            "y": 72.03
+          },
+          {
+            "x": "1972",
+            "y": 72.22
+          },
+          {
+            "x": "1973",
+            "y": 72.84
+          },
+          {
+            "x": "1974",
+            "y": 73.6
+          },
+          {
+            "x": "1975",
+            "y": 74.07
+          },
+          {
+            "x": "1976",
+            "y": 74.84
+          },
+          {
+            "x": "1977",
+            "y": 75.75
+          },
+          {
+            "x": "1978",
+            "y": 76.89
+          },
+          {
+            "x": "1979",
+            "y": 77.85
+          },
+          {
+            "x": "1980",
+            "y": 78.66
+          },
+          {
+            "x": "1981",
+            "y": 79.28
+          },
+          {
+            "x": "1982",
+            "y": 79.83
+          },
+          {
+            "x": "1983",
+            "y": 80.08
+          },
+          {
+            "x": "1984",
+            "y": 80.7
+          },
+          {
+            "x": "1985",
+            "y": 81.44
+          },
+          {
+            "x": "1986",
+            "y": 82.02
+          },
+          {
+            "x": "1987",
+            "y": 82.52
+          },
+          {
+            "x": "1988",
+            "y": 82.88
+          },
+          {
+            "x": "1989",
+            "y": 83.42
+          },
+          {
+            "x": "1990",
+            "y": 83.51
+          },
+          {
+            "x": "1991",
+            "y": 83.39
+          },
+          {
+            "x": "1992",
+            "y": 83.62
+          },
+          {
+            "x": "1993",
+            "y": 83.41
+          },
+          {
+            "x": "1994",
+            "y": 83.36
+          },
+          {
+            "x": "1995",
+            "y": 83.47
+          },
+          {
+            "x": "1996",
+            "y": 83.79
+          },
+          {
+            "x": "1997",
+            "y": 84.1
+          },
+          {
+            "x": "1998",
+            "y": 84.08
+          },
+          {
+            "x": "1999",
+            "y": 84.12
+          },
+          {
+            "x": "2000",
+            "y": 84.03
+          },
+          {
+            "x": "2001",
+            "y": 83.73
+          },
+          {
+            "x": "2002",
+            "y": 83.33
+          },
+          {
+            "x": "2003",
+            "y": 82.99
+          },
+          {
+            "x": "2004",
+            "y": 82.75
+          },
+          {
+            "x": "2005",
+            "y": 82.75
+          },
+          {
+            "x": "2006",
+            "y": 82.91
+          },
+          {
+            "x": "2007",
+            "y": 83.0
+          },
+          {
+            "x": "2008",
+            "y": 83.11
+          },
+          {
+            "x": "2009",
+            "y": 82.65
+          },
+          {
+            "x": "2010",
+            "y": 82.15
+          },
+          {
+            "x": "2011",
+            "y": 81.58
+          },
+          {
+            "x": "2012",
+            "y": 81.44
+          },
+          {
+            "x": "2013",
+            "y": 81.01
+          },
+          {
+            "x": "2014",
+            "y": 80.92
+          },
+          {
+            "x": "2015",
+            "y": 80.86
+          },
+          {
+            "x": "2016",
+            "y": 81.3
+          },
+          {
+            "x": "2017",
+            "y": 81.67
+          },
+          {
+            "x": "2018",
+            "y": 82.04
+          },
+          {
+            "x": "2019",
+            "y": 82.5
+          },
+          {
+            "x": "2020",
+            "y": 81.42
+          },
+          {
+            "x": "2021",
+            "y": 81.56
+          },
+          {
+            "x": "2022",
+            "y": 82.45
+          },
+          {
+            "x": "2023",
+            "y": 83.28
+          },
+          {
+            "x": "2024",
+            "y": 83.59
+          },
+          {
+            "x": "2025",
+            "y": 83.56
+          },
+          {
+            "x": "2026",
+            "y": 83.67
+          }
+        ]
+      },
+      {
+        "id": "emratio_16plus",
+        "label": "Employment–population ratio 16+ (EMRATIO)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1954",
+            "y": 55.48
+          },
+          {
+            "x": "1955",
+            "y": 56.62
+          },
+          {
+            "x": "1956",
+            "y": 57.5
+          },
+          {
+            "x": "1957",
+            "y": 57.07
+          },
+          {
+            "x": "1958",
+            "y": 55.43
+          },
+          {
+            "x": "1959",
+            "y": 56.04
+          },
+          {
+            "x": "1960",
+            "y": 56.1
+          },
+          {
+            "x": "1961",
+            "y": 55.37
+          },
+          {
+            "x": "1962",
+            "y": 55.51
+          },
+          {
+            "x": "1963",
+            "y": 55.35
+          },
+          {
+            "x": "1964",
+            "y": 55.67
+          },
+          {
+            "x": "1965",
+            "y": 56.17
+          },
+          {
+            "x": "1966",
+            "y": 56.93
+          },
+          {
+            "x": "1967",
+            "y": 57.26
+          },
+          {
+            "x": "1968",
+            "y": 57.51
+          },
+          {
+            "x": "1969",
+            "y": 57.97
+          },
+          {
+            "x": "1970",
+            "y": 57.39
+          },
+          {
+            "x": "1971",
+            "y": 56.59
+          },
+          {
+            "x": "1972",
+            "y": 56.98
+          },
+          {
+            "x": "1973",
+            "y": 57.82
+          },
+          {
+            "x": "1974",
+            "y": 57.82
+          },
+          {
+            "x": "1975",
+            "y": 56.05
+          },
+          {
+            "x": "1976",
+            "y": 56.83
+          },
+          {
+            "x": "1977",
+            "y": 57.86
+          },
+          {
+            "x": "1978",
+            "y": 59.32
+          },
+          {
+            "x": "1979",
+            "y": 59.94
+          },
+          {
+            "x": "1980",
+            "y": 59.21
+          },
+          {
+            "x": "1981",
+            "y": 59.02
+          },
+          {
+            "x": "1982",
+            "y": 57.78
+          },
+          {
+            "x": "1983",
+            "y": 57.87
+          },
+          {
+            "x": "1984",
+            "y": 59.53
+          },
+          {
+            "x": "1985",
+            "y": 60.12
+          },
+          {
+            "x": "1986",
+            "y": 60.69
+          },
+          {
+            "x": "1987",
+            "y": 61.52
+          },
+          {
+            "x": "1988",
+            "y": 62.28
+          },
+          {
+            "x": "1989",
+            "y": 62.94
+          },
+          {
+            "x": "1990",
+            "y": 62.8
+          },
+          {
+            "x": "1991",
+            "y": 61.65
+          },
+          {
+            "x": "1992",
+            "y": 61.47
+          },
+          {
+            "x": "1993",
+            "y": 61.71
+          },
+          {
+            "x": "1994",
+            "y": 62.52
+          },
+          {
+            "x": "1995",
+            "y": 62.88
+          },
+          {
+            "x": "1996",
+            "y": 63.18
+          },
+          {
+            "x": "1997",
+            "y": 63.77
+          },
+          {
+            "x": "1998",
+            "y": 64.08
+          },
+          {
+            "x": "1999",
+            "y": 64.27
+          },
+          {
+            "x": "2000",
+            "y": 64.41
+          },
+          {
+            "x": "2001",
+            "y": 63.67
+          },
+          {
+            "x": "2002",
+            "y": 62.73
+          },
+          {
+            "x": "2003",
+            "y": 62.27
+          },
+          {
+            "x": "2004",
+            "y": 62.35
+          },
+          {
+            "x": "2005",
+            "y": 62.68
+          },
+          {
+            "x": "2006",
+            "y": 63.12
+          },
+          {
+            "x": "2007",
+            "y": 62.98
+          },
+          {
+            "x": "2008",
+            "y": 62.18
+          },
+          {
+            "x": "2009",
+            "y": 59.34
+          },
+          {
+            "x": "2010",
+            "y": 58.48
+          },
+          {
+            "x": "2011",
+            "y": 58.38
+          },
+          {
+            "x": "2012",
+            "y": 58.56
+          },
+          {
+            "x": "2013",
+            "y": 58.6
+          },
+          {
+            "x": "2014",
+            "y": 59.01
+          },
+          {
+            "x": "2015",
+            "y": 59.33
+          },
+          {
+            "x": "2016",
+            "y": 59.73
+          },
+          {
+            "x": "2017",
+            "y": 60.12
+          },
+          {
+            "x": "2018",
+            "y": 60.44
+          },
+          {
+            "x": "2019",
+            "y": 60.78
+          },
+          {
+            "x": "2020",
+            "y": 56.77
+          },
+          {
+            "x": "2021",
+            "y": 58.35
+          },
+          {
+            "x": "2022",
+            "y": 59.98
+          },
+          {
+            "x": "2023",
+            "y": 60.32
+          },
+          {
+            "x": "2024",
+            "y": 60.07
+          },
+          {
+            "x": "2025",
+            "y": 59.77
+          },
+          {
+            "x": "2026",
+            "y": 59.18
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Abraham and Kearney (2020) documented a persistent multi-decade erosion in American male and aggregate employment rates driven by labour-demand shifts, retirement demographics, and structural supply frictions. Monthly BLS series confirm that the secular downward drift in Men 16+ labour force participation (LNS11300001) continued unabated across the twenty-first century: the linear pace moved from −0.23 percentage points per year in 1954–1999 (R² = 0.92) to −0.31 pp/yr in 2000–2026 (R² = 0.93, Welch break p < 0.001), taking the annual average from 85.62% in 1954 to 74.72% in 1999 and 67.11% in 2026.\n\nCrucially, however, separating age cohorts reveals a sharp post-2015 divergence between overall 16+ rates and prime-age workers. While population ageing pushed the overall 16+ employment-population ratio down from 64.41% in 2000 to 59.18% in 2026 (slope −0.17 pp/yr), Prime-Age 25–54 Total LFPR across both sexes (LNS11300060) reversed its 2000–2018 slump (−0.15 pp/yr) and climbed at +0.25 pp/yr between 2015 and 2026—rebounding from 80.86% to 83.67%.\n\nEven among Men 16+, the pace of decline halved after 2019 to −0.14 pp/yr (p = 0.0043) as tight post-pandemic labour markets pulled marginal workers back into employment. Meanwhile, Shimer-style log tightness volatility (sd of ln(v/u)) remained elevated at 0.42 in 2020–2026 alongside 0.50 in 2001–2019, confirming that cyclical demand swings continue to interact powerfully with demographic ageing.",
+  "data_sources": [
+    {
+      "provider": "FRED",
+      "series_id": "LNS11300001",
+      "label": "US Men 16+ Labour Force Participation Rate (LNS11300001)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS11300001",
+      "fetched_at": "2026-12-30T19:26:54Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Monthly HAC linear trend (pp/yr) and annual averages; 2025-10 gap omitted"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "LNS11300060",
+      "label": "US Prime-Age 25–54 Total LFPR, Both Sexes (LNS11300060)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS11300060",
+      "fetched_at": "2026-12-30T19:26:54Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Monthly sub-period trends and annual averages contrasting prime-age rebound"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "EMRATIO",
+      "label": "US Civilian Employment-Population Ratio, 16+ (EMRATIO)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EMRATIO",
+      "fetched_at": "2026-12-30T19:26:57Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Monthly sub-period trends and annual averages tracking headline ageing drag"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "UNRATE",
+      "label": "US Unemployment Rate (UNRATE)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "fetched_at": "2026-12-30T19:26:11Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Denominator for Shimer log labour-market tightness ln(JTSJOR/UNRATE)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "JTSJOR",
+      "label": "US Job Openings Rate: Total Nonfarm (JTSJOR)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=JTSJOR",
+      "fetched_at": "2026-12-30T19:26:51Z",
+      "start_date": "2000-12-01",
+      "end_date": "2026-10-01",
+      "observation_count": 311,
+      "transformation": "Numerator for Shimer log labour-market tightness volatility check"
+    }
+  ]
+}

@@ -1,0 +1,1097 @@
+{
+  "id": "REP-45",
+  "slug": "rep-45-fama-french-size-value-factors",
+  "title": "Post-publication performance of size and value premia",
+  "paper_title": "Common risk factors in the returns on stocks and bonds",
+  "paper_authors": "Eugene F. Fama & Kenneth R. French",
+  "paper_year": 1993,
+  "paper_doi": "10.1016/0304-405x(93)90023-5",
+  "paper_slug": "fama-1993-common-risk-factors-returns-stocks",
+  "theme": "Asset Pricing & Market Efficiency",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "Ken French"
+  ],
+  "series_ids": [
+    "Ken French:ff3"
+  ],
+  "original_window": "1963–1990",
+  "modern_window": "1991–2026",
+  "metric_name": "Annualised equal-weighted Size (SMB) and Value (HML) factor premium",
+  "metric_unit": "%/yr",
+  "original_estimate": 3.936909,
+  "modern_estimate": 1.667302,
+  "delta_abs": -2.269607,
+  "delta_pct": -57.65,
+  "p_value_modern": 0.219952722239253,
+  "verdict": "Partially Confirmed / Attenuated",
+  "verdict_rationale": "The modern estimate of +1.667 %/yr (1991–2026, p = 0.220) keeps the original sign (+3.937 %/yr in 1963–1990) but attenuated to 42.4% of its original magnitude and lost 5% statistical significance (break p = 0.235).",
+  "headline_takeaway": "Size and value premia halved and lost post-1990 significance",
+  "sparkline": [
+    {
+      "x": "1973",
+      "y": 3.4
+    },
+    {
+      "x": "1976",
+      "y": 4.72
+    },
+    {
+      "x": "1979",
+      "y": 5.65
+    },
+    {
+      "x": "1983",
+      "y": 8.95
+    },
+    {
+      "x": "1985",
+      "y": 7.92
+    },
+    {
+      "x": "1989",
+      "y": 2.92
+    },
+    {
+      "x": "1992",
+      "y": 1.41
+    },
+    {
+      "x": "1995",
+      "y": 0.41
+    },
+    {
+      "x": "1998",
+      "y": -0.83
+    },
+    {
+      "x": "2001",
+      "y": 4.23
+    },
+    {
+      "x": "2004",
+      "y": 4.35
+    },
+    {
+      "x": "2007",
+      "y": 3.63
+    },
+    {
+      "x": "2010",
+      "y": 5.02
+    },
+    {
+      "x": "2014",
+      "y": 0.51
+    },
+    {
+      "x": "2017",
+      "y": 0.69
+    },
+    {
+      "x": "2020",
+      "y": -2.8
+    },
+    {
+      "x": "2023",
+      "y": -1.5
+    },
+    {
+      "x": "2026",
+      "y": -1.04
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Small-capitalisation stocks (SMB) and high book-to-market value stocks (HML) earn large, statistically significant positive risk premia above the market factor.",
+  "methodology_summary": "Direct replication of Fama & French (1992, 1993) using Kenneth French monthly SMB and HML factor returns (ff3, % per month). Newey-West HAC intercept-only OLS compares the annualised equal-weighted Size-and-Value composite premium 0.5·(SMB + HML)·12 over Fama & French's original 1963–1990 sample (1963-07 through 1990-12, n = 330 months) against the strictly post-publication period 1991–2026 (1991-01 through 2026-10, n = 430 months), alongside standalone SMB, HML, and Mkt-RF diagnostics.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1963–1990",
+      "n_obs": 330,
+      "estimate": 3.936909,
+      "std_error": 1.343497,
+      "p_value": 0.0033858721545204236,
+      "r_squared": null,
+      "extra": {
+        "smb_ann_pct": 2.78,
+        "smb_hac_p": 0.223,
+        "smb_sharpe": 0.278,
+        "hml_ann_pct": 5.09,
+        "hml_hac_p": 0.0079,
+        "hml_sharpe": 0.575,
+        "mkt_rf_ann_pct": 4.16
+      }
+    },
+    "modern": {
+      "window": "1991–2026",
+      "n_obs": 430,
+      "estimate": 1.667302,
+      "std_error": 1.359228,
+      "p_value": 0.219952722239253,
+      "r_squared": null,
+      "extra": {
+        "smb_ann_pct": 0.92,
+        "smb_hac_p": 0.5697,
+        "smb_sharpe": 0.086,
+        "hml_ann_pct": 2.41,
+        "hml_hac_p": 0.2835,
+        "hml_sharpe": 0.215,
+        "mkt_rf_ann_pct": 9.47
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -1.187562,
+      "p_value": 0.23538344642402534,
+      "break_year": 1991
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "End year of 10-year rolling window (2026 through October)",
+    "y_label": "Rolling 10-year annualised factor return",
+    "y_unit": "%/yr",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1973",
+      "1990"
+    ],
+    "regime_markers": [
+      {
+        "x": "1991",
+        "label": "Post-publication era"
+      },
+      {
+        "x": "2000",
+        "label": "Dot-com value surge"
+      },
+      {
+        "x": "2020",
+        "label": "Mega-cap growth trough"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2006",
+        "y": 5.23,
+        "title": "Post-dot-com peak (+5.2%/yr)",
+        "subtitle": "Value and small caps rebounded strongly after 2000"
+      },
+      {
+        "x": "2020",
+        "y": -2.8,
+        "title": "Growth-cycle trough (−2.8%/yr)",
+        "subtitle": "10-year composite stood at −1.0%/yr in Oct 2026"
+      }
+    ],
+    "series": [
+      {
+        "id": "ew_size_value",
+        "label": "Equal-weighted Size + Value composite",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1973",
+            "y": 3.4
+          },
+          {
+            "x": "1974",
+            "y": 3.53
+          },
+          {
+            "x": "1975",
+            "y": 3.3
+          },
+          {
+            "x": "1976",
+            "y": 4.72
+          },
+          {
+            "x": "1977",
+            "y": 4.58
+          },
+          {
+            "x": "1978",
+            "y": 3.55
+          },
+          {
+            "x": "1979",
+            "y": 5.65
+          },
+          {
+            "x": "1980",
+            "y": 4.45
+          },
+          {
+            "x": "1981",
+            "y": 6.09
+          },
+          {
+            "x": "1982",
+            "y": 7.31
+          },
+          {
+            "x": "1983",
+            "y": 8.95
+          },
+          {
+            "x": "1984",
+            "y": 8.91
+          },
+          {
+            "x": "1985",
+            "y": 7.92
+          },
+          {
+            "x": "1986",
+            "y": 6.32
+          },
+          {
+            "x": "1987",
+            "y": 4.29
+          },
+          {
+            "x": "1988",
+            "y": 4.42
+          },
+          {
+            "x": "1989",
+            "y": 2.92
+          },
+          {
+            "x": "1990",
+            "y": 2.26
+          },
+          {
+            "x": "1991",
+            "y": 0.82
+          },
+          {
+            "x": "1992",
+            "y": 1.41
+          },
+          {
+            "x": "1993",
+            "y": 1.12
+          },
+          {
+            "x": "1994",
+            "y": 0.57
+          },
+          {
+            "x": "1995",
+            "y": 0.41
+          },
+          {
+            "x": "1996",
+            "y": 0.61
+          },
+          {
+            "x": "1997",
+            "y": 1.58
+          },
+          {
+            "x": "1998",
+            "y": -0.83
+          },
+          {
+            "x": "1999",
+            "y": -0.75
+          },
+          {
+            "x": "2000",
+            "y": 2.54
+          },
+          {
+            "x": "2001",
+            "y": 4.23
+          },
+          {
+            "x": "2002",
+            "y": 3.63
+          },
+          {
+            "x": "2003",
+            "y": 3.72
+          },
+          {
+            "x": "2004",
+            "y": 4.35
+          },
+          {
+            "x": "2005",
+            "y": 4.85
+          },
+          {
+            "x": "2006",
+            "y": 5.23
+          },
+          {
+            "x": "2007",
+            "y": 3.63
+          },
+          {
+            "x": "2008",
+            "y": 5.59
+          },
+          {
+            "x": "2009",
+            "y": 6.49
+          },
+          {
+            "x": "2010",
+            "y": 5.02
+          },
+          {
+            "x": "2011",
+            "y": 2.62
+          },
+          {
+            "x": "2012",
+            "y": 2.23
+          },
+          {
+            "x": "2013",
+            "y": 1.49
+          },
+          {
+            "x": "2014",
+            "y": 0.51
+          },
+          {
+            "x": "2015",
+            "y": -0.52
+          },
+          {
+            "x": "2016",
+            "y": 0.24
+          },
+          {
+            "x": "2017",
+            "y": 0.69
+          },
+          {
+            "x": "2018",
+            "y": -0.36
+          },
+          {
+            "x": "2019",
+            "y": -1.27
+          },
+          {
+            "x": "2020",
+            "y": -2.8
+          },
+          {
+            "x": "2021",
+            "y": -1.26
+          },
+          {
+            "x": "2022",
+            "y": -0.53
+          },
+          {
+            "x": "2023",
+            "y": -1.5
+          },
+          {
+            "x": "2024",
+            "y": -1.85
+          },
+          {
+            "x": "2025",
+            "y": -1.2
+          },
+          {
+            "x": "2026",
+            "y": -1.04
+          }
+        ]
+      },
+      {
+        "id": "hml_value",
+        "label": "Value factor (HML)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1973",
+            "y": 4.78
+          },
+          {
+            "x": "1974",
+            "y": 5.01
+          },
+          {
+            "x": "1975",
+            "y": 5.17
+          },
+          {
+            "x": "1976",
+            "y": 7.22
+          },
+          {
+            "x": "1977",
+            "y": 8.36
+          },
+          {
+            "x": "1978",
+            "y": 6.84
+          },
+          {
+            "x": "1979",
+            "y": 7.84
+          },
+          {
+            "x": "1980",
+            "y": 3.83
+          },
+          {
+            "x": "1981",
+            "y": 7.04
+          },
+          {
+            "x": "1982",
+            "y": 7.75
+          },
+          {
+            "x": "1983",
+            "y": 7.12
+          },
+          {
+            "x": "1984",
+            "y": 7.8
+          },
+          {
+            "x": "1985",
+            "y": 7.02
+          },
+          {
+            "x": "1986",
+            "y": 5.89
+          },
+          {
+            "x": "1987",
+            "y": 4.83
+          },
+          {
+            "x": "1988",
+            "y": 6.12
+          },
+          {
+            "x": "1989",
+            "y": 5.9
+          },
+          {
+            "x": "1990",
+            "y": 6.63
+          },
+          {
+            "x": "1991",
+            "y": 3.21
+          },
+          {
+            "x": "1992",
+            "y": 4.36
+          },
+          {
+            "x": "1993",
+            "y": 4.32
+          },
+          {
+            "x": "1994",
+            "y": 2.43
+          },
+          {
+            "x": "1995",
+            "y": 2.85
+          },
+          {
+            "x": "1996",
+            "y": 2.69
+          },
+          {
+            "x": "1997",
+            "y": 4.39
+          },
+          {
+            "x": "1998",
+            "y": 2.16
+          },
+          {
+            "x": "1999",
+            "y": 0.05
+          },
+          {
+            "x": "2000",
+            "y": 5.28
+          },
+          {
+            "x": "2001",
+            "y": 8.01
+          },
+          {
+            "x": "2002",
+            "y": 6.99
+          },
+          {
+            "x": "2003",
+            "y": 5.84
+          },
+          {
+            "x": "2004",
+            "y": 6.62
+          },
+          {
+            "x": "2005",
+            "y": 7.08
+          },
+          {
+            "x": "2006",
+            "y": 7.43
+          },
+          {
+            "x": "2007",
+            "y": 4.37
+          },
+          {
+            "x": "2008",
+            "y": 5.69
+          },
+          {
+            "x": "2009",
+            "y": 7.95
+          },
+          {
+            "x": "2010",
+            "y": 3.59
+          },
+          {
+            "x": "2011",
+            "y": 1.14
+          },
+          {
+            "x": "2012",
+            "y": 0.93
+          },
+          {
+            "x": "2013",
+            "y": 0.81
+          },
+          {
+            "x": "2014",
+            "y": -0.04
+          },
+          {
+            "x": "2015",
+            "y": -1.92
+          },
+          {
+            "x": "2016",
+            "y": -0.96
+          },
+          {
+            "x": "2017",
+            "y": -0.4
+          },
+          {
+            "x": "2018",
+            "y": -1.76
+          },
+          {
+            "x": "2019",
+            "y": -2.35
+          },
+          {
+            "x": "2020",
+            "y": -5.47
+          },
+          {
+            "x": "2021",
+            "y": -2.5
+          },
+          {
+            "x": "2022",
+            "y": -0.41
+          },
+          {
+            "x": "2023",
+            "y": -1.68
+          },
+          {
+            "x": "2024",
+            "y": -2.09
+          },
+          {
+            "x": "2025",
+            "y": -0.33
+          },
+          {
+            "x": "2026",
+            "y": -0.04
+          }
+        ]
+      },
+      {
+        "id": "smb_size",
+        "label": "Size factor (SMB)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1973",
+            "y": 2.02
+          },
+          {
+            "x": "1974",
+            "y": 2.06
+          },
+          {
+            "x": "1975",
+            "y": 1.44
+          },
+          {
+            "x": "1976",
+            "y": 2.21
+          },
+          {
+            "x": "1977",
+            "y": 0.8
+          },
+          {
+            "x": "1978",
+            "y": 0.26
+          },
+          {
+            "x": "1979",
+            "y": 3.47
+          },
+          {
+            "x": "1980",
+            "y": 5.07
+          },
+          {
+            "x": "1981",
+            "y": 5.14
+          },
+          {
+            "x": "1982",
+            "y": 6.88
+          },
+          {
+            "x": "1983",
+            "y": 10.77
+          },
+          {
+            "x": "1984",
+            "y": 10.02
+          },
+          {
+            "x": "1985",
+            "y": 8.83
+          },
+          {
+            "x": "1986",
+            "y": 6.75
+          },
+          {
+            "x": "1987",
+            "y": 3.75
+          },
+          {
+            "x": "1988",
+            "y": 2.71
+          },
+          {
+            "x": "1989",
+            "y": -0.06
+          },
+          {
+            "x": "1990",
+            "y": -2.11
+          },
+          {
+            "x": "1991",
+            "y": -1.57
+          },
+          {
+            "x": "1992",
+            "y": -1.54
+          },
+          {
+            "x": "1993",
+            "y": -2.08
+          },
+          {
+            "x": "1994",
+            "y": -1.29
+          },
+          {
+            "x": "1995",
+            "y": -2.03
+          },
+          {
+            "x": "1996",
+            "y": -1.48
+          },
+          {
+            "x": "1997",
+            "y": -1.24
+          },
+          {
+            "x": "1998",
+            "y": -3.82
+          },
+          {
+            "x": "1999",
+            "y": -1.55
+          },
+          {
+            "x": "2000",
+            "y": -0.2
+          },
+          {
+            "x": "2001",
+            "y": 0.46
+          },
+          {
+            "x": "2002",
+            "y": 0.26
+          },
+          {
+            "x": "2003",
+            "y": 1.6
+          },
+          {
+            "x": "2004",
+            "y": 2.08
+          },
+          {
+            "x": "2005",
+            "y": 2.62
+          },
+          {
+            "x": "2006",
+            "y": 3.02
+          },
+          {
+            "x": "2007",
+            "y": 2.89
+          },
+          {
+            "x": "2008",
+            "y": 5.48
+          },
+          {
+            "x": "2009",
+            "y": 5.04
+          },
+          {
+            "x": "2010",
+            "y": 6.46
+          },
+          {
+            "x": "2011",
+            "y": 4.11
+          },
+          {
+            "x": "2012",
+            "y": 3.52
+          },
+          {
+            "x": "2013",
+            "y": 2.17
+          },
+          {
+            "x": "2014",
+            "y": 1.07
+          },
+          {
+            "x": "2015",
+            "y": 0.88
+          },
+          {
+            "x": "2016",
+            "y": 1.45
+          },
+          {
+            "x": "2017",
+            "y": 1.78
+          },
+          {
+            "x": "2018",
+            "y": 1.04
+          },
+          {
+            "x": "2019",
+            "y": -0.2
+          },
+          {
+            "x": "2020",
+            "y": -0.13
+          },
+          {
+            "x": "2021",
+            "y": -0.03
+          },
+          {
+            "x": "2022",
+            "y": -0.66
+          },
+          {
+            "x": "2023",
+            "y": -1.32
+          },
+          {
+            "x": "2024",
+            "y": -1.62
+          },
+          {
+            "x": "2025",
+            "y": -2.07
+          },
+          {
+            "x": "2026",
+            "y": -2.03
+          }
+        ]
+      },
+      {
+        "id": "zero_line",
+        "label": "Zero excess return",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          },
+          {
+            "x": "2026",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Fama & French (1992, 1993) overturned single-factor CAPM orthodoxy by showing that small-capitalisation stocks (SMB) and high book-to-market value stocks (HML) earned large, statistically significant excess returns. Over their exact 1963–1990 sample (n = 330 months), an equal-weighted Size-and-Value composite delivered +3.94% per year (HAC SE = 1.34, p = 0.0034), anchored by HML at 5.09%/yr (p = 0.0079, Sharpe 0.57) and SMB at 2.78%/yr (p = 0.223, Sharpe 0.28).\n\nOver the thirty-five years since publication (1991–2026-10, n = 430 months), both premia remained positive on average but faded by 57.6% and lost conventional statistical significance. The composite fell to +1.67%/yr (HAC SE = 1.36, p = 0.220; Welch t = −1.19, p = 0.235), with HML easing to 2.41%/yr (p = 0.283, Sharpe 0.21) and SMB shrinking to 0.92%/yr (p = 0.570, Sharpe 0.09).\n\nMeanwhile, the broad market excess return (Mkt-RF) more than doubled from 4.16%/yr in 1963–1990 to 9.47%/yr in 1991–2026. Factor crowding after publication, intangible-capital mismeasurement in book-to-market ratios, and the post-2010 dominance of mega-cap technology firms compressed both size and value spreads into a multi-year drawdown by 2020 (rolling 10-year composite −2.8%/yr), leaving Fama & French's premia alive in sign but markedly attenuated in modern portfolios.",
+  "data_sources": [
+    {
+      "provider": "Ken French",
+      "series_id": "ff3",
+      "label": "Kenneth French Fama-French 3-Factor monthly series (ff3)",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "fetched_at": "2026-12-30T19:24:06Z",
+      "start_date": "1926-07-01",
+      "end_date": "2026-10-01",
+      "observation_count": 1204,
+      "transformation": "Equal-weighted Size + Value composite 0.5*(SMB+HML)*12 (%/yr); Newey-West HAC intercept-only OLS on 1963-07..1990-12 vs 1991-01..2026-10"
+    }
+  ]
+}

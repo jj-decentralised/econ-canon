@@ -1,0 +1,888 @@
+{
+  "id": "REP-52",
+  "slug": "rep-52-goldin-female-labour-force-participation",
+  "title": "Female labour force participation and the U-shaped curve",
+  "paper_title": "The Quiet Revolution That Transformed Women's Employment, Education, and Family",
+  "paper_authors": "Claudia Goldin",
+  "paper_year": 2006,
+  "paper_doi": "10.1257/000282806777212350",
+  "paper_slug": "goldin-2006-quiet-revolution-that-transformed-womens",
+  "theme": "Labour Markets & Demographics",
+  "replication_scope": "Aggregate Macro Structural Replication",
+  "providers": [
+    "World Bank",
+    "FRED",
+    "OWID"
+  ],
+  "series_ids": [
+    "World Bank:SL.TLF.CACT.FE.ZS",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "FRED:LNS11300002",
+    "FRED:LNS11300001",
+    "FRED:LNS11300060",
+    "OWID:female-labor-force-participation-rates",
+    "OWID:fertility-and-female-labor-force-participation"
+  ],
+  "original_window": "1990",
+  "modern_window": "2025",
+  "metric_name": "Cross-country U-shape quadratic curvature β₂ (FLFPR on [ln GDPpc]²)",
+  "metric_unit": "curvature β₂",
+  "original_estimate": 3.035857,
+  "modern_estimate": 3.669741,
+  "delta_abs": 0.6338840000000001,
+  "delta_pct": 20.87990310479051,
+  "p_value_modern": 4.917466439862019e-06,
+  "verdict": "Confirmed",
+  "verdict_rationale": "Goldin's positive quadratic U-shape curvature holds strongly across 170 countries in 2025 (β₂ = +3.67, p < 0.001) versus +3.04 in 1990 (Welch p = 0.568, ratio 1.21), meeting all criteria for Confirmed.",
+  "headline_takeaway": "Female participation still traces Goldin's U-shaped curve",
+  "sparkline": [
+    {
+      "x": "1990",
+      "y": 3.0359
+    },
+    {
+      "x": "1992",
+      "y": 2.4569
+    },
+    {
+      "x": "1994",
+      "y": 2.3335
+    },
+    {
+      "x": "1996",
+      "y": 2.6024
+    },
+    {
+      "x": "1998",
+      "y": 2.7336
+    },
+    {
+      "x": "2000",
+      "y": 2.8055
+    },
+    {
+      "x": "2002",
+      "y": 3.0883
+    },
+    {
+      "x": "2004",
+      "y": 3.1253
+    },
+    {
+      "x": "2006",
+      "y": 3.2512
+    },
+    {
+      "x": "2009",
+      "y": 3.4968
+    },
+    {
+      "x": "2011",
+      "y": 3.3694
+    },
+    {
+      "x": "2013",
+      "y": 3.4673
+    },
+    {
+      "x": "2015",
+      "y": 3.5971
+    },
+    {
+      "x": "2017",
+      "y": 3.6223
+    },
+    {
+      "x": "2020",
+      "y": 4.0192
+    },
+    {
+      "x": "2021",
+      "y": 3.6783
+    },
+    {
+      "x": "2023",
+      "y": 3.5446
+    },
+    {
+      "x": "2025",
+      "y": 3.6697
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Women's labour market engagement underwent a post-1960 quiet revolution in the United States and traces a U-shaped pattern across stages of economic development.",
+  "methodology_summary": "Cross-country HC1 quadratic OLS of female labour force participation (World Bank SL.TLF.CACT.FE.ZS, real countries only) on log real PPP GDP per capita and its square (NY.GDP.PCAP.PP.KD), testing positive U-shape curvature β₂ > 0 in 1990 versus 2025. Companion diagnostics cross-check OWID female participation and fertility panels and track US BLS/FRED series (LNS11300002 women 16+, LNS11300001 men 16+, LNS11300060 prime-age 25–54 total) from 1950 through 2026.",
+  "scope_caveat": "OA primary DOI alias: NBER w11953 10.3386/w11953 (same W2149648772). Aggregate macro structural replication uses BLS/FRED US LFPR series and WB/OWID cross-country FLFPR panels rather than Census/CPS cohort microdata.",
+  "statistics": {
+    "original": {
+      "window": "1990",
+      "n_obs": 170,
+      "estimate": 3.035857,
+      "std_error": 0.764743,
+      "p_value": 7.194019735788427e-05,
+      "r_squared": 0.157583,
+      "extra": {
+        "b1_linear_1990": -59.12378,
+        "trough_gdp_ppp_1990": 16942.415771,
+        "balanced_cohort_n": 166.0,
+        "balanced_cohort_1990_beta2": 2.880806,
+        "us_flfpr_1950_pct": 33.825,
+        "us_flfpr_peak_pct": 60.041667,
+        "us_flfpr_peak_year": 1999.0,
+        "us_gender_gap_1960_pp": 45.625
+      }
+    },
+    "modern": {
+      "window": "2025",
+      "n_obs": 170,
+      "estimate": 3.669741,
+      "std_error": 0.803309,
+      "p_value": 4.917466439862019e-06,
+      "r_squared": 0.130371,
+      "extra": {
+        "b1_linear_2025": -70.106092,
+        "trough_gdp_ppp_2025": 14071.585192,
+        "balanced_cohort_2025_beta2": 4.159099,
+        "us_flfpr_2026_pct": 56.845455,
+        "us_prime_age_25_54_2026_pct": 83.672727,
+        "us_gender_gap_2026_pp": 10.263636,
+        "owid_flfpr_usa_2025_pct": 56.343,
+        "owid_2025_beta2": 3.669741,
+        "owid_fertility_flfpr_slope_2023": -0.004007
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 0.571522,
+      "p_value": 0.5680267885423916,
+      "break_year": 2006
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Quadratic U-shape curvature (β₂)",
+    "y_unit": "curvature β₂",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1990",
+      "2005"
+    ],
+    "regime_markers": [
+      {
+        "x": "2006",
+        "label": "Goldin (2006) publication"
+      },
+      {
+        "x": "2020",
+        "label": "COVID-19 shock"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1990",
+        "y": 3.036,
+        "title": "1990 baseline",
+        "subtitle": "β₂ = +3.04 (trough $16,942)"
+      },
+      {
+        "x": "2020",
+        "y": 4.0192,
+        "title": "Peak convexity",
+        "subtitle": "β₂ reached +4.02 in 2020"
+      },
+      {
+        "x": "2025",
+        "y": 3.67,
+        "title": "2025 modern U-curve",
+        "subtitle": "β₂ = +3.67 (trough $14,072)"
+      }
+    ],
+    "series": [
+      {
+        "id": "wb_ushape_beta2",
+        "label": "All World Bank countries curvature β₂",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1990",
+            "y": 3.0359
+          },
+          {
+            "x": "1991",
+            "y": 2.3782
+          },
+          {
+            "x": "1992",
+            "y": 2.4569
+          },
+          {
+            "x": "1993",
+            "y": 2.5339
+          },
+          {
+            "x": "1994",
+            "y": 2.3335
+          },
+          {
+            "x": "1995",
+            "y": 2.4824
+          },
+          {
+            "x": "1996",
+            "y": 2.6024
+          },
+          {
+            "x": "1997",
+            "y": 2.6654
+          },
+          {
+            "x": "1998",
+            "y": 2.7336
+          },
+          {
+            "x": "1999",
+            "y": 2.9344
+          },
+          {
+            "x": "2000",
+            "y": 2.8055
+          },
+          {
+            "x": "2001",
+            "y": 2.8595
+          },
+          {
+            "x": "2002",
+            "y": 3.0883
+          },
+          {
+            "x": "2003",
+            "y": 3.0718
+          },
+          {
+            "x": "2004",
+            "y": 3.1253
+          },
+          {
+            "x": "2005",
+            "y": 3.2474
+          },
+          {
+            "x": "2006",
+            "y": 3.2512
+          },
+          {
+            "x": "2007",
+            "y": 3.3142
+          },
+          {
+            "x": "2008",
+            "y": 3.4001
+          },
+          {
+            "x": "2009",
+            "y": 3.4968
+          },
+          {
+            "x": "2010",
+            "y": 3.4263
+          },
+          {
+            "x": "2011",
+            "y": 3.3694
+          },
+          {
+            "x": "2012",
+            "y": 3.304
+          },
+          {
+            "x": "2013",
+            "y": 3.4673
+          },
+          {
+            "x": "2014",
+            "y": 3.5155
+          },
+          {
+            "x": "2015",
+            "y": 3.5971
+          },
+          {
+            "x": "2016",
+            "y": 3.5841
+          },
+          {
+            "x": "2017",
+            "y": 3.6223
+          },
+          {
+            "x": "2018",
+            "y": 3.5983
+          },
+          {
+            "x": "2019",
+            "y": 3.5022
+          },
+          {
+            "x": "2020",
+            "y": 4.0192
+          },
+          {
+            "x": "2021",
+            "y": 3.6783
+          },
+          {
+            "x": "2022",
+            "y": 3.5367
+          },
+          {
+            "x": "2023",
+            "y": 3.5446
+          },
+          {
+            "x": "2024",
+            "y": 3.3667
+          },
+          {
+            "x": "2025",
+            "y": 3.6697
+          }
+        ]
+      },
+      {
+        "id": "wb_balanced_ushape_beta2",
+        "label": "Balanced 166-country cohort (1990 & 2025) curvature β₂",
+        "role": "context",
+        "points": [
+          {
+            "x": "1990",
+            "y": 2.8808
+          },
+          {
+            "x": "1991",
+            "y": 2.6743
+          },
+          {
+            "x": "1992",
+            "y": 2.7679
+          },
+          {
+            "x": "1993",
+            "y": 2.8371
+          },
+          {
+            "x": "1994",
+            "y": 2.6716
+          },
+          {
+            "x": "1995",
+            "y": 2.8812
+          },
+          {
+            "x": "1996",
+            "y": 3.0032
+          },
+          {
+            "x": "1997",
+            "y": 3.1208
+          },
+          {
+            "x": "1998",
+            "y": 3.1797
+          },
+          {
+            "x": "1999",
+            "y": 3.3969
+          },
+          {
+            "x": "2000",
+            "y": 3.4425
+          },
+          {
+            "x": "2001",
+            "y": 3.5791
+          },
+          {
+            "x": "2002",
+            "y": 3.7226
+          },
+          {
+            "x": "2003",
+            "y": 3.6433
+          },
+          {
+            "x": "2004",
+            "y": 3.6948
+          },
+          {
+            "x": "2005",
+            "y": 3.7795
+          },
+          {
+            "x": "2006",
+            "y": 3.7779
+          },
+          {
+            "x": "2007",
+            "y": 3.8012
+          },
+          {
+            "x": "2008",
+            "y": 3.893
+          },
+          {
+            "x": "2009",
+            "y": 3.9256
+          },
+          {
+            "x": "2010",
+            "y": 3.8213
+          },
+          {
+            "x": "2011",
+            "y": 3.736
+          },
+          {
+            "x": "2012",
+            "y": 3.6474
+          },
+          {
+            "x": "2013",
+            "y": 3.7658
+          },
+          {
+            "x": "2014",
+            "y": 3.8082
+          },
+          {
+            "x": "2015",
+            "y": 3.862
+          },
+          {
+            "x": "2016",
+            "y": 3.8395
+          },
+          {
+            "x": "2017",
+            "y": 3.8329
+          },
+          {
+            "x": "2018",
+            "y": 3.8728
+          },
+          {
+            "x": "2019",
+            "y": 3.8231
+          },
+          {
+            "x": "2020",
+            "y": 4.4194
+          },
+          {
+            "x": "2021",
+            "y": 4.2032
+          },
+          {
+            "x": "2022",
+            "y": 4.2279
+          },
+          {
+            "x": "2023",
+            "y": 4.2864
+          },
+          {
+            "x": "2024",
+            "y": 4.2241
+          },
+          {
+            "x": "2025",
+            "y": 4.1591
+          }
+        ]
+      },
+      {
+        "id": "baseline_1990_beta2",
+        "label": "1990 baseline curvature (+3.04)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1990",
+            "y": 3.0359
+          },
+          {
+            "x": "1991",
+            "y": 3.0359
+          },
+          {
+            "x": "1992",
+            "y": 3.0359
+          },
+          {
+            "x": "1993",
+            "y": 3.0359
+          },
+          {
+            "x": "1994",
+            "y": 3.0359
+          },
+          {
+            "x": "1995",
+            "y": 3.0359
+          },
+          {
+            "x": "1996",
+            "y": 3.0359
+          },
+          {
+            "x": "1997",
+            "y": 3.0359
+          },
+          {
+            "x": "1998",
+            "y": 3.0359
+          },
+          {
+            "x": "1999",
+            "y": 3.0359
+          },
+          {
+            "x": "2000",
+            "y": 3.0359
+          },
+          {
+            "x": "2001",
+            "y": 3.0359
+          },
+          {
+            "x": "2002",
+            "y": 3.0359
+          },
+          {
+            "x": "2003",
+            "y": 3.0359
+          },
+          {
+            "x": "2004",
+            "y": 3.0359
+          },
+          {
+            "x": "2005",
+            "y": 3.0359
+          },
+          {
+            "x": "2006",
+            "y": 3.0359
+          },
+          {
+            "x": "2007",
+            "y": 3.0359
+          },
+          {
+            "x": "2008",
+            "y": 3.0359
+          },
+          {
+            "x": "2009",
+            "y": 3.0359
+          },
+          {
+            "x": "2010",
+            "y": 3.0359
+          },
+          {
+            "x": "2011",
+            "y": 3.0359
+          },
+          {
+            "x": "2012",
+            "y": 3.0359
+          },
+          {
+            "x": "2013",
+            "y": 3.0359
+          },
+          {
+            "x": "2014",
+            "y": 3.0359
+          },
+          {
+            "x": "2015",
+            "y": 3.0359
+          },
+          {
+            "x": "2016",
+            "y": 3.0359
+          },
+          {
+            "x": "2017",
+            "y": 3.0359
+          },
+          {
+            "x": "2018",
+            "y": 3.0359
+          },
+          {
+            "x": "2019",
+            "y": 3.0359
+          },
+          {
+            "x": "2020",
+            "y": 3.0359
+          },
+          {
+            "x": "2021",
+            "y": 3.0359
+          },
+          {
+            "x": "2022",
+            "y": 3.0359
+          },
+          {
+            "x": "2023",
+            "y": 3.0359
+          },
+          {
+            "x": "2024",
+            "y": 3.0359
+          },
+          {
+            "x": "2025",
+            "y": 3.0359
+          }
+        ]
+      },
+      {
+        "id": "zero_curvature",
+        "label": "Linear threshold (β₂ = 0)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Across 170 economies in 1990, female labour force participation traced a clear U-shaped relationship with economic development: quadratic curvature stood at β₂ = +3.04 (p < 0.001, R² = 0.16), with participation bottoming out near $16,942 in constant 2021 PPP dollars as economies shifted out of family agriculture before expanding white-collar service employment. By 2025, across 170 countries, that convexity not only persisted but modestly sharpened to β₂ = +3.67 (p < 0.001, Welch break p = 0.568), while the implied trough shifted down to $14,072 PPP.\n\nIn the United States, FRED household-survey data confirm both the scale of Claudia Goldin's post-1960 quiet revolution and its twenty-first-century demographic plateau. Overall female 16+ participation climbed from 33.82% in 1950 to a peak of 60.04% in 1999, narrowing the male–female 16+ participation gap from 45.63 percentage points in 1960 to 10.26 percentage points in 2026. Although population ageing pulled headline female 16+ participation down to 56.85% by 2026 (OWID 2025 US benchmark 56.34%), overall prime-age 25–54 participation reached 83.67%.\n\nTaken together, macro panels confirm the structural regularity at the heart of Goldin (1995, 2006): middle-income economies still exhibit lower female market participation than both agrarian low-income and service-intensive high-income peers, while cross-country fertility and female participation correlate negatively (slope −0.004 in 2023). Because this replication uses aggregate national indicators rather than Census or CPS birth-cohort microdata, cohort-specific career-planning effects remain outside the macro panel scope.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "SL.TLF.CACT.FE.ZS",
+      "label": "World Bank Female LFPR, 15+ (SL.TLF.CACT.FE.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.TLF.CACT.FE.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:19Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8446,
+      "transformation": "Filtered to 217 real countries; annual cross-section quadratic OLS"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Natural log ln(y) and squared [ln(y)]² regressors across real countries"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "LNS11300002",
+      "label": "US Women 16+ LFPR (LNS11300002)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS11300002",
+      "fetched_at": "2026-12-30T19:26:53Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Annual means (YS) tracking the post-1950 US Quiet Revolution"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "LNS11300001",
+      "label": "US Men 16+ LFPR (LNS11300001)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS11300001",
+      "fetched_at": "2026-12-30T19:26:54Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Annual means (YS) used to compute US 16+ gender participation gap"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "LNS11300060",
+      "label": "US Prime-Age 25–54 Total LFPR (LNS11300060)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LNS11300060",
+      "fetched_at": "2026-12-30T19:26:54Z",
+      "start_date": "1948-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 946,
+      "transformation": "Annual means (YS) separating prime-age engagement from population ageing"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "female-labor-force-participation-rates",
+      "label": "OWID Female Labour Force Participation Rates",
+      "url": "https://ourworldindata.org/grapher/female-labor-force-participation-rates.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:34Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 7186,
+      "transformation": "Filtered to ISO-3 countries for cross-provider U-shape curvature check"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "fertility-and-female-labor-force-participation",
+      "label": "OWID Fertility and Female LFPR",
+      "url": "https://ourworldindata.org/grapher/fertility-and-female-labor-force-participation.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:34Z",
+      "start_date": "1950",
+      "end_date": "2025",
+      "observation_count": 19562,
+      "transformation": "Filtered to ISO-3 countries; 2023 fertility–participation cross-section check"
+    }
+  ]
+}

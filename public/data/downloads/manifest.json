@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-31T00:11:57Z",
+  "version": "1.0.0",
+  "files": [
+    {
+      "filename": "corpus-1000.json",
+      "path": "/data/downloads/corpus-1000.json",
+      "label": "Top 1,000 Economic Canon Corpus (JSON)",
+      "description": "Complete ranked index of 1,000 economic & finance studies with audit statuses and live replication links.",
+      "format": "json",
+      "size_bytes": 957604,
+      "record_count": 1000,
+      "sha256": "75317fac8363126be8656946e007ecc498b94bb589485d57e6c1bc1d46527c17",
+      "generated_at": "2026-12-31T00:11:57Z"
+    },
+    {
+      "filename": "corpus-1000.csv",
+      "path": "/data/downloads/corpus-1000.csv",
+      "label": "Top 1,000 Economic Canon Corpus (CSV)",
+      "description": "RFC-4180 UTF-8 tabular export of all 1,000 ranked studies across 23 schema columns.",
+      "format": "csv",
+      "size_bytes": 451821,
+      "record_count": 1000,
+      "sha256": "1603aed808e35a649edc65470d94e65c1616485c158702a2867854fd2d1eb022",
+      "generated_at": "2026-12-31T00:11:57Z"
+    },
+    {
+      "filename": "audit-flags.json",
+      "path": "/data/downloads/audit-flags.json",
+      "label": "6-Pillar Audit Flags & Evidence Ledger (JSON)",
+      "description": "Flag-grain provenance ledger containing every evidence-backed audit flag across all 1,000 papers.",
+      "format": "json",
+      "size_bytes": 1336302,
+      "record_count": 865,
+      "sha256": "7fab77b6de85be9163d97af244b1ea40632d6935a3bca4a33587e2a141967e70",
+      "generated_at": "2026-12-31T00:11:57Z"
+    },
+    {
+      "filename": "audit-flags.csv",
+      "path": "/data/downloads/audit-flags.csv",
+      "label": "6-Pillar Audit Flags & Evidence Ledger (CSV)",
+      "description": "RFC-4180 UTF-8 flag-grain export with serialized JSON evidence payloads and source URLs.",
+      "format": "csv",
+      "size_bytes": 979866,
+      "record_count": 865,
+      "sha256": "78dce0339c1c36484fab2b1ab97f4901ad485d96243469f1e95224bce0a417bc",
+      "generated_at": "2026-12-31T00:11:57Z"
+    },
+    {
+      "filename": "replications-70.json",
+      "path": "/data/downloads/replications-70.json",
+      "label": "70 Flagship Live Empirical Replications (JSON)",
+      "description": "Structured summary of all 70 flagship empirical replications linked to corpus anchor papers.",
+      "format": "json",
+      "size_bytes": 184503,
+      "record_count": 70,
+      "sha256": "efae18a22397b272cc32209cb4154444e0b324f306cef9a12fc39a775266d62c",
+      "generated_at": "2026-12-31T00:11:57Z"
+    },
+    {
+      "filename": "replications-70.csv",
+      "path": "/data/downloads/replications-70.csv",
+      "label": "70 Flagship Live Empirical Replications (CSV)",
+      "description": "RFC-4180 UTF-8 tabular export of original vs modern estimates, deltas, p-values, and verdicts across 70 replications.",
+      "format": "csv",
+      "size_bytes": 67580,
+      "record_count": 70,
+      "sha256": "dd6a4bef6bc3499dabefd3d30e82092fb248d24658be2c2b96fa4f85dc404ec1",
+      "generated_at": "2026-12-31T00:11:57Z"
+    }
+  ]
+}

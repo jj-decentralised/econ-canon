@@ -1,0 +1,740 @@
+{
+  "id": "REP-06",
+  "slug": "rep-06-sachs-warner-resource-curse",
+  "title": "Natural resource rents and the resource curse",
+  "paper_title": "The curse of natural resources",
+  "paper_authors": "Jeffrey D. Sachs & Andrew M. Warner",
+  "paper_year": 2001,
+  "paper_doi": "10.1016/s0014-2921(01)00125-8",
+  "paper_slug": "sachs-2001-curse-natural-resources",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank"
+  ],
+  "series_ids": [
+    "World Bank:NY.GDP.TOTL.RT.ZS",
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:NY.GDP.MKTP.KD.ZG"
+  ],
+  "original_window": "1970–1989",
+  "modern_window": "1996–2024",
+  "metric_name": "Growth slope on initial natural resource rents",
+  "metric_unit": "pp/yr per 1% GDP",
+  "original_estimate": -0.10955585870732583,
+  "modern_estimate": -0.015579948748761924,
+  "delta_abs": 0.0939759099585639,
+  "delta_pct": 85.77899079739483,
+  "p_value_modern": 0.35044439513443215,
+  "verdict": "Refuted / Reversed",
+  "verdict_rationale": "The Sachs–Warner resource-curse slope collapsed from −0.1096 pp/yr per 1% GDP rents in 1970–1989 (p = 0.0031) to a statistically null −0.0156 in 1996–2024 (p = 0.3504, |β_mod| < 20% of |β_orig| with p > 0.20, Welch break p = 0.0219).",
+  "headline_takeaway": "Resource curse vanished during the commodity supercycle",
+  "sparkline": [
+    {
+      "x": "1970",
+      "y": -0.1117
+    },
+    {
+      "x": "1972",
+      "y": -0.1148
+    },
+    {
+      "x": "1975",
+      "y": -0.0656
+    },
+    {
+      "x": "1977",
+      "y": -0.0827
+    },
+    {
+      "x": "1979",
+      "y": -0.0397
+    },
+    {
+      "x": "1982",
+      "y": -0.0271
+    },
+    {
+      "x": "1984",
+      "y": -0.048
+    },
+    {
+      "x": "1986",
+      "y": -0.0388
+    },
+    {
+      "x": "1989",
+      "y": -0.0045
+    },
+    {
+      "x": "1991",
+      "y": 0.0017
+    },
+    {
+      "x": "1994",
+      "y": 0.0176
+    },
+    {
+      "x": "1996",
+      "y": 0.0096
+    },
+    {
+      "x": "1998",
+      "y": -0.0143
+    },
+    {
+      "x": "2001",
+      "y": -0.0164
+    },
+    {
+      "x": "2003",
+      "y": -0.0259
+    },
+    {
+      "x": "2005",
+      "y": -0.0333
+    },
+    {
+      "x": "2008",
+      "y": -0.0414
+    },
+    {
+      "x": "2010",
+      "y": -0.0598
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Economies with higher initial natural resource export dependence grow significantly more slowly over subsequent decades.",
+  "methodology_summary": "Cross-country Sachs-Warner HC1 OLS of annualised real GDP per capita growth on initial natural resource rents (% GDP, WB NY.GDP.TOTL.RT.ZS) controlling for initial log GDP per capita (1970–1989 vs 1996–2024), supplemented by rolling 15-year cross-sections (1970–2010 starts ending 1985–2025) and total GDP growth checks.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1970–1989",
+      "n_obs": 117,
+      "estimate": -0.10955585870732583,
+      "std_error": 0.03703312456354756,
+      "p_value": 0.0030932013878897254,
+      "r_squared": 0.1477360553442687,
+      "extra": {
+        "bivariate_beta": -0.1097,
+        "bivariate_p": 0.0032,
+        "window_1970_1995_beta": -0.0907,
+        "window_1970_1995_p": 0.00121,
+        "total_gdp_growth_beta": -0.0174
+      }
+    },
+    "modern": {
+      "window": "1996–2024",
+      "n_obs": 184,
+      "estimate": -0.015579948748761924,
+      "std_error": 0.016685752685767417,
+      "p_value": 0.35044439513443215,
+      "r_squared": 0.10886545570182915,
+      "extra": {
+        "bivariate_beta": -0.0055,
+        "bivariate_p": 0.7458,
+        "window_1996_2025_beta": -0.0156,
+        "window_1996_2025_p": 0.3281,
+        "total_gdp_growth_beta": 0.049,
+        "chow_f_stat": 11.011,
+        "chow_f_p": 7.130747296702647e-07
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 2.313620462426988,
+      "p_value": 0.021932813178709147,
+      "break_year": 1996
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Window start year (15-year forward horizon)",
+    "y_label": "Growth penalty per 1% GDP resource rents",
+    "y_unit": "pp/yr per 1% GDP",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1970",
+      "1980"
+    ],
+    "regime_markers": [
+      {
+        "x": "1980",
+        "label": "Oil shock peak"
+      },
+      {
+        "x": "1996",
+        "label": "Commodity supercycle"
+      },
+      {
+        "x": "2008",
+        "label": "Post-GFC / oil bust"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1972",
+        "y": -0.1148,
+        "title": "Deepest curse (−0.115)",
+        "subtitle": "1970–1989 benchmark: −0.110 (p = 0.0031)"
+      },
+      {
+        "x": "1994",
+        "y": 0.0176,
+        "title": "Supercycle reversal (+0.018)",
+        "subtitle": "1996–2024 slope vanished to −0.016 (p = 0.3504)"
+      }
+    ],
+    "series": [
+      {
+        "id": "sw_cond_beta",
+        "label": "Resource rents slope β (controlling for initial GDP per capita)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1970",
+            "y": -0.1117
+          },
+          {
+            "x": "1971",
+            "y": -0.1125
+          },
+          {
+            "x": "1972",
+            "y": -0.1148
+          },
+          {
+            "x": "1973",
+            "y": -0.0907
+          },
+          {
+            "x": "1974",
+            "y": -0.0611
+          },
+          {
+            "x": "1975",
+            "y": -0.0656
+          },
+          {
+            "x": "1976",
+            "y": -0.0902
+          },
+          {
+            "x": "1977",
+            "y": -0.0827
+          },
+          {
+            "x": "1978",
+            "y": -0.0705
+          },
+          {
+            "x": "1979",
+            "y": -0.0397
+          },
+          {
+            "x": "1980",
+            "y": -0.0481
+          },
+          {
+            "x": "1981",
+            "y": -0.0494
+          },
+          {
+            "x": "1982",
+            "y": -0.0271
+          },
+          {
+            "x": "1983",
+            "y": -0.0414
+          },
+          {
+            "x": "1984",
+            "y": -0.048
+          },
+          {
+            "x": "1985",
+            "y": -0.0481
+          },
+          {
+            "x": "1986",
+            "y": -0.0388
+          },
+          {
+            "x": "1987",
+            "y": -0.0082
+          },
+          {
+            "x": "1988",
+            "y": -0.0092
+          },
+          {
+            "x": "1989",
+            "y": -0.0045
+          },
+          {
+            "x": "1990",
+            "y": -0.0084
+          },
+          {
+            "x": "1991",
+            "y": 0.0017
+          },
+          {
+            "x": "1992",
+            "y": -0.0027
+          },
+          {
+            "x": "1993",
+            "y": 0.0023
+          },
+          {
+            "x": "1994",
+            "y": 0.0176
+          },
+          {
+            "x": "1995",
+            "y": 0.0092
+          },
+          {
+            "x": "1996",
+            "y": 0.0096
+          },
+          {
+            "x": "1997",
+            "y": 0.0062
+          },
+          {
+            "x": "1998",
+            "y": -0.0143
+          },
+          {
+            "x": "1999",
+            "y": -0.0071
+          },
+          {
+            "x": "2000",
+            "y": -0.0061
+          },
+          {
+            "x": "2001",
+            "y": -0.0164
+          },
+          {
+            "x": "2002",
+            "y": -0.0305
+          },
+          {
+            "x": "2003",
+            "y": -0.0259
+          },
+          {
+            "x": "2004",
+            "y": -0.0259
+          },
+          {
+            "x": "2005",
+            "y": -0.0333
+          },
+          {
+            "x": "2006",
+            "y": -0.036
+          },
+          {
+            "x": "2007",
+            "y": -0.0409
+          },
+          {
+            "x": "2008",
+            "y": -0.0414
+          },
+          {
+            "x": "2009",
+            "y": -0.0664
+          },
+          {
+            "x": "2010",
+            "y": -0.0598
+          }
+        ]
+      },
+      {
+        "id": "sw_biv_beta",
+        "label": "Bivariate resource rents slope (no income control)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1970",
+            "y": -0.1125
+          },
+          {
+            "x": "1971",
+            "y": -0.1133
+          },
+          {
+            "x": "1972",
+            "y": -0.1154
+          },
+          {
+            "x": "1973",
+            "y": -0.0914
+          },
+          {
+            "x": "1974",
+            "y": -0.0613
+          },
+          {
+            "x": "1975",
+            "y": -0.0657
+          },
+          {
+            "x": "1976",
+            "y": -0.0904
+          },
+          {
+            "x": "1977",
+            "y": -0.0829
+          },
+          {
+            "x": "1978",
+            "y": -0.0705
+          },
+          {
+            "x": "1979",
+            "y": -0.0396
+          },
+          {
+            "x": "1980",
+            "y": -0.0484
+          },
+          {
+            "x": "1981",
+            "y": -0.0495
+          },
+          {
+            "x": "1982",
+            "y": -0.0262
+          },
+          {
+            "x": "1983",
+            "y": -0.0415
+          },
+          {
+            "x": "1984",
+            "y": -0.048
+          },
+          {
+            "x": "1985",
+            "y": -0.0482
+          },
+          {
+            "x": "1986",
+            "y": -0.0384
+          },
+          {
+            "x": "1987",
+            "y": -0.0073
+          },
+          {
+            "x": "1988",
+            "y": -0.0076
+          },
+          {
+            "x": "1989",
+            "y": -0.0028
+          },
+          {
+            "x": "1990",
+            "y": -0.0075
+          },
+          {
+            "x": "1991",
+            "y": 0.0053
+          },
+          {
+            "x": "1992",
+            "y": 0.0021
+          },
+          {
+            "x": "1993",
+            "y": 0.007
+          },
+          {
+            "x": "1994",
+            "y": 0.0297
+          },
+          {
+            "x": "1995",
+            "y": 0.0241
+          },
+          {
+            "x": "1996",
+            "y": 0.0194
+          },
+          {
+            "x": "1997",
+            "y": 0.0168
+          },
+          {
+            "x": "1998",
+            "y": 0.0057
+          },
+          {
+            "x": "1999",
+            "y": 0.0027
+          },
+          {
+            "x": "2000",
+            "y": -0.002
+          },
+          {
+            "x": "2001",
+            "y": -0.0088
+          },
+          {
+            "x": "2002",
+            "y": -0.0189
+          },
+          {
+            "x": "2003",
+            "y": -0.0096
+          },
+          {
+            "x": "2004",
+            "y": -0.0148
+          },
+          {
+            "x": "2005",
+            "y": -0.0253
+          },
+          {
+            "x": "2006",
+            "y": -0.0285
+          },
+          {
+            "x": "2007",
+            "y": -0.0304
+          },
+          {
+            "x": "2008",
+            "y": -0.0332
+          },
+          {
+            "x": "2009",
+            "y": -0.0561
+          },
+          {
+            "x": "2010",
+            "y": -0.0523
+          }
+        ]
+      },
+      {
+        "id": "zero_curse",
+        "label": "Zero resource-curse threshold (β = 0)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.0
+          },
+          {
+            "x": "1971",
+            "y": 0.0
+          },
+          {
+            "x": "1972",
+            "y": 0.0
+          },
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Jeffrey Sachs and Andrew Warner (1995, 2001) famously documented an inverse relationship between natural resource wealth and subsequent growth across 1970–1989, attributing this 'resource curse' to Dutch disease, real exchange-rate appreciation, and institutional rent seeking. Replicating their regression across 117 countries using World Bank initial 1970 natural resource rents (% of GDP) and controlling for initial log GDP per capita confirms a sharp, highly significant growth penalty of −0.1096 percentage points per year for each percentage point of resource rents (SE 0.0370, p = 0.0031, R² = 0.148).\n\nIn the post-1995 global economy, that universal curse vanishes. Across 184 countries over 1996–2024, the conditional resource-rents slope shrinks by more than four-fifths to −0.0156 (SE 0.0167, p = 0.3504; bivariate slope −0.0055, p = 0.7458), triggering a decisive structural break (Welch t = +2.31, p = 0.0219; Chow F = 11.01, p = 7.13e-07). Extending one year further to 2025 or substituting total GDP growth leaves the null intact.\n\nRolling 15-year cross-sections from 1970 through 2010 reveal why Sachs and Warner's result was regime-dependent rather than immutable. The 1970s–1980s sample coincided with the post-1980 commodity collapse, whereas China's industrialisation sparked a two-decade commodity supercycle that pushed the rolling slope slightly positive (+0.018 starting in 1994). Only after the 2014 oil crash did a modest negative drag re-emerge in late-starting windows, underscoring that commodity cycles and sovereign-wealth governance—not geology alone—determine resource-exporter performance.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.TOTL.RT.ZS",
+      "label": "World Bank total natural resources rents % GDP (NY.GDP.TOTL.RT.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.TOTL.RT.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:58Z",
+      "start_date": "1970",
+      "end_date": "2021",
+      "observation_count": 11712,
+      "transformation": "Filtered to 217 real countries; initial rents at t0 (1970, 1996, and 1970–2010 rolling starts)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank real GDP per capita (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Filtered to real countries; annualised log GDP per capita growth and initial log income control"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.MKTP.KD.ZG",
+      "label": "World Bank annual real GDP growth (NY.GDP.MKTP.KD.ZG)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:46Z",
+      "start_date": "1961",
+      "end_date": "2025",
+      "observation_count": 14400,
+      "transformation": "Filtered to real countries; aggregate GDP growth robustness check"
+    }
+  ]
+}

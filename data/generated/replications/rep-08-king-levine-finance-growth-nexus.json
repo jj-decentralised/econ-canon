@@ -1,0 +1,411 @@
+{
+  "id": "REP-08",
+  "slug": "rep-08-king-levine-finance-growth-nexus",
+  "title": "Financial depth, private credit and economic growth",
+  "paper_title": "Finance and Growth: Schumpeter Might Be Right",
+  "paper_authors": "Robert G. King & Ross Levine",
+  "paper_year": 1993,
+  "paper_doi": "10.2307/2118406",
+  "paper_slug": "king-1993-finance-growth-schumpeter-might-be",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank"
+  ],
+  "series_ids": [
+    "World Bank:FS.AST.PRVT.GD.ZS",
+    "World Bank:CM.MKT.LCAP.GD.ZS",
+    "World Bank:NY.GDP.PCAP.KD"
+  ],
+  "original_window": "1965–1995",
+  "modern_window": "1995–2025",
+  "metric_name": "10-yr growth slope on private credit (% GDP)",
+  "metric_unit": "pp/yr per 100% GDP",
+  "original_estimate": 3.4684193105008116,
+  "modern_estimate": 0.7791457564244249,
+  "delta_abs": -2.6892735540763866,
+  "delta_pct": -77.53599877426808,
+  "p_value_modern": 0.015423887396919501,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "The linear finance–growth slope attenuated by 77.5% from +3.468 pp/yr per 100% GDP private credit in 1965–1995 to +0.779 in 1995–2025 (Welch break p = 0.0458), giving way to a concave quadratic drag past 129.3% of GDP.",
+  "headline_takeaway": "Finance-growth gains invert past 129% private credit",
+  "sparkline": [
+    {
+      "x": "1965",
+      "y": -1.5184
+    },
+    {
+      "x": "1967",
+      "y": -1.7955
+    },
+    {
+      "x": "1971",
+      "y": 3.8575
+    },
+    {
+      "x": "1973",
+      "y": 2.3042
+    },
+    {
+      "x": "1977",
+      "y": 6.7757
+    },
+    {
+      "x": "1979",
+      "y": 5.8834
+    },
+    {
+      "x": "1983",
+      "y": 5.1512
+    },
+    {
+      "x": "1985",
+      "y": 5.0347
+    },
+    {
+      "x": "1989",
+      "y": 3.0925
+    },
+    {
+      "x": "1991",
+      "y": 3.3691
+    },
+    {
+      "x": "1995",
+      "y": 1.2161
+    },
+    {
+      "x": "1997",
+      "y": 0.799
+    },
+    {
+      "x": "2001",
+      "y": 0.8656
+    },
+    {
+      "x": "2003",
+      "y": 0.4084
+    },
+    {
+      "x": "2007",
+      "y": 1.1829
+    },
+    {
+      "x": "2009",
+      "y": 1.2956
+    },
+    {
+      "x": "2013",
+      "y": 1.6064
+    },
+    {
+      "x": "2015",
+      "y": 0.8124
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Deeper financial intermediation and private credit to GDP robustly predict faster subsequent real GDP per capita growth, though post-2008 evidence tests for non-linear drag above ~100% of GDP.",
+  "methodology_summary": "Non-overlapping 10-year country-period HC1 OLS of annualised real GDP per capita growth on initial private credit/GDP (cleaned 0 < FS.AST.PRVT.GD.ZS <= 250% removing corrupt Somalia/Syria & offshore artefacts) controlling for initial log GDPpc (1965–1995 vs 1995–2025), plus Arcand-Berkes-Panizza quadratic turning-point tests.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1965–1995",
+      "n_obs": 234,
+      "estimate": 3.4684193105008116,
+      "std_error": 1.3007516256367695,
+      "p_value": 0.007665172445409541,
+      "r_squared": 0.044777613114381,
+      "extra": {
+        "alt_1960_1990_beta": 2.612,
+        "alt_1960_1990_p": 0.0526,
+        "panel_5yr_1960_1995_beta": 2.5516,
+        "panel_5yr_1960_1995_p": 0.00353
+      }
+    },
+    "modern": {
+      "window": "1995–2025",
+      "n_obs": 436,
+      "estimate": 0.7791457564244249,
+      "std_error": 0.32165933906266886,
+      "p_value": 0.015423887396919501,
+      "r_squared": 0.04251013492351674,
+      "extra": {
+        "quad_beta1": 2.719,
+        "quad_beta1_p": 0.00651,
+        "quad_beta2": -1.0514,
+        "quad_beta2_p": 0.03216,
+        "turning_point_10yr_pct": 129.3,
+        "marginal_effect_at_150pct": -0.4352,
+        "turning_point_5yr_pct": 116.93,
+        "marginal_effect_5yr_at_150pct": -0.9045,
+        "mcap_control_beta": -0.0572,
+        "mcap_control_p": 0.5864,
+        "wb_credit_outliers_dropped": 67.0,
+        "wb_credit_cleaned_max_pct": 249.22,
+        "chow_f_p": 9.873555678622462e-06
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -2.0070214293925988,
+      "p_value": 0.045775168780852894,
+      "break_year": 1995
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Initial private credit to GDP (%)",
+    "y_label": "Predicted 10-year real GDP per capita growth",
+    "y_unit": "% per year",
+    "zero_baseline": true,
+    "original_window_band": null,
+    "regime_markers": [
+      {
+        "x": "130%",
+        "label": "Too-much-finance peak (~129%)"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "130%",
+        "y": 2.7698,
+        "title": "Turning point (129.3% GDP)",
+        "subtitle": "Quadratic β₂ = −1.05 (p = 0.0322)"
+      },
+      {
+        "x": "220%",
+        "y": 1.905,
+        "title": "Negative drag above 129%",
+        "subtitle": "Marginal effect at 150% credit: −0.44 pp/yr"
+      }
+    ],
+    "series": [
+      {
+        "id": "abp_modern_quadratic",
+        "label": "Modern quadratic curve (1995–2025, turning point 129% GDP)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "10%",
+            "y": 1.2734
+          },
+          {
+            "x": "20%",
+            "y": 1.5137
+          },
+          {
+            "x": "30%",
+            "y": 1.7331
+          },
+          {
+            "x": "40%",
+            "y": 1.9314
+          },
+          {
+            "x": "50%",
+            "y": 2.1086
+          },
+          {
+            "x": "60%",
+            "y": 2.2649
+          },
+          {
+            "x": "70%",
+            "y": 2.4001
+          },
+          {
+            "x": "80%",
+            "y": 2.5143
+          },
+          {
+            "x": "90%",
+            "y": 2.6075
+          },
+          {
+            "x": "100%",
+            "y": 2.6796
+          },
+          {
+            "x": "110%",
+            "y": 2.7307
+          },
+          {
+            "x": "120%",
+            "y": 2.7608
+          },
+          {
+            "x": "130%",
+            "y": 2.7698
+          },
+          {
+            "x": "140%",
+            "y": 2.7578
+          },
+          {
+            "x": "150%",
+            "y": 2.7248
+          },
+          {
+            "x": "160%",
+            "y": 2.6708
+          },
+          {
+            "x": "170%",
+            "y": 2.5957
+          },
+          {
+            "x": "180%",
+            "y": 2.4996
+          },
+          {
+            "x": "190%",
+            "y": 2.3825
+          },
+          {
+            "x": "200%",
+            "y": 2.2443
+          },
+          {
+            "x": "210%",
+            "y": 2.0852
+          },
+          {
+            "x": "220%",
+            "y": 1.905
+          }
+        ]
+      },
+      {
+        "id": "kl_original_linear",
+        "label": "Original King-Levine linear slope (1965–1995, observed 10%–120% support)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "10%",
+            "y": 0.7218
+          },
+          {
+            "x": "20%",
+            "y": 1.0687
+          },
+          {
+            "x": "30%",
+            "y": 1.4155
+          },
+          {
+            "x": "40%",
+            "y": 1.7624
+          },
+          {
+            "x": "50%",
+            "y": 2.1092
+          },
+          {
+            "x": "60%",
+            "y": 2.456
+          },
+          {
+            "x": "70%",
+            "y": 2.8029
+          },
+          {
+            "x": "80%",
+            "y": 3.1497
+          },
+          {
+            "x": "90%",
+            "y": 3.4966
+          },
+          {
+            "x": "100%",
+            "y": 3.8434
+          },
+          {
+            "x": "110%",
+            "y": 4.1903
+          },
+          {
+            "x": "120%",
+            "y": 4.5371
+          },
+          {
+            "x": "130%",
+            "y": null
+          },
+          {
+            "x": "140%",
+            "y": null
+          },
+          {
+            "x": "150%",
+            "y": null
+          },
+          {
+            "x": "160%",
+            "y": null
+          },
+          {
+            "x": "170%",
+            "y": null
+          },
+          {
+            "x": "180%",
+            "y": null
+          },
+          {
+            "x": "190%",
+            "y": null
+          },
+          {
+            "x": "200%",
+            "y": null
+          },
+          {
+            "x": "210%",
+            "y": null
+          },
+          {
+            "x": "220%",
+            "y": null
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Robert King and Ross Levine (1993) revived Schumpeter's view of banking as an engine of innovation by showing that deeper private credit ratios strongly forecast faster subsequent growth. Replicating their conditional specification across non-overlapping 10-year country spells over 1965–1995 (n = 234, after removing 67 World Bank currency-artefact rows exceeding 250% of GDP, notably Somalia at 7,600% and Syria at 2,527%) confirms a robust positive slope of +3.47 percentage points per year per 100% of GDP in initial private credit (SE 1.30, p = 0.0077).\n\nAcross the modern 1995–2025 panel (n = 436), that linear payoff shrank by 77.5% to +0.78 pp/yr (SE 0.32, p = 0.0154), registering a statistically significant structural break (Welch t = −2.01, p = 0.0458; Chow F p = 9.87e-06). Adding stock market capitalisation (CM.MKT.LCAP.GD.ZS) yields no independent boost (β = −0.057, p = 0.5864).\n\nEstimating the Arcand, Berkes, and Panizza (2015) quadratic specification uncovers why the linear slope faded: private credit enters positively (β₁ = +2.72, p = 0.0065) but its square enters significantly negatively (β₂ = −1.05, p = 0.0322), producing a 'too much finance' turning point at 129.3% of GDP (116.9% on the 5-year panel). Beyond that threshold—such as 150% of GDP, where the marginal effect turns −0.44 pp/yr—credit deepening shifts from productive capital allocation towards real-estate leverage and balance-sheet fragility.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "FS.AST.PRVT.GD.ZS",
+      "label": "World Bank domestic credit to private sector % GDP (FS.AST.PRVT.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:15Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 9956,
+      "transformation": "Filtered to real countries and 0 < value <= 250.0 (dropped 67 corrupt Somalia/Syria & micro-offshore outlier rows up to 7,600%)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "CM.MKT.LCAP.GD.ZS",
+      "label": "World Bank stock market capitalisation % GDP (CM.MKT.LCAP.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/CM.MKT.LCAP.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:59Z",
+      "start_date": "1975",
+      "end_date": "2025",
+      "observation_count": 3773,
+      "transformation": "Filtered to real countries; equity-depth control robustness check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank real GDP per capita (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Filtered to real countries; non-overlapping 10-yr and 5-yr annualised log growth"
+    }
+  ]
+}

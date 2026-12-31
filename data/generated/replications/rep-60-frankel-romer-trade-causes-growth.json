@@ -1,0 +1,1188 @@
+{
+  "id": "REP-60",
+  "slug": "rep-60-frankel-romer-trade-causes-growth",
+  "title": "Trade openness, income levels and post-2008 slowbalisation",
+  "paper_title": "Does Trade Cause Growth?",
+  "paper_authors": "Jeffrey A. Frankel & David Romer",
+  "paper_year": 1999,
+  "paper_doi": "10.1257/aer.89.3.379",
+  "paper_slug": "frankel-1999-does-trade-cause-growth",
+  "theme": "Trade, Exchange Rates & Globalisation",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "OWID"
+  ],
+  "series_ids": [
+    "World Bank:NE.TRD.GNFS.ZS",
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "World Bank:SP.POP.TOTL",
+    "OWID:globalization-over-5-centuries",
+    "OWID:trade-as-share-of-gdp"
+  ],
+  "original_window": "1960–1990",
+  "modern_window": "2008–2025",
+  "metric_name": "Trade openness income elasticity β (ln GDPpc on Trade/GDP, size-controlled)",
+  "metric_unit": "slope β",
+  "original_estimate": 1.226047,
+  "modern_estimate": 0.921409,
+  "delta_abs": -0.3046380000000001,
+  "delta_pct": -24.84717143796282,
+  "p_value_modern": 7.718517987043455e-09,
+  "verdict": "Confirmed",
+  "verdict_rationale": "Controlling for country size, trade openness retains a strong positive income premium in 2008–2025 (β = +0.92, p < 0.001) equal to 75.2% of its 1960–1990 baseline (+1.23, Welch p = 0.433), confirming Frankel and Romer (1999).",
+  "headline_takeaway": "Open economies stay richer despite post-2008 slowbalisation",
+  "sparkline": [
+    {
+      "x": "1970",
+      "y": 1.2817
+    },
+    {
+      "x": "1973",
+      "y": 1.5908
+    },
+    {
+      "x": "1976",
+      "y": 0.6825
+    },
+    {
+      "x": "1979",
+      "y": 0.4451
+    },
+    {
+      "x": "1983",
+      "y": 1.1155
+    },
+    {
+      "x": "1986",
+      "y": 1.4198
+    },
+    {
+      "x": "1989",
+      "y": 1.0041
+    },
+    {
+      "x": "1993",
+      "y": 0.6677
+    },
+    {
+      "x": "1996",
+      "y": 0.7419
+    },
+    {
+      "x": "1999",
+      "y": 0.8184
+    },
+    {
+      "x": "2002",
+      "y": 0.8558
+    },
+    {
+      "x": "2006",
+      "y": 0.742
+    },
+    {
+      "x": "2009",
+      "y": 0.7557
+    },
+    {
+      "x": "2012",
+      "y": 0.9
+    },
+    {
+      "x": "2015",
+      "y": 0.8443
+    },
+    {
+      "x": "2019",
+      "y": 0.9083
+    },
+    {
+      "x": "2022",
+      "y": 0.9115
+    },
+    {
+      "x": "2025",
+      "y": 1.0588
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Higher international trade openness as a share of GDP is positively and significantly associated with higher real income per person.",
+  "methodology_summary": "Cross-country HC1 OLS of period-averaged log real GDP per capita (World Bank NY.GDP.PCAP.KD) on trade openness ratio (NE.TRD.GNFS.ZS / 100) controlling for log population (SP.POP.TOTL), comparing 1960–1990 against 2008–2025 across real World Bank countries. Companion checks estimate constant-2021 PPP specifications (NY.GDP.PCAP.PP.KD) and test post-2008 slowbalisation on global trade/GDP (WB WLD strictly truncated at year ≤ 2024 to avoid provisional 2025 composition jumps omitting the US and Japan, verified against OWID).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1960–1990",
+      "n_obs": 141,
+      "estimate": 1.226047,
+      "std_error": 0.352942,
+      "p_value": 0.0005131623514770639,
+      "r_squared": 0.096698,
+      "extra": {
+        "bivariate_beta_1960_1990": 0.989846,
+        "ppp_beta_1990_1995": 0.775916,
+        "wld_trade_1970_pct_gdp": 25.738804,
+        "wld_trade_2007_pct_gdp": 58.793475,
+        "wld_trade_2008_pct_gdp": 60.38498,
+        "wld_trade_slope_1970_2007_pp_yr": 0.735856,
+        "wld_trade_nobs_1970_2007": 38.0,
+        "owid_wld_slope_1970_2007_pp_yr": 0.731765
+      }
+    },
+    "modern": {
+      "window": "2008–2025",
+      "n_obs": 190,
+      "estimate": 0.921409,
+      "std_error": 0.159565,
+      "p_value": 7.718517987043455e-09,
+      "r_squared": 0.181019,
+      "extra": {
+        "bivariate_beta_2008_2025": 1.033203,
+        "ppp_beta_2008_2025": 0.854189,
+        "wld_trade_2024_pct_gdp": 57.426246,
+        "wld_trade_slope_2008_2024_pp_yr": -0.004057,
+        "wld_trade_slope_2008_2024_p": 0.97418,
+        "slowbalisation_welch_break_p": 2.0575623779248173e-05,
+        "owid_wld_slope_2008_2024_pp_yr": -0.010708,
+        "owid_country_median_2024_pct_gdp": 79.68847
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -0.786494,
+      "p_value": 0.43252303400989506,
+      "break_year": 2008
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Openness–income elasticity (β)",
+    "y_unit": "slope β",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1970",
+      "1990"
+    ],
+    "regime_markers": [
+      {
+        "x": "1990",
+        "label": "Original window end"
+      },
+      {
+        "x": "2008",
+        "label": "Slowbalisation onset"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1990",
+        "y": 0.9774,
+        "title": "Pre-WTO era",
+        "subtitle": "1960–1990 pooled β = 1.23"
+      },
+      {
+        "x": "2025",
+        "y": 1.0588,
+        "title": "Modern openness premium",
+        "subtitle": "2008–2025 pooled β = 0.92"
+      }
+    ],
+    "series": [
+      {
+        "id": "wb_frankel_romer_beta",
+        "label": "Size-controlled elasticity β (constant 2015 USD)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1970",
+            "y": 1.2817
+          },
+          {
+            "x": "1971",
+            "y": 1.3509
+          },
+          {
+            "x": "1972",
+            "y": 1.582
+          },
+          {
+            "x": "1973",
+            "y": 1.5908
+          },
+          {
+            "x": "1974",
+            "y": 0.782
+          },
+          {
+            "x": "1975",
+            "y": 0.8201
+          },
+          {
+            "x": "1976",
+            "y": 0.6825
+          },
+          {
+            "x": "1977",
+            "y": 0.6945
+          },
+          {
+            "x": "1978",
+            "y": 0.6639
+          },
+          {
+            "x": "1979",
+            "y": 0.4451
+          },
+          {
+            "x": "1980",
+            "y": 0.571
+          },
+          {
+            "x": "1981",
+            "y": 0.684
+          },
+          {
+            "x": "1982",
+            "y": 0.9229
+          },
+          {
+            "x": "1983",
+            "y": 1.1155
+          },
+          {
+            "x": "1984",
+            "y": 1.3915
+          },
+          {
+            "x": "1985",
+            "y": 1.4949
+          },
+          {
+            "x": "1986",
+            "y": 1.4198
+          },
+          {
+            "x": "1987",
+            "y": 1.1791
+          },
+          {
+            "x": "1988",
+            "y": 1.0825
+          },
+          {
+            "x": "1989",
+            "y": 1.0041
+          },
+          {
+            "x": "1990",
+            "y": 0.9774
+          },
+          {
+            "x": "1991",
+            "y": 0.8503
+          },
+          {
+            "x": "1992",
+            "y": 0.7059
+          },
+          {
+            "x": "1993",
+            "y": 0.6677
+          },
+          {
+            "x": "1994",
+            "y": 0.5315
+          },
+          {
+            "x": "1995",
+            "y": 0.6592
+          },
+          {
+            "x": "1996",
+            "y": 0.7419
+          },
+          {
+            "x": "1997",
+            "y": 0.7043
+          },
+          {
+            "x": "1998",
+            "y": 0.8329
+          },
+          {
+            "x": "1999",
+            "y": 0.8184
+          },
+          {
+            "x": "2000",
+            "y": 0.8192
+          },
+          {
+            "x": "2001",
+            "y": 0.9711
+          },
+          {
+            "x": "2002",
+            "y": 0.8558
+          },
+          {
+            "x": "2003",
+            "y": 0.7389
+          },
+          {
+            "x": "2004",
+            "y": 0.7399
+          },
+          {
+            "x": "2005",
+            "y": 0.7179
+          },
+          {
+            "x": "2006",
+            "y": 0.742
+          },
+          {
+            "x": "2007",
+            "y": 0.7071
+          },
+          {
+            "x": "2008",
+            "y": 0.5068
+          },
+          {
+            "x": "2009",
+            "y": 0.7557
+          },
+          {
+            "x": "2010",
+            "y": 0.7018
+          },
+          {
+            "x": "2011",
+            "y": 0.6371
+          },
+          {
+            "x": "2012",
+            "y": 0.9
+          },
+          {
+            "x": "2013",
+            "y": 0.7752
+          },
+          {
+            "x": "2014",
+            "y": 0.8102
+          },
+          {
+            "x": "2015",
+            "y": 0.8443
+          },
+          {
+            "x": "2016",
+            "y": 0.938
+          },
+          {
+            "x": "2017",
+            "y": 0.8852
+          },
+          {
+            "x": "2018",
+            "y": 0.9008
+          },
+          {
+            "x": "2019",
+            "y": 0.9083
+          },
+          {
+            "x": "2020",
+            "y": 0.9871
+          },
+          {
+            "x": "2021",
+            "y": 0.9227
+          },
+          {
+            "x": "2022",
+            "y": 0.9115
+          },
+          {
+            "x": "2023",
+            "y": 0.9873
+          },
+          {
+            "x": "2024",
+            "y": 1.0862
+          },
+          {
+            "x": "2025",
+            "y": 1.0588
+          }
+        ]
+      },
+      {
+        "id": "wb_ppp_beta",
+        "label": "Size-controlled elasticity β (2021 PPP, 1990–2025)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": 0.7757
+          },
+          {
+            "x": "1991",
+            "y": 0.7939
+          },
+          {
+            "x": "1992",
+            "y": 0.7152
+          },
+          {
+            "x": "1993",
+            "y": 0.7104
+          },
+          {
+            "x": "1994",
+            "y": 0.5983
+          },
+          {
+            "x": "1995",
+            "y": 0.6923
+          },
+          {
+            "x": "1996",
+            "y": 0.7783
+          },
+          {
+            "x": "1997",
+            "y": 0.7586
+          },
+          {
+            "x": "1998",
+            "y": 0.8577
+          },
+          {
+            "x": "1999",
+            "y": 0.8475
+          },
+          {
+            "x": "2000",
+            "y": 0.8258
+          },
+          {
+            "x": "2001",
+            "y": 0.9152
+          },
+          {
+            "x": "2002",
+            "y": 0.8395
+          },
+          {
+            "x": "2003",
+            "y": 0.711
+          },
+          {
+            "x": "2004",
+            "y": 0.7019
+          },
+          {
+            "x": "2005",
+            "y": 0.6946
+          },
+          {
+            "x": "2006",
+            "y": 0.7104
+          },
+          {
+            "x": "2007",
+            "y": 0.6802
+          },
+          {
+            "x": "2008",
+            "y": 0.4708
+          },
+          {
+            "x": "2009",
+            "y": 0.7082
+          },
+          {
+            "x": "2010",
+            "y": 0.6484
+          },
+          {
+            "x": "2011",
+            "y": 0.5897
+          },
+          {
+            "x": "2012",
+            "y": 0.8559
+          },
+          {
+            "x": "2013",
+            "y": 0.712
+          },
+          {
+            "x": "2014",
+            "y": 0.7582
+          },
+          {
+            "x": "2015",
+            "y": 0.8036
+          },
+          {
+            "x": "2016",
+            "y": 0.8719
+          },
+          {
+            "x": "2017",
+            "y": 0.827
+          },
+          {
+            "x": "2018",
+            "y": 0.8459
+          },
+          {
+            "x": "2019",
+            "y": 0.843
+          },
+          {
+            "x": "2020",
+            "y": 0.9058
+          },
+          {
+            "x": "2021",
+            "y": 0.8537
+          },
+          {
+            "x": "2022",
+            "y": 0.8413
+          },
+          {
+            "x": "2023",
+            "y": 0.8793
+          },
+          {
+            "x": "2024",
+            "y": 0.9771
+          },
+          {
+            "x": "2025",
+            "y": 0.9167
+          }
+        ]
+      },
+      {
+        "id": "wb_bivariate_beta",
+        "label": "Bivariate openness elasticity (uncontrolled)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.9251
+          },
+          {
+            "x": "1971",
+            "y": 0.9675
+          },
+          {
+            "x": "1972",
+            "y": 1.0083
+          },
+          {
+            "x": "1973",
+            "y": 1.0453
+          },
+          {
+            "x": "1974",
+            "y": 0.7118
+          },
+          {
+            "x": "1975",
+            "y": 0.7409
+          },
+          {
+            "x": "1976",
+            "y": 0.6477
+          },
+          {
+            "x": "1977",
+            "y": 0.6756
+          },
+          {
+            "x": "1978",
+            "y": 0.6679
+          },
+          {
+            "x": "1979",
+            "y": 0.5247
+          },
+          {
+            "x": "1980",
+            "y": 0.5518
+          },
+          {
+            "x": "1981",
+            "y": 0.6233
+          },
+          {
+            "x": "1982",
+            "y": 0.8292
+          },
+          {
+            "x": "1983",
+            "y": 0.9375
+          },
+          {
+            "x": "1984",
+            "y": 1.0834
+          },
+          {
+            "x": "1985",
+            "y": 1.1387
+          },
+          {
+            "x": "1986",
+            "y": 1.1224
+          },
+          {
+            "x": "1987",
+            "y": 0.9497
+          },
+          {
+            "x": "1988",
+            "y": 0.8925
+          },
+          {
+            "x": "1989",
+            "y": 0.8869
+          },
+          {
+            "x": "1990",
+            "y": 0.8773
+          },
+          {
+            "x": "1991",
+            "y": 0.8323
+          },
+          {
+            "x": "1992",
+            "y": 0.7343
+          },
+          {
+            "x": "1993",
+            "y": 0.7085
+          },
+          {
+            "x": "1994",
+            "y": 0.6099
+          },
+          {
+            "x": "1995",
+            "y": 0.7194
+          },
+          {
+            "x": "1996",
+            "y": 0.7804
+          },
+          {
+            "x": "1997",
+            "y": 0.7631
+          },
+          {
+            "x": "1998",
+            "y": 0.8787
+          },
+          {
+            "x": "1999",
+            "y": 0.8667
+          },
+          {
+            "x": "2000",
+            "y": 0.847
+          },
+          {
+            "x": "2001",
+            "y": 0.9601
+          },
+          {
+            "x": "2002",
+            "y": 0.9067
+          },
+          {
+            "x": "2003",
+            "y": 0.8237
+          },
+          {
+            "x": "2004",
+            "y": 0.8091
+          },
+          {
+            "x": "2005",
+            "y": 0.7973
+          },
+          {
+            "x": "2006",
+            "y": 0.8086
+          },
+          {
+            "x": "2007",
+            "y": 0.7732
+          },
+          {
+            "x": "2008",
+            "y": 0.561
+          },
+          {
+            "x": "2009",
+            "y": 0.8123
+          },
+          {
+            "x": "2010",
+            "y": 0.7713
+          },
+          {
+            "x": "2011",
+            "y": 0.7088
+          },
+          {
+            "x": "2012",
+            "y": 0.9827
+          },
+          {
+            "x": "2013",
+            "y": 0.8557
+          },
+          {
+            "x": "2014",
+            "y": 0.8905
+          },
+          {
+            "x": "2015",
+            "y": 0.9385
+          },
+          {
+            "x": "2016",
+            "y": 1.0206
+          },
+          {
+            "x": "2017",
+            "y": 0.994
+          },
+          {
+            "x": "2018",
+            "y": 1.0087
+          },
+          {
+            "x": "2019",
+            "y": 1.0052
+          },
+          {
+            "x": "2020",
+            "y": 1.0842
+          },
+          {
+            "x": "2021",
+            "y": 1.0026
+          },
+          {
+            "x": "2022",
+            "y": 0.9801
+          },
+          {
+            "x": "2023",
+            "y": 1.0174
+          },
+          {
+            "x": "2024",
+            "y": 1.093
+          },
+          {
+            "x": "2025",
+            "y": 1.1063
+          }
+        ]
+      },
+      {
+        "id": "zero_slope",
+        "label": "Zero-effect line (β = 0)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.0
+          },
+          {
+            "x": "1971",
+            "y": 0.0
+          },
+          {
+            "x": "1972",
+            "y": 0.0
+          },
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Frankel and Romer (1999) found that economies with higher ratios of international trade to GDP achieve substantially higher real income per person once country size is held constant. Averaging World Bank panels over 1960–1990 (n = 141), each +100 percentage point rise in trade-to-GDP corresponded to 1.23 log points higher real GDP per capita (p < 0.001, R² = 0.10; bivariate 0.99).\n\nAcross 2008–2025 (n = 190), that cross-sectional openness premium remained firmly intact at β = 0.92 (p < 0.001, R² = 0.18, Welch break p = 0.433). Bivariate estimates (1.03) and constant-2021 PPP regressions (0.78 in 1990–1995 versus 0.85 in 2008–2025) confirm that more globally integrated economies continue to sit sharply higher on the world income ladder.\n\nYet aggregate global trade integration itself hit a structural plateau after the 2008 financial crisis—the phenomenon widely termed slowbalisation. Across the strictly non-overlapping pre-crisis window (1970–2007, n = 38), world trade-to-GDP climbed rapidly from 25.7% to 58.8% at +0.736 percentage points per year (OWID +0.732 pp/yr) before cresting at 60.4% in 2008. From 2008 to 2024 (n = 17), that trend stalled completely at −0.004 pp/yr (p = 0.974, Welch break p < 0.001), settling at 57.4% in 2024 (OWID country median 79.7%). Globalisation stopped rising, but the cross-country income gap favouring open economies never vanished.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NE.TRD.GNFS.ZS",
+      "label": "World Bank Trade Openness (% of GDP, NE.TRD.GNFS.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:03Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 11197,
+      "transformation": "Ratio Trade/GDP for 217 real countries; WLD aggregate strictly ≤ 2024"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank GDP per Capita, Constant 2015 USD (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Period-averaged and annual log real income dependent variable"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "1990–2025 PPP income robustness specification"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.POP.TOTL",
+      "label": "World Bank Total Population (SP.POP.TOTL)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:51Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 17460,
+      "transformation": "Log population control following Frankel & Romer (1999) Table 3"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "globalization-over-5-centuries",
+      "label": "OWID Globalisation over 5 Centuries",
+      "url": "https://ourworldindata.org/grapher/globalization-over-5-centuries.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:35Z",
+      "start_date": "1500",
+      "end_date": "2025",
+      "observation_count": 13944,
+      "transformation": "World ne_trd_gnfs_zs (1970–2024) cross-checking slowbalisation break"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "trade-as-share-of-gdp",
+      "label": "OWID Trade as a Share of GDP",
+      "url": "https://ourworldindata.org/grapher/trade-as-share-of-gdp.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:35Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 9739,
+      "transformation": "Filtered to ISO-3 countries for 2024 cross-country median benchmark"
+    }
+  ]
+}

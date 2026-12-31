@@ -1,0 +1,1110 @@
+{
+  "id": "REP-03",
+  "slug": "rep-03-mankiw-romer-weil-augmented-solow",
+  "title": "Human-capital-augmented Solow growth accounting",
+  "paper_title": "A Contribution to the Empirics of Economic Growth",
+  "paper_authors": "N. Gregory Mankiw, David Romer & David N. Weil",
+  "paper_year": 1992,
+  "paper_doi": "10.2307/2118477",
+  "paper_slug": "mankiw-1992-contribution-empirics-economic-growth",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "OWID"
+  ],
+  "series_ids": [
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "World Bank:NE.GDI.TOTL.ZS",
+    "World Bank:SE.SEC.ENRR",
+    "World Bank:SP.POP.GROW",
+    "OWID:gdp-per-capita-maddison-project-database",
+    "OWID:average-years-of-schooling-vs-gdp-per-capita"
+  ],
+  "original_window": "1960–1985",
+  "modern_window": "1990–2024",
+  "metric_name": "Augmented Solow R² (non-oil sample)",
+  "metric_unit": "R²",
+  "original_estimate": 0.7926373310868449,
+  "modern_estimate": 0.6934321664534087,
+  "delta_abs": -0.0992051646334362,
+  "delta_pct": -12.515832997344262,
+  "p_value_modern": 1.3388395069465393e-39,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The human-capital-augmented Solow model retains 87.5% of its explanatory power (R² = 0.793 in 1985 vs 0.693 in 2024 across 159 non-oil countries; model F p = 1.34e-39, Olkin–Finn Welch break p = 0.0721).",
+  "headline_takeaway": "Augmented Solow explains seven-tenths of global income variance",
+  "sparkline": [
+    {
+      "x": "1975",
+      "y": 0.7581
+    },
+    {
+      "x": "1979",
+      "y": 0.7988
+    },
+    {
+      "x": "1981",
+      "y": 0.7563
+    },
+    {
+      "x": "1984",
+      "y": 0.7961
+    },
+    {
+      "x": "1987",
+      "y": 0.7914
+    },
+    {
+      "x": "1990",
+      "y": 0.6636
+    },
+    {
+      "x": "1993",
+      "y": 0.601
+    },
+    {
+      "x": "1995",
+      "y": 0.5788
+    },
+    {
+      "x": "1999",
+      "y": 0.6306
+    },
+    {
+      "x": "2001",
+      "y": 0.6646
+    },
+    {
+      "x": "2004",
+      "y": 0.6839
+    },
+    {
+      "x": "2007",
+      "y": 0.6866
+    },
+    {
+      "x": "2010",
+      "y": 0.6647
+    },
+    {
+      "x": "2013",
+      "y": 0.681
+    },
+    {
+      "x": "2016",
+      "y": 0.6808
+    },
+    {
+      "x": "2019",
+      "y": 0.684
+    },
+    {
+      "x": "2022",
+      "y": 0.6705
+    },
+    {
+      "x": "2025",
+      "y": 0.6369
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Augmenting the textbook Solow model with human capital explains roughly 78% of cross-country income-per-worker variation (R² ≈ 0.78).",
+  "methodology_summary": "Unconstrained Mankiw-Romer-Weil (1992) non-oil cross-country HC1 OLS of log PPP GDP per capita on log investment share, log secondary enrolment share (and OWID mean years of schooling robustness), and log(n + 0.05). Primary statistic is R² with Olkin-Finn asymptotic SE, exact model F-test p-value, and split-sample Welch break test.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1960–1985",
+      "n_obs": 80,
+      "estimate": 0.7926373310868449,
+      "std_error": 0.0385049285533189,
+      "p_value": 6.813087712023958e-26,
+      "r_squared": 0.7926373310868449,
+      "extra": {
+        "textbook_solow_r2": 0.6366,
+        "all_countries_r2": 0.6849,
+        "beta_ln_sk": 0.2349,
+        "beta_ln_sh": 0.7061,
+        "implied_alpha": 0.166,
+        "implied_beta": 0.374
+      }
+    },
+    "modern": {
+      "window": "1990–2024",
+      "n_obs": 159,
+      "estimate": 0.6934321664534087,
+      "std_error": 0.039106074953524285,
+      "p_value": 1.3388395069465393e-39,
+      "r_squared": 0.6934321664534087,
+      "extra": {
+        "textbook_solow_r2": 0.3928,
+        "all_countries_r2": 0.6525,
+        "wb_2025_nonoil_r2": 0.682,
+        "maddison_2022_nonoil_r2": 0.784,
+        "owid_mys_2024_nonoil_r2": 0.6445,
+        "owid_mys_n": 155.0,
+        "beta_ln_sk": 0.0389,
+        "beta_ln_sh": 1.5075
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -1.8076442073358379,
+      "p_value": 0.07207388739541784,
+      "break_year": 1990
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Cross-section year",
+    "y_label": "Explained cross-country income variance (R²)",
+    "y_unit": "R²",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1975",
+      "1985"
+    ],
+    "regime_markers": [
+      {
+        "x": "1985",
+        "label": "MRW original cross-section"
+      },
+      {
+        "x": "1990",
+        "label": "WB PPP sample start"
+      },
+      {
+        "x": "2008",
+        "label": "Global Financial Crisis"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1985",
+        "y": 0.7979,
+        "title": "1985 rolling R² (0.80)",
+        "subtitle": "1960–1985 full-window R² = 0.79 vs textbook 0.64"
+      },
+      {
+        "x": "2024",
+        "y": 0.6521,
+        "title": "2024 rolling R² (0.65)",
+        "subtitle": "1990–2024 full-window R² = 0.69 vs textbook 0.39 (n = 159)"
+      }
+    ],
+    "series": [
+      {
+        "id": "mrw_augmented_r2",
+        "label": "Human-capital-augmented Solow R² (non-oil sample)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1975",
+            "y": 0.7581
+          },
+          {
+            "x": "1976",
+            "y": 0.7633
+          },
+          {
+            "x": "1977",
+            "y": 0.7723
+          },
+          {
+            "x": "1978",
+            "y": 0.7904
+          },
+          {
+            "x": "1979",
+            "y": 0.7988
+          },
+          {
+            "x": "1980",
+            "y": 0.7856
+          },
+          {
+            "x": "1981",
+            "y": 0.7563
+          },
+          {
+            "x": "1982",
+            "y": 0.7686
+          },
+          {
+            "x": "1983",
+            "y": 0.7773
+          },
+          {
+            "x": "1984",
+            "y": 0.7961
+          },
+          {
+            "x": "1985",
+            "y": 0.7979
+          },
+          {
+            "x": "1986",
+            "y": 0.7945
+          },
+          {
+            "x": "1987",
+            "y": 0.7914
+          },
+          {
+            "x": "1988",
+            "y": 0.7954
+          },
+          {
+            "x": "1989",
+            "y": 0.7959
+          },
+          {
+            "x": "1990",
+            "y": 0.6636
+          },
+          {
+            "x": "1991",
+            "y": 0.6653
+          },
+          {
+            "x": "1992",
+            "y": 0.6294
+          },
+          {
+            "x": "1993",
+            "y": 0.601
+          },
+          {
+            "x": "1994",
+            "y": 0.5851
+          },
+          {
+            "x": "1995",
+            "y": 0.5788
+          },
+          {
+            "x": "1996",
+            "y": 0.5842
+          },
+          {
+            "x": "1997",
+            "y": 0.5902
+          },
+          {
+            "x": "1998",
+            "y": 0.6214
+          },
+          {
+            "x": "1999",
+            "y": 0.6306
+          },
+          {
+            "x": "2000",
+            "y": 0.6566
+          },
+          {
+            "x": "2001",
+            "y": 0.6646
+          },
+          {
+            "x": "2002",
+            "y": 0.6738
+          },
+          {
+            "x": "2003",
+            "y": 0.6843
+          },
+          {
+            "x": "2004",
+            "y": 0.6839
+          },
+          {
+            "x": "2005",
+            "y": 0.6917
+          },
+          {
+            "x": "2006",
+            "y": 0.6873
+          },
+          {
+            "x": "2007",
+            "y": 0.6866
+          },
+          {
+            "x": "2008",
+            "y": 0.6901
+          },
+          {
+            "x": "2009",
+            "y": 0.6778
+          },
+          {
+            "x": "2010",
+            "y": 0.6647
+          },
+          {
+            "x": "2011",
+            "y": 0.6687
+          },
+          {
+            "x": "2012",
+            "y": 0.6724
+          },
+          {
+            "x": "2013",
+            "y": 0.681
+          },
+          {
+            "x": "2014",
+            "y": 0.6819
+          },
+          {
+            "x": "2015",
+            "y": 0.6772
+          },
+          {
+            "x": "2016",
+            "y": 0.6808
+          },
+          {
+            "x": "2017",
+            "y": 0.6809
+          },
+          {
+            "x": "2018",
+            "y": 0.6837
+          },
+          {
+            "x": "2019",
+            "y": 0.684
+          },
+          {
+            "x": "2020",
+            "y": 0.6875
+          },
+          {
+            "x": "2021",
+            "y": 0.6765
+          },
+          {
+            "x": "2022",
+            "y": 0.6705
+          },
+          {
+            "x": "2023",
+            "y": 0.6513
+          },
+          {
+            "x": "2024",
+            "y": 0.6521
+          },
+          {
+            "x": "2025",
+            "y": 0.6369
+          }
+        ]
+      },
+      {
+        "id": "textbook_solow_r2",
+        "label": "Textbook Solow R² (physical capital & population only)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1975",
+            "y": 0.5557
+          },
+          {
+            "x": "1976",
+            "y": 0.5686
+          },
+          {
+            "x": "1977",
+            "y": 0.5865
+          },
+          {
+            "x": "1978",
+            "y": 0.6164
+          },
+          {
+            "x": "1979",
+            "y": 0.6324
+          },
+          {
+            "x": "1980",
+            "y": 0.6149
+          },
+          {
+            "x": "1981",
+            "y": 0.5792
+          },
+          {
+            "x": "1982",
+            "y": 0.6011
+          },
+          {
+            "x": "1983",
+            "y": 0.6248
+          },
+          {
+            "x": "1984",
+            "y": 0.648
+          },
+          {
+            "x": "1985",
+            "y": 0.661
+          },
+          {
+            "x": "1986",
+            "y": 0.667
+          },
+          {
+            "x": "1987",
+            "y": 0.6707
+          },
+          {
+            "x": "1988",
+            "y": 0.6812
+          },
+          {
+            "x": "1989",
+            "y": 0.6775
+          },
+          {
+            "x": "1990",
+            "y": 0.5572
+          },
+          {
+            "x": "1991",
+            "y": 0.5229
+          },
+          {
+            "x": "1992",
+            "y": 0.4794
+          },
+          {
+            "x": "1993",
+            "y": 0.4593
+          },
+          {
+            "x": "1994",
+            "y": 0.4369
+          },
+          {
+            "x": "1995",
+            "y": 0.4152
+          },
+          {
+            "x": "1996",
+            "y": 0.4223
+          },
+          {
+            "x": "1997",
+            "y": 0.4252
+          },
+          {
+            "x": "1998",
+            "y": 0.4224
+          },
+          {
+            "x": "1999",
+            "y": 0.4039
+          },
+          {
+            "x": "2000",
+            "y": 0.3882
+          },
+          {
+            "x": "2001",
+            "y": 0.3883
+          },
+          {
+            "x": "2002",
+            "y": 0.402
+          },
+          {
+            "x": "2003",
+            "y": 0.409
+          },
+          {
+            "x": "2004",
+            "y": 0.4066
+          },
+          {
+            "x": "2005",
+            "y": 0.4057
+          },
+          {
+            "x": "2006",
+            "y": 0.4055
+          },
+          {
+            "x": "2007",
+            "y": 0.3748
+          },
+          {
+            "x": "2008",
+            "y": 0.3733
+          },
+          {
+            "x": "2009",
+            "y": 0.3476
+          },
+          {
+            "x": "2010",
+            "y": 0.3138
+          },
+          {
+            "x": "2011",
+            "y": 0.3204
+          },
+          {
+            "x": "2012",
+            "y": 0.3266
+          },
+          {
+            "x": "2013",
+            "y": 0.3339
+          },
+          {
+            "x": "2014",
+            "y": 0.3309
+          },
+          {
+            "x": "2015",
+            "y": 0.3214
+          },
+          {
+            "x": "2016",
+            "y": 0.3321
+          },
+          {
+            "x": "2017",
+            "y": 0.3369
+          },
+          {
+            "x": "2018",
+            "y": 0.3325
+          },
+          {
+            "x": "2019",
+            "y": 0.3317
+          },
+          {
+            "x": "2020",
+            "y": 0.3529
+          },
+          {
+            "x": "2021",
+            "y": 0.3542
+          },
+          {
+            "x": "2022",
+            "y": 0.3459
+          },
+          {
+            "x": "2023",
+            "y": 0.3281
+          },
+          {
+            "x": "2024",
+            "y": 0.3335
+          },
+          {
+            "x": "2025",
+            "y": 0.3214
+          }
+        ]
+      },
+      {
+        "id": "owid_mys_r2",
+        "label": "Augmented Solow R² using OWID mean years of schooling (1990–2025)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": 0.6455
+          },
+          {
+            "x": "1991",
+            "y": 0.6503
+          },
+          {
+            "x": "1992",
+            "y": 0.6362
+          },
+          {
+            "x": "1993",
+            "y": 0.6079
+          },
+          {
+            "x": "1994",
+            "y": 0.5979
+          },
+          {
+            "x": "1995",
+            "y": 0.5471
+          },
+          {
+            "x": "1996",
+            "y": 0.5444
+          },
+          {
+            "x": "1997",
+            "y": 0.5464
+          },
+          {
+            "x": "1998",
+            "y": 0.5508
+          },
+          {
+            "x": "1999",
+            "y": 0.5568
+          },
+          {
+            "x": "2000",
+            "y": 0.5528
+          },
+          {
+            "x": "2001",
+            "y": 0.5617
+          },
+          {
+            "x": "2002",
+            "y": 0.571
+          },
+          {
+            "x": "2003",
+            "y": 0.5818
+          },
+          {
+            "x": "2004",
+            "y": 0.5847
+          },
+          {
+            "x": "2005",
+            "y": 0.6108
+          },
+          {
+            "x": "2006",
+            "y": 0.6134
+          },
+          {
+            "x": "2007",
+            "y": 0.6184
+          },
+          {
+            "x": "2008",
+            "y": 0.6273
+          },
+          {
+            "x": "2009",
+            "y": 0.6145
+          },
+          {
+            "x": "2010",
+            "y": 0.6114
+          },
+          {
+            "x": "2011",
+            "y": 0.6134
+          },
+          {
+            "x": "2012",
+            "y": 0.6175
+          },
+          {
+            "x": "2013",
+            "y": 0.6273
+          },
+          {
+            "x": "2014",
+            "y": 0.6211
+          },
+          {
+            "x": "2015",
+            "y": 0.6177
+          },
+          {
+            "x": "2016",
+            "y": 0.6232
+          },
+          {
+            "x": "2017",
+            "y": 0.6288
+          },
+          {
+            "x": "2018",
+            "y": 0.6303
+          },
+          {
+            "x": "2019",
+            "y": 0.6306
+          },
+          {
+            "x": "2020",
+            "y": 0.6313
+          },
+          {
+            "x": "2021",
+            "y": 0.6357
+          },
+          {
+            "x": "2022",
+            "y": 0.6407
+          },
+          {
+            "x": "2023",
+            "y": 0.6423
+          },
+          {
+            "x": "2024",
+            "y": 0.6405
+          },
+          {
+            "x": "2025",
+            "y": 0.6304
+          }
+        ]
+      },
+      {
+        "id": "mrw_1992_benchmark",
+        "label": "MRW (1992) published benchmark (R² = 0.78)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1975",
+            "y": 0.78
+          },
+          {
+            "x": "1976",
+            "y": 0.78
+          },
+          {
+            "x": "1977",
+            "y": 0.78
+          },
+          {
+            "x": "1978",
+            "y": 0.78
+          },
+          {
+            "x": "1979",
+            "y": 0.78
+          },
+          {
+            "x": "1980",
+            "y": 0.78
+          },
+          {
+            "x": "1981",
+            "y": 0.78
+          },
+          {
+            "x": "1982",
+            "y": 0.78
+          },
+          {
+            "x": "1983",
+            "y": 0.78
+          },
+          {
+            "x": "1984",
+            "y": 0.78
+          },
+          {
+            "x": "1985",
+            "y": 0.78
+          },
+          {
+            "x": "1986",
+            "y": 0.78
+          },
+          {
+            "x": "1987",
+            "y": 0.78
+          },
+          {
+            "x": "1988",
+            "y": 0.78
+          },
+          {
+            "x": "1989",
+            "y": 0.78
+          },
+          {
+            "x": "1990",
+            "y": 0.78
+          },
+          {
+            "x": "1991",
+            "y": 0.78
+          },
+          {
+            "x": "1992",
+            "y": 0.78
+          },
+          {
+            "x": "1993",
+            "y": 0.78
+          },
+          {
+            "x": "1994",
+            "y": 0.78
+          },
+          {
+            "x": "1995",
+            "y": 0.78
+          },
+          {
+            "x": "1996",
+            "y": 0.78
+          },
+          {
+            "x": "1997",
+            "y": 0.78
+          },
+          {
+            "x": "1998",
+            "y": 0.78
+          },
+          {
+            "x": "1999",
+            "y": 0.78
+          },
+          {
+            "x": "2000",
+            "y": 0.78
+          },
+          {
+            "x": "2001",
+            "y": 0.78
+          },
+          {
+            "x": "2002",
+            "y": 0.78
+          },
+          {
+            "x": "2003",
+            "y": 0.78
+          },
+          {
+            "x": "2004",
+            "y": 0.78
+          },
+          {
+            "x": "2005",
+            "y": 0.78
+          },
+          {
+            "x": "2006",
+            "y": 0.78
+          },
+          {
+            "x": "2007",
+            "y": 0.78
+          },
+          {
+            "x": "2008",
+            "y": 0.78
+          },
+          {
+            "x": "2009",
+            "y": 0.78
+          },
+          {
+            "x": "2010",
+            "y": 0.78
+          },
+          {
+            "x": "2011",
+            "y": 0.78
+          },
+          {
+            "x": "2012",
+            "y": 0.78
+          },
+          {
+            "x": "2013",
+            "y": 0.78
+          },
+          {
+            "x": "2014",
+            "y": 0.78
+          },
+          {
+            "x": "2015",
+            "y": 0.78
+          },
+          {
+            "x": "2016",
+            "y": 0.78
+          },
+          {
+            "x": "2017",
+            "y": 0.78
+          },
+          {
+            "x": "2018",
+            "y": 0.78
+          },
+          {
+            "x": "2019",
+            "y": 0.78
+          },
+          {
+            "x": "2020",
+            "y": 0.78
+          },
+          {
+            "x": "2021",
+            "y": 0.78
+          },
+          {
+            "x": "2022",
+            "y": 0.78
+          },
+          {
+            "x": "2023",
+            "y": 0.78
+          },
+          {
+            "x": "2024",
+            "y": 0.78
+          },
+          {
+            "x": "2025",
+            "y": 0.78
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Mankiw, Romer, and Weil (1992) rescued the neoclassical Solow framework by demonstrating that adding a simple schooling proxy lifted explained cross-country income variance from roughly half to 78%. Replicating their unconstrained non-oil specification on 1985 Maddison PPP incomes and World Bank factor-accumulation averages across 80 economies recovers virtually the identical fit: augmented Solow R² reaches 0.793 (SE 0.039, F-test p = 6.81e-26), compared with just 0.637 for the textbook Solow model omitting human capital.\n\nNearly four decades later, across a much broader 2024 World Bank PPP cross-section of 159 non-oil economies, the augmented Solow equation still explains 69.3% of global log-income dispersion (R² = 0.693, SE 0.039, p = 1.34e-39; 2025 check: 0.682; Maddison 2022 check: 0.784). The modest dip from 0.793 is statistically insignificant at the 5% threshold (Welch t = −1.81, p = 0.0721) and remains comfortably inside the confirmation band.\n\nCrucially, human capital does even more of the heavy lifting today than in 1985. While textbook physical-capital Solow explanatory power slid from 0.637 to 0.393, adding secondary schooling lifts explained variance by 77% (to R² = 0.693, or +64% to R² = 0.644 using OWID mean years of schooling, n = 155). Global income gaps remain overwhelmingly tied to cumulative education and institutional capacity rather than physical investment ratios alone.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank PPP real GDP per capita (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Filtered to real non-oil countries; log GDP per capita 1990–2025 cross-sections"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NE.GDI.TOTL.ZS",
+      "label": "World Bank gross capital formation % GDP (NE.GDI.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.GDI.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:49Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10877,
+      "transformation": "Filtered to real countries; log period-average physical investment share s_k"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SE.SEC.ENRR",
+      "label": "World Bank secondary school enrolment (SE.SEC.ENRR)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.ENRR?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:48Z",
+      "start_date": "1970",
+      "end_date": "2025",
+      "observation_count": 9761,
+      "transformation": "Filtered to real countries; log period-average human capital proxy s_h (1970–85 / 1990–2024)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.POP.GROW",
+      "label": "World Bank annual population growth (SP.POP.GROW)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.GROW?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:50Z",
+      "start_date": "1961",
+      "end_date": "2025",
+      "observation_count": 17193,
+      "transformation": "Filtered to real countries; log(n + 0.05) Solow dilution term"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "gdp-per-capita-maddison-project-database",
+      "label": "OWID Maddison Project GDP per capita",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "0001",
+      "end_date": "2022",
+      "observation_count": 21586,
+      "transformation": "Filtered to ISO-3 non-oil countries; 1985 historical PPP income benchmark"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "average-years-of-schooling-vs-gdp-per-capita",
+      "label": "OWID mean years of schooling (average-years-of-schooling-vs-gdp-per-capita)",
+      "url": "https://ourworldindata.org/grapher/average-years-of-schooling-vs-gdp-per-capita.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8227,
+      "transformation": "Filtered to ISO-3 non-oil countries; modern human-capital robustness check (1990–2025)"
+    }
+  ]
+}

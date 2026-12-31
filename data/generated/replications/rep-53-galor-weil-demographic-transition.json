@@ -1,0 +1,1337 @@
+{
+  "id": "REP-53",
+  "slug": "rep-53-galor-weil-demographic-transition",
+  "title": "Demographic transition, fertility decline and population ageing",
+  "paper_title": "Population, Technology, and Growth: From Malthusian Stagnation to the Demographic Transition and Beyond",
+  "paper_authors": "Oded Galor & David N. Weil",
+  "paper_year": 2000,
+  "paper_doi": "10.1257/aer.90.4.806",
+  "paper_slug": "galor-2000-population-technology-growth-malthusian-stagnation",
+  "theme": "Labour Markets & Demographics",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "OWID"
+  ],
+  "series_ids": [
+    "World Bank:SP.DYN.TFRT.IN",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:SP.POP.65UP.TO.ZS",
+    "OWID:children-per-woman-un",
+    "OWID:gdp-per-capita-maddison-project-database"
+  ],
+  "original_window": "1995",
+  "modern_window": "2024",
+  "metric_name": "Cross-country fertility–income semi-elasticity (TFR on ln GDPpc_PPP)",
+  "metric_unit": "births per ln-GDPpc",
+  "original_estimate": -1.097258,
+  "modern_estimate": -0.866077,
+  "delta_abs": 0.23118100000000008,
+  "delta_pct": 21.068973750931875,
+  "p_value_modern": 7.815731197440796e-71,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The negative income–fertility semi-elasticity stays highly significant in 2024 (β = −0.87, p < 0.001, R² = 0.68) and retains 78.9% of its 1995 magnitude (−1.10) inside the ±35% confirmation band, confirming Galor and Weil (2000).",
+  "headline_takeaway": "Over half of nations now sit below replacement",
+  "sparkline": [
+    {
+      "x": "1960",
+      "y": 6.105
+    },
+    {
+      "x": "1963",
+      "y": 6.153
+    },
+    {
+      "x": "1968",
+      "y": 5.7895
+    },
+    {
+      "x": "1971",
+      "y": 5.555
+    },
+    {
+      "x": "1975",
+      "y": 4.9465
+    },
+    {
+      "x": "1979",
+      "y": 4.2945
+    },
+    {
+      "x": "1983",
+      "y": 3.94
+    },
+    {
+      "x": "1986",
+      "y": 3.7065
+    },
+    {
+      "x": "1990",
+      "y": 3.386
+    },
+    {
+      "x": "1994",
+      "y": 2.978
+    },
+    {
+      "x": "1998",
+      "y": 2.707
+    },
+    {
+      "x": "2001",
+      "y": 2.532
+    },
+    {
+      "x": "2005",
+      "y": 2.44
+    },
+    {
+      "x": "2009",
+      "y": 2.369
+    },
+    {
+      "x": "2013",
+      "y": 2.264
+    },
+    {
+      "x": "2016",
+      "y": 2.217
+    },
+    {
+      "x": "2020",
+      "y": 2.033
+    },
+    {
+      "x": "2024",
+      "y": 1.895
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Sustained income and human-capital growth triggers a sharp demographic transition in which total fertility falls steeply towards and below replacement alongside rapid ageing.",
+  "methodology_summary": "Cross-country HC1 OLS of total fertility rate (World Bank SP.DYN.TFRT.IN, real countries only) on log real PPP GDP per capita (NY.GDP.PCAP.PP.KD) comparing 1995 against 2024. Because World Bank PPP series begin in 1990, 1965 baseline robustness checks use both constant-2015 USD GDP per capita (NY.GDP.PCAP.KD) and OWID UN fertility paired with the Maddison Project database, alongside old-age population shares (SP.POP.65UP.TO.ZS) through 2025.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1995",
+      "n_obs": 188,
+      "estimate": -1.097258,
+      "std_error": 0.077166,
+      "p_value": 6.936532635714292e-46,
+      "r_squared": 0.551096,
+      "extra": {
+        "wb_kd_beta_1965": -0.887082,
+        "maddison_beta_1965": -1.117284,
+        "share_below_2_1_1965_pct": 3.240741,
+        "share_below_2_1_1995_pct": 29.032258,
+        "median_tfr_1965": 5.9885,
+        "mean_pop65_1965_pct": 5.058479
+      }
+    },
+    "modern": {
+      "window": "2024",
+      "n_obs": 195,
+      "estimate": -0.866077,
+      "std_error": 0.048671,
+      "p_value": 7.815731197440796e-71,
+      "r_squared": 0.675709,
+      "extra": {
+        "wb_kd_beta_2024": -0.647309,
+        "maddison_beta_2022": -0.825822,
+        "share_below_2_1_2024_pct": 54.83871,
+        "median_tfr_2024": 1.895,
+        "mean_pop65_2025_pct": 10.860871,
+        "kor_tfr_2024": 0.748,
+        "chn_tfr_2024": 1.013,
+        "usa_tfr_2024": 1.6265,
+        "jpn_pop65_2025_pct": 29.994097
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 2.533966,
+      "p_value": 0.011759175425926345,
+      "break_year": 1996
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Total fertility rate (births per woman)",
+    "y_unit": "births per woman",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1960",
+      "1995"
+    ],
+    "regime_markers": [
+      {
+        "x": "1995",
+        "label": "Original window end"
+      },
+      {
+        "x": "2020",
+        "label": "Global median breaches 2.1"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1965",
+        "y": 5.99,
+        "title": "1965 global median",
+        "subtitle": "5.99 births; 3.2% below 2.1"
+      },
+      {
+        "x": "2024",
+        "y": 1.9,
+        "title": "Sub-replacement majority",
+        "subtitle": "Median 1.90; 54.8% below 2.1"
+      },
+      {
+        "x": "2024",
+        "y": 0.75,
+        "title": "South Korea",
+        "subtitle": "0.75 births per woman in 2024"
+      }
+    ],
+    "series": [
+      {
+        "id": "global_median_tfr",
+        "label": "Global country median TFR",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1960",
+            "y": 6.105
+          },
+          {
+            "x": "1961",
+            "y": 6.093
+          },
+          {
+            "x": "1962",
+            "y": 6.114
+          },
+          {
+            "x": "1963",
+            "y": 6.153
+          },
+          {
+            "x": "1964",
+            "y": 6.037
+          },
+          {
+            "x": "1965",
+            "y": 5.989
+          },
+          {
+            "x": "1966",
+            "y": 5.94
+          },
+          {
+            "x": "1967",
+            "y": 5.855
+          },
+          {
+            "x": "1968",
+            "y": 5.79
+          },
+          {
+            "x": "1969",
+            "y": 5.712
+          },
+          {
+            "x": "1970",
+            "y": 5.626
+          },
+          {
+            "x": "1971",
+            "y": 5.555
+          },
+          {
+            "x": "1972",
+            "y": 5.345
+          },
+          {
+            "x": "1973",
+            "y": 5.267
+          },
+          {
+            "x": "1974",
+            "y": 5.097
+          },
+          {
+            "x": "1975",
+            "y": 4.947
+          },
+          {
+            "x": "1976",
+            "y": 4.73
+          },
+          {
+            "x": "1977",
+            "y": 4.578
+          },
+          {
+            "x": "1978",
+            "y": 4.415
+          },
+          {
+            "x": "1979",
+            "y": 4.295
+          },
+          {
+            "x": "1980",
+            "y": 4.133
+          },
+          {
+            "x": "1981",
+            "y": 4.053
+          },
+          {
+            "x": "1982",
+            "y": 4.003
+          },
+          {
+            "x": "1983",
+            "y": 3.94
+          },
+          {
+            "x": "1984",
+            "y": 3.898
+          },
+          {
+            "x": "1985",
+            "y": 3.799
+          },
+          {
+            "x": "1986",
+            "y": 3.707
+          },
+          {
+            "x": "1987",
+            "y": 3.597
+          },
+          {
+            "x": "1988",
+            "y": 3.5
+          },
+          {
+            "x": "1989",
+            "y": 3.393
+          },
+          {
+            "x": "1990",
+            "y": 3.386
+          },
+          {
+            "x": "1991",
+            "y": 3.339
+          },
+          {
+            "x": "1992",
+            "y": 3.189
+          },
+          {
+            "x": "1993",
+            "y": 3.199
+          },
+          {
+            "x": "1994",
+            "y": 2.978
+          },
+          {
+            "x": "1995",
+            "y": 3.026
+          },
+          {
+            "x": "1996",
+            "y": 2.848
+          },
+          {
+            "x": "1997",
+            "y": 2.803
+          },
+          {
+            "x": "1998",
+            "y": 2.707
+          },
+          {
+            "x": "1999",
+            "y": 2.637
+          },
+          {
+            "x": "2000",
+            "y": 2.6
+          },
+          {
+            "x": "2001",
+            "y": 2.532
+          },
+          {
+            "x": "2002",
+            "y": 2.541
+          },
+          {
+            "x": "2003",
+            "y": 2.491
+          },
+          {
+            "x": "2004",
+            "y": 2.493
+          },
+          {
+            "x": "2005",
+            "y": 2.44
+          },
+          {
+            "x": "2006",
+            "y": 2.457
+          },
+          {
+            "x": "2007",
+            "y": 2.412
+          },
+          {
+            "x": "2008",
+            "y": 2.391
+          },
+          {
+            "x": "2009",
+            "y": 2.369
+          },
+          {
+            "x": "2010",
+            "y": 2.335
+          },
+          {
+            "x": "2011",
+            "y": 2.306
+          },
+          {
+            "x": "2012",
+            "y": 2.277
+          },
+          {
+            "x": "2013",
+            "y": 2.264
+          },
+          {
+            "x": "2014",
+            "y": 2.228
+          },
+          {
+            "x": "2015",
+            "y": 2.227
+          },
+          {
+            "x": "2016",
+            "y": 2.217
+          },
+          {
+            "x": "2017",
+            "y": 2.16
+          },
+          {
+            "x": "2018",
+            "y": 2.118
+          },
+          {
+            "x": "2019",
+            "y": 2.082
+          },
+          {
+            "x": "2020",
+            "y": 2.033
+          },
+          {
+            "x": "2021",
+            "y": 1.995
+          },
+          {
+            "x": "2022",
+            "y": 1.949
+          },
+          {
+            "x": "2023",
+            "y": 1.916
+          },
+          {
+            "x": "2024",
+            "y": 1.895
+          }
+        ]
+      },
+      {
+        "id": "usa_tfr",
+        "label": "United States",
+        "role": "context",
+        "points": [
+          {
+            "x": "1960",
+            "y": 3.654
+          },
+          {
+            "x": "1961",
+            "y": 3.62
+          },
+          {
+            "x": "1962",
+            "y": 3.461
+          },
+          {
+            "x": "1963",
+            "y": 3.319
+          },
+          {
+            "x": "1964",
+            "y": 3.19
+          },
+          {
+            "x": "1965",
+            "y": 2.913
+          },
+          {
+            "x": "1966",
+            "y": 2.721
+          },
+          {
+            "x": "1967",
+            "y": 2.558
+          },
+          {
+            "x": "1968",
+            "y": 2.464
+          },
+          {
+            "x": "1969",
+            "y": 2.456
+          },
+          {
+            "x": "1970",
+            "y": 2.48
+          },
+          {
+            "x": "1971",
+            "y": 2.266
+          },
+          {
+            "x": "1972",
+            "y": 2.01
+          },
+          {
+            "x": "1973",
+            "y": 1.879
+          },
+          {
+            "x": "1974",
+            "y": 1.835
+          },
+          {
+            "x": "1975",
+            "y": 1.774
+          },
+          {
+            "x": "1976",
+            "y": 1.738
+          },
+          {
+            "x": "1977",
+            "y": 1.79
+          },
+          {
+            "x": "1978",
+            "y": 1.76
+          },
+          {
+            "x": "1979",
+            "y": 1.808
+          },
+          {
+            "x": "1980",
+            "y": 1.839
+          },
+          {
+            "x": "1981",
+            "y": 1.812
+          },
+          {
+            "x": "1982",
+            "y": 1.827
+          },
+          {
+            "x": "1983",
+            "y": 1.799
+          },
+          {
+            "x": "1984",
+            "y": 1.806
+          },
+          {
+            "x": "1985",
+            "y": 1.844
+          },
+          {
+            "x": "1986",
+            "y": 1.837
+          },
+          {
+            "x": "1987",
+            "y": 1.872
+          },
+          {
+            "x": "1988",
+            "y": 1.934
+          },
+          {
+            "x": "1989",
+            "y": 2.014
+          },
+          {
+            "x": "1990",
+            "y": 2.081
+          },
+          {
+            "x": "1991",
+            "y": 2.062
+          },
+          {
+            "x": "1992",
+            "y": 2.046
+          },
+          {
+            "x": "1993",
+            "y": 2.019
+          },
+          {
+            "x": "1994",
+            "y": 2.002
+          },
+          {
+            "x": "1995",
+            "y": 1.978
+          },
+          {
+            "x": "1996",
+            "y": 1.976
+          },
+          {
+            "x": "1997",
+            "y": 1.971
+          },
+          {
+            "x": "1998",
+            "y": 1.999
+          },
+          {
+            "x": "1999",
+            "y": 2.007
+          },
+          {
+            "x": "2000",
+            "y": 2.056
+          },
+          {
+            "x": "2001",
+            "y": 2.03
+          },
+          {
+            "x": "2002",
+            "y": 2.021
+          },
+          {
+            "x": "2003",
+            "y": 2.047
+          },
+          {
+            "x": "2004",
+            "y": 2.051
+          },
+          {
+            "x": "2005",
+            "y": 2.057
+          },
+          {
+            "x": "2006",
+            "y": 2.108
+          },
+          {
+            "x": "2007",
+            "y": 2.12
+          },
+          {
+            "x": "2008",
+            "y": 2.072
+          },
+          {
+            "x": "2009",
+            "y": 2.002
+          },
+          {
+            "x": "2010",
+            "y": 1.931
+          },
+          {
+            "x": "2011",
+            "y": 1.895
+          },
+          {
+            "x": "2012",
+            "y": 1.881
+          },
+          {
+            "x": "2013",
+            "y": 1.857
+          },
+          {
+            "x": "2014",
+            "y": 1.863
+          },
+          {
+            "x": "2015",
+            "y": 1.843
+          },
+          {
+            "x": "2016",
+            "y": 1.821
+          },
+          {
+            "x": "2017",
+            "y": 1.766
+          },
+          {
+            "x": "2018",
+            "y": 1.73
+          },
+          {
+            "x": "2019",
+            "y": 1.706
+          },
+          {
+            "x": "2020",
+            "y": 1.641
+          },
+          {
+            "x": "2021",
+            "y": 1.664
+          },
+          {
+            "x": "2022",
+            "y": 1.657
+          },
+          {
+            "x": "2023",
+            "y": 1.617
+          },
+          {
+            "x": "2024",
+            "y": 1.627
+          }
+        ]
+      },
+      {
+        "id": "kor_tfr",
+        "label": "South Korea",
+        "role": "context",
+        "points": [
+          {
+            "x": "1960",
+            "y": 5.994
+          },
+          {
+            "x": "1961",
+            "y": 5.803
+          },
+          {
+            "x": "1962",
+            "y": 5.562
+          },
+          {
+            "x": "1963",
+            "y": 5.334
+          },
+          {
+            "x": "1964",
+            "y": 5.068
+          },
+          {
+            "x": "1965",
+            "y": 4.887
+          },
+          {
+            "x": "1966",
+            "y": 4.782
+          },
+          {
+            "x": "1967",
+            "y": 4.615
+          },
+          {
+            "x": "1968",
+            "y": 4.51
+          },
+          {
+            "x": "1969",
+            "y": 4.447
+          },
+          {
+            "x": "1970",
+            "y": 4.53
+          },
+          {
+            "x": "1971",
+            "y": 4.54
+          },
+          {
+            "x": "1972",
+            "y": 4.12
+          },
+          {
+            "x": "1973",
+            "y": 4.07
+          },
+          {
+            "x": "1974",
+            "y": 3.77
+          },
+          {
+            "x": "1975",
+            "y": 3.43
+          },
+          {
+            "x": "1976",
+            "y": 3.0
+          },
+          {
+            "x": "1977",
+            "y": 2.99
+          },
+          {
+            "x": "1978",
+            "y": 2.64
+          },
+          {
+            "x": "1979",
+            "y": 2.9
+          },
+          {
+            "x": "1980",
+            "y": 2.82
+          },
+          {
+            "x": "1981",
+            "y": 2.57
+          },
+          {
+            "x": "1982",
+            "y": 2.39
+          },
+          {
+            "x": "1983",
+            "y": 2.06
+          },
+          {
+            "x": "1984",
+            "y": 1.74
+          },
+          {
+            "x": "1985",
+            "y": 1.66
+          },
+          {
+            "x": "1986",
+            "y": 1.58
+          },
+          {
+            "x": "1987",
+            "y": 1.53
+          },
+          {
+            "x": "1988",
+            "y": 1.55
+          },
+          {
+            "x": "1989",
+            "y": 1.56
+          },
+          {
+            "x": "1990",
+            "y": 1.57
+          },
+          {
+            "x": "1991",
+            "y": 1.71
+          },
+          {
+            "x": "1992",
+            "y": 1.76
+          },
+          {
+            "x": "1993",
+            "y": 1.654
+          },
+          {
+            "x": "1994",
+            "y": 1.656
+          },
+          {
+            "x": "1995",
+            "y": 1.634
+          },
+          {
+            "x": "1996",
+            "y": 1.574
+          },
+          {
+            "x": "1997",
+            "y": 1.537
+          },
+          {
+            "x": "1998",
+            "y": 1.464
+          },
+          {
+            "x": "1999",
+            "y": 1.425
+          },
+          {
+            "x": "2000",
+            "y": 1.48
+          },
+          {
+            "x": "2001",
+            "y": 1.309
+          },
+          {
+            "x": "2002",
+            "y": 1.178
+          },
+          {
+            "x": "2003",
+            "y": 1.191
+          },
+          {
+            "x": "2004",
+            "y": 1.164
+          },
+          {
+            "x": "2005",
+            "y": 1.085
+          },
+          {
+            "x": "2006",
+            "y": 1.132
+          },
+          {
+            "x": "2007",
+            "y": 1.259
+          },
+          {
+            "x": "2008",
+            "y": 1.192
+          },
+          {
+            "x": "2009",
+            "y": 1.149
+          },
+          {
+            "x": "2010",
+            "y": 1.226
+          },
+          {
+            "x": "2011",
+            "y": 1.244
+          },
+          {
+            "x": "2012",
+            "y": 1.297
+          },
+          {
+            "x": "2013",
+            "y": 1.187
+          },
+          {
+            "x": "2014",
+            "y": 1.205
+          },
+          {
+            "x": "2015",
+            "y": 1.239
+          },
+          {
+            "x": "2016",
+            "y": 1.172
+          },
+          {
+            "x": "2017",
+            "y": 1.052
+          },
+          {
+            "x": "2018",
+            "y": 0.977
+          },
+          {
+            "x": "2019",
+            "y": 0.918
+          },
+          {
+            "x": "2020",
+            "y": 0.837
+          },
+          {
+            "x": "2021",
+            "y": 0.808
+          },
+          {
+            "x": "2022",
+            "y": 0.778
+          },
+          {
+            "x": "2023",
+            "y": 0.721
+          },
+          {
+            "x": "2024",
+            "y": 0.748
+          }
+        ]
+      },
+      {
+        "id": "replacement_threshold",
+        "label": "Replacement rate (2.1)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1960",
+            "y": 2.1
+          },
+          {
+            "x": "1961",
+            "y": 2.1
+          },
+          {
+            "x": "1962",
+            "y": 2.1
+          },
+          {
+            "x": "1963",
+            "y": 2.1
+          },
+          {
+            "x": "1964",
+            "y": 2.1
+          },
+          {
+            "x": "1965",
+            "y": 2.1
+          },
+          {
+            "x": "1966",
+            "y": 2.1
+          },
+          {
+            "x": "1967",
+            "y": 2.1
+          },
+          {
+            "x": "1968",
+            "y": 2.1
+          },
+          {
+            "x": "1969",
+            "y": 2.1
+          },
+          {
+            "x": "1970",
+            "y": 2.1
+          },
+          {
+            "x": "1971",
+            "y": 2.1
+          },
+          {
+            "x": "1972",
+            "y": 2.1
+          },
+          {
+            "x": "1973",
+            "y": 2.1
+          },
+          {
+            "x": "1974",
+            "y": 2.1
+          },
+          {
+            "x": "1975",
+            "y": 2.1
+          },
+          {
+            "x": "1976",
+            "y": 2.1
+          },
+          {
+            "x": "1977",
+            "y": 2.1
+          },
+          {
+            "x": "1978",
+            "y": 2.1
+          },
+          {
+            "x": "1979",
+            "y": 2.1
+          },
+          {
+            "x": "1980",
+            "y": 2.1
+          },
+          {
+            "x": "1981",
+            "y": 2.1
+          },
+          {
+            "x": "1982",
+            "y": 2.1
+          },
+          {
+            "x": "1983",
+            "y": 2.1
+          },
+          {
+            "x": "1984",
+            "y": 2.1
+          },
+          {
+            "x": "1985",
+            "y": 2.1
+          },
+          {
+            "x": "1986",
+            "y": 2.1
+          },
+          {
+            "x": "1987",
+            "y": 2.1
+          },
+          {
+            "x": "1988",
+            "y": 2.1
+          },
+          {
+            "x": "1989",
+            "y": 2.1
+          },
+          {
+            "x": "1990",
+            "y": 2.1
+          },
+          {
+            "x": "1991",
+            "y": 2.1
+          },
+          {
+            "x": "1992",
+            "y": 2.1
+          },
+          {
+            "x": "1993",
+            "y": 2.1
+          },
+          {
+            "x": "1994",
+            "y": 2.1
+          },
+          {
+            "x": "1995",
+            "y": 2.1
+          },
+          {
+            "x": "1996",
+            "y": 2.1
+          },
+          {
+            "x": "1997",
+            "y": 2.1
+          },
+          {
+            "x": "1998",
+            "y": 2.1
+          },
+          {
+            "x": "1999",
+            "y": 2.1
+          },
+          {
+            "x": "2000",
+            "y": 2.1
+          },
+          {
+            "x": "2001",
+            "y": 2.1
+          },
+          {
+            "x": "2002",
+            "y": 2.1
+          },
+          {
+            "x": "2003",
+            "y": 2.1
+          },
+          {
+            "x": "2004",
+            "y": 2.1
+          },
+          {
+            "x": "2005",
+            "y": 2.1
+          },
+          {
+            "x": "2006",
+            "y": 2.1
+          },
+          {
+            "x": "2007",
+            "y": 2.1
+          },
+          {
+            "x": "2008",
+            "y": 2.1
+          },
+          {
+            "x": "2009",
+            "y": 2.1
+          },
+          {
+            "x": "2010",
+            "y": 2.1
+          },
+          {
+            "x": "2011",
+            "y": 2.1
+          },
+          {
+            "x": "2012",
+            "y": 2.1
+          },
+          {
+            "x": "2013",
+            "y": 2.1
+          },
+          {
+            "x": "2014",
+            "y": 2.1
+          },
+          {
+            "x": "2015",
+            "y": 2.1
+          },
+          {
+            "x": "2016",
+            "y": 2.1
+          },
+          {
+            "x": "2017",
+            "y": 2.1
+          },
+          {
+            "x": "2018",
+            "y": 2.1
+          },
+          {
+            "x": "2019",
+            "y": 2.1
+          },
+          {
+            "x": "2020",
+            "y": 2.1
+          },
+          {
+            "x": "2021",
+            "y": 2.1
+          },
+          {
+            "x": "2022",
+            "y": 2.1
+          },
+          {
+            "x": "2023",
+            "y": 2.1
+          },
+          {
+            "x": "2024",
+            "y": 2.1
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Galor and Weil (2000) formalised how sustained technological progress and rising returns to human capital tip societies from Malthusian expansion into a modern quantity–quality fertility transition. In our 1995 World Bank PPP cross-section (n = 188), each log-unit increase in real income per person lowered total fertility by 1.10 births per woman (R² = 0.55). Historical 1965 checks confirm the same steep negative gradient under both constant-USD World Bank data (−0.89) and OWID–Maddison series (−1.12).\n\nBy 2024 (n = 195), the cross-country fertility–income slope moderated slightly to −0.87 (p < 0.001; Welch p = 0.012) whilst explanatory power actually rose from R² = 0.55 to 0.68. The slope flattened only because global fertility shifted sharply downwards at every income tier: the cross-country median fell from 5.99 births per woman in 1965 to 1.90 in 2024, and the share of World Bank countries below the 2.1 replacement threshold surged from 3.2% (1965) and 29.0% (1995) to 54.8% in 2024.\n\nThe speed of late-stage demographic ageing now surpasses most twentieth-century projections. In 2024, fertility stood at 1.63 in the United States, 1.01 in China, and just 0.75 in South Korea. Over 1965–2025, the unweighted mean share of residents aged 65 and over more than doubled from 5.1% to 10.9%, with Japan reaching 30.0%—locking in a century-scale fiscal and labour-supply shift.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "SP.DYN.TFRT.IN",
+      "label": "World Bank Total Fertility Rate (SP.DYN.TFRT.IN)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:51Z",
+      "start_date": "1960",
+      "end_date": "2024",
+      "observation_count": 17193,
+      "transformation": "Filtered to 217 real countries; 1995 vs 2024 cross-sections and annual medians"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Natural log ln(GDPpc_PPP) regressor for 1995 and 2024 cross-sections"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank GDP per Capita, Constant 2015 USD (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Natural log regressor enabling 1965 historical cross-section robustness check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.POP.65UP.TO.ZS",
+      "label": "World Bank Population Ages 65 and Above (% of Total, SP.POP.65UP.TO.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:56Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 17490,
+      "transformation": "Filtered to 217 real countries; 1965 vs 2025 ageing averages and Japan benchmark"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "children-per-woman-un",
+      "label": "OWID Children per Woman (UN WPP)",
+      "url": "https://ourworldindata.org/grapher/children-per-woman-un.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:34Z",
+      "start_date": "1950",
+      "end_date": "2023",
+      "observation_count": 19166,
+      "transformation": "Filtered to ISO-3 countries; paired with Maddison GDPpc for 1965 vs 2022 check"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "gdp-per-capita-maddison-project-database",
+      "label": "OWID Maddison Project GDP per Capita",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "0001",
+      "end_date": "2022",
+      "observation_count": 21586,
+      "transformation": "Filtered to ISO-3 countries; natural log regressor for 1965 vs 2022 check"
+    }
+  ]
+}

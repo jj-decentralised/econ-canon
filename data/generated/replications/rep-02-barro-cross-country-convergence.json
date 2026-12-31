@@ -1,0 +1,584 @@
+{
+  "id": "REP-02",
+  "slug": "rep-02-barro-cross-country-convergence",
+  "title": "Cross-country income convergence and growth determinants",
+  "paper_title": "Economic Growth in a Cross Section of Countries",
+  "paper_authors": "Robert J. Barro",
+  "paper_year": 1991,
+  "paper_doi": "10.2307/2937943",
+  "paper_slug": "barro-1991-economic-growth-cross-section-countries",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "OWID"
+  ],
+  "series_ids": [
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:SE.SEC.ENRR",
+    "World Bank:NE.GDI.TOTL.ZS",
+    "World Bank:SP.DYN.TFRT.IN",
+    "OWID:gdp-per-capita-maddison-project-database"
+  ],
+  "original_window": "1960–1985",
+  "modern_window": "1990–2025",
+  "metric_name": "Conditional β-convergence slope",
+  "metric_unit": "pp/yr per log GDP",
+  "original_estimate": -1.3179804072396681,
+  "modern_estimate": -0.8835212551389321,
+  "delta_abs": 0.43445915210073605,
+  "delta_pct": 32.96400687857356,
+  "p_value_modern": 1.456472728527173e-11,
+  "verdict": "Confirmed",
+  "verdict_rationale": "Conditional β-convergence remains strongly negative and highly significant (−1.318 in 1960–1985 vs −0.884 in 1990–2025, p = 1.46e-11, retention ratio 0.67 within 0.65–1.35, Welch break p = 0.1577).",
+  "headline_takeaway": "Conditional convergence endures while unconditional catch-up finally emerges",
+  "sparkline": [
+    {
+      "x": "1960",
+      "y": -0.8519
+    },
+    {
+      "x": "1962",
+      "y": -0.8674
+    },
+    {
+      "x": "1966",
+      "y": -0.9245
+    },
+    {
+      "x": "1968",
+      "y": -1.3829
+    },
+    {
+      "x": "1972",
+      "y": -1.2441
+    },
+    {
+      "x": "1974",
+      "y": -1.1612
+    },
+    {
+      "x": "1978",
+      "y": -0.5986
+    },
+    {
+      "x": "1980",
+      "y": -0.3684
+    },
+    {
+      "x": "1984",
+      "y": -0.4452
+    },
+    {
+      "x": "1988",
+      "y": -0.0567
+    },
+    {
+      "x": "1990",
+      "y": -0.3056
+    },
+    {
+      "x": "1992",
+      "y": -0.8365
+    },
+    {
+      "x": "1996",
+      "y": -1.0269
+    },
+    {
+      "x": "1998",
+      "y": -1.0651
+    },
+    {
+      "x": "2002",
+      "y": -1.1816
+    },
+    {
+      "x": "2004",
+      "y": -1.2124
+    },
+    {
+      "x": "2008",
+      "y": -1.0364
+    },
+    {
+      "x": "2010",
+      "y": -1.0304
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Unconditional convergence fails globally, whereas conditional β-convergence (~2% per year) holds after controlling for schooling, investment, and fertility.",
+  "methodology_summary": "Cross-country Barro (1991) HC1 OLS of annualised real GDP per capita log growth on initial log GDP per capita controlling for initial secondary school enrolment (WB SE.SEC.ENRR 1970–75 / 1990–95), average gross investment % GDP, and log average fertility rate (clipped to 2024). Compared 1960–1985 (Maddison) against 1990–2025 (World Bank), plus rolling 15-year cross-sections.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1960–1985",
+      "n_obs": 86,
+      "estimate": -1.3179804072396681,
+      "std_error": 0.2762152963475914,
+      "p_value": 1.8279613343265768e-06,
+      "r_squared": 0.5389202228609172,
+      "extra": {
+        "unconditional_beta": -0.1398,
+        "unconditional_p": 0.6971,
+        "wb_1970_1985_cond_beta": -1.1461,
+        "wb_1970_1985_uncond_beta": -0.1664,
+        "wb_1970_1985_n": 86.0
+      }
+    },
+    "modern": {
+      "window": "1990–2025",
+      "n_obs": 132,
+      "estimate": -0.8835212551389321,
+      "std_error": 0.13084991797965184,
+      "p_value": 1.456472728527173e-11,
+      "r_squared": 0.4556650272723938,
+      "extra": {
+        "unconditional_beta": -0.3351,
+        "unconditional_se": 0.0875,
+        "unconditional_p": 0.000129,
+        "beta_schooling": 0.0003,
+        "beta_investment": 0.0661,
+        "beta_ln_fertility": -2.2379
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 1.4214675275051387,
+      "p_value": 0.15770325020581602,
+      "break_year": 1990
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Window start year (15-year forward horizon)",
+    "y_label": "Income convergence slope β",
+    "y_unit": "pp/yr per log GDP",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1960",
+      "1970"
+    ],
+    "regime_markers": [
+      {
+        "x": "1970",
+        "label": "World Bank coverage"
+      },
+      {
+        "x": "1990",
+        "label": "Post-Cold War globalisation"
+      },
+      {
+        "x": "2008",
+        "label": "Global Financial Crisis"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1960",
+        "y": -0.8519,
+        "title": "1960 rolling 15-yr β (−0.85)",
+        "subtitle": "1960–1985 Barro benchmark −1.32; unconditional −0.14"
+      },
+      {
+        "x": "2010",
+        "y": -0.2874,
+        "title": "Unconditional catch-up (−0.29)",
+        "subtitle": "1990–2025 unconditional β turned −0.34 (p = 0.0001)"
+      }
+    ],
+    "series": [
+      {
+        "id": "barro_cond_beta",
+        "label": "Conditional β-convergence (schooling, investment & fertility)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1960",
+            "y": -0.8519
+          },
+          {
+            "x": "1962",
+            "y": -0.8674
+          },
+          {
+            "x": "1964",
+            "y": -0.9784
+          },
+          {
+            "x": "1966",
+            "y": -0.9245
+          },
+          {
+            "x": "1968",
+            "y": -1.3829
+          },
+          {
+            "x": "1970",
+            "y": -1.1461
+          },
+          {
+            "x": "1972",
+            "y": -1.2441
+          },
+          {
+            "x": "1974",
+            "y": -1.1612
+          },
+          {
+            "x": "1976",
+            "y": -1.1179
+          },
+          {
+            "x": "1978",
+            "y": -0.5986
+          },
+          {
+            "x": "1980",
+            "y": -0.3684
+          },
+          {
+            "x": "1982",
+            "y": -0.2856
+          },
+          {
+            "x": "1984",
+            "y": -0.4452
+          },
+          {
+            "x": "1986",
+            "y": -0.2933
+          },
+          {
+            "x": "1988",
+            "y": -0.0567
+          },
+          {
+            "x": "1990",
+            "y": -0.3056
+          },
+          {
+            "x": "1992",
+            "y": -0.8365
+          },
+          {
+            "x": "1994",
+            "y": -1.1359
+          },
+          {
+            "x": "1996",
+            "y": -1.0269
+          },
+          {
+            "x": "1998",
+            "y": -1.0651
+          },
+          {
+            "x": "2000",
+            "y": -1.0441
+          },
+          {
+            "x": "2002",
+            "y": -1.1816
+          },
+          {
+            "x": "2004",
+            "y": -1.2124
+          },
+          {
+            "x": "2006",
+            "y": -1.1134
+          },
+          {
+            "x": "2008",
+            "y": -1.0364
+          },
+          {
+            "x": "2010",
+            "y": -1.0304
+          }
+        ]
+      },
+      {
+        "id": "barro_uncond_beta",
+        "label": "Unconditional β-convergence (no controls)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1960",
+            "y": 0.267
+          },
+          {
+            "x": "1962",
+            "y": 0.2426
+          },
+          {
+            "x": "1964",
+            "y": 0.263
+          },
+          {
+            "x": "1966",
+            "y": 0.0338
+          },
+          {
+            "x": "1968",
+            "y": -0.0556
+          },
+          {
+            "x": "1970",
+            "y": -0.1664
+          },
+          {
+            "x": "1972",
+            "y": -0.1773
+          },
+          {
+            "x": "1974",
+            "y": -0.2401
+          },
+          {
+            "x": "1976",
+            "y": -0.2657
+          },
+          {
+            "x": "1978",
+            "y": -0.1286
+          },
+          {
+            "x": "1980",
+            "y": -0.0073
+          },
+          {
+            "x": "1982",
+            "y": 0.1426
+          },
+          {
+            "x": "1984",
+            "y": 0.0539
+          },
+          {
+            "x": "1986",
+            "y": 0.1302
+          },
+          {
+            "x": "1988",
+            "y": 0.1343
+          },
+          {
+            "x": "1990",
+            "y": -0.1728
+          },
+          {
+            "x": "1992",
+            "y": -0.2446
+          },
+          {
+            "x": "1994",
+            "y": -0.4858
+          },
+          {
+            "x": "1996",
+            "y": -0.3778
+          },
+          {
+            "x": "1998",
+            "y": -0.4483
+          },
+          {
+            "x": "2000",
+            "y": -0.4658
+          },
+          {
+            "x": "2002",
+            "y": -0.4498
+          },
+          {
+            "x": "2004",
+            "y": -0.4888
+          },
+          {
+            "x": "2006",
+            "y": -0.4628
+          },
+          {
+            "x": "2008",
+            "y": -0.3749
+          },
+          {
+            "x": "2010",
+            "y": -0.2874
+          }
+        ]
+      },
+      {
+        "id": "zero_convergence",
+        "label": "Zero convergence boundary (β = 0)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1960",
+            "y": 0.0
+          },
+          {
+            "x": "1962",
+            "y": 0.0
+          },
+          {
+            "x": "1964",
+            "y": 0.0
+          },
+          {
+            "x": "1966",
+            "y": 0.0
+          },
+          {
+            "x": "1968",
+            "y": 0.0
+          },
+          {
+            "x": "1970",
+            "y": 0.0
+          },
+          {
+            "x": "1972",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Robert Barro's landmark 1991 cross-section established a dual empirical regularity: poorer countries did not catch up unconditionally between 1960 and 1985, yet once initial human capital, investment rates, and demographic pressure were held constant, poorer economies grew systematically faster. Re-estimating Barro's specification across 86 countries over 1960–1985 reproduces both legs cleanly: unconditional β-convergence is statistically indistinguishable from zero (−0.140 pp/yr per log GDP unit, p = 0.6971), whereas conditional β stands at −1.318 (SE 0.276, p = 1.83e-06, R² = 0.539).\n\nExtending the cross-section to 132 countries across 1990–2025 confirms the durability of conditional convergence. The conditional slope settles at −0.884 (SE 0.131, p = 1.46e-11, R² = 0.456), retaining 67.0% of its Barro-era magnitude with no statistically significant structural break (Welch t = +1.42, p = 0.1577). Higher investment shares and lower fertility continue to anchor long-run steady-state income paths across developing and advanced economies alike.\n\nThe striking post-1990 surprise lies in the unconditional benchmark. Whereas raw catch-up failed through the 1960s and 1970s, unconditional β turned sharply negative and highly significant over 1990–2025 (−0.335, SE 0.088, p = 0.0001). Broad-based Asian industrialisation, post-Cold War trade integration, and global diffusion of basic schooling narrowed cross-country fundamentals sufficiently for raw income convergence to emerge alongside Barro's conditional law.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank real GDP per capita (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Filtered to 217 real countries; annualised 1990–2025 log growth and rolling 15-yr horizons"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SE.SEC.ENRR",
+      "label": "World Bank secondary school enrolment (SE.SEC.ENRR)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SE.SEC.ENRR?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:48Z",
+      "start_date": "1970",
+      "end_date": "2025",
+      "observation_count": 9761,
+      "transformation": "Filtered to real countries; initial multi-year mean (1970–1975 original, 1990–1995 modern)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NE.GDI.TOTL.ZS",
+      "label": "World Bank gross capital formation % GDP (NE.GDI.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.GDI.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:49Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10877,
+      "transformation": "Filtered to real countries; period-average investment share"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.DYN.TFRT.IN",
+      "label": "World Bank total fertility rate (SP.DYN.TFRT.IN)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:51Z",
+      "start_date": "1960",
+      "end_date": "2024",
+      "observation_count": 17193,
+      "transformation": "Filtered to real countries; log period-average fertility (clipped to 2024 latest release)"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "gdp-per-capita-maddison-project-database",
+      "label": "OWID Maddison Project GDP per capita",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "0001",
+      "end_date": "2022",
+      "observation_count": 21586,
+      "transformation": "Filtered to ISO-3 countries; 1960–1985 historical annualised growth benchmark"
+    }
+  ]
+}

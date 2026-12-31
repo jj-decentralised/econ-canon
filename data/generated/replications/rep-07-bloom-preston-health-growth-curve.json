@@ -1,0 +1,1047 @@
+{
+  "id": "REP-07",
+  "slug": "rep-07-bloom-preston-health-growth-curve",
+  "title": "Life expectancy, income levels and the Preston curve",
+  "paper_title": "The Effect of Health on Economic Growth: A Production Function Approach",
+  "paper_authors": "David E. Bloom, David Canning & Jaypee Sevilla",
+  "paper_year": 2004,
+  "paper_doi": "10.1016/j.worlddev.2003.07.002",
+  "paper_slug": "bloom-2004-effect-health-economic-growth-production",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "OWID",
+    "World Bank"
+  ],
+  "series_ids": [
+    "OWID:life-expectancy-vs-gdp-per-capita",
+    "OWID:child-mortality-gdp-per-capita",
+    "World Bank:SP.DYN.LE00.IN",
+    "World Bank:NY.GDP.PCAP.PP.KD"
+  ],
+  "original_window": "1970",
+  "modern_window": "2022",
+  "metric_name": "Preston semi-log slope (life expectancy on ln GDPpc)",
+  "metric_unit": "years per log GDP",
+  "original_estimate": 8.885076050058688,
+  "modern_estimate": 5.3859665299797745,
+  "delta_abs": -3.499109520078913,
+  "delta_pct": -39.38187473427198,
+  "p_value_modern": 7.395232606986065e-26,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "The Preston semi-log slope flattened substantially from 8.89 years per log GDP unit in 1970 to 5.39 in 2022 (ratio 0.61 < 0.65, Welch break p = 1.18e-05), while the curve shifted upward by +6.9 years at $10,000 GDP per capita.",
+  "headline_takeaway": "Preston curve shifted seven years higher while flattening",
+  "sparkline": [
+    {
+      "x": "1960",
+      "y": 9.3534
+    },
+    {
+      "x": "1964",
+      "y": 9.1429
+    },
+    {
+      "x": "1967",
+      "y": 9.0139
+    },
+    {
+      "x": "1971",
+      "y": 9.0551
+    },
+    {
+      "x": "1975",
+      "y": 8.9299
+    },
+    {
+      "x": "1978",
+      "y": 8.9588
+    },
+    {
+      "x": "1982",
+      "y": 8.5215
+    },
+    {
+      "x": "1986",
+      "y": 8.6631
+    },
+    {
+      "x": "1989",
+      "y": 8.3205
+    },
+    {
+      "x": "1993",
+      "y": 7.9766
+    },
+    {
+      "x": "1996",
+      "y": 7.7136
+    },
+    {
+      "x": "2000",
+      "y": 7.221
+    },
+    {
+      "x": "2004",
+      "y": 6.676
+    },
+    {
+      "x": "2007",
+      "y": 6.2377
+    },
+    {
+      "x": "2011",
+      "y": 5.9592
+    },
+    {
+      "x": "2015",
+      "y": 5.7551
+    },
+    {
+      "x": "2018",
+      "y": 5.5898
+    },
+    {
+      "x": "2022",
+      "y": 5.386
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Population health exerts a positive, statistically significant effect on aggregate output, while the concave log-income–life-expectancy curve shifts steadily upwards via medical progress.",
+  "methodology_summary": "Cross-sectional semi-log HC1 OLS of life expectancy at birth on log PPP GDP per capita comparing 1970 vs 2022 on OWID Maddison PPP (consistent PPP base, null in 2023–2024), cross-checked against World Bank SP.DYN.LE00.IN + NY.GDP.PCAP.PP.KD (1990–2024) and OWID child mortality regressions.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1970",
+      "n_obs": 149,
+      "estimate": 8.885076050058688,
+      "std_error": 0.5949906701243272,
+      "p_value": 2.0060826296830627e-50,
+      "r_squared": 0.6022581558198215,
+      "extra": {
+        "pred_le_at_10k_yrs": 65.42,
+        "owid_1960_beta": 9.353,
+        "owid_1960_pred_10k_yrs": 64.71,
+        "owid_1995_beta": 7.692,
+        "owid_1995_pred_10k_yrs": 70.13,
+        "child_mort_1970_slope": -7.134,
+        "child_mort_1970_at_10k_pct": 7.03
+      }
+    },
+    "modern": {
+      "window": "2022",
+      "n_obs": 165,
+      "estimate": 5.3859665299797745,
+      "std_error": 0.5122343453670712,
+      "p_value": 7.395232606986065e-26,
+      "r_squared": 0.6547548146129021,
+      "extra": {
+        "pred_le_at_10k_yrs": 72.3,
+        "upward_shift_at_10k_yrs": 6.87,
+        "wb_2024_beta": 5.27,
+        "wb_2024_se": 0.214,
+        "wb_2024_r2": 0.7378,
+        "wb_2024_n": 195.0,
+        "wb_2024_pred_10k_yrs": 71.21,
+        "wb_1990_to_2024_shift_yrs": 5.64,
+        "child_mort_2022_slope": -2.138,
+        "child_mort_2022_at_10k_pct": 2.88,
+        "chow_f_p": 2.4485968482773574e-29
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -4.456839072232283,
+      "p_value": 1.176163903723494e-05,
+      "break_year": 1995
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Cross-section year",
+    "y_label": "Preston semi-log slope β (life expectancy per log GDPpc)",
+    "y_unit": "years per log GDP",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1960",
+      "1990"
+    ],
+    "regime_markers": [
+      {
+        "x": "1970",
+        "label": "Preston benchmark"
+      },
+      {
+        "x": "1995",
+        "label": "Global vaccine & HIV shift"
+      },
+      {
+        "x": "2020",
+        "label": "COVID-19 shock"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1970",
+        "y": 8.8851,
+        "title": "1970 Preston slope (8.89 yrs)",
+        "subtitle": "Predicted LE at $10k GDPpc: 65.4 years"
+      },
+      {
+        "x": "2022",
+        "y": 5.386,
+        "title": "2022 slope flattened (5.39 yrs)",
+        "subtitle": "LE at $10k rose +6.9 yrs to 72.3"
+      }
+    ],
+    "series": [
+      {
+        "id": "preston_slope_owid",
+        "label": "Preston semi-log slope (OWID Maddison PPP, 1960–2022)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1960",
+            "y": 9.3534
+          },
+          {
+            "x": "1961",
+            "y": 9.2909
+          },
+          {
+            "x": "1962",
+            "y": 9.113
+          },
+          {
+            "x": "1963",
+            "y": 9.1678
+          },
+          {
+            "x": "1964",
+            "y": 9.1429
+          },
+          {
+            "x": "1965",
+            "y": 9.1908
+          },
+          {
+            "x": "1966",
+            "y": 9.0595
+          },
+          {
+            "x": "1967",
+            "y": 9.0139
+          },
+          {
+            "x": "1968",
+            "y": 8.8057
+          },
+          {
+            "x": "1969",
+            "y": 8.7727
+          },
+          {
+            "x": "1970",
+            "y": 8.8851
+          },
+          {
+            "x": "1971",
+            "y": 9.0551
+          },
+          {
+            "x": "1972",
+            "y": 8.9115
+          },
+          {
+            "x": "1973",
+            "y": 8.7445
+          },
+          {
+            "x": "1974",
+            "y": 8.6747
+          },
+          {
+            "x": "1975",
+            "y": 8.9299
+          },
+          {
+            "x": "1976",
+            "y": 8.9224
+          },
+          {
+            "x": "1977",
+            "y": 8.8868
+          },
+          {
+            "x": "1978",
+            "y": 8.9588
+          },
+          {
+            "x": "1979",
+            "y": 8.5815
+          },
+          {
+            "x": "1980",
+            "y": 8.3617
+          },
+          {
+            "x": "1981",
+            "y": 8.4228
+          },
+          {
+            "x": "1982",
+            "y": 8.5215
+          },
+          {
+            "x": "1983",
+            "y": 8.5928
+          },
+          {
+            "x": "1984",
+            "y": 8.6203
+          },
+          {
+            "x": "1985",
+            "y": 8.6285
+          },
+          {
+            "x": "1986",
+            "y": 8.6631
+          },
+          {
+            "x": "1987",
+            "y": 8.534
+          },
+          {
+            "x": "1988",
+            "y": 8.3795
+          },
+          {
+            "x": "1989",
+            "y": 8.3205
+          },
+          {
+            "x": "1990",
+            "y": 8.3213
+          },
+          {
+            "x": "1991",
+            "y": 8.2124
+          },
+          {
+            "x": "1992",
+            "y": 8.1824
+          },
+          {
+            "x": "1993",
+            "y": 7.9766
+          },
+          {
+            "x": "1994",
+            "y": 8.0324
+          },
+          {
+            "x": "1995",
+            "y": 7.6924
+          },
+          {
+            "x": "1996",
+            "y": 7.7136
+          },
+          {
+            "x": "1997",
+            "y": 7.5897
+          },
+          {
+            "x": "1998",
+            "y": 7.5566
+          },
+          {
+            "x": "1999",
+            "y": 7.4108
+          },
+          {
+            "x": "2000",
+            "y": 7.221
+          },
+          {
+            "x": "2001",
+            "y": 7.1235
+          },
+          {
+            "x": "2002",
+            "y": 7.0215
+          },
+          {
+            "x": "2003",
+            "y": 6.8062
+          },
+          {
+            "x": "2004",
+            "y": 6.676
+          },
+          {
+            "x": "2005",
+            "y": 6.5339
+          },
+          {
+            "x": "2006",
+            "y": 6.3979
+          },
+          {
+            "x": "2007",
+            "y": 6.2377
+          },
+          {
+            "x": "2008",
+            "y": 6.1782
+          },
+          {
+            "x": "2009",
+            "y": 6.4982
+          },
+          {
+            "x": "2010",
+            "y": 6.2054
+          },
+          {
+            "x": "2011",
+            "y": 5.9592
+          },
+          {
+            "x": "2012",
+            "y": 5.8726
+          },
+          {
+            "x": "2013",
+            "y": 5.8657
+          },
+          {
+            "x": "2014",
+            "y": 5.9606
+          },
+          {
+            "x": "2015",
+            "y": 5.7551
+          },
+          {
+            "x": "2016",
+            "y": 5.6955
+          },
+          {
+            "x": "2017",
+            "y": 5.7148
+          },
+          {
+            "x": "2018",
+            "y": 5.5898
+          },
+          {
+            "x": "2019",
+            "y": 5.8039
+          },
+          {
+            "x": "2020",
+            "y": 5.4126
+          },
+          {
+            "x": "2021",
+            "y": 5.4659
+          },
+          {
+            "x": "2022",
+            "y": 5.386
+          },
+          {
+            "x": "2023",
+            "y": null
+          },
+          {
+            "x": "2024",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "preston_slope_wb",
+        "label": "Preston semi-log slope (World Bank PPP, 1990–2024)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1960",
+            "y": null
+          },
+          {
+            "x": "1961",
+            "y": null
+          },
+          {
+            "x": "1962",
+            "y": null
+          },
+          {
+            "x": "1963",
+            "y": null
+          },
+          {
+            "x": "1964",
+            "y": null
+          },
+          {
+            "x": "1965",
+            "y": null
+          },
+          {
+            "x": "1966",
+            "y": null
+          },
+          {
+            "x": "1967",
+            "y": null
+          },
+          {
+            "x": "1968",
+            "y": null
+          },
+          {
+            "x": "1969",
+            "y": null
+          },
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": 6.4571
+          },
+          {
+            "x": "1991",
+            "y": 6.7012
+          },
+          {
+            "x": "1992",
+            "y": 6.869
+          },
+          {
+            "x": "1993",
+            "y": 6.7484
+          },
+          {
+            "x": "1994",
+            "y": 6.8749
+          },
+          {
+            "x": "1995",
+            "y": 6.5639
+          },
+          {
+            "x": "1996",
+            "y": 6.6348
+          },
+          {
+            "x": "1997",
+            "y": 6.6348
+          },
+          {
+            "x": "1998",
+            "y": 6.6892
+          },
+          {
+            "x": "1999",
+            "y": 6.6705
+          },
+          {
+            "x": "2000",
+            "y": 6.5019
+          },
+          {
+            "x": "2001",
+            "y": 6.4611
+          },
+          {
+            "x": "2002",
+            "y": 6.3889
+          },
+          {
+            "x": "2003",
+            "y": 6.3176
+          },
+          {
+            "x": "2004",
+            "y": 6.2748
+          },
+          {
+            "x": "2005",
+            "y": 6.1932
+          },
+          {
+            "x": "2006",
+            "y": 6.0623
+          },
+          {
+            "x": "2007",
+            "y": 5.9942
+          },
+          {
+            "x": "2008",
+            "y": 6.0145
+          },
+          {
+            "x": "2009",
+            "y": 6.2874
+          },
+          {
+            "x": "2010",
+            "y": 6.1456
+          },
+          {
+            "x": "2011",
+            "y": 6.1762
+          },
+          {
+            "x": "2012",
+            "y": 5.9694
+          },
+          {
+            "x": "2013",
+            "y": 5.955
+          },
+          {
+            "x": "2014",
+            "y": 6.042
+          },
+          {
+            "x": "2015",
+            "y": 5.9179
+          },
+          {
+            "x": "2016",
+            "y": 5.8916
+          },
+          {
+            "x": "2017",
+            "y": 5.9231
+          },
+          {
+            "x": "2018",
+            "y": 5.7784
+          },
+          {
+            "x": "2019",
+            "y": 5.9057
+          },
+          {
+            "x": "2020",
+            "y": 5.6247
+          },
+          {
+            "x": "2021",
+            "y": 5.6601
+          },
+          {
+            "x": "2022",
+            "y": 5.5305
+          },
+          {
+            "x": "2023",
+            "y": 5.2861
+          },
+          {
+            "x": "2024",
+            "y": 5.2704
+          }
+        ]
+      },
+      {
+        "id": "preston_1970_benchmark",
+        "label": "1970 Preston slope benchmark",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1960",
+            "y": 8.8851
+          },
+          {
+            "x": "1961",
+            "y": 8.8851
+          },
+          {
+            "x": "1962",
+            "y": 8.8851
+          },
+          {
+            "x": "1963",
+            "y": 8.8851
+          },
+          {
+            "x": "1964",
+            "y": 8.8851
+          },
+          {
+            "x": "1965",
+            "y": 8.8851
+          },
+          {
+            "x": "1966",
+            "y": 8.8851
+          },
+          {
+            "x": "1967",
+            "y": 8.8851
+          },
+          {
+            "x": "1968",
+            "y": 8.8851
+          },
+          {
+            "x": "1969",
+            "y": 8.8851
+          },
+          {
+            "x": "1970",
+            "y": 8.8851
+          },
+          {
+            "x": "1971",
+            "y": 8.8851
+          },
+          {
+            "x": "1972",
+            "y": 8.8851
+          },
+          {
+            "x": "1973",
+            "y": 8.8851
+          },
+          {
+            "x": "1974",
+            "y": 8.8851
+          },
+          {
+            "x": "1975",
+            "y": 8.8851
+          },
+          {
+            "x": "1976",
+            "y": 8.8851
+          },
+          {
+            "x": "1977",
+            "y": 8.8851
+          },
+          {
+            "x": "1978",
+            "y": 8.8851
+          },
+          {
+            "x": "1979",
+            "y": 8.8851
+          },
+          {
+            "x": "1980",
+            "y": 8.8851
+          },
+          {
+            "x": "1981",
+            "y": 8.8851
+          },
+          {
+            "x": "1982",
+            "y": 8.8851
+          },
+          {
+            "x": "1983",
+            "y": 8.8851
+          },
+          {
+            "x": "1984",
+            "y": 8.8851
+          },
+          {
+            "x": "1985",
+            "y": 8.8851
+          },
+          {
+            "x": "1986",
+            "y": 8.8851
+          },
+          {
+            "x": "1987",
+            "y": 8.8851
+          },
+          {
+            "x": "1988",
+            "y": 8.8851
+          },
+          {
+            "x": "1989",
+            "y": 8.8851
+          },
+          {
+            "x": "1990",
+            "y": 8.8851
+          },
+          {
+            "x": "1991",
+            "y": 8.8851
+          },
+          {
+            "x": "1992",
+            "y": 8.8851
+          },
+          {
+            "x": "1993",
+            "y": 8.8851
+          },
+          {
+            "x": "1994",
+            "y": 8.8851
+          },
+          {
+            "x": "1995",
+            "y": 8.8851
+          },
+          {
+            "x": "1996",
+            "y": 8.8851
+          },
+          {
+            "x": "1997",
+            "y": 8.8851
+          },
+          {
+            "x": "1998",
+            "y": 8.8851
+          },
+          {
+            "x": "1999",
+            "y": 8.8851
+          },
+          {
+            "x": "2000",
+            "y": 8.8851
+          },
+          {
+            "x": "2001",
+            "y": 8.8851
+          },
+          {
+            "x": "2002",
+            "y": 8.8851
+          },
+          {
+            "x": "2003",
+            "y": 8.8851
+          },
+          {
+            "x": "2004",
+            "y": 8.8851
+          },
+          {
+            "x": "2005",
+            "y": 8.8851
+          },
+          {
+            "x": "2006",
+            "y": 8.8851
+          },
+          {
+            "x": "2007",
+            "y": 8.8851
+          },
+          {
+            "x": "2008",
+            "y": 8.8851
+          },
+          {
+            "x": "2009",
+            "y": 8.8851
+          },
+          {
+            "x": "2010",
+            "y": 8.8851
+          },
+          {
+            "x": "2011",
+            "y": 8.8851
+          },
+          {
+            "x": "2012",
+            "y": 8.8851
+          },
+          {
+            "x": "2013",
+            "y": 8.8851
+          },
+          {
+            "x": "2014",
+            "y": 8.8851
+          },
+          {
+            "x": "2015",
+            "y": 8.8851
+          },
+          {
+            "x": "2016",
+            "y": 8.8851
+          },
+          {
+            "x": "2017",
+            "y": 8.8851
+          },
+          {
+            "x": "2018",
+            "y": 8.8851
+          },
+          {
+            "x": "2019",
+            "y": 8.8851
+          },
+          {
+            "x": "2020",
+            "y": 8.8851
+          },
+          {
+            "x": "2021",
+            "y": 8.8851
+          },
+          {
+            "x": "2022",
+            "y": 8.8851
+          },
+          {
+            "x": "2023",
+            "y": 8.8851
+          },
+          {
+            "x": "2024",
+            "y": 8.8851
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Samuel Preston (1975) and later Bloom, Canning, and Sevilla (2004) highlighted both the tight concave link between national income and longevity and the steady upward drift of the curve driven by public-health diffusion. Fitting the semi-log Preston regression on harmonised OWID Maddison PPP data in 1970 across 149 countries yields a steep slope of 8.89 years of life expectancy per log-unit increase in GDP per capita (SE 0.59, R² = 0.602), predicting 65.4 years of life expectancy at $10,000 GDP per capita.\n\nBy 2022 on the exact same Maddison PPP base (165 countries), the Preston relationship underwent a profound structural shift. Predicted life expectancy at $10,000 GDP per capita surged by +6.9 years to 72.3 years (and World Bank 2024 PPP data across 195 countries confirms a +5.6-year upward leap from 1990 to 71.2 years). Simultaneously, the income slope flattened by 39.4% to 5.39 years per log GDP unit (SE 0.51, Welch break p = 1.18e-05; World Bank 2024 slope 5.27, R² = 0.738).\n\nChild mortality reveals the mechanism behind this regime shift: the semi-log child-mortality gradient shrank by more than two-thirds from −7.13 in 1970 to −2.14 in 2022, with predicted mortality at $10,000 falling from 7.0% to 2.9%. Low-cost immunisation, oral rehydration, antibiotics, and clean water decoupled basic survival from high domestic income, lifting the global health floor even as richer nations face diminishing longevity returns.",
+  "data_sources": [
+    {
+      "provider": "OWID",
+      "series_id": "life-expectancy-vs-gdp-per-capita",
+      "label": "OWID life expectancy vs Maddison GDP per capita",
+      "url": "https://ourworldindata.org/grapher/life-expectancy-vs-gdp-per-capita.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:32Z",
+      "start_date": "0001",
+      "end_date": "2023",
+      "observation_count": 29912,
+      "transformation": "Filtered to ISO-3 countries; annual semi-log OLS 1960–2022 (null 2023–2024)"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "child-mortality-gdp-per-capita",
+      "label": "OWID child mortality vs GDP per capita",
+      "url": "https://ourworldindata.org/grapher/child-mortality-gdp-per-capita.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:32Z",
+      "start_date": "1950",
+      "end_date": "2024",
+      "observation_count": 15554,
+      "transformation": "Filtered to ISO-3 countries; 1970 vs 2022 semi-log child mortality cross-check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.DYN.LE00.IN",
+      "label": "World Bank life expectancy at birth (SP.DYN.LE00.IN)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:56Z",
+      "start_date": "1960",
+      "end_date": "2024",
+      "observation_count": 17191,
+      "transformation": "Filtered to 217 real countries; paired with WB PPP GDPpc 1990–2024"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank PPP real GDP per capita (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Filtered to real countries; log GDP per capita 1990–2024 live cross-check"
+    }
+  ]
+}

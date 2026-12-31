@@ -1,0 +1,938 @@
+{
+  "id": "REP-69",
+  "slug": "rep-69-henderson-lucas-urbanisation-growth",
+  "title": "Urbanisation rates and cross-country income levels",
+  "paper_title": "The Urbanization Process and Economic Growth: The So-What Question",
+  "paper_authors": "Vernon Henderson",
+  "paper_year": 2003,
+  "paper_doi": "10.1023/a:1022860800744",
+  "paper_slug": "henderson-2003-urbanization-process-economic-growth-so",
+  "theme": "Energy, Climate & Structural Change",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "OWID"
+  ],
+  "series_ids": [
+    "World Bank:SP.URB.TOTL.IN.ZS",
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "OWID:share-of-population-living-in-cities-towns-and-villages"
+  ],
+  "original_window": "1970",
+  "modern_window": "2025",
+  "metric_name": "Cross-country urbanisation–income slope (ln GDPpc on Urban %)",
+  "metric_unit": "ln-GDPpc per +1pp",
+  "original_estimate": 0.049128,
+  "modern_estimate": 0.041002,
+  "delta_abs": -0.008126000000000001,
+  "delta_pct": -16.540465722195087,
+  "p_value_modern": 2.7645370866312858e-30,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The cross-country urbanisation–income gradient remains highly significant in 2025 (β = +0.0410 log-GDPpc per +1pp urban, p < 0.001) and retains 83.5% of its 1970 slope (+0.0491, Welch p = 0.071), confirming Lucas (1988) and Henderson (2003).",
+  "headline_takeaway": "Urbanisation still tracks income as fit weakens",
+  "sparkline": [
+    {
+      "x": "1970",
+      "y": 0.0491
+    },
+    {
+      "x": "1973",
+      "y": 0.051
+    },
+    {
+      "x": "1976",
+      "y": 0.0519
+    },
+    {
+      "x": "1980",
+      "y": 0.0517
+    },
+    {
+      "x": "1983",
+      "y": 0.0507
+    },
+    {
+      "x": "1986",
+      "y": 0.0511
+    },
+    {
+      "x": "1989",
+      "y": 0.0501
+    },
+    {
+      "x": "1993",
+      "y": 0.0491
+    },
+    {
+      "x": "1996",
+      "y": 0.0494
+    },
+    {
+      "x": "1999",
+      "y": 0.0497
+    },
+    {
+      "x": "2002",
+      "y": 0.0495
+    },
+    {
+      "x": "2006",
+      "y": 0.0491
+    },
+    {
+      "x": "2009",
+      "y": 0.0453
+    },
+    {
+      "x": "2012",
+      "y": 0.0444
+    },
+    {
+      "x": "2015",
+      "y": 0.041
+    },
+    {
+      "x": "2020",
+      "y": 0.0406
+    },
+    {
+      "x": "2022",
+      "y": 0.0412
+    },
+    {
+      "x": "2025",
+      "y": 0.041
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Higher urbanisation rates strongly correlate with real GDP per capita across countries, while excessive urban primacy beyond an income-dependent optimum can dampen productivity growth.",
+  "methodology_summary": "Cross-country HC1 OLS of log constant-2015 USD GDP per capita (World Bank NY.GDP.PCAP.KD, spanning 1970–2025) on urban population share (SP.URB.TOTL.IN.ZS) comparing 1970 against 2025. Companion diagnostics cross-check constant-2021 PPP GDP per capita (NY.GDP.PCAP.PP.KD, available from 1990 with pre-1990 retained as null), one-way and two-way fixed-effects panels, and OWID DEGURBA harmonised urban estimates strictly restricted to historical _data_type_estimates (year ≤ 2020, excluding projections).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1970",
+      "n_obs": 140,
+      "estimate": 0.049128,
+      "std_error": 0.0027,
+      "p_value": 5.580461014931687e-74,
+      "r_squared": 0.701568,
+      "extra": {
+        "kd_1995_beta": 0.049543,
+        "kd_1995_r2": 0.617805,
+        "ppp_1990_beta": 0.040903,
+        "ppp_1990_r2": 0.694366,
+        "ppp_1995_beta": 0.041181,
+        "fe1_1960_1995_beta": 0.021884,
+        "fe2_1960_1995_beta": 0.00591,
+        "fe2_1960_1995_p": 0.2262,
+        "degurba_total_1970_beta": 0.032773,
+        "degurba_centre_1970_beta": 0.015947
+      }
+    },
+    "modern": {
+      "window": "2025",
+      "n_obs": 197,
+      "estimate": 0.041002,
+      "std_error": 0.003585,
+      "p_value": 2.7645370866312858e-30,
+      "r_squared": 0.418104,
+      "extra": {
+        "kd_2024_beta": 0.04176,
+        "kd_2024_r2": 0.43368,
+        "ppp_2025_beta": 0.032883,
+        "ppp_2025_r2": 0.41519,
+        "fe1_1996_2025_beta": 0.029371,
+        "fe2_1996_2025_beta": 0.005009,
+        "fe2_1996_2025_p": 0.179218,
+        "degurba_total_2020_beta": 0.02154,
+        "degurba_total_2020_r2": 0.061516,
+        "degurba_centre_2020_beta": 0.002952,
+        "degurba_centre_2020_p": 0.512436
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -1.810544,
+      "p_value": 0.07111762780474314,
+      "break_year": 1995
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Urbanisation–income slope (β)",
+    "y_unit": "ln-GDPpc per +1pp",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1970",
+      "1995"
+    ],
+    "regime_markers": [
+      {
+        "x": "1995",
+        "label": "Original window end"
+      },
+      {
+        "x": "2007",
+        "label": "Global population > 50% urban"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1970",
+        "y": 0.0491,
+        "title": "1970 tight fit",
+        "subtitle": "β = 0.0491 (R² = 0.70)"
+      },
+      {
+        "x": "2025",
+        "y": 0.041,
+        "title": "2025 slope holds, R² falls",
+        "subtitle": "β = 0.0410 (R² fell to 0.42)"
+      }
+    ],
+    "series": [
+      {
+        "id": "wb_kd_urban_slope",
+        "label": "Constant 2015 USD GDPpc slope (1970–2025)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.04913
+          },
+          {
+            "x": "1971",
+            "y": 0.04954
+          },
+          {
+            "x": "1972",
+            "y": 0.05021
+          },
+          {
+            "x": "1973",
+            "y": 0.05097
+          },
+          {
+            "x": "1974",
+            "y": 0.05139
+          },
+          {
+            "x": "1975",
+            "y": 0.0513
+          },
+          {
+            "x": "1976",
+            "y": 0.05189
+          },
+          {
+            "x": "1977",
+            "y": 0.05165
+          },
+          {
+            "x": "1978",
+            "y": 0.0517
+          },
+          {
+            "x": "1979",
+            "y": 0.05184
+          },
+          {
+            "x": "1980",
+            "y": 0.05174
+          },
+          {
+            "x": "1981",
+            "y": 0.05107
+          },
+          {
+            "x": "1982",
+            "y": 0.05066
+          },
+          {
+            "x": "1983",
+            "y": 0.05066
+          },
+          {
+            "x": "1984",
+            "y": 0.05112
+          },
+          {
+            "x": "1985",
+            "y": 0.05089
+          },
+          {
+            "x": "1986",
+            "y": 0.05114
+          },
+          {
+            "x": "1987",
+            "y": 0.05107
+          },
+          {
+            "x": "1988",
+            "y": 0.05042
+          },
+          {
+            "x": "1989",
+            "y": 0.05014
+          },
+          {
+            "x": "1990",
+            "y": 0.04962
+          },
+          {
+            "x": "1991",
+            "y": 0.04897
+          },
+          {
+            "x": "1992",
+            "y": 0.04908
+          },
+          {
+            "x": "1993",
+            "y": 0.04912
+          },
+          {
+            "x": "1994",
+            "y": 0.04968
+          },
+          {
+            "x": "1995",
+            "y": 0.04954
+          },
+          {
+            "x": "1996",
+            "y": 0.04941
+          },
+          {
+            "x": "1997",
+            "y": 0.04974
+          },
+          {
+            "x": "1998",
+            "y": 0.04978
+          },
+          {
+            "x": "1999",
+            "y": 0.0497
+          },
+          {
+            "x": "2000",
+            "y": 0.05011
+          },
+          {
+            "x": "2001",
+            "y": 0.04991
+          },
+          {
+            "x": "2002",
+            "y": 0.04946
+          },
+          {
+            "x": "2003",
+            "y": 0.04932
+          },
+          {
+            "x": "2004",
+            "y": 0.04936
+          },
+          {
+            "x": "2005",
+            "y": 0.04907
+          },
+          {
+            "x": "2006",
+            "y": 0.04911
+          },
+          {
+            "x": "2007",
+            "y": 0.04883
+          },
+          {
+            "x": "2008",
+            "y": 0.04732
+          },
+          {
+            "x": "2009",
+            "y": 0.04534
+          },
+          {
+            "x": "2010",
+            "y": 0.04501
+          },
+          {
+            "x": "2011",
+            "y": 0.04468
+          },
+          {
+            "x": "2012",
+            "y": 0.04437
+          },
+          {
+            "x": "2013",
+            "y": 0.04365
+          },
+          {
+            "x": "2014",
+            "y": 0.04313
+          },
+          {
+            "x": "2015",
+            "y": 0.04097
+          },
+          {
+            "x": "2016",
+            "y": 0.04261
+          },
+          {
+            "x": "2017",
+            "y": 0.04256
+          },
+          {
+            "x": "2018",
+            "y": 0.04228
+          },
+          {
+            "x": "2019",
+            "y": 0.04169
+          },
+          {
+            "x": "2020",
+            "y": 0.04064
+          },
+          {
+            "x": "2021",
+            "y": 0.04125
+          },
+          {
+            "x": "2022",
+            "y": 0.04119
+          },
+          {
+            "x": "2023",
+            "y": 0.04122
+          },
+          {
+            "x": "2024",
+            "y": 0.04176
+          },
+          {
+            "x": "2025",
+            "y": 0.041
+          }
+        ]
+      },
+      {
+        "id": "wb_ppp_urban_slope",
+        "label": "Constant 2021 PPP GDPpc slope (1990–2025)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": 0.0409
+          },
+          {
+            "x": "1991",
+            "y": 0.04056
+          },
+          {
+            "x": "1992",
+            "y": 0.04062
+          },
+          {
+            "x": "1993",
+            "y": 0.04072
+          },
+          {
+            "x": "1994",
+            "y": 0.04134
+          },
+          {
+            "x": "1995",
+            "y": 0.04118
+          },
+          {
+            "x": "1996",
+            "y": 0.04105
+          },
+          {
+            "x": "1997",
+            "y": 0.04136
+          },
+          {
+            "x": "1998",
+            "y": 0.04141
+          },
+          {
+            "x": "1999",
+            "y": 0.04135
+          },
+          {
+            "x": "2000",
+            "y": 0.04158
+          },
+          {
+            "x": "2001",
+            "y": 0.04141
+          },
+          {
+            "x": "2002",
+            "y": 0.0411
+          },
+          {
+            "x": "2003",
+            "y": 0.04101
+          },
+          {
+            "x": "2004",
+            "y": 0.04106
+          },
+          {
+            "x": "2005",
+            "y": 0.04082
+          },
+          {
+            "x": "2006",
+            "y": 0.04074
+          },
+          {
+            "x": "2007",
+            "y": 0.04014
+          },
+          {
+            "x": "2008",
+            "y": 0.03912
+          },
+          {
+            "x": "2009",
+            "y": 0.03793
+          },
+          {
+            "x": "2010",
+            "y": 0.03762
+          },
+          {
+            "x": "2011",
+            "y": 0.03726
+          },
+          {
+            "x": "2012",
+            "y": 0.03697
+          },
+          {
+            "x": "2013",
+            "y": 0.03631
+          },
+          {
+            "x": "2014",
+            "y": 0.0358
+          },
+          {
+            "x": "2015",
+            "y": 0.03541
+          },
+          {
+            "x": "2016",
+            "y": 0.03508
+          },
+          {
+            "x": "2017",
+            "y": 0.03503
+          },
+          {
+            "x": "2018",
+            "y": 0.03485
+          },
+          {
+            "x": "2019",
+            "y": 0.03451
+          },
+          {
+            "x": "2020",
+            "y": 0.03359
+          },
+          {
+            "x": "2021",
+            "y": 0.03424
+          },
+          {
+            "x": "2022",
+            "y": 0.03411
+          },
+          {
+            "x": "2023",
+            "y": 0.03416
+          },
+          {
+            "x": "2024",
+            "y": 0.03352
+          },
+          {
+            "x": "2025",
+            "y": 0.03288
+          }
+        ]
+      },
+      {
+        "id": "zero_slope",
+        "label": "Zero-effect reference",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.0
+          },
+          {
+            "x": "1971",
+            "y": 0.0
+          },
+          {
+            "x": "1972",
+            "y": 0.0
+          },
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Robert Lucas (1988) placed urban human-capital spillovers at the centre of modern growth theory, while Vernon Henderson (2003) famously asked the 'so-what' question of whether mere city expansion mechanically causes growth. Across 140 World Bank countries in 1970, each additional percentage point of urban population corresponded to 0.0491 log points (approximately 4.91%, exact 5.04%) higher real GDP per capita (β = 0.0491, R² = 0.70). By 2025 across 197 countries, that cross-sectional slope remained strongly positive at 0.0410 (p < 0.001, Welch break p = 0.071), with PPP incomes confirming the same durability (0.0409 in 1990 vs 0.0329 in 2025).\n\nBeneath the persistent slope, however, cross-sectional goodness of fit eroded dramatically: R² fell from 0.70 in 1970 and 0.62 in 1995 to 0.42 in 2025 (PPP R² 0.69 down to 0.42). Rapid developing-world urbanisation without matching industrial productivity—'poor-country mega-cities'—widened income dispersion among heavily urbanised nations.\n\nBoth fixed-effects panels and harmonised OWID DEGURBA spatial data vindicate Henderson's (2003) core warning. Adding year fixed effects to country fixed effects collapses the within-country urbanisation slope from 0.0294 (one-way FE) to an insignificant 0.0050 (p = 0.179 in 1996–2025; 0.0059, p = 0.226 in 1960–1995). Likewise, under OWID's historical DEGURBA estimates (≤ 2020), dense city centres alone lost statistical association with income by 2020 (β = 0.0030, p = 0.512 vs 0.0159 in 1970)—confirming that productive agglomeration, not raw urban crowding, separates rich cities from poor ones.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "SP.URB.TOTL.IN.ZS",
+      "label": "World Bank Urban Population (% of Total, SP.URB.TOTL.IN.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:52Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 17490,
+      "transformation": "Complete 217-country panel (1970–2025) regressor"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank GDP per Capita, Constant 2015 USD (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Natural log income dependent variable spanning 1970–2025"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "1990–2025 PPP cross-check (1970–1989 retained as null)"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "share-of-population-living-in-cities-towns-and-villages",
+      "label": "OWID Share of Population in Cities, Towns and Villages (DEGURBA)",
+      "url": "https://ourworldindata.org/grapher/share-of-population-living-in-cities-towns-and-villages.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:36Z",
+      "start_date": "1950",
+      "end_date": "2100",
+      "observation_count": 7688,
+      "transformation": "Strictly historical _data_type_estimates (year ≤ 2020); projections excluded"
+    }
+  ]
+}

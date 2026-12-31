@@ -1,0 +1,1011 @@
+{
+  "id": "REP-64",
+  "slug": "rep-64-caballero-global-imbalances-saving-glut",
+  "title": "Global current-account imbalances and safe long-term yields",
+  "paper_title": "An Equilibrium Model of “Global Imbalances” and Low Interest Rates",
+  "paper_authors": "Ricardo J. Caballero, Emmanuel Farhi & Pierre-Olivier Gourinchas",
+  "paper_year": 2008,
+  "paper_doi": "10.1257/aer.98.1.358",
+  "paper_slug": "caballero-2008-equilibrium-model-global-imbalances-low",
+  "theme": "Trade, Exchange Rates & Globalisation",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "IMF",
+    "World Bank",
+    "FRED"
+  ],
+  "series_ids": [
+    "IMF:BCA_NGDPD",
+    "World Bank:BN.CAB.XOKA.GD.ZS",
+    "World Bank:NY.GDS.TOTL.ZS",
+    "World Bank:BX.KLT.DINV.WD.GD.ZS",
+    "World Bank:NY.GDP.PCAP.CD",
+    "World Bank:SP.POP.TOTL",
+    "FRED:IEABC",
+    "FRED:GDP",
+    "FRED:DGS10"
+  ],
+  "original_window": "1996–2007",
+  "modern_window": "2009–2025",
+  "metric_name": "US 10Y Treasury yield slope on global CA dispersion",
+  "metric_unit": "pp per +1pp GDP",
+  "original_estimate": -0.490309,
+  "modern_estimate": 0.935504,
+  "delta_abs": 1.425813,
+  "delta_pct": 290.7988635737871,
+  "p_value_modern": 0.04063140538560385,
+  "verdict": "Refuted / Reversed",
+  "verdict_rationale": "The 1996–2007 saving-glut relationship in which wider global current-account dispersion depressed US 10-year Treasury yields (β = −0.49 pp per +1pp GDP) reversed sign significantly in 2009–2025 (β = +0.94, p = 0.041, Welch p = 0.0078), triggering Refuted / Reversed.",
+  "headline_takeaway": "Global imbalances no longer depress US bond yields",
+  "sparkline": [
+    {
+      "x": "1985",
+      "y": 2.674
+    },
+    {
+      "x": "1987",
+      "y": 2.7884
+    },
+    {
+      "x": "1991",
+      "y": 1.929
+    },
+    {
+      "x": "1992",
+      "y": 2.1741
+    },
+    {
+      "x": "1994",
+      "y": 2.2248
+    },
+    {
+      "x": "1997",
+      "y": 2.2966
+    },
+    {
+      "x": "1999",
+      "y": 2.9531
+    },
+    {
+      "x": "2001",
+      "y": 2.871
+    },
+    {
+      "x": "2004",
+      "y": 4.2707
+    },
+    {
+      "x": "2006",
+      "y": 5.4297
+    },
+    {
+      "x": "2009",
+      "y": 3.4536
+    },
+    {
+      "x": "2011",
+      "y": 3.7655
+    },
+    {
+      "x": "2013",
+      "y": 3.2895
+    },
+    {
+      "x": "2016",
+      "y": 3.1074
+    },
+    {
+      "x": "2018",
+      "y": 3.0049
+    },
+    {
+      "x": "2020",
+      "y": 2.8716
+    },
+    {
+      "x": "2023",
+      "y": 2.9213
+    },
+    {
+      "x": "2025",
+      "y": 3.639
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Persistent saving surpluses in emerging economies channelled into US safe assets generate sustained current-account imbalances and depress US long-term sovereign yields.",
+  "methodology_summary": "Annual HAC-robust OLS of the US 10-year Treasury yield (FRED:DGS10) on global current-account dispersion D_t = ∑|CA_it| / ∑Y_it × 100 constructed from IMF DataMapper BCA_NGDPD (strictly truncated at year ≤ 2025 to exclude WEO projections) weighted by World Bank nominal GDP (NY.GDP.PCAP.CD × SP.POP.TOTL), comparing 1996–2007 against 2009–2025. High-frequency robustness regresses quarterly DGS10 on annualised US current account % GDP (FRED:IEABC × 4 / (FRED:GDP × 1,000) × 100) through 2026 Q3.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1996–2007",
+      "n_obs": 12,
+      "estimate": -0.490309,
+      "std_error": 0.146844,
+      "p_value": 0.000840861152569417,
+      "r_squared": 0.445726,
+      "extra": {
+        "dispersion_1996_pct": 2.020529,
+        "dispersion_2006_peak_pct": 5.429741,
+        "fred_quarterly_ieabc_beta_1999_2007": 0.369221,
+        "fred_quarterly_ieabc_p_1999_2007": 0.006781,
+        "surplus_beta_1996_2007": -0.746582,
+        "chn_ca_2007_pct_gdp": 9.8,
+        "us_ca_2006_pct_gdp": -5.8,
+        "wld_gds_1996_pct_gdp": 24.673286,
+        "wld_fdi_2007_pct_gdp": 5.269238
+      }
+    },
+    "modern": {
+      "window": "2009–2025",
+      "n_obs": 17,
+      "estimate": 0.935504,
+      "std_error": 0.456951,
+      "p_value": 0.04063140538560385,
+      "r_squared": 0.136148,
+      "extra": {
+        "dispersion_2019_trough_pct": 2.641107,
+        "dispersion_2025_pct": 3.639002,
+        "dgs10_2026_pct": 4.59834,
+        "fred_quarterly_ieabc_beta_2009_2026": -0.529109,
+        "fred_quarterly_ieabc_p_2009_2026": 0.008151,
+        "fred_quarterly_welch_break_p": 0.0003321211227119664,
+        "surplus_beta_2009_2025": 1.270483,
+        "chn_ca_2019_pct_gdp": 0.6,
+        "chn_ca_2025_pct_gdp": 3.7,
+        "us_ca_2025_imf_pct_gdp": -3.8,
+        "us_ca_2025_wb_pct_gdp": -3.825413,
+        "wld_gds_2024_pct_gdp": 26.846885,
+        "wld_fdi_2024_pct_gdp": 1.20818
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 2.970652,
+      "p_value": 0.0077999988976303865,
+      "break_year": 2008
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Share of GDP (%)",
+    "y_unit": "% of GDP",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1996",
+      "2007"
+    ],
+    "regime_markers": [
+      {
+        "x": "2005",
+        "label": "Bernanke saving-glut speech"
+      },
+      {
+        "x": "2008",
+        "label": "Global financial crisis"
+      },
+      {
+        "x": "2022",
+        "label": "Post-COVID yield surge"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2006",
+        "y": 5.43,
+        "title": "Pre-GFC peak imbalances",
+        "subtitle": "Global dispersion 5.43% of GDP (US deficit 5.8%)"
+      },
+      {
+        "x": "2025",
+        "y": 3.64,
+        "title": "Higher-rate re-widening",
+        "subtitle": "Dispersion 3.64% of GDP (2026 US 10Y: 4.60%)"
+      }
+    ],
+    "series": [
+      {
+        "id": "global_ca_dispersion",
+        "label": "Global CA dispersion ∑|CA|/World GDP (IMF, ≤ 2025)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1985",
+            "y": 2.674
+          },
+          {
+            "x": "1986",
+            "y": 2.962
+          },
+          {
+            "x": "1987",
+            "y": 2.788
+          },
+          {
+            "x": "1988",
+            "y": 2.548
+          },
+          {
+            "x": "1989",
+            "y": 2.478
+          },
+          {
+            "x": "1990",
+            "y": 2.262
+          },
+          {
+            "x": "1991",
+            "y": 1.929
+          },
+          {
+            "x": "1992",
+            "y": 2.174
+          },
+          {
+            "x": "1993",
+            "y": 2.141
+          },
+          {
+            "x": "1994",
+            "y": 2.225
+          },
+          {
+            "x": "1995",
+            "y": 2.022
+          },
+          {
+            "x": "1996",
+            "y": 2.021
+          },
+          {
+            "x": "1997",
+            "y": 2.297
+          },
+          {
+            "x": "1998",
+            "y": 2.733
+          },
+          {
+            "x": "1999",
+            "y": 2.953
+          },
+          {
+            "x": "2000",
+            "y": 3.372
+          },
+          {
+            "x": "2001",
+            "y": 2.871
+          },
+          {
+            "x": "2002",
+            "y": 3.189
+          },
+          {
+            "x": "2003",
+            "y": 3.496
+          },
+          {
+            "x": "2004",
+            "y": 4.271
+          },
+          {
+            "x": "2005",
+            "y": 4.785
+          },
+          {
+            "x": "2006",
+            "y": 5.43
+          },
+          {
+            "x": "2007",
+            "y": 5.291
+          },
+          {
+            "x": "2008",
+            "y": 5.133
+          },
+          {
+            "x": "2009",
+            "y": 3.454
+          },
+          {
+            "x": "2010",
+            "y": 3.861
+          },
+          {
+            "x": "2011",
+            "y": 3.766
+          },
+          {
+            "x": "2012",
+            "y": 3.693
+          },
+          {
+            "x": "2013",
+            "y": 3.29
+          },
+          {
+            "x": "2014",
+            "y": 3.264
+          },
+          {
+            "x": "2015",
+            "y": 3.378
+          },
+          {
+            "x": "2016",
+            "y": 3.107
+          },
+          {
+            "x": "2017",
+            "y": 2.855
+          },
+          {
+            "x": "2018",
+            "y": 3.005
+          },
+          {
+            "x": "2019",
+            "y": 2.641
+          },
+          {
+            "x": "2020",
+            "y": 2.872
+          },
+          {
+            "x": "2021",
+            "y": 3.305
+          },
+          {
+            "x": "2022",
+            "y": 3.784
+          },
+          {
+            "x": "2023",
+            "y": 2.921
+          },
+          {
+            "x": "2024",
+            "y": 3.603
+          },
+          {
+            "x": "2025",
+            "y": 3.639
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "us_ca_deficit_mag",
+        "label": "US current-account deficit magnitude (−IMF CA % GDP, ≤ 2025)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1985",
+            "y": 2.7
+          },
+          {
+            "x": "1986",
+            "y": 3.2
+          },
+          {
+            "x": "1987",
+            "y": 3.3
+          },
+          {
+            "x": "1988",
+            "y": 2.3
+          },
+          {
+            "x": "1989",
+            "y": 1.8
+          },
+          {
+            "x": "1990",
+            "y": 1.3
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.8
+          },
+          {
+            "x": "1993",
+            "y": 1.2
+          },
+          {
+            "x": "1994",
+            "y": 1.7
+          },
+          {
+            "x": "1995",
+            "y": 1.5
+          },
+          {
+            "x": "1996",
+            "y": 1.5
+          },
+          {
+            "x": "1997",
+            "y": 1.6
+          },
+          {
+            "x": "1998",
+            "y": 2.4
+          },
+          {
+            "x": "1999",
+            "y": 2.9
+          },
+          {
+            "x": "2000",
+            "y": 3.8
+          },
+          {
+            "x": "2001",
+            "y": 3.6
+          },
+          {
+            "x": "2002",
+            "y": 4.1
+          },
+          {
+            "x": "2003",
+            "y": 4.5
+          },
+          {
+            "x": "2004",
+            "y": 5.1
+          },
+          {
+            "x": "2005",
+            "y": 5.6
+          },
+          {
+            "x": "2006",
+            "y": 5.8
+          },
+          {
+            "x": "2007",
+            "y": 5.0
+          },
+          {
+            "x": "2008",
+            "y": 4.6
+          },
+          {
+            "x": "2009",
+            "y": 2.5
+          },
+          {
+            "x": "2010",
+            "y": 2.7
+          },
+          {
+            "x": "2011",
+            "y": 2.8
+          },
+          {
+            "x": "2012",
+            "y": 2.4
+          },
+          {
+            "x": "2013",
+            "y": 1.9
+          },
+          {
+            "x": "2014",
+            "y": 2.0
+          },
+          {
+            "x": "2015",
+            "y": 2.1
+          },
+          {
+            "x": "2016",
+            "y": 2.0
+          },
+          {
+            "x": "2017",
+            "y": 1.8
+          },
+          {
+            "x": "2018",
+            "y": 2.0
+          },
+          {
+            "x": "2019",
+            "y": 1.9
+          },
+          {
+            "x": "2020",
+            "y": 2.8
+          },
+          {
+            "x": "2021",
+            "y": 3.6
+          },
+          {
+            "x": "2022",
+            "y": 3.7
+          },
+          {
+            "x": "2023",
+            "y": 3.3
+          },
+          {
+            "x": "2024",
+            "y": 4.1
+          },
+          {
+            "x": "2025",
+            "y": 3.8
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "us_fred_ca_deficit_mag",
+        "label": "US current-account deficit magnitude (−FRED IEABC/GDP, 1999–2026)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": null
+          },
+          {
+            "x": "1997",
+            "y": null
+          },
+          {
+            "x": "1998",
+            "y": null
+          },
+          {
+            "x": "1999",
+            "y": 2.847
+          },
+          {
+            "x": "2000",
+            "y": 3.778
+          },
+          {
+            "x": "2001",
+            "y": 3.583
+          },
+          {
+            "x": "2002",
+            "y": 4.07
+          },
+          {
+            "x": "2003",
+            "y": 4.46
+          },
+          {
+            "x": "2004",
+            "y": 5.091
+          },
+          {
+            "x": "2005",
+            "y": 5.637
+          },
+          {
+            "x": "2006",
+            "y": 5.815
+          },
+          {
+            "x": "2007",
+            "y": 4.989
+          },
+          {
+            "x": "2008",
+            "y": 4.579
+          },
+          {
+            "x": "2009",
+            "y": 2.509
+          },
+          {
+            "x": "2010",
+            "y": 2.746
+          },
+          {
+            "x": "2011",
+            "y": 2.784
+          },
+          {
+            "x": "2012",
+            "y": 2.434
+          },
+          {
+            "x": "2013",
+            "y": 1.909
+          },
+          {
+            "x": "2014",
+            "y": 1.991
+          },
+          {
+            "x": "2015",
+            "y": 2.136
+          },
+          {
+            "x": "2016",
+            "y": 2.022
+          },
+          {
+            "x": "2017",
+            "y": 1.779
+          },
+          {
+            "x": "2018",
+            "y": 2.028
+          },
+          {
+            "x": "2019",
+            "y": 1.879
+          },
+          {
+            "x": "2020",
+            "y": 2.761
+          },
+          {
+            "x": "2021",
+            "y": 3.596
+          },
+          {
+            "x": "2022",
+            "y": 3.74
+          },
+          {
+            "x": "2023",
+            "y": 3.346
+          },
+          {
+            "x": "2024",
+            "y": 4.075
+          },
+          {
+            "x": "2025",
+            "y": 3.83
+          },
+          {
+            "x": "2026",
+            "y": 3.41
+          }
+        ]
+      },
+      {
+        "id": "china_ca_pct_gdp",
+        "label": "China current-account balance (IMF % GDP, ≤ 2025)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": null
+          },
+          {
+            "x": "1997",
+            "y": 3.8
+          },
+          {
+            "x": "1998",
+            "y": 3.0
+          },
+          {
+            "x": "1999",
+            "y": 1.9
+          },
+          {
+            "x": "2000",
+            "y": 1.7
+          },
+          {
+            "x": "2001",
+            "y": 1.3
+          },
+          {
+            "x": "2002",
+            "y": 2.4
+          },
+          {
+            "x": "2003",
+            "y": 2.6
+          },
+          {
+            "x": "2004",
+            "y": 3.5
+          },
+          {
+            "x": "2005",
+            "y": 5.7
+          },
+          {
+            "x": "2006",
+            "y": 8.3
+          },
+          {
+            "x": "2007",
+            "y": 9.8
+          },
+          {
+            "x": "2008",
+            "y": 9.0
+          },
+          {
+            "x": "2009",
+            "y": 4.7
+          },
+          {
+            "x": "2010",
+            "y": 3.8
+          },
+          {
+            "x": "2011",
+            "y": 1.8
+          },
+          {
+            "x": "2012",
+            "y": 2.5
+          },
+          {
+            "x": "2013",
+            "y": 1.5
+          },
+          {
+            "x": "2014",
+            "y": 2.2
+          },
+          {
+            "x": "2015",
+            "y": 2.6
+          },
+          {
+            "x": "2016",
+            "y": 1.7
+          },
+          {
+            "x": "2017",
+            "y": 1.5
+          },
+          {
+            "x": "2018",
+            "y": 0.2
+          },
+          {
+            "x": "2019",
+            "y": 0.6
+          },
+          {
+            "x": "2020",
+            "y": 1.5
+          },
+          {
+            "x": "2021",
+            "y": 1.6
+          },
+          {
+            "x": "2022",
+            "y": 2.2
+          },
+          {
+            "x": "2023",
+            "y": 1.4
+          },
+          {
+            "x": "2024",
+            "y": 2.4
+          },
+          {
+            "x": "2025",
+            "y": 3.7
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Ben Bernanke (2005) and Caballero, Farhi and Gourinchas (2008) linked the pre-2008 expansion of global current-account imbalances to a global saving glut pouring into US safe assets and depressing long-term yields. Between 1996 and 2007, global current-account dispersion more than doubled from 2.02% of world GDP to a 2006 peak of 5.43%—driven by China's +9.8% surplus and a 5.8% US current-account deficit—while every +1 percentage point of global dispersion coincided with 0.49 percentage points lower US 10-year Treasury yields (p < 0.001, R² = 0.45).\n\nAfter the 2008 crisis, that negative yield–imbalance nexus inverted completely. Over 2009–2025, the slope flipped to +0.94 pp per +1 pp of global dispersion (p = 0.041, Welch break p = 0.0078). Two successive regimes drove the reversal: first, imbalances compressed to a 2019 trough of 2.64% (China's surplus shrank to +0.6%) precisely while zero-rate quantitative easing pinned yields near historical lows; second, imbalances re-widened to 3.64% by 2025 alongside surging post-pandemic yields (4.60% in 2026).\n\nQuarterly US balance-of-payments data (FRED:IEABC scaled to annualised % of GDP) confirm the identical reversal through 2026 Q3: deeper US external deficits accompanied lower yields in 1999–2007 (β = +0.37, p = 0.0068) but higher yields in 2009–2026 (β = −0.53, p = 0.0082, Welch p < 0.001). Even though world gross domestic savings remain high (26.8% of GDP in 2024 vs 24.7% in 1996, with FDI flows easing from 5.3% to 1.2%), US fiscal borrowing and inflation risk now dominate safe-asset pricing over foreign saving gluts.",
+  "data_sources": [
+    {
+      "provider": "IMF",
+      "series_id": "BCA_NGDPD",
+      "label": "IMF Current Account Balance (% of GDP, BCA_NGDPD)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD",
+      "fetched_at": "2026-12-30T19:24:42Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10555,
+      "transformation": "Filtered to canonical countries, year ≤ 2025; GDP-weighted global dispersion"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "BN.CAB.XOKA.GD.ZS",
+      "label": "World Bank Current Account Balance (% of GDP, BN.CAB.XOKA.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/BN.CAB.XOKA.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:04Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 7797,
+      "transformation": "US 2025 current-account cross-check confirming IMF/FRED alignment"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDS.TOTL.ZS",
+      "label": "World Bank Gross Domestic Savings (% of GDP, NY.GDS.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDS.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:49Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10973,
+      "transformation": "World aggregate saving rate context (1996 vs 2024)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "BX.KLT.DINV.WD.GD.ZS",
+      "label": "World Bank Foreign Direct Investment Net Inflows (% of GDP, BX.KLT.DINV.WD.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/BX.KLT.DINV.WD.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:16Z",
+      "start_date": "1970",
+      "end_date": "2025",
+      "observation_count": 12049,
+      "transformation": "World aggregate cross-border capital flow context (2007 vs 2024)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.CD",
+      "label": "World Bank GDP per Capita, Current USD (NY.GDP.PCAP.CD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14816,
+      "transformation": "Multiplied by SP.POP.TOTL to construct country nominal GDP weights"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.POP.TOTL",
+      "label": "World Bank Total Population (SP.POP.TOTL)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:51Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 17460,
+      "transformation": "Population weights for country nominal GDP denominator"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "IEABC",
+      "label": "US Balance on Current Account, Quarterly Millions USD (IEABC)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IEABC",
+      "fetched_at": "2026-12-30T19:26:30Z",
+      "start_date": "1999-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 111,
+      "transformation": "Annualised share of GDP: IEABC × 4 / (GDP × 1000) × 100 through 2026 Q3"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDP",
+      "label": "US Nominal Gross Domestic Product, SAAR Billions USD (GDP)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+      "fetched_at": "2026-12-30T19:26:26Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Denominator for quarterly US current account % GDP cross-check"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "DGS10",
+      "label": "US 10-Year Treasury Constant Maturity Yield (DGS10)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "fetched_at": "2026-12-30T19:27:06Z",
+      "start_date": "1962-01-02",
+      "end_date": "2026-12-28",
+      "observation_count": 16231,
+      "transformation": "Annual (YS) and quarterly (QS) mean yields through 2026"
+    }
+  ]
+}

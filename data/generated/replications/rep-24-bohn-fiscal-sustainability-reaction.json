@@ -1,0 +1,795 @@
+{
+  "id": "REP-24",
+  "slug": "rep-24-bohn-fiscal-sustainability-reaction",
+  "title": "Primary fiscal balance reaction to lagged public debt",
+  "paper_title": "The Behavior of U. S. Public Debt and Deficits",
+  "paper_authors": "Henning Bohn",
+  "paper_year": 1998,
+  "paper_doi": "10.1162/003355398555793",
+  "paper_slug": "bohn-1998-behavior-u-s-public-debt",
+  "theme": "Fiscal Policy & Sovereign Debt",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "FRED",
+    "IMF"
+  ],
+  "series_ids": [
+    "FRED:FYFSGDA188S",
+    "FRED:FYOIGDA188S",
+    "FRED:GFDEGDQ188S",
+    "FRED:GDPC1",
+    "FRED:GDPPOT",
+    "IMF:GGXONLB_G01_GDP_PT",
+    "IMF:GGXWDG_NGDP",
+    "IMF:NGDP_RPCH"
+  ],
+  "original_window": "1967–2000",
+  "modern_window": "2001–2025",
+  "metric_name": "Bohn fiscal reaction slope ρ (primary balance on lagged debt)",
+  "metric_unit": "slope ρ",
+  "original_estimate": 0.06375946122917349,
+  "modern_estimate": -0.06614308000565018,
+  "delta_abs": -0.12990254123482367,
+  "delta_pct": -203.73845501596875,
+  "p_value_modern": 0.024880461696634854,
+  "verdict": "Refuted / Reversed",
+  "verdict_rationale": "US fiscal policy underwent a statistically significant sign reversal on Bohn's sustainability test: the primary balance reaction to lagged debt flipped from ρ = +0.0638 in 1967–2000 (p = 0.0242) to ρ = −0.0661 in 2001–2025 (p = 0.0249; Chow F = 7.47, p = 0.0003).",
+  "headline_takeaway": "US fiscal policy stopped stabilising debt after 2000",
+  "sparkline": [
+    {
+      "x": "1986",
+      "y": -0.1551
+    },
+    {
+      "x": "1988",
+      "y": -0.0277
+    },
+    {
+      "x": "1991",
+      "y": -0.0026
+    },
+    {
+      "x": "1993",
+      "y": -0.0042
+    },
+    {
+      "x": "1995",
+      "y": 0.0252
+    },
+    {
+      "x": "1997",
+      "y": 0.0433
+    },
+    {
+      "x": "2000",
+      "y": 0.0658
+    },
+    {
+      "x": "2002",
+      "y": 0.0989
+    },
+    {
+      "x": "2004",
+      "y": 0.1095
+    },
+    {
+      "x": "2007",
+      "y": 0.0921
+    },
+    {
+      "x": "2009",
+      "y": -0.0634
+    },
+    {
+      "x": "2011",
+      "y": -0.113
+    },
+    {
+      "x": "2014",
+      "y": -0.0169
+    },
+    {
+      "x": "2016",
+      "y": 0.0023
+    },
+    {
+      "x": "2018",
+      "y": -0.0071
+    },
+    {
+      "x": "2020",
+      "y": -0.0294
+    },
+    {
+      "x": "2023",
+      "y": -0.0452
+    },
+    {
+      "x": "2025",
+      "y": -0.0585
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "The US primary fiscal surplus responds positively and significantly to lagged debt-to-GDP ratios (ρ > 0), satisfying the intertemporal budget constraint.",
+  "methodology_summary": "Annual US HAC OLS Bohn (1998) fiscal reaction function regressing reconstructed federal primary balance (FYFSGDA188S + FYOIGDA188S) on lagged debt/GDP (GFDEGDQ188S YS mean) and CBO output gap (1967–2000 vs 2001–2025) with Chow F-test, pre-COVID sensitivity, and IMF G7 & 21-AE panel FE cross-checks.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1967–2000",
+      "n_obs": 34,
+      "estimate": 0.06375946122917349,
+      "std_error": 0.02829620819540707,
+      "p_value": 0.02424109641476065,
+      "r_squared": 0.45294576142174503,
+      "extra": {
+        "output_gap_gamma": 0.3099,
+        "output_gap_p": 0.00263,
+        "mean_primary_bal_pct_gdp": -0.109,
+        "mean_debt_pct_gdp": 44.65
+      }
+    },
+    "modern": {
+      "window": "2001–2025",
+      "n_obs": 25,
+      "estimate": -0.06614308000565018,
+      "std_error": 0.0294853324644338,
+      "p_value": 0.024880461696634854,
+      "r_squared": 0.4720490146113743,
+      "extra": {
+        "output_gap_gamma": 1.2318,
+        "output_gap_p": 4.3766755639317496e-05,
+        "pre_covid_2001_2019_rho": -0.0127,
+        "pre_covid_2001_2019_p": 0.6701,
+        "welch_t_stat": -3.179,
+        "welch_p": 0.002433423262369715,
+        "imf_g7_fe_rho_2001_2025": -0.0274,
+        "imf_g7_fe_p": 0.1748,
+        "imf_ae21_fe_rho_2001_2025": -0.0172,
+        "imf_ae21_fe_p": 0.3173,
+        "us_primary_2020_fred_pct": -12.21,
+        "us_primary_2020_imf_pct": -12.08,
+        "us_debt_2025_pct_gdp": 120.34,
+        "us_interest_2025_pct_gdp": 3.94
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Chow Structural Break F-Test",
+      "statistic": 7.467396529171349,
+      "p_value": 0.00029299397046596943,
+      "break_year": 2001
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year (20-year trailing window end)",
+    "y_label": "US Bohn fiscal reaction slope ρ (primary surplus on lagged debt)",
+    "y_unit": "slope ρ",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1986",
+      "2000"
+    ],
+    "regime_markers": [
+      {
+        "x": "2001",
+        "label": "Post-2000 fiscal break"
+      },
+      {
+        "x": "2009",
+        "label": "GFC stimulus"
+      },
+      {
+        "x": "2020",
+        "label": "COVID deficit surge"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2004",
+        "y": 0.1095,
+        "title": "Stabilising era peak (+0.109)",
+        "subtitle": "1967–2000 full-sample Bohn ρ = +0.064 (p = 0.0242)"
+      },
+      {
+        "x": "2025",
+        "y": -0.0585,
+        "title": "Sign reversal (−0.059)",
+        "subtitle": "2001–2025 US ρ = −0.066 (p = 0.0249; Chow p = 0.0003)"
+      }
+    ],
+    "series": [
+      {
+        "id": "us_bohn_roll20_rho",
+        "label": "Rolling 20-yr US Bohn fiscal reaction slope ρ",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1986",
+            "y": -0.1551
+          },
+          {
+            "x": "1987",
+            "y": -0.0622
+          },
+          {
+            "x": "1988",
+            "y": -0.0277
+          },
+          {
+            "x": "1989",
+            "y": -0.0078
+          },
+          {
+            "x": "1990",
+            "y": -0.0055
+          },
+          {
+            "x": "1991",
+            "y": -0.0026
+          },
+          {
+            "x": "1992",
+            "y": -0.0084
+          },
+          {
+            "x": "1993",
+            "y": -0.0042
+          },
+          {
+            "x": "1994",
+            "y": 0.013
+          },
+          {
+            "x": "1995",
+            "y": 0.0252
+          },
+          {
+            "x": "1996",
+            "y": 0.0325
+          },
+          {
+            "x": "1997",
+            "y": 0.0433
+          },
+          {
+            "x": "1998",
+            "y": 0.0484
+          },
+          {
+            "x": "1999",
+            "y": 0.0583
+          },
+          {
+            "x": "2000",
+            "y": 0.0658
+          },
+          {
+            "x": "2001",
+            "y": 0.0911
+          },
+          {
+            "x": "2002",
+            "y": 0.0989
+          },
+          {
+            "x": "2003",
+            "y": 0.1065
+          },
+          {
+            "x": "2004",
+            "y": 0.1095
+          },
+          {
+            "x": "2005",
+            "y": 0.1013
+          },
+          {
+            "x": "2006",
+            "y": 0.0843
+          },
+          {
+            "x": "2007",
+            "y": 0.0921
+          },
+          {
+            "x": "2008",
+            "y": 0.0719
+          },
+          {
+            "x": "2009",
+            "y": -0.0634
+          },
+          {
+            "x": "2010",
+            "y": -0.1524
+          },
+          {
+            "x": "2011",
+            "y": -0.113
+          },
+          {
+            "x": "2012",
+            "y": -0.0846
+          },
+          {
+            "x": "2013",
+            "y": -0.0406
+          },
+          {
+            "x": "2014",
+            "y": -0.0169
+          },
+          {
+            "x": "2015",
+            "y": -0.0033
+          },
+          {
+            "x": "2016",
+            "y": 0.0023
+          },
+          {
+            "x": "2017",
+            "y": 0.001
+          },
+          {
+            "x": "2018",
+            "y": -0.0071
+          },
+          {
+            "x": "2019",
+            "y": -0.0172
+          },
+          {
+            "x": "2020",
+            "y": -0.0294
+          },
+          {
+            "x": "2021",
+            "y": -0.0543
+          },
+          {
+            "x": "2022",
+            "y": -0.0443
+          },
+          {
+            "x": "2023",
+            "y": -0.0452
+          },
+          {
+            "x": "2024",
+            "y": -0.0514
+          },
+          {
+            "x": "2025",
+            "y": -0.0585
+          }
+        ]
+      },
+      {
+        "id": "us_bohn_1967_2000_bench",
+        "label": "1967–2000 Bohn benchmark (ρ = +0.064)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1986",
+            "y": 0.0638
+          },
+          {
+            "x": "1987",
+            "y": 0.0638
+          },
+          {
+            "x": "1988",
+            "y": 0.0638
+          },
+          {
+            "x": "1989",
+            "y": 0.0638
+          },
+          {
+            "x": "1990",
+            "y": 0.0638
+          },
+          {
+            "x": "1991",
+            "y": 0.0638
+          },
+          {
+            "x": "1992",
+            "y": 0.0638
+          },
+          {
+            "x": "1993",
+            "y": 0.0638
+          },
+          {
+            "x": "1994",
+            "y": 0.0638
+          },
+          {
+            "x": "1995",
+            "y": 0.0638
+          },
+          {
+            "x": "1996",
+            "y": 0.0638
+          },
+          {
+            "x": "1997",
+            "y": 0.0638
+          },
+          {
+            "x": "1998",
+            "y": 0.0638
+          },
+          {
+            "x": "1999",
+            "y": 0.0638
+          },
+          {
+            "x": "2000",
+            "y": 0.0638
+          },
+          {
+            "x": "2001",
+            "y": 0.0638
+          },
+          {
+            "x": "2002",
+            "y": 0.0638
+          },
+          {
+            "x": "2003",
+            "y": 0.0638
+          },
+          {
+            "x": "2004",
+            "y": 0.0638
+          },
+          {
+            "x": "2005",
+            "y": 0.0638
+          },
+          {
+            "x": "2006",
+            "y": 0.0638
+          },
+          {
+            "x": "2007",
+            "y": 0.0638
+          },
+          {
+            "x": "2008",
+            "y": 0.0638
+          },
+          {
+            "x": "2009",
+            "y": 0.0638
+          },
+          {
+            "x": "2010",
+            "y": 0.0638
+          },
+          {
+            "x": "2011",
+            "y": 0.0638
+          },
+          {
+            "x": "2012",
+            "y": 0.0638
+          },
+          {
+            "x": "2013",
+            "y": 0.0638
+          },
+          {
+            "x": "2014",
+            "y": 0.0638
+          },
+          {
+            "x": "2015",
+            "y": 0.0638
+          },
+          {
+            "x": "2016",
+            "y": 0.0638
+          },
+          {
+            "x": "2017",
+            "y": 0.0638
+          },
+          {
+            "x": "2018",
+            "y": 0.0638
+          },
+          {
+            "x": "2019",
+            "y": 0.0638
+          },
+          {
+            "x": "2020",
+            "y": 0.0638
+          },
+          {
+            "x": "2021",
+            "y": 0.0638
+          },
+          {
+            "x": "2022",
+            "y": 0.0638
+          },
+          {
+            "x": "2023",
+            "y": 0.0638
+          },
+          {
+            "x": "2024",
+            "y": 0.0638
+          },
+          {
+            "x": "2025",
+            "y": 0.0638
+          }
+        ]
+      },
+      {
+        "id": "bohn_zero_boundary",
+        "label": "Intertemporal sustainability boundary (ρ = 0)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Henning Bohn (1998) introduced the canonical test of sovereign fiscal sustainability: if a government systematically improves its primary balance whenever lagged public debt rises (ρ > 0 after controlling for the business cycle), the intertemporal budget constraint holds even amid war and recession shocks. Reconstructing the US federal primary balance (FYFSGDA188S + FYOIGDA188S, matching IMF Fiscal Monitor GGXONLB closely—e.g. −12.21% vs −12.08% in 2020) and regressing it on lagged federal debt/GDP (GFDEGDQ188S) and the CBO output gap over 1967–2000 (n = 34) reproduces Bohn's QJE benchmark closely: ρ = +0.0638 (HAC SE 0.0283, p = 0.0242, R² = 0.453).\n\nSince 2001, that self-correcting fiscal mechanism has reversed completely. Across 2001–2025 (n = 25), the US Bohn reaction slope turned significantly negative at ρ = −0.0661 (HAC SE 0.0295, p = 0.0249, R² = 0.472)—higher inherited debt coincided with wider, not narrower, primary deficits. Both the exact Chow structural-break test (F = 7.47, p = 0.0003) and Welch slope test (t = −3.18, p = 0.0024) decisively reject parameter stability.\n\nNor is this reversal merely a COVID-19 anomaly. Even restricting the modern sample to pre-pandemic 2001–2019 (n = 19) already erases the positive response (ρ = −0.0127, p = 0.6701), and panel fixed-effects regressions on IMF Fiscal Monitor data confirm the same loss of fiscal stabilisation across both the G7 (ρ = −0.0274, p = 0.1748) and 21 advanced economies (ρ = −0.0172, p = 0.3173). With US federal debt near 120.3% of GDP and net interest at 3.94% in 2025, fiscal policy has stepped off Bohn's sustainable path.",
+  "data_sources": [
+    {
+      "provider": "FRED",
+      "series_id": "FYFSGDA188S",
+      "label": "FRED US federal surplus or deficit % GDP (FYFSGDA188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYFSGDA188S",
+      "fetched_at": "2026-12-30T19:26:27Z",
+      "start_date": "1929-01-01",
+      "end_date": "2025-01-01",
+      "observation_count": 97,
+      "transformation": "Added to positive FYOIGDA188S to reconstruct annual US primary fiscal balance 1967–2025"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "FYOIGDA188S",
+      "label": "FRED US federal net interest outlays % GDP (FYOIGDA188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYOIGDA188S",
+      "fetched_at": "2026-12-30T19:26:26Z",
+      "start_date": "1940-01-01",
+      "end_date": "2025-01-01",
+      "observation_count": 86,
+      "transformation": "Added to FYFSGDA188S to form primary surplus/deficit % GDP (verified vs IMF GGXONLB)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GFDEGDQ188S",
+      "label": "FRED US federal public debt % GDP (GFDEGDQ188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
+      "fetched_at": "2026-12-30T19:26:25Z",
+      "start_date": "1966-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 243,
+      "transformation": "Resampled to annual mean (YS) and lagged 1 year (d_{t-1})"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDPC1",
+      "label": "FRED US real GDP (GDPC1)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "fetched_at": "2026-12-30T19:26:08Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Inner-joined to GDPPOT for annual output-gap cyclical control"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDPPOT",
+      "label": "FRED CBO real potential GDP (GDPPOT)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPPOT",
+      "fetched_at": "2026-12-30T19:26:17Z",
+      "start_date": "1949-01-01",
+      "end_date": "2036-10-01",
+      "observation_count": 352,
+      "transformation": "Inner-joined to realised GDPC1 (strictly clips post-2026 projections)"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "GGXONLB_G01_GDP_PT",
+      "label": "IMF Fiscal Monitor primary balance % GDP (GGXONLB_G01_GDP_PT)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGXONLB_G01_GDP_PT",
+      "fetched_at": "2026-12-30T19:24:42Z",
+      "start_date": "1990",
+      "end_date": "2031",
+      "observation_count": 7606,
+      "transformation": "Filtered to G7 & 21-AE countries, clipped <= 2025 for international Bohn FE panel"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "GGXWDG_NGDP",
+      "label": "IMF WEO general government gross debt % GDP (GGXWDG_NGDP)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP",
+      "fetched_at": "2026-12-30T19:24:38Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 8098,
+      "transformation": "Filtered to G7 & 21-AE countries, lagged 1 year, clipped <= 2025"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "NGDP_RPCH",
+      "label": "IMF WEO real GDP growth % (NGDP_RPCH)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+      "fetched_at": "2026-12-30T19:24:41Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10921,
+      "transformation": "Filtered to G7 & 21-AE countries, cyclical control in IMF Bohn FE panel"
+    }
+  ]
+}

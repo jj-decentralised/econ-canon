@@ -1,0 +1,1027 @@
+{
+  "id": "REP-35",
+  "slug": "rep-35-drehmann-juselius-credit-gdp-gap",
+  "title": "Basel III credit-to-GDP gap as a banking crisis warning",
+  "paper_title": "Evaluating early warning indicators of banking crises: Satisfying policy requirements",
+  "paper_authors": "Mathias Drehmann & Mikael Juselius",
+  "paper_year": 2014,
+  "paper_doi": "10.1016/j.ijforecast.2013.10.002",
+  "paper_slug": "drehmann-2014-evaluating-early-warning-indicators-banking",
+  "theme": "Banking Crises & Credit Cycles",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "BIS",
+    "IMF",
+    "JST Macrohistory",
+    "FRED"
+  ],
+  "series_ids": [
+    "BIS:WS_CREDIT_GAP",
+    "BIS:WS_TC",
+    "IMF:NGDP_RPCH",
+    "JST Macrohistory:JSTdatasetR6",
+    "FRED:QUSPAM770A",
+    "FRED:QGBPAM770A",
+    "FRED:QCNPAM770A",
+    "FRED:QDEPAM770A",
+    "FRED:QJPPAM770A"
+  ],
+  "original_window": "1980–2012",
+  "modern_window": "2013–2022",
+  "metric_name": "3-year ahead real GDP growth impact of +10pp Basel III credit-gap breach",
+  "metric_unit": "pp (3-yr GDP)",
+  "original_estimate": -3.028019,
+  "modern_estimate": 2.313213,
+  "delta_abs": 5.341232,
+  "delta_pct": 176.39,
+  "p_value_modern": 0.0036735135972755972,
+  "verdict": "Refuted / Reversed",
+  "verdict_rationale": "The estimate shifted from −3.028 pp (3-yr GDP) (1980–2012) to +2.313 pp (3-yr GDP) (2013–2022, p = 0.0037), triggering the Refuted / Reversed rule (structural break p < 0.0001).",
+  "headline_takeaway": "Basel III credit-gap warning inverted amid post-2012 trend distortions",
+  "sparkline": [
+    {
+      "x": "1970",
+      "y": 0.0
+    },
+    {
+      "x": "1973",
+      "y": 3.33
+    },
+    {
+      "x": "1977",
+      "y": 5.26
+    },
+    {
+      "x": "1980",
+      "y": 8.99
+    },
+    {
+      "x": "1983",
+      "y": 11.61
+    },
+    {
+      "x": "1986",
+      "y": 19.83
+    },
+    {
+      "x": "1990",
+      "y": 28.06
+    },
+    {
+      "x": "1993",
+      "y": 22.66
+    },
+    {
+      "x": "1996",
+      "y": 12.86
+    },
+    {
+      "x": "2000",
+      "y": 21.27
+    },
+    {
+      "x": "2003",
+      "y": 17.31
+    },
+    {
+      "x": "2006",
+      "y": 26.02
+    },
+    {
+      "x": "2009",
+      "y": 45.93
+    },
+    {
+      "x": "2013",
+      "y": 19.77
+    },
+    {
+      "x": "2016",
+      "y": 25.0
+    },
+    {
+      "x": "2019",
+      "y": 6.4
+    },
+    {
+      "x": "2023",
+      "y": 2.91
+    },
+    {
+      "x": "2026",
+      "y": 0.0
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "A private credit-to-GDP gap exceeding +10 percentage points provides the best medium-term early warning signal of systemic banking crises 1–3 years ahead.",
+  "methodology_summary": "Entity fixed-effects panel OLS (`panel_fe_ols`, country-clustered SEs) across 43 BIS economies testing whether breaching the Basel III +10pp credit-to-GDP gap threshold (BIS WS_CREDIT_GAP, CG_DTYPE=C) predicts lower subsequent three-year compounded real GDP growth (IMF NGDP_RPCH, realised <= 2025) over 1980–2012 (n = 1,145) versus 2013–2022 (n = 430, realised through 2025). Companion checks isolate pre-COVID 2013–2016 breaches, continuous gap slopes, JST 18-country crisis noise-to-signal ratios, and G5 FRED private credit/GDP levels through 2026-Q2.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1980–2012",
+      "n_obs": 1145,
+      "estimate": -3.028019,
+      "std_error": 0.651154,
+      "p_value": 3.315584114023096e-06,
+      "r_squared": 0.034243,
+      "extra": {
+        "n_countries": 43.0,
+        "continuous_gap_slope": -0.0952,
+        "continuous_gap_p": 0.00273,
+        "jst_1970_2012_nts": 0.4276,
+        "jst_1970_2012_auroc": 0.6792,
+        "jst_1970_2012_tpr_pct": 44.3,
+        "jst_1970_2012_fpr_pct": 18.9,
+        "bis_mean_breach_share_pct": 16.92
+      }
+    },
+    "modern": {
+      "window": "2013–2022",
+      "n_obs": 430,
+      "estimate": 2.313213,
+      "std_error": 0.79631,
+      "p_value": 0.0036735135972755972,
+      "r_squared": 0.025503,
+      "extra": {
+        "n_countries": 43.0,
+        "continuous_gap_slope": 0.0857,
+        "continuous_gap_p": 0.00141,
+        "excovid_2013_2016_breach_coef": -0.9217,
+        "excovid_2013_2016_p": 0.4408,
+        "jst_2009_2017_breaches": 41.0,
+        "jst_2009_2017_crises": 0.0,
+        "bis_breach_share_2026q2_pct": 0.0,
+        "bis_median_credit_gdp_2026q2_pct": 131.5,
+        "fred_usa_credit_gdp_pct": 142.5,
+        "fred_gbr_credit_gdp_pct": 130.0,
+        "fred_chn_credit_gdp_pct": 202.1,
+        "fred_deu_credit_gdp_pct": 135.1,
+        "fred_jpn_credit_gdp_pct": 173.5
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 5.192492,
+      "p_value": 2.502672323250375e-07,
+      "break_year": 2013
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Share of BIS economies breaching +10pp gap",
+    "y_unit": "% of economies",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1970",
+      "2012"
+    ],
+    "regime_markers": [
+      {
+        "x": "1990",
+        "label": "Nordic / Japan bust"
+      },
+      {
+        "x": "2008",
+        "label": "Global Financial Crisis"
+      },
+      {
+        "x": "2013",
+        "label": "Basel III CCyB rollout"
+      },
+      {
+        "x": "2020",
+        "label": "COVID GDP-denominator spike"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2008",
+        "y": 44.2,
+        "title": "GFC warning peak (44.2%)",
+        "subtitle": "Annual mean peaked at 44.2% of BIS economies in 2008"
+      },
+      {
+        "x": "2020",
+        "y": 22.7,
+        "title": "Lockdown distortion (22.7%)",
+        "subtitle": "GDP collapse mechanically spiked credit gaps before rebound"
+      },
+      {
+        "x": "2026",
+        "y": 0.0,
+        "title": "Zero breaches (0.0%)",
+        "subtitle": "0 of 43 BIS economies above +10pp in 2026-Q2"
+      }
+    ],
+    "series": [
+      {
+        "id": "bis_breach_share",
+        "label": "BIS economies above +10pp credit-to-GDP gap",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1970",
+            "y": 0.0
+          },
+          {
+            "x": "1971",
+            "y": 0.0
+          },
+          {
+            "x": "1972",
+            "y": 1.79
+          },
+          {
+            "x": "1973",
+            "y": 3.33
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 5.26
+          },
+          {
+            "x": "1978",
+            "y": 11.84
+          },
+          {
+            "x": "1979",
+            "y": 7.76
+          },
+          {
+            "x": "1980",
+            "y": 8.99
+          },
+          {
+            "x": "1981",
+            "y": 8.1
+          },
+          {
+            "x": "1982",
+            "y": 4.46
+          },
+          {
+            "x": "1983",
+            "y": 11.61
+          },
+          {
+            "x": "1984",
+            "y": 9.82
+          },
+          {
+            "x": "1985",
+            "y": 13.39
+          },
+          {
+            "x": "1986",
+            "y": 19.83
+          },
+          {
+            "x": "1987",
+            "y": 26.72
+          },
+          {
+            "x": "1988",
+            "y": 25.63
+          },
+          {
+            "x": "1989",
+            "y": 23.33
+          },
+          {
+            "x": "1990",
+            "y": 28.06
+          },
+          {
+            "x": "1991",
+            "y": 29.03
+          },
+          {
+            "x": "1992",
+            "y": 20.97
+          },
+          {
+            "x": "1993",
+            "y": 22.66
+          },
+          {
+            "x": "1994",
+            "y": 10.87
+          },
+          {
+            "x": "1995",
+            "y": 5.26
+          },
+          {
+            "x": "1996",
+            "y": 12.86
+          },
+          {
+            "x": "1997",
+            "y": 17.86
+          },
+          {
+            "x": "1998",
+            "y": 18.57
+          },
+          {
+            "x": "1999",
+            "y": 15.0
+          },
+          {
+            "x": "2000",
+            "y": 21.27
+          },
+          {
+            "x": "2001",
+            "y": 22.22
+          },
+          {
+            "x": "2002",
+            "y": 25.0
+          },
+          {
+            "x": "2003",
+            "y": 17.31
+          },
+          {
+            "x": "2004",
+            "y": 18.59
+          },
+          {
+            "x": "2005",
+            "y": 20.87
+          },
+          {
+            "x": "2006",
+            "y": 26.02
+          },
+          {
+            "x": "2007",
+            "y": 36.63
+          },
+          {
+            "x": "2008",
+            "y": 44.19
+          },
+          {
+            "x": "2009",
+            "y": 45.93
+          },
+          {
+            "x": "2010",
+            "y": 36.63
+          },
+          {
+            "x": "2011",
+            "y": 23.84
+          },
+          {
+            "x": "2012",
+            "y": 26.16
+          },
+          {
+            "x": "2013",
+            "y": 19.77
+          },
+          {
+            "x": "2014",
+            "y": 22.09
+          },
+          {
+            "x": "2015",
+            "y": 31.4
+          },
+          {
+            "x": "2016",
+            "y": 25.0
+          },
+          {
+            "x": "2017",
+            "y": 7.56
+          },
+          {
+            "x": "2018",
+            "y": 6.4
+          },
+          {
+            "x": "2019",
+            "y": 6.4
+          },
+          {
+            "x": "2020",
+            "y": 22.67
+          },
+          {
+            "x": "2021",
+            "y": 17.44
+          },
+          {
+            "x": "2022",
+            "y": 8.72
+          },
+          {
+            "x": "2023",
+            "y": 2.91
+          },
+          {
+            "x": "2024",
+            "y": 0.58
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          },
+          {
+            "x": "2026",
+            "y": 0.0
+          }
+        ]
+      },
+      {
+        "id": "orig_period_mean",
+        "label": "1970–2012 average (16.9%)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1970",
+            "y": 16.92
+          },
+          {
+            "x": "1971",
+            "y": 16.92
+          },
+          {
+            "x": "1972",
+            "y": 16.92
+          },
+          {
+            "x": "1973",
+            "y": 16.92
+          },
+          {
+            "x": "1974",
+            "y": 16.92
+          },
+          {
+            "x": "1975",
+            "y": 16.92
+          },
+          {
+            "x": "1976",
+            "y": 16.92
+          },
+          {
+            "x": "1977",
+            "y": 16.92
+          },
+          {
+            "x": "1978",
+            "y": 16.92
+          },
+          {
+            "x": "1979",
+            "y": 16.92
+          },
+          {
+            "x": "1980",
+            "y": 16.92
+          },
+          {
+            "x": "1981",
+            "y": 16.92
+          },
+          {
+            "x": "1982",
+            "y": 16.92
+          },
+          {
+            "x": "1983",
+            "y": 16.92
+          },
+          {
+            "x": "1984",
+            "y": 16.92
+          },
+          {
+            "x": "1985",
+            "y": 16.92
+          },
+          {
+            "x": "1986",
+            "y": 16.92
+          },
+          {
+            "x": "1987",
+            "y": 16.92
+          },
+          {
+            "x": "1988",
+            "y": 16.92
+          },
+          {
+            "x": "1989",
+            "y": 16.92
+          },
+          {
+            "x": "1990",
+            "y": 16.92
+          },
+          {
+            "x": "1991",
+            "y": 16.92
+          },
+          {
+            "x": "1992",
+            "y": 16.92
+          },
+          {
+            "x": "1993",
+            "y": 16.92
+          },
+          {
+            "x": "1994",
+            "y": 16.92
+          },
+          {
+            "x": "1995",
+            "y": 16.92
+          },
+          {
+            "x": "1996",
+            "y": 16.92
+          },
+          {
+            "x": "1997",
+            "y": 16.92
+          },
+          {
+            "x": "1998",
+            "y": 16.92
+          },
+          {
+            "x": "1999",
+            "y": 16.92
+          },
+          {
+            "x": "2000",
+            "y": 16.92
+          },
+          {
+            "x": "2001",
+            "y": 16.92
+          },
+          {
+            "x": "2002",
+            "y": 16.92
+          },
+          {
+            "x": "2003",
+            "y": 16.92
+          },
+          {
+            "x": "2004",
+            "y": 16.92
+          },
+          {
+            "x": "2005",
+            "y": 16.92
+          },
+          {
+            "x": "2006",
+            "y": 16.92
+          },
+          {
+            "x": "2007",
+            "y": 16.92
+          },
+          {
+            "x": "2008",
+            "y": 16.92
+          },
+          {
+            "x": "2009",
+            "y": 16.92
+          },
+          {
+            "x": "2010",
+            "y": 16.92
+          },
+          {
+            "x": "2011",
+            "y": 16.92
+          },
+          {
+            "x": "2012",
+            "y": 16.92
+          },
+          {
+            "x": "2013",
+            "y": null
+          },
+          {
+            "x": "2014",
+            "y": null
+          },
+          {
+            "x": "2015",
+            "y": null
+          },
+          {
+            "x": "2016",
+            "y": null
+          },
+          {
+            "x": "2017",
+            "y": null
+          },
+          {
+            "x": "2018",
+            "y": null
+          },
+          {
+            "x": "2019",
+            "y": null
+          },
+          {
+            "x": "2020",
+            "y": null
+          },
+          {
+            "x": "2021",
+            "y": null
+          },
+          {
+            "x": "2022",
+            "y": null
+          },
+          {
+            "x": "2023",
+            "y": null
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "mod_period_mean",
+        "label": "2013–2026 average (12.7%)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": null
+          },
+          {
+            "x": "1997",
+            "y": null
+          },
+          {
+            "x": "1998",
+            "y": null
+          },
+          {
+            "x": "1999",
+            "y": null
+          },
+          {
+            "x": "2000",
+            "y": null
+          },
+          {
+            "x": "2001",
+            "y": null
+          },
+          {
+            "x": "2002",
+            "y": null
+          },
+          {
+            "x": "2003",
+            "y": null
+          },
+          {
+            "x": "2004",
+            "y": null
+          },
+          {
+            "x": "2005",
+            "y": null
+          },
+          {
+            "x": "2006",
+            "y": null
+          },
+          {
+            "x": "2007",
+            "y": null
+          },
+          {
+            "x": "2008",
+            "y": null
+          },
+          {
+            "x": "2009",
+            "y": null
+          },
+          {
+            "x": "2010",
+            "y": null
+          },
+          {
+            "x": "2011",
+            "y": null
+          },
+          {
+            "x": "2012",
+            "y": null
+          },
+          {
+            "x": "2013",
+            "y": 12.66
+          },
+          {
+            "x": "2014",
+            "y": 12.66
+          },
+          {
+            "x": "2015",
+            "y": 12.66
+          },
+          {
+            "x": "2016",
+            "y": 12.66
+          },
+          {
+            "x": "2017",
+            "y": 12.66
+          },
+          {
+            "x": "2018",
+            "y": 12.66
+          },
+          {
+            "x": "2019",
+            "y": 12.66
+          },
+          {
+            "x": "2020",
+            "y": 12.66
+          },
+          {
+            "x": "2021",
+            "y": 12.66
+          },
+          {
+            "x": "2022",
+            "y": 12.66
+          },
+          {
+            "x": "2023",
+            "y": 12.66
+          },
+          {
+            "x": "2024",
+            "y": 12.66
+          },
+          {
+            "x": "2025",
+            "y": 12.66
+          },
+          {
+            "x": "2026",
+            "y": 12.66
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Borio & Lowe (2002) and Drehmann & Juselius (2014) elevated the one-sided Hodrick–Prescott credit-to-GDP gap above +10 percentage points into the Basel III benchmark for countercyclical capital buffers. Before 2013, the indicator worked impressively: across 43 BIS economies over 1980–2012 (n = 1145), breaching +10pp predicted a 3.03 percentage-point cumulative shortfall in subsequent three-year real GDP growth (β = −3.03, SE = 0.65, p < 0.0001), while on the 18-country JST crisis panel (1970–2012) it delivered a noise-to-signal ratio of 0.43 and an AUROC of 0.679.\n\nAfter Basel III adoption (2013–2022, n = 430, realised growth through 2025), the predictive sign inverted completely: +10pp gap breaches were followed by +2.31 percentage points higher three-year real GDP growth (SE = 0.80, p = 0.0037; Welch structural break t = +5.19, p < 0.0001). Continuous gap slopes flipped identically from −0.095 to +0.086, while JST logged 41 gap breaches and 0 systemic crises during 2009–2017.\n\nTwo forces drove this breakdown. Even before the pandemic (2013–2016, realised through 2019), the growth penalty had already attenuated to statistical insignificance (−0.92 pp, p = 0.441) as prolonged post-GFC deleveraging warped the HP trend. Then in 2020, pandemic lockdowns slashed nominal GDP, mechanically pushing 22.7% of BIS economies above +10pp immediately ahead of the 2021–2023 reopening boom. By 2026-Q2, rapid nominal GDP inflation reduced gap breaches to 0.0% (0/43 economies), even though G5 private credit levels remain substantial (China 202.1%, Japan 173.5%, US 142.5%, UK 130.0%, Germany 135.1%).",
+  "data_sources": [
+    {
+      "provider": "BIS",
+      "series_id": "WS_CREDIT_GAP",
+      "label": "BIS private non-financial credit-to-GDP gap (WS_CREDIT_GAP)",
+      "url": "https://data.bis.org/static/bulk/WS_CREDIT_GAP_csv_col.zip",
+      "fetched_at": "2026-12-30T19:49:01Z",
+      "start_date": "1947-Q4",
+      "end_date": "2026-Q2",
+      "observation_count": 24752,
+      "transformation": "Filtered to CG_DTYPE=C across 43 sovereign countries (excl. XM); annual mean gap and +10pp Basel III breach dummy"
+    },
+    {
+      "provider": "BIS",
+      "series_id": "WS_TC",
+      "label": "BIS total private non-financial credit to GDP (WS_TC)",
+      "url": "https://data.bis.org/static/bulk/WS_TC_csv_col.zip",
+      "fetched_at": "2026-12-30T19:49:02Z",
+      "start_date": "1940-Q2",
+      "end_date": "2026-Q2",
+      "observation_count": 188399,
+      "transformation": "Filtered to TC_BORROWERS=P, UNIT_TYPE=770 (% GDP) across 43 countries for 2026-Q2 context"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "NGDP_RPCH",
+      "label": "IMF WEO real GDP growth (NGDP_RPCH)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+      "fetched_at": "2026-12-30T19:24:41Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10921,
+      "transformation": "Filtered to sovereign countries and sliced <= 2025 (realised only); compounded strictly consecutive 3-year forward real GDP growth"
+    },
+    {
+      "provider": "JST Macrohistory",
+      "series_id": "JSTdatasetR6",
+      "label": "JST Macrohistory R6 systemic banking crisis indicator",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "fetched_at": "2026-12-30T19:24:11Z",
+      "start_date": "1870",
+      "end_date": "2020",
+      "observation_count": 2718,
+      "transformation": "18-country 1–3 year ahead crisis noise-to-signal and AUROC verification (1970–2012 vs 2009–2017)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "QUSPAM770A",
+      "label": "BIS/FRED US private non-financial credit to GDP (QUSPAM770A)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QUSPAM770A",
+      "fetched_at": "2026-12-30T19:26:38Z",
+      "start_date": "1947-10-01",
+      "end_date": "2026-04-01",
+      "observation_count": 315,
+      "transformation": "Latest 2026-Q2 G5 private credit surveillance level"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "QGBPAM770A",
+      "label": "BIS/FRED UK private non-financial credit to GDP (QGBPAM770A)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QGBPAM770A",
+      "fetched_at": "2026-12-30T19:26:38Z",
+      "start_date": "1963-01-01",
+      "end_date": "2026-04-01",
+      "observation_count": 254,
+      "transformation": "Latest 2026-Q2 G5 private credit surveillance level"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "QCNPAM770A",
+      "label": "BIS/FRED China private non-financial credit to GDP (QCNPAM770A)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QCNPAM770A",
+      "fetched_at": "2026-12-30T19:26:39Z",
+      "start_date": "1985-10-01",
+      "end_date": "2026-04-01",
+      "observation_count": 163,
+      "transformation": "Latest 2026-Q2 G5 private credit surveillance level"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "QDEPAM770A",
+      "label": "BIS/FRED Germany private non-financial credit to GDP (QDEPAM770A)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QDEPAM770A",
+      "fetched_at": "2026-12-30T19:26:39Z",
+      "start_date": "1960-10-01",
+      "end_date": "2026-04-01",
+      "observation_count": 263,
+      "transformation": "Latest 2026-Q2 G5 private credit surveillance level"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "QJPPAM770A",
+      "label": "BIS/FRED Japan private non-financial credit to GDP (QJPPAM770A)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=QJPPAM770A",
+      "fetched_at": "2026-12-30T19:26:40Z",
+      "start_date": "1964-10-01",
+      "end_date": "2026-04-01",
+      "observation_count": 247,
+      "transformation": "Latest 2026-Q2 G5 private credit surveillance level"
+    }
+  ]
+}

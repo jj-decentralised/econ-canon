@@ -1,0 +1,918 @@
+{
+  "id": "REP-63",
+  "slug": "rep-63-obstfeld-trilemma-global-financial-cycle",
+  "title": "Monetary policy trilemma versus the global financial cycle",
+  "paper_title": "The Trilemma in History: Tradeoffs Among Exchange Rates, Monetary Policies, and Capital Mobility",
+  "paper_authors": "Maurice Obstfeld, Jay C. Shambaugh & Alan M. Taylor",
+  "paper_year": 2005,
+  "paper_doi": "10.1162/0034653054638300",
+  "paper_slug": "obstfeld-2005-trilemma-history-tradeoffs-among-exchange",
+  "theme": "Trade, Exchange Rates & Globalisation",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "JST Macrohistory",
+    "BIS",
+    "FRED"
+  ],
+  "series_ids": [
+    "JST Macrohistory:JSTdatasetR6",
+    "BIS:WS_CBPOL",
+    "BIS:WS_GLI",
+    "FRED:FEDFUNDS",
+    "FRED:VIXCLS",
+    "FRED:DTWEXBGS"
+  ],
+  "original_window": "1870–2000 (JST floaters)",
+  "modern_window": "2013–2026 (BIS major floaters)",
+  "metric_name": "Floater policy-rate pass-through β to base/US interest rates",
+  "metric_unit": "slope β",
+  "original_estimate": 0.313359,
+  "modern_estimate": 0.585738,
+  "delta_abs": 0.272379,
+  "delta_pct": 86.92234785022929,
+  "p_value_modern": 5.126905837208953e-12,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "Floating-rate policy pass-through to US rates nearly doubled from β = 0.31 in JST 1870–2000 to 0.59 across 10 major floaters in BIS 2013–2026 (p < 0.001, ratio 1.87×, Welch break p = 0.028), classifying the study as Regime Shifted / Evolved.",
+  "headline_takeaway": "Floating rates now track US policy far closer",
+  "sparkline": [
+    {
+      "x": "1975",
+      "y": 0.248
+    },
+    {
+      "x": "1978",
+      "y": 0.1991
+    },
+    {
+      "x": "1981",
+      "y": 0.1643
+    },
+    {
+      "x": "1984",
+      "y": 0.2237
+    },
+    {
+      "x": "1987",
+      "y": 0.2471
+    },
+    {
+      "x": "1990",
+      "y": 0.2327
+    },
+    {
+      "x": "1993",
+      "y": 0.3546
+    },
+    {
+      "x": "1996",
+      "y": 0.4498
+    },
+    {
+      "x": "1999",
+      "y": 0.4218
+    },
+    {
+      "x": "2002",
+      "y": 0.3806
+    },
+    {
+      "x": "2005",
+      "y": 0.3094
+    },
+    {
+      "x": "2008",
+      "y": 0.2559
+    },
+    {
+      "x": "2011",
+      "y": 0.369
+    },
+    {
+      "x": "2014",
+      "y": 0.368
+    },
+    {
+      "x": "2018",
+      "y": 1.1406
+    },
+    {
+      "x": "2020",
+      "y": 0.2296
+    },
+    {
+      "x": "2023",
+      "y": 0.5651
+    },
+    {
+      "x": "2026",
+      "y": 0.5783
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Pegged exchange-rate regimes lose domestic interest-rate autonomy relative to floating regimes, though post-2008 global financial cycle tests examine whether US rates and VIX constrain floaters too.",
+  "methodology_summary": "Entity-clustered country fixed-effects panel OLS of domestic short-rate changes on base-country rate changes. For 1870–2000 (JST Macrohistory R6), Δstir for floating regimes (peg = 0, excluding base-country rows) is regressed on mapped base-country Δstir rather than JSTtrilemmaIV (which is identically zero for floaters). For 2013–2026 (BIS WS_CBPOL, FREQ=M), 12-month policy rate changes across 10 major floaters are regressed on US 12-month changes, contrasted against modern pegs (HK, DK, SA) and BIS WS_GLI offshore USD credit sensitivity to FRED:VIXCLS and FRED:DTWEXBGS.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1870–2000 (JST floaters)",
+      "n_obs": 709,
+      "estimate": 0.313359,
+      "std_error": 0.078972,
+      "p_value": 7.248902849006045e-05,
+      "r_squared": 0.09462,
+      "extra": {
+        "n_entities": 17.0,
+        "jst_pegs_beta": 0.384897,
+        "jst_pegs_nobs": 1294.0,
+        "jst_trilemma_iv_pegs_beta": 0.601176,
+        "bis_floaters_1990_2012_beta": 0.383413,
+        "rey_gli_vix_1999_2012_beta": -11.613935,
+        "rey_gli_vix_1999_2012_p": 1.971954188369206e-07
+      }
+    },
+    "modern": {
+      "window": "2013–2026 (BIS major floaters)",
+      "n_obs": 1618,
+      "estimate": 0.585738,
+      "std_error": 0.084865,
+      "p_value": 5.126905837208953e-12,
+      "r_squared": 0.605867,
+      "extra": {
+        "n_entities": 10.0,
+        "bis_pegs_2013_2026_beta": 0.829811,
+        "bis_pegs_2013_2026_r2": 0.842406,
+        "bis_mid_vs_mod_welch_p": 0.1505,
+        "rolling_10y_post_covid_peak_yr": 2025.0,
+        "rolling_10y_post_covid_peak_beta": 0.5875,
+        "rolling_10y_2018_zlb_outlier_beta": 1.1406,
+        "rey_gli_vix_2013_2026_beta": -3.455978,
+        "rey_gli_vix_2013_2026_p": 0.166278,
+        "rey_gli_usd_2007_2026_beta": -0.491759,
+        "rey_gli_usd_2007_2026_p": 0.003353,
+        "latest_offshore_usd_credit_yoy_pct": 8.052,
+        "fedfunds_bis_us_corr": 0.99085
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 2.349609,
+      "p_value": 0.02816056390006374,
+      "break_year": 2013
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "10-year rolling window end year",
+    "y_label": "Policy-rate pass-through to US rates (β)",
+    "y_unit": "slope β",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1975",
+      "2000"
+    ],
+    "regime_markers": [
+      {
+        "x": "2008",
+        "label": "Global financial crisis"
+      },
+      {
+        "x": "2013",
+        "label": "Taper / Rey dilemma era"
+      },
+      {
+        "x": "2022",
+        "label": "Synchronised global hikes"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2000",
+        "y": 0.3134,
+        "title": "JST 1870–2000 floaters",
+        "subtitle": "Historical baseline β = 0.31"
+      },
+      {
+        "x": "2025",
+        "y": 0.5875,
+        "title": "Post-COVID tightening",
+        "subtitle": "10-yr β hit 0.59 in 2025 (2013–2026: 0.59)"
+      }
+    ],
+    "series": [
+      {
+        "id": "bis_floaters_rolling_beta",
+        "label": "Rolling 10-year major floaters pass-through (BIS)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1975",
+            "y": 0.248
+          },
+          {
+            "x": "1976",
+            "y": 0.2532
+          },
+          {
+            "x": "1977",
+            "y": 0.2287
+          },
+          {
+            "x": "1978",
+            "y": 0.1991
+          },
+          {
+            "x": "1979",
+            "y": 0.2388
+          },
+          {
+            "x": "1980",
+            "y": 0.2379
+          },
+          {
+            "x": "1981",
+            "y": 0.1643
+          },
+          {
+            "x": "1982",
+            "y": 0.187
+          },
+          {
+            "x": "1983",
+            "y": 0.235
+          },
+          {
+            "x": "1984",
+            "y": 0.2237
+          },
+          {
+            "x": "1985",
+            "y": 0.217
+          },
+          {
+            "x": "1986",
+            "y": 0.229
+          },
+          {
+            "x": "1987",
+            "y": 0.2471
+          },
+          {
+            "x": "1988",
+            "y": 0.2641
+          },
+          {
+            "x": "1989",
+            "y": 0.2734
+          },
+          {
+            "x": "1990",
+            "y": 0.2327
+          },
+          {
+            "x": "1991",
+            "y": 0.3973
+          },
+          {
+            "x": "1992",
+            "y": 0.4308
+          },
+          {
+            "x": "1993",
+            "y": 0.3546
+          },
+          {
+            "x": "1994",
+            "y": 0.3426
+          },
+          {
+            "x": "1995",
+            "y": 0.4925
+          },
+          {
+            "x": "1996",
+            "y": 0.4498
+          },
+          {
+            "x": "1997",
+            "y": 0.4809
+          },
+          {
+            "x": "1998",
+            "y": 0.4987
+          },
+          {
+            "x": "1999",
+            "y": 0.4218
+          },
+          {
+            "x": "2000",
+            "y": 0.5893
+          },
+          {
+            "x": "2001",
+            "y": 0.3891
+          },
+          {
+            "x": "2002",
+            "y": 0.3806
+          },
+          {
+            "x": "2003",
+            "y": 0.367
+          },
+          {
+            "x": "2004",
+            "y": 0.3958
+          },
+          {
+            "x": "2005",
+            "y": 0.3094
+          },
+          {
+            "x": "2006",
+            "y": 0.3178
+          },
+          {
+            "x": "2007",
+            "y": 0.3218
+          },
+          {
+            "x": "2008",
+            "y": 0.2559
+          },
+          {
+            "x": "2009",
+            "y": 0.3674
+          },
+          {
+            "x": "2010",
+            "y": 0.3305
+          },
+          {
+            "x": "2011",
+            "y": 0.369
+          },
+          {
+            "x": "2012",
+            "y": 0.3721
+          },
+          {
+            "x": "2013",
+            "y": 0.3669
+          },
+          {
+            "x": "2014",
+            "y": 0.368
+          },
+          {
+            "x": "2015",
+            "y": 0.4114
+          },
+          {
+            "x": "2016",
+            "y": 0.3976
+          },
+          {
+            "x": "2017",
+            "y": 0.3639
+          },
+          {
+            "x": "2018",
+            "y": 1.1406
+          },
+          {
+            "x": "2019",
+            "y": 0.1869
+          },
+          {
+            "x": "2020",
+            "y": 0.2296
+          },
+          {
+            "x": "2021",
+            "y": 0.2347
+          },
+          {
+            "x": "2022",
+            "y": 0.4343
+          },
+          {
+            "x": "2023",
+            "y": 0.5651
+          },
+          {
+            "x": "2024",
+            "y": 0.566
+          },
+          {
+            "x": "2025",
+            "y": 0.5875
+          },
+          {
+            "x": "2026",
+            "y": 0.5783
+          }
+        ]
+      },
+      {
+        "id": "bis_pegs_rolling_beta",
+        "label": "Rolling 10-year modern pegs pass-through (HK, DK, SA)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": null
+          },
+          {
+            "x": "1997",
+            "y": null
+          },
+          {
+            "x": "1998",
+            "y": null
+          },
+          {
+            "x": "1999",
+            "y": null
+          },
+          {
+            "x": "2000",
+            "y": null
+          },
+          {
+            "x": "2001",
+            "y": null
+          },
+          {
+            "x": "2002",
+            "y": null
+          },
+          {
+            "x": "2003",
+            "y": null
+          },
+          {
+            "x": "2004",
+            "y": null
+          },
+          {
+            "x": "2005",
+            "y": null
+          },
+          {
+            "x": "2006",
+            "y": null
+          },
+          {
+            "x": "2007",
+            "y": null
+          },
+          {
+            "x": "2008",
+            "y": null
+          },
+          {
+            "x": "2009",
+            "y": 0.7239
+          },
+          {
+            "x": "2010",
+            "y": 0.6978
+          },
+          {
+            "x": "2011",
+            "y": 0.7001
+          },
+          {
+            "x": "2012",
+            "y": 0.6786
+          },
+          {
+            "x": "2013",
+            "y": 0.6732
+          },
+          {
+            "x": "2014",
+            "y": 0.6756
+          },
+          {
+            "x": "2015",
+            "y": 0.6629
+          },
+          {
+            "x": "2016",
+            "y": 0.6202
+          },
+          {
+            "x": "2017",
+            "y": 0.5996
+          },
+          {
+            "x": "2018",
+            "y": 1.1976
+          },
+          {
+            "x": "2019",
+            "y": 0.6479
+          },
+          {
+            "x": "2020",
+            "y": 0.5597
+          },
+          {
+            "x": "2021",
+            "y": 0.5577
+          },
+          {
+            "x": "2022",
+            "y": 0.6767
+          },
+          {
+            "x": "2023",
+            "y": 0.8086
+          },
+          {
+            "x": "2024",
+            "y": 0.8134
+          },
+          {
+            "x": "2025",
+            "y": 0.8309
+          },
+          {
+            "x": "2026",
+            "y": 0.8274
+          }
+        ]
+      },
+      {
+        "id": "jst_floaters_baseline",
+        "label": "JST 1870–2000 floater baseline",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1975",
+            "y": 0.3134
+          },
+          {
+            "x": "1976",
+            "y": 0.3134
+          },
+          {
+            "x": "1977",
+            "y": 0.3134
+          },
+          {
+            "x": "1978",
+            "y": 0.3134
+          },
+          {
+            "x": "1979",
+            "y": 0.3134
+          },
+          {
+            "x": "1980",
+            "y": 0.3134
+          },
+          {
+            "x": "1981",
+            "y": 0.3134
+          },
+          {
+            "x": "1982",
+            "y": 0.3134
+          },
+          {
+            "x": "1983",
+            "y": 0.3134
+          },
+          {
+            "x": "1984",
+            "y": 0.3134
+          },
+          {
+            "x": "1985",
+            "y": 0.3134
+          },
+          {
+            "x": "1986",
+            "y": 0.3134
+          },
+          {
+            "x": "1987",
+            "y": 0.3134
+          },
+          {
+            "x": "1988",
+            "y": 0.3134
+          },
+          {
+            "x": "1989",
+            "y": 0.3134
+          },
+          {
+            "x": "1990",
+            "y": 0.3134
+          },
+          {
+            "x": "1991",
+            "y": 0.3134
+          },
+          {
+            "x": "1992",
+            "y": 0.3134
+          },
+          {
+            "x": "1993",
+            "y": 0.3134
+          },
+          {
+            "x": "1994",
+            "y": 0.3134
+          },
+          {
+            "x": "1995",
+            "y": 0.3134
+          },
+          {
+            "x": "1996",
+            "y": 0.3134
+          },
+          {
+            "x": "1997",
+            "y": 0.3134
+          },
+          {
+            "x": "1998",
+            "y": 0.3134
+          },
+          {
+            "x": "1999",
+            "y": 0.3134
+          },
+          {
+            "x": "2000",
+            "y": 0.3134
+          },
+          {
+            "x": "2001",
+            "y": 0.3134
+          },
+          {
+            "x": "2002",
+            "y": 0.3134
+          },
+          {
+            "x": "2003",
+            "y": 0.3134
+          },
+          {
+            "x": "2004",
+            "y": 0.3134
+          },
+          {
+            "x": "2005",
+            "y": 0.3134
+          },
+          {
+            "x": "2006",
+            "y": 0.3134
+          },
+          {
+            "x": "2007",
+            "y": 0.3134
+          },
+          {
+            "x": "2008",
+            "y": 0.3134
+          },
+          {
+            "x": "2009",
+            "y": 0.3134
+          },
+          {
+            "x": "2010",
+            "y": 0.3134
+          },
+          {
+            "x": "2011",
+            "y": 0.3134
+          },
+          {
+            "x": "2012",
+            "y": 0.3134
+          },
+          {
+            "x": "2013",
+            "y": 0.3134
+          },
+          {
+            "x": "2014",
+            "y": 0.3134
+          },
+          {
+            "x": "2015",
+            "y": 0.3134
+          },
+          {
+            "x": "2016",
+            "y": 0.3134
+          },
+          {
+            "x": "2017",
+            "y": 0.3134
+          },
+          {
+            "x": "2018",
+            "y": 0.3134
+          },
+          {
+            "x": "2019",
+            "y": 0.3134
+          },
+          {
+            "x": "2020",
+            "y": 0.3134
+          },
+          {
+            "x": "2021",
+            "y": 0.3134
+          },
+          {
+            "x": "2022",
+            "y": 0.3134
+          },
+          {
+            "x": "2023",
+            "y": 0.3134
+          },
+          {
+            "x": "2024",
+            "y": 0.3134
+          },
+          {
+            "x": "2025",
+            "y": 0.3134
+          },
+          {
+            "x": "2026",
+            "y": 0.3134
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Obstfeld, Shambaugh and Taylor (2005) showed across 130 years of monetary history that floating exchange rates insulate domestic central banks from foreign base-rate shocks far more effectively than pegs. In JST Macrohistory R6 over 1870–2000 (n = 709, 17 countries), floating regimes passed through just 0.31 of base-country rate changes (within-R² = 0.09), below pegs (0.38; JSTtrilemmaIV peg OLS 0.60). During 1990–2012, BIS policy-rate pass-through among major floaters remained moderate at 0.38.\n\nSince 2013, however, monetary policy synchronisation across floating currencies surged sharply, echoing Hélène Rey's (2015) global financial cycle thesis. Across 10 major floaters in BIS WS_CBPOL over 2013–2026 (n = 1,618), 12-month policy-rate pass-through to the Federal Reserve jumped to β = 0.59 (p < 0.001, within-R² = 0.61, Welch break p = 0.028), reaching 0.59 in the 10-year window ending 2025 (0.58 in 2026) during the synchronised post-pandemic tightening cycle (following a pre-pandemic zero-lower-bound outlier of 1.14 in 2009–2018 when Federal Reserve rates sat pinned near zero during 2010–2015). Crucially, the classic Trilemma gap did not vanish completely: modern pegged regimes (Hong Kong, Denmark, Saudi Arabia) still exhibit materially tighter pass-through at β = 0.83 (within-R² = 0.84).\n\nOffshore dollar liquidity data from BIS WS_GLI (non-US non-bank USD credit, latest +8.05% year-on-year) reveal a second evolution in the global financial cycle itself. Whereas offshore dollar credit responded strongly to log VIX during 1999–2012 (β = −11.61, p < 0.001), that raw VIX slope faded to −3.46 (p = 0.166) in 2013–2026, replaced by the broad trade-weighted US dollar index (DTWEXBGS elasticity −0.49, p = 0.0034). Floating still buys meaningful autonomy over a peg, yet the global dollar and inflation cycle binds floaters far more tightly than in the twentieth century.",
+  "data_sources": [
+    {
+      "provider": "JST Macrohistory",
+      "series_id": "JSTdatasetR6",
+      "label": "JST Macrohistory Database R6 (JSTdatasetR6)",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "fetched_at": "2026-12-30T19:24:11Z",
+      "start_date": "1870",
+      "end_date": "2020",
+      "observation_count": 2718,
+      "transformation": "1870–2000 annual Δstir FE panel mapped to peg_base short rates (peg=0 vs peg=1)"
+    },
+    {
+      "provider": "BIS",
+      "series_id": "WS_CBPOL",
+      "label": "BIS Central Bank Policy Rates (WS_CBPOL)",
+      "url": "https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip",
+      "fetched_at": "2026-12-30T19:49:10Z",
+      "start_date": "1945-01",
+      "end_date": "2026-12-21",
+      "observation_count": 666037,
+      "transformation": "Filtered to FREQ=M; 12-month policy-rate changes across 10 floaters and 3 pegs"
+    },
+    {
+      "provider": "BIS",
+      "series_id": "WS_GLI",
+      "label": "BIS Global Liquidity Indicators (WS_GLI)",
+      "url": "https://data.bis.org/static/bulk/WS_GLI_csv_col.zip",
+      "fetched_at": "2026-12-30T19:49:15Z",
+      "start_date": "1999-Q1",
+      "end_date": "2026-Q2",
+      "observation_count": 23286,
+      "transformation": "Filtered to FREQ=Q, BORROWERS_CTY=3P, CURR_DENOM=USD, UNIT_MEASURE=771 (YoY %)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "FEDFUNDS",
+      "label": "US Federal Funds Effective Rate (FEDFUNDS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+      "fetched_at": "2026-12-30T19:26:16Z",
+      "start_date": "1954-07-01",
+      "end_date": "2026-11-01",
+      "observation_count": 869,
+      "transformation": "Monthly cross-check against BIS US policy rate (r = 0.99+)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "VIXCLS",
+      "label": "CBOE Volatility Index (VIXCLS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "fetched_at": "2026-12-30T19:27:05Z",
+      "start_date": "1990-01-02",
+      "end_date": "2026-12-29",
+      "observation_count": 9348,
+      "transformation": "Quarterly average log(VIX) regressor for Rey (2015) offshore USD credit test"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "DTWEXBGS",
+      "label": "Nominal Broad US Dollar Index (DTWEXBGS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "fetched_at": "2026-12-30T19:27:06Z",
+      "start_date": "2006-01-02",
+      "end_date": "2026-12-24",
+      "observation_count": 5259,
+      "transformation": "Quarterly 4-quarter % change (fill_method=None) for dollar-channel liquidity test"
+    }
+  ]
+}

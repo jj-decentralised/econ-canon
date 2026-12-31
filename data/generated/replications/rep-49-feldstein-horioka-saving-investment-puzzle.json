@@ -1,0 +1,917 @@
+{
+  "id": "REP-49",
+  "slug": "rep-49-feldstein-horioka-saving-investment-puzzle",
+  "title": "Domestic saving-investment correlation and capital mobility",
+  "paper_title": "Domestic Saving and International Capital Flows",
+  "paper_authors": "Martin Feldstein & Charles Horioka",
+  "paper_year": 1980,
+  "paper_doi": "10.2307/2231790",
+  "paper_slug": "feldstein-1980-domestic-saving-international-capital-flows",
+  "theme": "Asset Pricing & Market Efficiency",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "FRED"
+  ],
+  "series_ids": [
+    "World Bank:NE.GDI.TOTL.ZS",
+    "World Bank:NY.GDS.TOTL.ZS",
+    "World Bank:NY.GNS.ICTR.ZS",
+    "FRED:GPSAVE",
+    "FRED:GPDI",
+    "FRED:GDP"
+  ],
+  "original_window": "1960–1974",
+  "modern_window": "2000–2025",
+  "metric_name": "OECD-21 cross-country saving-retention slope (β of I/Y on S/Y)",
+  "metric_unit": "slope β",
+  "original_estimate": 0.645472,
+  "modern_estimate": 0.239999,
+  "delta_abs": -0.405473,
+  "delta_pct": -62.82,
+  "p_value_modern": 2.3470992308843575e-07,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "The estimate moved from +0.645 slope β (1960–1974) to +0.240 slope β (2000–2025, p < 0.0001; ratio 0.37×), with a statistically significant structural break (p = 0.0084) outside the 65%–135% stability band.",
+  "headline_takeaway": "OECD saving retention fell by two-thirds under capital mobility",
+  "sparkline": [
+    {
+      "x": "1974",
+      "y": 0.65
+    },
+    {
+      "x": "1977",
+      "y": 0.575
+    },
+    {
+      "x": "1980",
+      "y": 0.505
+    },
+    {
+      "x": "1983",
+      "y": 0.406
+    },
+    {
+      "x": "1986",
+      "y": 0.445
+    },
+    {
+      "x": "1989",
+      "y": 0.545
+    },
+    {
+      "x": "1992",
+      "y": 0.54
+    },
+    {
+      "x": "1995",
+      "y": 0.506
+    },
+    {
+      "x": "1998",
+      "y": 0.41
+    },
+    {
+      "x": "2001",
+      "y": 0.227
+    },
+    {
+      "x": "2004",
+      "y": 0.123
+    },
+    {
+      "x": "2008",
+      "y": 0.102
+    },
+    {
+      "x": "2010",
+      "y": 0.13
+    },
+    {
+      "x": "2013",
+      "y": 0.21
+    },
+    {
+      "x": "2016",
+      "y": 0.279
+    },
+    {
+      "x": "2019",
+      "y": 0.353
+    },
+    {
+      "x": "2022",
+      "y": 0.336
+    },
+    {
+      "x": "2025",
+      "y": 0.286
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Domestic investment rates track domestic saving rates nearly one-for-one across countries (β ≈ 0.89), implying far less international capital mobility than textbook theory predicts.",
+  "methodology_summary": "Direct replication of Feldstein & Horioka (1980) running cross-country HC1 OLS of period-average gross capital formation % GDP (World Bank NE.GDI.TOTL.ZS) on gross domestic savings % GDP (NY.GDS.TOTL.ZS) across the 21 classic OECD economies (requiring >= 5 paired years per country) in 1960–1974 (n = 21) versus 2000–2025 (n = 21). Robustness checks evaluate decade-by-decade slopes, Gross National Savings (NY.GNS.ICTR.ZS), OECD-20 excluding Ireland, the full global sample, Chow F-tests, and quarterly US saving-investment correlations via FRED.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1960–1974",
+      "n_obs": 21,
+      "estimate": 0.645472,
+      "std_error": 0.133839,
+      "p_value": 1.4159207725214337e-06,
+      "r_squared": 0.67118,
+      "extra": {
+        "oecd20_ex_ireland_beta": 0.713,
+        "global_all_beta": 0.2565,
+        "global_all_n": 94.0,
+        "us_fred_corr_1960_1974": 0.609,
+        "wb_coverage_note": "14 of 21 OECD countries begin WB GDS series in 1970; Gross Domestic Saving differs from Gross National Saving via net factor income"
+      }
+    },
+    "modern": {
+      "window": "2000–2025",
+      "n_obs": 21,
+      "estimate": 0.239999,
+      "std_error": 0.046426,
+      "p_value": 2.3470992308843575e-07,
+      "r_squared": 0.520273,
+      "extra": {
+        "beta_1975_1984": 0.4068,
+        "beta_1985_1994": 0.5221,
+        "beta_1995_2004": 0.1231,
+        "beta_2005_2014": 0.2364,
+        "beta_2015_2025": 0.2842,
+        "oecd21_gns_2000_2025_beta": 0.3054,
+        "oecd20_ex_ireland_beta": 0.2871,
+        "global_all_beta": 0.0917,
+        "global_all_n": 185.0,
+        "us_fred_corr_2000_2026": -0.353,
+        "chow_f_stat": 37.929,
+        "chow_f_p": 9e-10
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -2.862253,
+      "p_value": 0.008435383774060728,
+      "break_year": 2000
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "End year of 10-year rolling window",
+    "y_label": "Cross-country saving-retention slope (β)",
+    "y_unit": "slope β",
+    "zero_baseline": true,
+    "original_window_band": null,
+    "regime_markers": [
+      {
+        "x": "1980",
+        "label": "Capital liberalisation"
+      },
+      {
+        "x": "1999",
+        "label": "Euro launch"
+      },
+      {
+        "x": "2008",
+        "label": "Global Financial Crisis"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1974",
+        "y": 0.65,
+        "title": "Bretton Woods anchor (β = 0.65)",
+        "subtitle": "OECD-21 domestic saving closely constrained investment"
+      },
+      {
+        "x": "2008",
+        "y": 0.102,
+        "title": "Globalisation trough (β = 0.10)",
+        "subtitle": "Eurozone and cross-border flows broke saving retention"
+      },
+      {
+        "x": "2025",
+        "y": 0.286,
+        "title": "Modern equilibrium (β = 0.29)",
+        "subtitle": "Partial post-GFC re-coupling yet far below 1960–1974"
+      }
+    ],
+    "series": [
+      {
+        "id": "oecd21_beta",
+        "label": "OECD-21 rolling 10-year saving-retention β",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1974",
+            "y": 0.65
+          },
+          {
+            "x": "1975",
+            "y": 0.629
+          },
+          {
+            "x": "1976",
+            "y": 0.598
+          },
+          {
+            "x": "1977",
+            "y": 0.575
+          },
+          {
+            "x": "1978",
+            "y": 0.552
+          },
+          {
+            "x": "1979",
+            "y": 0.533
+          },
+          {
+            "x": "1980",
+            "y": 0.505
+          },
+          {
+            "x": "1981",
+            "y": 0.463
+          },
+          {
+            "x": "1982",
+            "y": 0.431
+          },
+          {
+            "x": "1983",
+            "y": 0.406
+          },
+          {
+            "x": "1984",
+            "y": 0.407
+          },
+          {
+            "x": "1985",
+            "y": 0.412
+          },
+          {
+            "x": "1986",
+            "y": 0.445
+          },
+          {
+            "x": "1987",
+            "y": 0.48
+          },
+          {
+            "x": "1988",
+            "y": 0.517
+          },
+          {
+            "x": "1989",
+            "y": 0.545
+          },
+          {
+            "x": "1990",
+            "y": 0.549
+          },
+          {
+            "x": "1991",
+            "y": 0.548
+          },
+          {
+            "x": "1992",
+            "y": 0.54
+          },
+          {
+            "x": "1993",
+            "y": 0.532
+          },
+          {
+            "x": "1994",
+            "y": 0.522
+          },
+          {
+            "x": "1995",
+            "y": 0.506
+          },
+          {
+            "x": "1996",
+            "y": 0.479
+          },
+          {
+            "x": "1997",
+            "y": 0.443
+          },
+          {
+            "x": "1998",
+            "y": 0.41
+          },
+          {
+            "x": "1999",
+            "y": 0.36
+          },
+          {
+            "x": "2000",
+            "y": 0.292
+          },
+          {
+            "x": "2001",
+            "y": 0.227
+          },
+          {
+            "x": "2002",
+            "y": 0.18
+          },
+          {
+            "x": "2003",
+            "y": 0.148
+          },
+          {
+            "x": "2004",
+            "y": 0.123
+          },
+          {
+            "x": "2005",
+            "y": 0.118
+          },
+          {
+            "x": "2006",
+            "y": 0.116
+          },
+          {
+            "x": "2007",
+            "y": 0.113
+          },
+          {
+            "x": "2008",
+            "y": 0.102
+          },
+          {
+            "x": "2009",
+            "y": 0.115
+          },
+          {
+            "x": "2010",
+            "y": 0.13
+          },
+          {
+            "x": "2011",
+            "y": 0.154
+          },
+          {
+            "x": "2012",
+            "y": 0.184
+          },
+          {
+            "x": "2013",
+            "y": 0.21
+          },
+          {
+            "x": "2014",
+            "y": 0.236
+          },
+          {
+            "x": "2015",
+            "y": 0.251
+          },
+          {
+            "x": "2016",
+            "y": 0.279
+          },
+          {
+            "x": "2017",
+            "y": 0.299
+          },
+          {
+            "x": "2018",
+            "y": 0.305
+          },
+          {
+            "x": "2019",
+            "y": 0.353
+          },
+          {
+            "x": "2020",
+            "y": 0.391
+          },
+          {
+            "x": "2021",
+            "y": 0.368
+          },
+          {
+            "x": "2022",
+            "y": 0.336
+          },
+          {
+            "x": "2023",
+            "y": 0.328
+          },
+          {
+            "x": "2024",
+            "y": 0.301
+          },
+          {
+            "x": "2025",
+            "y": 0.286
+          }
+        ]
+      },
+      {
+        "id": "global_beta",
+        "label": "Global all-countries rolling 10-year β",
+        "role": "context",
+        "points": [
+          {
+            "x": "1974",
+            "y": 0.275
+          },
+          {
+            "x": "1975",
+            "y": 0.281
+          },
+          {
+            "x": "1976",
+            "y": 0.28
+          },
+          {
+            "x": "1977",
+            "y": 0.277
+          },
+          {
+            "x": "1978",
+            "y": 0.276
+          },
+          {
+            "x": "1979",
+            "y": 0.242
+          },
+          {
+            "x": "1980",
+            "y": 0.206
+          },
+          {
+            "x": "1981",
+            "y": 0.182
+          },
+          {
+            "x": "1982",
+            "y": 0.177
+          },
+          {
+            "x": "1983",
+            "y": 0.176
+          },
+          {
+            "x": "1984",
+            "y": 0.154
+          },
+          {
+            "x": "1985",
+            "y": 0.154
+          },
+          {
+            "x": "1986",
+            "y": 0.159
+          },
+          {
+            "x": "1987",
+            "y": 0.201
+          },
+          {
+            "x": "1988",
+            "y": 0.21
+          },
+          {
+            "x": "1989",
+            "y": 0.213
+          },
+          {
+            "x": "1990",
+            "y": 0.208
+          },
+          {
+            "x": "1991",
+            "y": 0.216
+          },
+          {
+            "x": "1992",
+            "y": 0.222
+          },
+          {
+            "x": "1993",
+            "y": 0.193
+          },
+          {
+            "x": "1994",
+            "y": 0.158
+          },
+          {
+            "x": "1995",
+            "y": 0.15
+          },
+          {
+            "x": "1996",
+            "y": 0.14
+          },
+          {
+            "x": "1997",
+            "y": 0.137
+          },
+          {
+            "x": "1998",
+            "y": 0.104
+          },
+          {
+            "x": "1999",
+            "y": 0.097
+          },
+          {
+            "x": "2000",
+            "y": 0.093
+          },
+          {
+            "x": "2001",
+            "y": 0.093
+          },
+          {
+            "x": "2002",
+            "y": 0.086
+          },
+          {
+            "x": "2003",
+            "y": 0.068
+          },
+          {
+            "x": "2004",
+            "y": 0.027
+          },
+          {
+            "x": "2005",
+            "y": 0.031
+          },
+          {
+            "x": "2006",
+            "y": 0.04
+          },
+          {
+            "x": "2007",
+            "y": 0.049
+          },
+          {
+            "x": "2008",
+            "y": 0.048
+          },
+          {
+            "x": "2009",
+            "y": 0.052
+          },
+          {
+            "x": "2010",
+            "y": 0.066
+          },
+          {
+            "x": "2011",
+            "y": 0.06
+          },
+          {
+            "x": "2012",
+            "y": 0.057
+          },
+          {
+            "x": "2013",
+            "y": 0.067
+          },
+          {
+            "x": "2014",
+            "y": 0.071
+          },
+          {
+            "x": "2015",
+            "y": 0.078
+          },
+          {
+            "x": "2016",
+            "y": 0.085
+          },
+          {
+            "x": "2017",
+            "y": 0.086
+          },
+          {
+            "x": "2018",
+            "y": 0.1
+          },
+          {
+            "x": "2019",
+            "y": 0.112
+          },
+          {
+            "x": "2020",
+            "y": 0.134
+          },
+          {
+            "x": "2021",
+            "y": 0.147
+          },
+          {
+            "x": "2022",
+            "y": 0.151
+          },
+          {
+            "x": "2023",
+            "y": 0.153
+          },
+          {
+            "x": "2024",
+            "y": 0.146
+          },
+          {
+            "x": "2025",
+            "y": 0.142
+          }
+        ]
+      },
+      {
+        "id": "fh1980_benchmark",
+        "label": "Feldstein–Horioka (1980) published benchmark (0.89)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1974",
+            "y": 0.89
+          },
+          {
+            "x": "1975",
+            "y": 0.89
+          },
+          {
+            "x": "1976",
+            "y": 0.89
+          },
+          {
+            "x": "1977",
+            "y": 0.89
+          },
+          {
+            "x": "1978",
+            "y": 0.89
+          },
+          {
+            "x": "1979",
+            "y": 0.89
+          },
+          {
+            "x": "1980",
+            "y": 0.89
+          },
+          {
+            "x": "1981",
+            "y": 0.89
+          },
+          {
+            "x": "1982",
+            "y": 0.89
+          },
+          {
+            "x": "1983",
+            "y": 0.89
+          },
+          {
+            "x": "1984",
+            "y": 0.89
+          },
+          {
+            "x": "1985",
+            "y": 0.89
+          },
+          {
+            "x": "1986",
+            "y": 0.89
+          },
+          {
+            "x": "1987",
+            "y": 0.89
+          },
+          {
+            "x": "1988",
+            "y": 0.89
+          },
+          {
+            "x": "1989",
+            "y": 0.89
+          },
+          {
+            "x": "1990",
+            "y": 0.89
+          },
+          {
+            "x": "1991",
+            "y": 0.89
+          },
+          {
+            "x": "1992",
+            "y": 0.89
+          },
+          {
+            "x": "1993",
+            "y": 0.89
+          },
+          {
+            "x": "1994",
+            "y": 0.89
+          },
+          {
+            "x": "1995",
+            "y": 0.89
+          },
+          {
+            "x": "1996",
+            "y": 0.89
+          },
+          {
+            "x": "1997",
+            "y": 0.89
+          },
+          {
+            "x": "1998",
+            "y": 0.89
+          },
+          {
+            "x": "1999",
+            "y": 0.89
+          },
+          {
+            "x": "2000",
+            "y": 0.89
+          },
+          {
+            "x": "2001",
+            "y": 0.89
+          },
+          {
+            "x": "2002",
+            "y": 0.89
+          },
+          {
+            "x": "2003",
+            "y": 0.89
+          },
+          {
+            "x": "2004",
+            "y": 0.89
+          },
+          {
+            "x": "2005",
+            "y": 0.89
+          },
+          {
+            "x": "2006",
+            "y": 0.89
+          },
+          {
+            "x": "2007",
+            "y": 0.89
+          },
+          {
+            "x": "2008",
+            "y": 0.89
+          },
+          {
+            "x": "2009",
+            "y": 0.89
+          },
+          {
+            "x": "2010",
+            "y": 0.89
+          },
+          {
+            "x": "2011",
+            "y": 0.89
+          },
+          {
+            "x": "2012",
+            "y": 0.89
+          },
+          {
+            "x": "2013",
+            "y": 0.89
+          },
+          {
+            "x": "2014",
+            "y": 0.89
+          },
+          {
+            "x": "2015",
+            "y": 0.89
+          },
+          {
+            "x": "2016",
+            "y": 0.89
+          },
+          {
+            "x": "2017",
+            "y": 0.89
+          },
+          {
+            "x": "2018",
+            "y": 0.89
+          },
+          {
+            "x": "2019",
+            "y": 0.89
+          },
+          {
+            "x": "2020",
+            "y": 0.89
+          },
+          {
+            "x": "2021",
+            "y": 0.89
+          },
+          {
+            "x": "2022",
+            "y": 0.89
+          },
+          {
+            "x": "2023",
+            "y": 0.89
+          },
+          {
+            "x": "2024",
+            "y": 0.89
+          },
+          {
+            "x": "2025",
+            "y": 0.89
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Feldstein & Horioka (1980) puzzled international macroeconomists by discovering that across OECD countries during 1960–1974, domestic investment tracked domestic saving nearly one-for-one (β ≈ 0.89), implying tightly segmented capital markets. Replicating their OECD-21 cross-section on World Bank Gross Domestic Saving over 1960–1974 (n = 21) confirms strong saving retention: β = 0.645 (HC1 SE = 0.134, p < 0.0001, R² = 0.671; excluding Ireland, β = 0.713, noting 14 of 21 countries enter World Bank GDS in 1970).\n\nAcross the era of deep financial globalisation (2000–2025, n = 21), the Feldstein–Horioka puzzle largely dissolved. The OECD-21 saving-retention slope fell by 62.8% to β = 0.240 (SE = 0.046, p < 0.0001, R² = 0.520), registering a decisive structural break (Welch t = −2.86, p = 0.0084; Chow F = 37.93, p < 0.0001). Using World Bank Gross National Saving (2000–2025, β = 0.305), dropping Ireland (β = 0.287), or expanding to 185 global economies (β = 0.092 vs 0.256 in 1960–1974) confirms the same structural decline.\n\nDecade-by-decade OECD-21 slopes trace the arc of modern capital-account integration: 0.41 (1975–1984) and 0.52 (1985–1994) collapsed to 0.12 (1995–2004) upon the launch of the euro, before settling at 0.24 (2005–2014) and 0.28 (2015–2025) after the Global Financial Crisis curtailed extreme current-account imbalances. In US quarterly FRED data, private saving and domestic investment moved from strong co-movement (r = +0.61 in 1960–1974) to negative correlation (r = −0.35 in 2000–2026), confirming a permanent regime shift towards global capital mobility.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NE.GDI.TOTL.ZS",
+      "label": "World Bank gross capital formation % of GDP (NE.GDI.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NE.GDI.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:49Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10877,
+      "transformation": "Filtered to sovereign countries; period country means (requiring >= 5 paired years) for OECD-21 and global cross-sections"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDS.TOTL.ZS",
+      "label": "World Bank gross domestic savings % of GDP (NY.GDS.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDS.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:49Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10973,
+      "transformation": "Primary saving-rate regressor across OECD-21 (1960–1974 vs 2000–2025) and rolling 10-year windows"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GNS.ICTR.ZS",
+      "label": "World Bank gross national savings % of GDP (NY.GNS.ICTR.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GNS.ICTR.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:58Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 8087,
+      "transformation": "2000–2025 OECD-21 robustness check accounting for net factor income"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GPSAVE",
+      "label": "FRED US gross private saving (GPSAVE)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GPSAVE",
+      "fetched_at": "2026-12-30T19:26:28Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Divided by nominal GDP for US time-series saving-investment correlation check (1960–1974 vs 2000–2026)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GPDI",
+      "label": "FRED US gross private domestic investment (GPDI)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GPDI",
+      "fetched_at": "2026-12-30T19:26:51Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Divided by nominal GDP for US time-series saving-investment correlation check"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDP",
+      "label": "FRED US nominal GDP (GDP)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+      "fetched_at": "2026-12-30T19:26:26Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Denominator (billions USD) scaling GPSAVE and GPDI to % of GDP"
+    }
+  ]
+}

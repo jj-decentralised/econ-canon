@@ -1,0 +1,854 @@
+{
+  "id": "REP-67",
+  "slug": "rep-67-herrendorf-structural-transformation",
+  "title": "Structural transformation from agriculture to services",
+  "paper_title": "Two Perspectives on Preferences and Structural Transformation",
+  "paper_authors": "Berthold Herrendorf, Richard Rogerson & Ákos Valentinyi",
+  "paper_year": 2013,
+  "paper_doi": "10.1257/aer.103.7.2752",
+  "paper_slug": "herrendorf-2013-two-perspectives-preferences-structural-transformation",
+  "theme": "Energy, Climate & Structural Change",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank"
+  ],
+  "series_ids": [
+    "World Bank:SL.AGR.EMPL.ZS",
+    "World Bank:SL.IND.EMPL.ZS",
+    "World Bank:SL.SRV.EMPL.ZS",
+    "World Bank:NV.AGR.TOTL.ZS",
+    "World Bank:NV.SRV.TOTL.ZS",
+    "World Bank:NY.GDP.PCAP.PP.KD"
+  ],
+  "original_window": "1991–2005",
+  "modern_window": "2006–2025",
+  "metric_name": "Agriculture employment semi-elasticity to ln(GDPpc_PPP)",
+  "metric_unit": "pp per ln-GDPpc",
+  "original_estimate": -17.487649,
+  "modern_estimate": -15.798745,
+  "delta_abs": 1.6889040000000008,
+  "delta_pct": 9.657696125991553,
+  "p_value_modern": 1.1037324185501795e-95,
+  "verdict": "Confirmed",
+  "verdict_rationale": "Agriculture's employment semi-elasticity to log GDP per capita holds steady at β = −15.80 pp per log-unit in 2006–2025 (p < 0.001, R² = 0.71) versus −17.49 in 1991–2005 (ratio 0.90, Welch p = 0.113), confirming Herrendorf, Rogerson and Valentinyi (2013).",
+  "headline_takeaway": "Structural transformation from farms to services endures",
+  "sparkline": [
+    {
+      "x": "1991",
+      "y": -17.272
+    },
+    {
+      "x": "1993",
+      "y": -17.432
+    },
+    {
+      "x": "1995",
+      "y": -17.329
+    },
+    {
+      "x": "1997",
+      "y": -17.4
+    },
+    {
+      "x": "1999",
+      "y": -17.556
+    },
+    {
+      "x": "2001",
+      "y": -17.392
+    },
+    {
+      "x": "2003",
+      "y": -17.103
+    },
+    {
+      "x": "2005",
+      "y": -16.913
+    },
+    {
+      "x": "2007",
+      "y": -16.565
+    },
+    {
+      "x": "2009",
+      "y": -16.72
+    },
+    {
+      "x": "2011",
+      "y": -16.232
+    },
+    {
+      "x": "2013",
+      "y": -15.81
+    },
+    {
+      "x": "2015",
+      "y": -15.623
+    },
+    {
+      "x": "2017",
+      "y": -15.434
+    },
+    {
+      "x": "2019",
+      "y": -14.955
+    },
+    {
+      "x": "2021",
+      "y": -15.358
+    },
+    {
+      "x": "2023",
+      "y": -15.407
+    },
+    {
+      "x": "2025",
+      "y": -15.1
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Rising real GDP per capita drives a systematic monotonic decline in agriculture's share of employment and value added, a hump-shaped manufacturing share, and a steady rise in services.",
+  "methodology_summary": "Country-averaged cross-sectional HC1 OLS of ILO-modelled agriculture employment share (World Bank SL.AGR.EMPL.ZS) on log real PPP GDP per capita (NY.GDP.PCAP.PP.KD) across real World Bank countries in 1991–2005 versus 2006–2025, avoiding inflated pooled-panel degrees of freedom. Companion regressions cover services employment (SL.SRV.EMPL.ZS), industry employment quadratic humps (SL.IND.EMPL.ZS), agriculture and services value added (NV.AGR.TOTL.ZS, NV.SRV.TOTL.ZS), and entity-clustered within-country Panel FE.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1991–2005",
+      "n_obs": 176,
+      "estimate": -17.487649,
+      "std_error": 0.742891,
+      "p_value": 1.5891927995932392e-122,
+      "r_squared": 0.760917,
+      "extra": {
+        "srv_empl_beta_1991_2005": 12.682067,
+        "srv_empl_r2_1991_2005": 0.713344,
+        "agr_va_beta_1991_2005": -9.26838,
+        "srv_va_beta_1991_2005": 6.041877,
+        "ind_hump_b2_1991": -0.92509,
+        "ind_hump_peak_1991_usd": 173936.116062,
+        "ind_hump_b2_2005": -1.114389,
+        "ind_hump_peak_2005_usd": 68695.468369,
+        "fe_agr_empl_beta_1991_2005": -7.5021,
+        "fe_srv_empl_beta_1991_2005": 6.671101
+      }
+    },
+    "modern": {
+      "window": "2006–2025",
+      "n_obs": 177,
+      "estimate": -15.798745,
+      "std_error": 0.7612,
+      "p_value": 1.1037324185501795e-95,
+      "r_squared": 0.709917,
+      "extra": {
+        "srv_empl_beta_2006_2025": 12.360515,
+        "srv_empl_r2_2006_2025": 0.642397,
+        "agr_va_beta_2006_2025": -7.497141,
+        "srv_va_beta_2006_2025": 5.641741,
+        "ind_hump_b2_2025": -1.616563,
+        "ind_hump_p_2025": 1.2480460584171336e-05,
+        "ind_hump_peak_2025_usd": 33569.024735,
+        "fe_agr_empl_beta_2006_2025": -12.071646,
+        "fe_srv_empl_beta_2006_2025": 9.516062
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 1.587865,
+      "p_value": 0.11321755795111618,
+      "break_year": 2006
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Semi-elasticity (pp per +1 ln-GDPpc)",
+    "y_unit": "pp per ln-GDPpc",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1991",
+      "2005"
+    ],
+    "regime_markers": [
+      {
+        "x": "2006",
+        "label": "Modern window begins"
+      },
+      {
+        "x": "2020",
+        "label": "COVID-19 shock"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2025",
+        "y": -15.1,
+        "title": "Agriculture exit endures",
+        "subtitle": "2025 slope −15.10 pp per ln-GDPpc"
+      },
+      {
+        "x": "2025",
+        "y": 12.153,
+        "title": "Services expansion",
+        "subtitle": "2025 slope +12.15 pp per ln-GDPpc"
+      }
+    ],
+    "series": [
+      {
+        "id": "agr_empl_slope",
+        "label": "Agriculture employment share slope (SL.AGR.EMPL.ZS)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1991",
+            "y": -17.272
+          },
+          {
+            "x": "1992",
+            "y": -17.389
+          },
+          {
+            "x": "1993",
+            "y": -17.432
+          },
+          {
+            "x": "1994",
+            "y": -17.222
+          },
+          {
+            "x": "1995",
+            "y": -17.329
+          },
+          {
+            "x": "1996",
+            "y": -17.418
+          },
+          {
+            "x": "1997",
+            "y": -17.4
+          },
+          {
+            "x": "1998",
+            "y": -17.536
+          },
+          {
+            "x": "1999",
+            "y": -17.556
+          },
+          {
+            "x": "2000",
+            "y": -17.468
+          },
+          {
+            "x": "2001",
+            "y": -17.392
+          },
+          {
+            "x": "2002",
+            "y": -17.29
+          },
+          {
+            "x": "2003",
+            "y": -17.103
+          },
+          {
+            "x": "2004",
+            "y": -17.014
+          },
+          {
+            "x": "2005",
+            "y": -16.913
+          },
+          {
+            "x": "2006",
+            "y": -16.732
+          },
+          {
+            "x": "2007",
+            "y": -16.565
+          },
+          {
+            "x": "2008",
+            "y": -16.57
+          },
+          {
+            "x": "2009",
+            "y": -16.72
+          },
+          {
+            "x": "2010",
+            "y": -16.46
+          },
+          {
+            "x": "2011",
+            "y": -16.232
+          },
+          {
+            "x": "2012",
+            "y": -16.068
+          },
+          {
+            "x": "2013",
+            "y": -15.81
+          },
+          {
+            "x": "2014",
+            "y": -15.673
+          },
+          {
+            "x": "2015",
+            "y": -15.623
+          },
+          {
+            "x": "2016",
+            "y": -15.599
+          },
+          {
+            "x": "2017",
+            "y": -15.434
+          },
+          {
+            "x": "2018",
+            "y": -15.198
+          },
+          {
+            "x": "2019",
+            "y": -14.955
+          },
+          {
+            "x": "2020",
+            "y": -15.517
+          },
+          {
+            "x": "2021",
+            "y": -15.358
+          },
+          {
+            "x": "2022",
+            "y": -15.212
+          },
+          {
+            "x": "2023",
+            "y": -15.407
+          },
+          {
+            "x": "2024",
+            "y": -15.213
+          },
+          {
+            "x": "2025",
+            "y": -15.1
+          }
+        ]
+      },
+      {
+        "id": "srv_empl_slope",
+        "label": "Services employment share slope (SL.SRV.EMPL.ZS)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1991",
+            "y": 11.654
+          },
+          {
+            "x": "1992",
+            "y": 11.954
+          },
+          {
+            "x": "1993",
+            "y": 12.159
+          },
+          {
+            "x": "1994",
+            "y": 12.132
+          },
+          {
+            "x": "1995",
+            "y": 12.282
+          },
+          {
+            "x": "1996",
+            "y": 12.445
+          },
+          {
+            "x": "1997",
+            "y": 12.527
+          },
+          {
+            "x": "1998",
+            "y": 12.638
+          },
+          {
+            "x": "1999",
+            "y": 12.81
+          },
+          {
+            "x": "2000",
+            "y": 12.789
+          },
+          {
+            "x": "2001",
+            "y": 12.794
+          },
+          {
+            "x": "2002",
+            "y": 12.828
+          },
+          {
+            "x": "2003",
+            "y": 12.79
+          },
+          {
+            "x": "2004",
+            "y": 12.751
+          },
+          {
+            "x": "2005",
+            "y": 12.715
+          },
+          {
+            "x": "2006",
+            "y": 12.568
+          },
+          {
+            "x": "2007",
+            "y": 12.36
+          },
+          {
+            "x": "2008",
+            "y": 12.352
+          },
+          {
+            "x": "2009",
+            "y": 12.819
+          },
+          {
+            "x": "2010",
+            "y": 12.7
+          },
+          {
+            "x": "2011",
+            "y": 12.59
+          },
+          {
+            "x": "2012",
+            "y": 12.574
+          },
+          {
+            "x": "2013",
+            "y": 12.377
+          },
+          {
+            "x": "2014",
+            "y": 12.336
+          },
+          {
+            "x": "2015",
+            "y": 12.284
+          },
+          {
+            "x": "2016",
+            "y": 12.277
+          },
+          {
+            "x": "2017",
+            "y": 12.171
+          },
+          {
+            "x": "2018",
+            "y": 11.933
+          },
+          {
+            "x": "2019",
+            "y": 11.79
+          },
+          {
+            "x": "2020",
+            "y": 12.402
+          },
+          {
+            "x": "2021",
+            "y": 12.355
+          },
+          {
+            "x": "2022",
+            "y": 12.276
+          },
+          {
+            "x": "2023",
+            "y": 12.372
+          },
+          {
+            "x": "2024",
+            "y": 12.263
+          },
+          {
+            "x": "2025",
+            "y": 12.153
+          }
+        ]
+      },
+      {
+        "id": "agr_va_slope",
+        "label": "Agriculture value-added share slope (NV.AGR.TOTL.ZS)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1991",
+            "y": -9.272
+          },
+          {
+            "x": "1992",
+            "y": -9.519
+          },
+          {
+            "x": "1993",
+            "y": -9.663
+          },
+          {
+            "x": "1994",
+            "y": -9.58
+          },
+          {
+            "x": "1995",
+            "y": -9.531
+          },
+          {
+            "x": "1996",
+            "y": -9.554
+          },
+          {
+            "x": "1997",
+            "y": -9.366
+          },
+          {
+            "x": "1998",
+            "y": -9.265
+          },
+          {
+            "x": "1999",
+            "y": -9.013
+          },
+          {
+            "x": "2000",
+            "y": -8.919
+          },
+          {
+            "x": "2001",
+            "y": -8.712
+          },
+          {
+            "x": "2002",
+            "y": -8.709
+          },
+          {
+            "x": "2003",
+            "y": -8.524
+          },
+          {
+            "x": "2004",
+            "y": -8.306
+          },
+          {
+            "x": "2005",
+            "y": -8.38
+          },
+          {
+            "x": "2006",
+            "y": -8.057
+          },
+          {
+            "x": "2007",
+            "y": -7.859
+          },
+          {
+            "x": "2008",
+            "y": -8.005
+          },
+          {
+            "x": "2009",
+            "y": -8.173
+          },
+          {
+            "x": "2010",
+            "y": -7.938
+          },
+          {
+            "x": "2011",
+            "y": -7.601
+          },
+          {
+            "x": "2012",
+            "y": -7.701
+          },
+          {
+            "x": "2013",
+            "y": -7.437
+          },
+          {
+            "x": "2014",
+            "y": -7.313
+          },
+          {
+            "x": "2015",
+            "y": -7.236
+          },
+          {
+            "x": "2016",
+            "y": -7.365
+          },
+          {
+            "x": "2017",
+            "y": -7.488
+          },
+          {
+            "x": "2018",
+            "y": -7.207
+          },
+          {
+            "x": "2019",
+            "y": -7.119
+          },
+          {
+            "x": "2020",
+            "y": -7.373
+          },
+          {
+            "x": "2021",
+            "y": -7.316
+          },
+          {
+            "x": "2022",
+            "y": -7.322
+          },
+          {
+            "x": "2023",
+            "y": -7.184
+          },
+          {
+            "x": "2024",
+            "y": -7.281
+          },
+          {
+            "x": "2025",
+            "y": -7.332
+          }
+        ]
+      },
+      {
+        "id": "zero_slope",
+        "label": "Zero-elasticity reference",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Kuznets (1966) and Herrendorf, Rogerson and Valentinyi (2013) documented one of the most durable laws of economic development: as income per person rises, labour exits agriculture monotonically, passes through a hump-shaped industrial phase, and flows into services. Across 176 World Bank countries in 1991–2005, each log-unit gain in PPP GDP per capita reduced agriculture's employment share by 17.49 percentage points (R² = 0.76). In 2006–2025 across 177 economies, that slope held nearly unchanged at −15.80 pp (R² = 0.71, Welch break p = 0.113).\n\nAll three sectors confirm the canonical structural-transformation triptych. Services employment expanded almost identically with income in both eras (+12.68 pp in 1991–2005 vs +12.36 pp in 2006–2025), and value-added shares tracked the exact same pattern (agriculture VA −9.27 to −7.50; services VA +6.04 to +5.64). Meanwhile, within-country entity-clustered fixed-effects regressions show that the pace at which growing countries shed farm workers actually accelerated—from −7.50 pp (1991–2005) to −12.07 pp (2006–2025), while within-country services absorption climbed from +6.67 to +9.52 pp.\n\nThe sole structural twist appears in the middle sector: industry's quadratic employment hump became noticeably sharper and peaked at far lower incomes over time, with curvature deepening from −0.93 (1991) and −1.11 (2005) to −1.62 in 2025 (p < 0.001) as the implied turning point dropped to $33,569 PPP. Modern developing economies still leave the farm on schedule, yet jump faster into services than twentieth-century industrialisers.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "SL.AGR.EMPL.ZS",
+      "label": "World Bank Employment in Agriculture (% of Total, SL.AGR.EMPL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.AGR.EMPL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:26:07Z",
+      "start_date": "1991",
+      "end_date": "2025",
+      "observation_count": 8211,
+      "transformation": "Filtered to 217 real countries; 1991–2005 vs 2006–2025 country-avg OLS & FE"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SL.IND.EMPL.ZS",
+      "label": "World Bank Employment in Industry (% of Total, SL.IND.EMPL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:24Z",
+      "start_date": "1991",
+      "end_date": "2025",
+      "observation_count": 8211,
+      "transformation": "Filtered to 217 real countries; quadratic hump tests in 1991, 2005 and 2025"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SL.SRV.EMPL.ZS",
+      "label": "World Bank Employment in Services (% of Total, SL.SRV.EMPL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.SRV.EMPL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:26Z",
+      "start_date": "1991",
+      "end_date": "2025",
+      "observation_count": 8211,
+      "transformation": "Filtered to 217 real countries; country-avg OLS, annual slopes and FE check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NV.AGR.TOTL.ZS",
+      "label": "World Bank Agriculture Value Added (% of GDP, NV.AGR.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NV.AGR.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:27Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 11448,
+      "transformation": "Filtered to 217 real countries; value-added semi-elasticity comparison"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NV.SRV.TOTL.ZS",
+      "label": "World Bank Services Value Added (% of GDP, NV.SRV.TOTL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NV.SRV.TOTL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:29Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10840,
+      "transformation": "Filtered to 217 real countries; services value-added semi-elasticity check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "Natural log income regressor ln(GDPpc_PPP) across real countries"
+    }
+  ]
+}

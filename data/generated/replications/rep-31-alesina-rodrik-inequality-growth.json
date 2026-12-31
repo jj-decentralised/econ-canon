@@ -1,0 +1,763 @@
+{
+  "id": "REP-31",
+  "slug": "rep-31-alesina-rodrik-inequality-growth",
+  "title": "Initial income inequality and long-run economic growth",
+  "paper_title": "Distributive Politics and Economic Growth",
+  "paper_authors": "Alberto Alesina & Dani Rodrik",
+  "paper_year": 1994,
+  "paper_doi": "10.2307/2118470",
+  "paper_slug": "alesina-1994-distributive-politics-economic-growth",
+  "theme": "Inequality & Capital-Labour Share",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "OWID",
+    "World Bank"
+  ],
+  "series_ids": [
+    "OWID:gini-coefficient-wid",
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:SI.POV.GINI",
+    "OWID:gdp-per-capita-maddison-project-database"
+  ],
+  "original_window": "1970–1995",
+  "modern_window": "1995–2024",
+  "metric_name": "Cross-country growth effect of initial Gini (controlling for initial income)",
+  "metric_unit": "pp/yr per Gini pt",
+  "original_estimate": -0.097033,
+  "modern_estimate": -0.079293,
+  "delta_abs": 0.01774,
+  "delta_pct": 18.28,
+  "p_value_modern": 2.5228060290249576e-08,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The modern estimate of −0.079 pp/yr per Gini pt (1995–2024, p < 0.0001) preserves the original sign and retains 81.7% of the 1970–1995 magnitude (−0.097 pp/yr per Gini pt), inside the 65%–135% confirmation band (break p = 0.677).",
+  "headline_takeaway": "Higher initial inequality still predicts slower cross-country growth",
+  "sparkline": [
+    {
+      "x": "36.7",
+      "y": 2.2348
+    },
+    {
+      "x": "40.2",
+      "y": 1.4937
+    },
+    {
+      "x": "43.0",
+      "y": 2.6667
+    },
+    {
+      "x": "45.9",
+      "y": 3.0355
+    },
+    {
+      "x": "47.7",
+      "y": 2.7646
+    },
+    {
+      "x": "49.1",
+      "y": 2.9101
+    },
+    {
+      "x": "51.8",
+      "y": 2.484
+    },
+    {
+      "x": "54.0",
+      "y": 2.6588
+    },
+    {
+      "x": "56.0",
+      "y": 3.8557
+    },
+    {
+      "x": "57.4",
+      "y": 2.0482
+    },
+    {
+      "x": "58.9",
+      "y": 4.0424
+    },
+    {
+      "x": "60.9",
+      "y": 2.5598
+    },
+    {
+      "x": "63.6",
+      "y": 0.3352
+    },
+    {
+      "x": "65.6",
+      "y": 1.4421
+    },
+    {
+      "x": "67.7",
+      "y": 2.3297
+    },
+    {
+      "x": "73.7",
+      "y": 1.8738
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Higher initial income and wealth inequality significantly lowers subsequent long-run per-capita GDP growth.",
+  "methodology_summary": "Cross-country HC1 OLS regressing long-horizon (>= 10-year) annualised real GDP per capita growth (World Bank NY.GDP.PCAP.KD) on initial pre-tax Gini (WID/OWID × 100) controlling for initial log GDP per capita across strictly non-overlapping windows 1970–1995 (n = 26, end year <= 1995) versus 1995–2024 (n = 94, start year >= 1995, end year <= 2024). Companion robustness checks re-estimate the cross-section on Maddison GDP (1960–1985 vs 1995–2022) and World Bank disposable Gini (1980–2005 vs 1995–2024), plus a Forbes (2000) five-year two-way fixed-effects panel on World Bank data.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1970–1995",
+      "n_obs": 26,
+      "estimate": -0.097033,
+      "std_error": 0.039679,
+      "p_value": 0.014466947056770763,
+      "r_squared": 0.254807,
+      "extra": {
+        "effect_per_10pt_gini": -0.97,
+        "orig_max_end_year": 1995.0,
+        "wid_maddison_1960_1985_beta": -0.053,
+        "wid_maddison_1960_1985_p": 0.114,
+        "wb_gini_1980_2005_beta": -0.0296,
+        "wb_gini_1980_2005_n": 93.0
+      }
+    },
+    "modern": {
+      "window": "1995–2024",
+      "n_obs": 94,
+      "estimate": -0.079293,
+      "std_error": 0.014231,
+      "p_value": 2.5228060290249576e-08,
+      "r_squared": 0.28315,
+      "extra": {
+        "effect_per_10pt_gini": -0.793,
+        "mod_min_start_year": 1995.0,
+        "mod_max_end_year": 2024.0,
+        "wid_maddison_1995_2022_beta": -0.0767,
+        "wid_maddison_1995_2022_p": 0.0007,
+        "wb_gini_1995_2024_beta": -0.0513,
+        "wb_gini_1995_2024_n": 144.0,
+        "forbes_5yr_2way_fe_beta": 0.0448,
+        "forbes_5yr_2way_fe_p": 0.1904,
+        "forbes_5yr_nobs": 696.0
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 0.420822,
+      "p_value": 0.6767239318996644,
+      "break_year": 1995
+    }
+  },
+  "chart_spec": {
+    "archetype": "scatter",
+    "x_label": "Initial pre-tax Gini coefficient (0–100)",
+    "y_label": "Subsequent annualised real GDP per capita growth",
+    "y_unit": "%/yr",
+    "zero_baseline": true,
+    "original_window_band": null,
+    "regime_markers": [],
+    "callouts": [
+      {
+        "x": "65.2",
+        "y": 1.55,
+        "title": "Slope −0.79 pp/yr per +10 Gini",
+        "subtitle": "1995–2024 cross-section (n = 94, R² = 0.28)"
+      }
+    ],
+    "series": [
+      {
+        "id": "xsec_1995_2024",
+        "label": "Countries (1995–2024, n = 94)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "34.0",
+            "y": 2.635
+          },
+          {
+            "x": "36.3",
+            "y": 3.267
+          },
+          {
+            "x": "36.5",
+            "y": 1.247
+          },
+          {
+            "x": "36.6",
+            "y": 3.064
+          },
+          {
+            "x": "38.4",
+            "y": 1.999
+          },
+          {
+            "x": "38.4",
+            "y": 1.197
+          },
+          {
+            "x": "38.7",
+            "y": 1.418
+          },
+          {
+            "x": "39.7",
+            "y": 2.352
+          },
+          {
+            "x": "40.1",
+            "y": 1.542
+          },
+          {
+            "x": "40.5",
+            "y": 1.434
+          },
+          {
+            "x": "40.8",
+            "y": 1.141
+          },
+          {
+            "x": "41.3",
+            "y": 1.074
+          },
+          {
+            "x": "41.5",
+            "y": 3.99
+          },
+          {
+            "x": "41.7",
+            "y": 1.725
+          },
+          {
+            "x": "43.4",
+            "y": 1.043
+          },
+          {
+            "x": "43.4",
+            "y": 2.313
+          },
+          {
+            "x": "43.6",
+            "y": 2.785
+          },
+          {
+            "x": "44.3",
+            "y": 4.145
+          },
+          {
+            "x": "44.4",
+            "y": 1.233
+          },
+          {
+            "x": "45.4",
+            "y": 4.529
+          },
+          {
+            "x": "45.8",
+            "y": 1.509
+          },
+          {
+            "x": "46.3",
+            "y": 3.239
+          },
+          {
+            "x": "46.6",
+            "y": 4.848
+          },
+          {
+            "x": "46.7",
+            "y": 2.856
+          },
+          {
+            "x": "47.4",
+            "y": 7.376
+          },
+          {
+            "x": "47.4",
+            "y": 1.275
+          },
+          {
+            "x": "47.6",
+            "y": 1.246
+          },
+          {
+            "x": "47.8",
+            "y": 3.524
+          },
+          {
+            "x": "47.9",
+            "y": 2.05
+          },
+          {
+            "x": "47.9",
+            "y": 1.117
+          },
+          {
+            "x": "48.0",
+            "y": 1.071
+          },
+          {
+            "x": "48.3",
+            "y": 4.368
+          },
+          {
+            "x": "49.4",
+            "y": 1.069
+          },
+          {
+            "x": "49.6",
+            "y": 5.263
+          },
+          {
+            "x": "49.7",
+            "y": 4.63
+          },
+          {
+            "x": "49.8",
+            "y": 1.059
+          },
+          {
+            "x": "51.1",
+            "y": 4.008
+          },
+          {
+            "x": "51.3",
+            "y": 3.123
+          },
+          {
+            "x": "51.7",
+            "y": 1.492
+          },
+          {
+            "x": "52.1",
+            "y": 3.065
+          },
+          {
+            "x": "52.1",
+            "y": 1.588
+          },
+          {
+            "x": "52.8",
+            "y": 1.627
+          },
+          {
+            "x": "53.2",
+            "y": 2.001
+          },
+          {
+            "x": "53.6",
+            "y": 4.278
+          },
+          {
+            "x": "53.9",
+            "y": 3.076
+          },
+          {
+            "x": "54.3",
+            "y": 2.87
+          },
+          {
+            "x": "54.4",
+            "y": 2.38
+          },
+          {
+            "x": "54.8",
+            "y": 1.348
+          },
+          {
+            "x": "55.0",
+            "y": 4.425
+          },
+          {
+            "x": "55.6",
+            "y": 5.715
+          },
+          {
+            "x": "56.2",
+            "y": 2.844
+          },
+          {
+            "x": "56.2",
+            "y": 3.156
+          },
+          {
+            "x": "56.4",
+            "y": 3.118
+          },
+          {
+            "x": "56.5",
+            "y": 3.876
+          },
+          {
+            "x": "56.5",
+            "y": 0.588
+          },
+          {
+            "x": "56.6",
+            "y": 2.926
+          },
+          {
+            "x": "56.8",
+            "y": 0.796
+          },
+          {
+            "x": "58.1",
+            "y": 3.015
+          },
+          {
+            "x": "58.1",
+            "y": 4.942
+          },
+          {
+            "x": "58.4",
+            "y": 0.022
+          },
+          {
+            "x": "58.5",
+            "y": 4.446
+          },
+          {
+            "x": "58.8",
+            "y": 2.494
+          },
+          {
+            "x": "58.8",
+            "y": 5.772
+          },
+          {
+            "x": "58.8",
+            "y": 6.024
+          },
+          {
+            "x": "59.2",
+            "y": 2.658
+          },
+          {
+            "x": "59.5",
+            "y": 2.86
+          },
+          {
+            "x": "59.7",
+            "y": 5.622
+          },
+          {
+            "x": "60.4",
+            "y": 1.292
+          },
+          {
+            "x": "60.9",
+            "y": -0.179
+          },
+          {
+            "x": "61.1",
+            "y": 1.606
+          },
+          {
+            "x": "61.1",
+            "y": 5.35
+          },
+          {
+            "x": "62.3",
+            "y": 1.667
+          },
+          {
+            "x": "62.7",
+            "y": 1.532
+          },
+          {
+            "x": "62.9",
+            "y": 0.106
+          },
+          {
+            "x": "63.1",
+            "y": -0.105
+          },
+          {
+            "x": "64.1",
+            "y": 1.137
+          },
+          {
+            "x": "64.2",
+            "y": -2.199
+          },
+          {
+            "x": "64.4",
+            "y": 1.541
+          },
+          {
+            "x": "64.8",
+            "y": 0.76
+          },
+          {
+            "x": "65.1",
+            "y": 2.888
+          },
+          {
+            "x": "65.8",
+            "y": 0.785
+          },
+          {
+            "x": "65.8",
+            "y": 0.339
+          },
+          {
+            "x": "65.9",
+            "y": 1.869
+          },
+          {
+            "x": "65.9",
+            "y": 2.012
+          },
+          {
+            "x": "66.2",
+            "y": -1.141
+          },
+          {
+            "x": "66.5",
+            "y": 4.607
+          },
+          {
+            "x": "68.1",
+            "y": 4.782
+          },
+          {
+            "x": "68.2",
+            "y": 1.055
+          },
+          {
+            "x": "69.6",
+            "y": 2.345
+          },
+          {
+            "x": "69.7",
+            "y": 0.3
+          },
+          {
+            "x": "70.9",
+            "y": 2.212
+          },
+          {
+            "x": "70.9",
+            "y": 3.502
+          },
+          {
+            "x": "72.8",
+            "y": 2.276
+          },
+          {
+            "x": "84.1",
+            "y": 1.079
+          }
+        ]
+      },
+      {
+        "id": "xsec_1970_1995",
+        "label": "Countries (1970–1995, n = 26)",
+        "role": "context",
+        "points": [
+          {
+            "x": "28.8",
+            "y": 1.913
+          },
+          {
+            "x": "33.3",
+            "y": 1.055
+          },
+          {
+            "x": "36.4",
+            "y": 1.414
+          },
+          {
+            "x": "37.8",
+            "y": 8.292
+          },
+          {
+            "x": "39.0",
+            "y": 2.223
+          },
+          {
+            "x": "40.2",
+            "y": 1.301
+          },
+          {
+            "x": "40.5",
+            "y": 3.383
+          },
+          {
+            "x": "41.0",
+            "y": 1.678
+          },
+          {
+            "x": "43.6",
+            "y": 2.894
+          },
+          {
+            "x": "43.7",
+            "y": 1.528
+          },
+          {
+            "x": "44.0",
+            "y": 5.873
+          },
+          {
+            "x": "44.3",
+            "y": 2.011
+          },
+          {
+            "x": "45.9",
+            "y": 1.586
+          },
+          {
+            "x": "46.2",
+            "y": 2.189
+          },
+          {
+            "x": "46.8",
+            "y": 2.161
+          },
+          {
+            "x": "54.9",
+            "y": 1.152
+          },
+          {
+            "x": "55.6",
+            "y": 4.54
+          },
+          {
+            "x": "59.9",
+            "y": 2.06
+          },
+          {
+            "x": "60.5",
+            "y": -0.294
+          },
+          {
+            "x": "62.0",
+            "y": 4.351
+          },
+          {
+            "x": "64.7",
+            "y": 3.479
+          },
+          {
+            "x": "64.8",
+            "y": 0.223
+          },
+          {
+            "x": "65.6",
+            "y": -2.735
+          },
+          {
+            "x": "70.0",
+            "y": -1.938
+          },
+          {
+            "x": "72.6",
+            "y": -1.791
+          },
+          {
+            "x": "73.9",
+            "y": 0.716
+          }
+        ]
+      },
+      {
+        "id": "ols_fit_modern",
+        "label": "Modern conditional trend (at mean ln GDP₀)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "34.0",
+            "y": 4.03
+          },
+          {
+            "x": "38.5",
+            "y": 3.668
+          },
+          {
+            "x": "43.1",
+            "y": 3.306
+          },
+          {
+            "x": "47.6",
+            "y": 2.945
+          },
+          {
+            "x": "52.2",
+            "y": 2.583
+          },
+          {
+            "x": "56.8",
+            "y": 2.221
+          },
+          {
+            "x": "61.3",
+            "y": 1.86
+          },
+          {
+            "x": "65.9",
+            "y": 1.498
+          },
+          {
+            "x": "70.5",
+            "y": 1.136
+          },
+          {
+            "x": "75.0",
+            "y": 0.774
+          },
+          {
+            "x": "79.6",
+            "y": 0.413
+          },
+          {
+            "x": "84.1",
+            "y": 0.051
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Alesina & Rodrik (1994) and Persson & Tabellini (1994) argued that more unequal societies experience slower long-run growth because distributive pressures distort capital accumulation and public investment. Replicating their cross-country conditional growth regression on WID pre-tax Gini coefficients and World Bank real GDP per capita over 1970–1995 (n = 26) recovers a clear negative relationship: each additional Gini point reduced subsequent annual growth by 0.0970 percentage points (β = −0.0970, or −0.97 pp/yr per 10 Gini points; SE = 0.0397, p = 0.014).\n\nExtending the test across 1995–2024 with a much broader global sample of 94 economies confirms the negative cross-country gradient almost verbatim. The modern conditional slope is −0.0793 pp/yr per Gini point (−0.79 pp/yr per 10 Gini points; SE = 0.0142, p < 0.0001, R² = 0.28), retaining 81.7% of the original effect with no structural break (Welch t = +0.42, p = 0.677). Alternative pairs confirm the same sign and stability: WID with Maddison GDP yields −0.0530 in 1960–1985 and −0.0767 in 1995–2022, while World Bank disposable Gini yields −0.0296 and −0.0513.\n\nAn important methodological caveat separates cross-country correlation from short-run within-country causation. Following Forbes (2000), a five-year two-way fixed-effects panel across 151 economies (n = 696 five-year periods) yields a statistically null within-country coefficient of +0.0448 (p = 0.190). Thus, the long-run Alesina–Rodrik cross-sectional regularity holds robustly through 2024, even though short-horizon within-country changes remain confounded by omitted dynamics.",
+  "data_sources": [
+    {
+      "provider": "OWID",
+      "series_id": "gini-coefficient-wid",
+      "label": "WID pre-tax Gini coefficient (OWID)",
+      "url": "https://ourworldindata.org/grapher/gini-coefficient-wid.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:32Z",
+      "start_date": "1820",
+      "end_date": "2024",
+      "observation_count": 3765,
+      "transformation": "Multiplied by 100 to 0–100 Gini points; earliest initial observation in 1970–1980 and 1995–2000 per country"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank real GDP per capita, constant 2015 USD (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Annualised real log growth over >= 10-year horizon controlling for initial ln(GDPpc)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SI.POV.GINI",
+      "label": "World Bank Gini index (SI.POV.GINI)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.GINI?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:18Z",
+      "start_date": "1963",
+      "end_date": "2025",
+      "observation_count": 2434,
+      "transformation": "Disposable/consumption Gini cross-section robustness and 5-year two-way FE Forbes (2000) panel test"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "gdp-per-capita-maddison-project-database",
+      "label": "Maddison Project Database real GDP per capita",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:30Z",
+      "start_date": "0001",
+      "end_date": "2022",
+      "observation_count": 21586,
+      "transformation": "1960–1985 versus 1995–2022 cross-country robustness check paired with WID pre-tax Gini"
+    }
+  ]
+}

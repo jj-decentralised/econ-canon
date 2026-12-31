@@ -1,0 +1,864 @@
+{
+  "id": "REP-66",
+  "slug": "rep-66-nordhaus-carbon-energy-intensity-decoupling",
+  "title": "Global carbon intensity and energy-to-GDP decarbonisation",
+  "paper_title": "An Optimal Transition Path for Controlling Greenhouse Gases",
+  "paper_authors": "William D. Nordhaus",
+  "paper_year": 1992,
+  "paper_doi": "10.1126/science.258.5086.1315",
+  "paper_slug": "nordhaus-1992-optimal-transition-path-controlling-greenhouse",
+  "theme": "Energy, Climate & Structural Change",
+  "replication_scope": "Aggregate Macro Structural Replication",
+  "providers": [
+    "OWID",
+    "World Bank"
+  ],
+  "series_ids": [
+    "OWID:co2-emissions-and-gdp",
+    "OWID:energy-intensity-of-economies",
+    "World Bank:EG.EGY.PRIM.PP.KD",
+    "World Bank:EG.FEC.RNEW.ZS",
+    "World Bank:EN.GHG.CO2.PC.CE.AR5"
+  ],
+  "original_window": "1990–2009",
+  "modern_window": "2010–2025",
+  "metric_name": "Global CO₂/GDP exponential decay rate",
+  "metric_unit": "%/yr",
+  "original_estimate": -1.406364,
+  "modern_estimate": -2.201551,
+  "delta_abs": -0.7951869999999999,
+  "delta_pct": -56.54204743579897,
+  "p_value_modern": 2.057745492017664e-287,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "Global carbon-intensity decay accelerated by 56.5% after 2010—from −1.41%/yr (1990–2009) to −2.20%/yr (2010–2025, p < 0.001, Welch break p < 0.001)—well beyond Nordhaus's baseline ±35% band, triggering Regime Shifted / Evolved.",
+  "headline_takeaway": "Global carbon intensity decay accelerated after 2010",
+  "sparkline": [
+    {
+      "x": "1990",
+      "y": 100.0
+    },
+    {
+      "x": "1991",
+      "y": 101.15
+    },
+    {
+      "x": "1994",
+      "y": 94.83
+    },
+    {
+      "x": "1996",
+      "y": 93.52
+    },
+    {
+      "x": "1998",
+      "y": 88.05
+    },
+    {
+      "x": "2000",
+      "y": 84.96
+    },
+    {
+      "x": "2002",
+      "y": 83.05
+    },
+    {
+      "x": "2004",
+      "y": 83.02
+    },
+    {
+      "x": "2006",
+      "y": 80.63
+    },
+    {
+      "x": "2009",
+      "y": 77.3
+    },
+    {
+      "x": "2011",
+      "y": 77.51
+    },
+    {
+      "x": "2013",
+      "y": 74.35
+    },
+    {
+      "x": "2015",
+      "y": 69.99
+    },
+    {
+      "x": "2017",
+      "y": 66.4
+    },
+    {
+      "x": "2019",
+      "y": 63.93
+    },
+    {
+      "x": "2021",
+      "y": 61.47
+    },
+    {
+      "x": "2023",
+      "y": 59.38
+    },
+    {
+      "x": "2025",
+      "y": 56.81
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Aggregate carbon intensity of output (CO₂/GDP) declines autonomously at roughly 1–1.5% per year, setting the baseline pace of global decarbonisation.",
+  "methodology_summary": "HAC-robust log-linear exponential decay OLS of global carbon intensity (CO₂ tonnes × 1,000 / constant-2021 PPP GDP from OWID co2-emissions-and-gdp) on calendar time, comparing 1990–2009 against 2010–2025. Regional decompositions construct OECD-38 and Emerging Asia-10 aggregate sums, paired with World Bank and OWID primary energy intensity (EG.EGY.PRIM.PP.KD), renewable consumption shares (EG.FEC.RNEW.ZS), and per-capita CO₂ trajectories (EN.GHG.CO2.PC.CE.AR5).",
+  "scope_caveat": "Aggregate macro structural replication tests empirical CO₂/GDP and energy/GDP exponential decay rates across OECD and emerging economies rather than solving the full DICE dynamic optimisation model.",
+  "statistics": {
+    "original": {
+      "window": "1990–2009",
+      "n_obs": 20,
+      "estimate": -1.406364,
+      "std_error": 0.044244,
+      "p_value": 9.898099201179727e-222,
+      "r_squared": 0.97267,
+      "extra": {
+        "world_ci_1990_kg_per_usd": 0.38127,
+        "world_total_gt_1990": 22.779531,
+        "oecd38_decay_1990_2009_pct_yr": -1.817091,
+        "em_asia10_decay_1990_2009_pct_yr": -1.252197,
+        "wb_energy_int_wld_2000_2009_pct_yr": -1.396641,
+        "wb_renewables_wld_1990_pct": 16.676173,
+        "wb_renewables_oecd_1990_pct": 7.212262,
+        "wb_co2_pc_oecd_1990": 10.735331
+      }
+    },
+    "modern": {
+      "window": "2010–2025",
+      "n_obs": 16,
+      "estimate": -2.201551,
+      "std_error": 0.060766,
+      "p_value": 2.057745492017664e-287,
+      "r_squared": 0.992186,
+      "extra": {
+        "chow_f_stat": 50.654767,
+        "chow_f_pvalue": 1.2151230085213674e-10,
+        "world_ci_2025_kg_per_usd": 0.216605,
+        "world_total_gt_2025": 38.995104,
+        "oecd38_decay_2010_2025_pct_yr": -3.117471,
+        "em_asia10_decay_2010_2025_pct_yr": -2.960924,
+        "wb_energy_int_wld_2010_2021_pct_yr": -1.706379,
+        "wb_energy_int_oecd_2010_2022_pct_yr": -2.090678,
+        "wb_energy_int_eas_2010_2021_pct_yr": -2.507026,
+        "owid_energy_int_usa_2022_mj_usd": 4.17,
+        "wb_renewables_wld_2020_pct": 19.735564,
+        "wb_renewables_oecd_2020_pct": 14.838036,
+        "wb_renewables_usa_2021_pct": 10.9,
+        "wb_co2_pc_oecd_2024": 7.91296,
+        "wb_co2_pc_oecd_change_pct": -26.290487,
+        "wb_co2_pc_wld_2024": 4.693098
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -10.578981,
+      "p_value": 2.0139293715610782e-11,
+      "break_year": 2010
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Carbon intensity index (1990 = 100)",
+    "y_unit": "index (1990=100)",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1990",
+      "2009"
+    ],
+    "regime_markers": [
+      {
+        "x": "2010",
+        "label": "Renewables inflection"
+      },
+      {
+        "x": "2015",
+        "label": "Paris Agreement"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2025",
+        "y": 56.81,
+        "title": "World CO₂/GDP (2025)",
+        "subtitle": "Index 56.8 (−2.20%/yr post-2010)"
+      },
+      {
+        "x": "2025",
+        "y": 45.02,
+        "title": "OECD-38",
+        "subtitle": "Index 45.0 (−3.12%/yr post-2010)"
+      }
+    ],
+    "series": [
+      {
+        "id": "world_ci_idx",
+        "label": "World CO₂/GDP (1990 = 100)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1990",
+            "y": 100.0
+          },
+          {
+            "x": "1991",
+            "y": 101.15
+          },
+          {
+            "x": "1992",
+            "y": 96.86
+          },
+          {
+            "x": "1993",
+            "y": 96.4
+          },
+          {
+            "x": "1994",
+            "y": 94.83
+          },
+          {
+            "x": "1995",
+            "y": 94.14
+          },
+          {
+            "x": "1996",
+            "y": 93.52
+          },
+          {
+            "x": "1997",
+            "y": 90.54
+          },
+          {
+            "x": "1998",
+            "y": 88.05
+          },
+          {
+            "x": "1999",
+            "y": 86.76
+          },
+          {
+            "x": "2000",
+            "y": 84.96
+          },
+          {
+            "x": "2001",
+            "y": 83.52
+          },
+          {
+            "x": "2002",
+            "y": 83.05
+          },
+          {
+            "x": "2003",
+            "y": 84.34
+          },
+          {
+            "x": "2004",
+            "y": 83.02
+          },
+          {
+            "x": "2005",
+            "y": 82.21
+          },
+          {
+            "x": "2006",
+            "y": 80.63
+          },
+          {
+            "x": "2007",
+            "y": 78.98
+          },
+          {
+            "x": "2008",
+            "y": 78.11
+          },
+          {
+            "x": "2009",
+            "y": 77.3
+          },
+          {
+            "x": "2010",
+            "y": 77.78
+          },
+          {
+            "x": "2011",
+            "y": 77.51
+          },
+          {
+            "x": "2012",
+            "y": 76.04
+          },
+          {
+            "x": "2013",
+            "y": 74.35
+          },
+          {
+            "x": "2014",
+            "y": 72.39
+          },
+          {
+            "x": "2015",
+            "y": 69.99
+          },
+          {
+            "x": "2016",
+            "y": 67.81
+          },
+          {
+            "x": "2017",
+            "y": 66.4
+          },
+          {
+            "x": "2018",
+            "y": 65.47
+          },
+          {
+            "x": "2019",
+            "y": 63.93
+          },
+          {
+            "x": "2020",
+            "y": 62.3
+          },
+          {
+            "x": "2021",
+            "y": 61.47
+          },
+          {
+            "x": "2022",
+            "y": 60.24
+          },
+          {
+            "x": "2023",
+            "y": 59.38
+          },
+          {
+            "x": "2024",
+            "y": 58.2
+          },
+          {
+            "x": "2025",
+            "y": 56.81
+          }
+        ]
+      },
+      {
+        "id": "oecd38_ci_idx",
+        "label": "OECD-38 aggregate CO₂/GDP",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1990",
+            "y": 100.0
+          },
+          {
+            "x": "1991",
+            "y": 98.73
+          },
+          {
+            "x": "1992",
+            "y": 97.16
+          },
+          {
+            "x": "1993",
+            "y": 96.38
+          },
+          {
+            "x": "1994",
+            "y": 94.78
+          },
+          {
+            "x": "1995",
+            "y": 93.43
+          },
+          {
+            "x": "1996",
+            "y": 93.37
+          },
+          {
+            "x": "1997",
+            "y": 90.6
+          },
+          {
+            "x": "1998",
+            "y": 88.15
+          },
+          {
+            "x": "1999",
+            "y": 86.07
+          },
+          {
+            "x": "2000",
+            "y": 84.73
+          },
+          {
+            "x": "2001",
+            "y": 83.22
+          },
+          {
+            "x": "2002",
+            "y": 82.48
+          },
+          {
+            "x": "2003",
+            "y": 82.27
+          },
+          {
+            "x": "2004",
+            "y": 80.42
+          },
+          {
+            "x": "2005",
+            "y": 78.49
+          },
+          {
+            "x": "2006",
+            "y": 75.78
+          },
+          {
+            "x": "2007",
+            "y": 74.39
+          },
+          {
+            "x": "2008",
+            "y": 72.18
+          },
+          {
+            "x": "2009",
+            "y": 70.14
+          },
+          {
+            "x": "2010",
+            "y": 70.33
+          },
+          {
+            "x": "2011",
+            "y": 68.17
+          },
+          {
+            "x": "2012",
+            "y": 66.45
+          },
+          {
+            "x": "2013",
+            "y": 65.74
+          },
+          {
+            "x": "2014",
+            "y": 63.4
+          },
+          {
+            "x": "2015",
+            "y": 61.16
+          },
+          {
+            "x": "2016",
+            "y": 59.43
+          },
+          {
+            "x": "2017",
+            "y": 57.66
+          },
+          {
+            "x": "2018",
+            "y": 56.67
+          },
+          {
+            "x": "2019",
+            "y": 54.19
+          },
+          {
+            "x": "2020",
+            "y": 51.48
+          },
+          {
+            "x": "2021",
+            "y": 51.14
+          },
+          {
+            "x": "2022",
+            "y": 49.14
+          },
+          {
+            "x": "2023",
+            "y": 46.46
+          },
+          {
+            "x": "2024",
+            "y": 45.38
+          },
+          {
+            "x": "2025",
+            "y": 45.02
+          }
+        ]
+      },
+      {
+        "id": "em_asia10_ci_idx",
+        "label": "Emerging Asia-10 aggregate CO₂/GDP",
+        "role": "context",
+        "points": [
+          {
+            "x": "1990",
+            "y": 100.0
+          },
+          {
+            "x": "1991",
+            "y": 100.54
+          },
+          {
+            "x": "1992",
+            "y": 97.66
+          },
+          {
+            "x": "1993",
+            "y": 96.17
+          },
+          {
+            "x": "1994",
+            "y": 93.75
+          },
+          {
+            "x": "1995",
+            "y": 93.22
+          },
+          {
+            "x": "1996",
+            "y": 91.28
+          },
+          {
+            "x": "1997",
+            "y": 88.31
+          },
+          {
+            "x": "1998",
+            "y": 82.92
+          },
+          {
+            "x": "1999",
+            "y": 82.7
+          },
+          {
+            "x": "2000",
+            "y": 79.84
+          },
+          {
+            "x": "2001",
+            "y": 77.61
+          },
+          {
+            "x": "2002",
+            "y": 78.5
+          },
+          {
+            "x": "2003",
+            "y": 82.76
+          },
+          {
+            "x": "2004",
+            "y": 82.09
+          },
+          {
+            "x": "2005",
+            "y": 83.51
+          },
+          {
+            "x": "2006",
+            "y": 83.09
+          },
+          {
+            "x": "2007",
+            "y": 81.0
+          },
+          {
+            "x": "2008",
+            "y": 80.9
+          },
+          {
+            "x": "2009",
+            "y": 79.63
+          },
+          {
+            "x": "2010",
+            "y": 79.28
+          },
+          {
+            "x": "2011",
+            "y": 80.74
+          },
+          {
+            "x": "2012",
+            "y": 78.21
+          },
+          {
+            "x": "2013",
+            "y": 74.69
+          },
+          {
+            "x": "2014",
+            "y": 71.2
+          },
+          {
+            "x": "2015",
+            "y": 67.07
+          },
+          {
+            "x": "2016",
+            "y": 63.13
+          },
+          {
+            "x": "2017",
+            "y": 61.06
+          },
+          {
+            "x": "2018",
+            "y": 59.91
+          },
+          {
+            "x": "2019",
+            "y": 58.36
+          },
+          {
+            "x": "2020",
+            "y": 58.55
+          },
+          {
+            "x": "2021",
+            "y": 56.8
+          },
+          {
+            "x": "2022",
+            "y": 56.49
+          },
+          {
+            "x": "2023",
+            "y": 56.32
+          },
+          {
+            "x": "2024",
+            "y": 54.42
+          },
+          {
+            "x": "2025",
+            "y": 51.87
+          }
+        ]
+      },
+      {
+        "id": "dice_benchmark",
+        "label": "Nordhaus DICE baseline (−1.25%/yr)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1990",
+            "y": 100.0
+          },
+          {
+            "x": "1991",
+            "y": 98.76
+          },
+          {
+            "x": "1992",
+            "y": 97.53
+          },
+          {
+            "x": "1993",
+            "y": 96.32
+          },
+          {
+            "x": "1994",
+            "y": 95.12
+          },
+          {
+            "x": "1995",
+            "y": 93.94
+          },
+          {
+            "x": "1996",
+            "y": 92.77
+          },
+          {
+            "x": "1997",
+            "y": 91.62
+          },
+          {
+            "x": "1998",
+            "y": 90.48
+          },
+          {
+            "x": "1999",
+            "y": 89.36
+          },
+          {
+            "x": "2000",
+            "y": 88.25
+          },
+          {
+            "x": "2001",
+            "y": 87.15
+          },
+          {
+            "x": "2002",
+            "y": 86.07
+          },
+          {
+            "x": "2003",
+            "y": 85.0
+          },
+          {
+            "x": "2004",
+            "y": 83.95
+          },
+          {
+            "x": "2005",
+            "y": 82.9
+          },
+          {
+            "x": "2006",
+            "y": 81.87
+          },
+          {
+            "x": "2007",
+            "y": 80.86
+          },
+          {
+            "x": "2008",
+            "y": 79.85
+          },
+          {
+            "x": "2009",
+            "y": 78.86
+          },
+          {
+            "x": "2010",
+            "y": 77.88
+          },
+          {
+            "x": "2011",
+            "y": 76.91
+          },
+          {
+            "x": "2012",
+            "y": 75.96
+          },
+          {
+            "x": "2013",
+            "y": 75.01
+          },
+          {
+            "x": "2014",
+            "y": 74.08
+          },
+          {
+            "x": "2015",
+            "y": 73.16
+          },
+          {
+            "x": "2016",
+            "y": 72.25
+          },
+          {
+            "x": "2017",
+            "y": 71.36
+          },
+          {
+            "x": "2018",
+            "y": 70.47
+          },
+          {
+            "x": "2019",
+            "y": 69.59
+          },
+          {
+            "x": "2020",
+            "y": 68.73
+          },
+          {
+            "x": "2021",
+            "y": 67.88
+          },
+          {
+            "x": "2022",
+            "y": 67.03
+          },
+          {
+            "x": "2023",
+            "y": 66.2
+          },
+          {
+            "x": "2024",
+            "y": 65.38
+          },
+          {
+            "x": "2025",
+            "y": 64.56
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "William Nordhaus's (1992, 2008) DICE climate-economy model calibrated baseline autonomous decarbonisation at roughly −1.0% to −1.5% per year in CO₂ per unit of output. Over 1990–2009, actual world carbon intensity obeyed that benchmark closely, falling at 1.41%/yr (R² = 0.97) from 0.381 kg CO₂ per 2021 PPP dollar. After 2010, however, global decarbonisation shifted decisively into a faster gear at −2.20%/yr (R² = 0.99, Welch break p < 0.001; Chow F = 50.65, p < 0.001), cutting global CO₂/GDP to 0.217 kg/$ (56.8 on a 1990=100 index) by 2025.\n\nThat post-2010 structural break spanned both mature and industrialising regions. Across OECD-38 economies, annual carbon-intensity decay steepened from −1.82%/yr to −3.12%/yr, while Emerging Asia-10 accelerated even more dramatically from −1.25%/yr to −2.96%/yr. Underlying energy efficiency and clean power drove the shift: World Bank primary energy intensity decay steepened from −1.40%/yr (2000–2009) to −1.71%/yr (2010–2021; OECD −2.09%/yr through 2022, East Asia −2.51%/yr; OWID US 2022 4.17 MJ/$), while OECD renewables doubled from 7.2% (1990) to 14.8% (2020; World 19.7%, US 10.9% in 2021).\n\nCrucially, faster relative decoupling has not yet achieved absolute global emissions reduction. While OECD economies delivered absolute per-capita cuts of 26.3% (10.74 to 7.91 t/cap over 1990–2024), global GDP expansion still outpaced carbon-intensity gains, lifting world emissions from 22.8 Gt (1990) to 39.0 Gt in 2025 (4.15 to 4.69 t/cap). Faster technical decay improves DICE baseline trajectories but still falls short of net-zero pathways without binding policy.",
+  "data_sources": [
+    {
+      "provider": "OWID",
+      "series_id": "co2-emissions-and-gdp",
+      "label": "OWID CO₂ Emissions and GDP",
+      "url": "https://ourworldindata.org/grapher/co2-emissions-and-gdp.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:36Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 9408,
+      "transformation": "CO₂/GDP (kg per 2021 PPP $) exponential decay OLS across World, OECD-38, Asia-10"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "energy-intensity-of-economies",
+      "label": "OWID Energy Intensity of Economies",
+      "url": "https://ourworldindata.org/grapher/energy-intensity-of-economies.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:36Z",
+      "start_date": "2000",
+      "end_date": "2022",
+      "observation_count": 4777,
+      "transformation": "US 2022 primary energy intensity cross-check (MJ per 2021 PPP $)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "EG.EGY.PRIM.PP.KD",
+      "label": "World Bank Energy Intensity of Primary Energy (EG.EGY.PRIM.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EG.EGY.PRIM.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:30Z",
+      "start_date": "2000",
+      "end_date": "2022",
+      "observation_count": 5556,
+      "transformation": "Exponential decay OLS for WLD, OED and EAS (2000–2009 vs 2010–2021/2022)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "EG.FEC.RNEW.ZS",
+      "label": "World Bank Renewable Energy Consumption (% of Total, EG.FEC.RNEW.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EG.FEC.RNEW.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:38Z",
+      "start_date": "1990",
+      "end_date": "2022",
+      "observation_count": 8234,
+      "transformation": "Aggregate clean-energy share shifts for WLD, OED (1990–2020) and USA (2021)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "EN.GHG.CO2.PC.CE.AR5",
+      "label": "World Bank EDGAR CO₂ Emissions per Capita (EN.GHG.CO2.PC.CE.AR5)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/EN.GHG.CO2.PC.CE.AR5?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:29Z",
+      "start_date": "1970",
+      "end_date": "2024",
+      "observation_count": 13805,
+      "transformation": "WLD and OED per-capita emissions comparing relative vs absolute decoupling"
+    }
+  ]
+}

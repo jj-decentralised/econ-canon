@@ -1,0 +1,1696 @@
+{
+  "id": "REP-42",
+  "slug": "rep-42-mehra-prescott-equity-premium-puzzle",
+  "title": "Equity risk premium and consumption smoothness puzzle",
+  "paper_title": "The equity premium: A puzzle",
+  "paper_authors": "Rajnish Mehra & Edward C. Prescott",
+  "paper_year": 1985,
+  "paper_doi": "10.1016/0304-3932(85)90061-3",
+  "paper_slug": "mehra-1985-equity-premium-puzzle",
+  "theme": "Asset Pricing & Market Efficiency",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "JST Macrohistory",
+    "Ken French",
+    "Shiller",
+    "FRED"
+  ],
+  "series_ids": [
+    "JST Macrohistory:JSTdatasetR6",
+    "Ken French:ff3",
+    "Shiller:sp500",
+    "FRED:PCECC96",
+    "FRED:TB3MS"
+  ],
+  "original_window": "1889–1978",
+  "modern_window": "1979–2025",
+  "metric_name": "Annualised US real equity risk premium (equities minus bills)",
+  "metric_unit": "%/yr",
+  "original_estimate": 6.497701,
+  "modern_estimate": 8.084465,
+  "delta_abs": 1.586764,
+  "delta_pct": 24.42,
+  "p_value_modern": 4.114639812401301e-05,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The modern estimate of +8.084 %/yr (1979–2025, p < 0.0001) preserves the original sign and retains 124.4% of the 1889–1978 magnitude (+6.498 %/yr), inside the 65%–135% confirmation band (break p = 0.566).",
+  "headline_takeaway": "US equity premium stayed above 8% as consumption smoothed",
+  "sparkline": [
+    {
+      "x": "1908",
+      "y": 4.91
+    },
+    {
+      "x": "1915",
+      "y": 6.56
+    },
+    {
+      "x": "1922",
+      "y": 4.56
+    },
+    {
+      "x": "1929",
+      "y": 7.53
+    },
+    {
+      "x": "1936",
+      "y": 8.29
+    },
+    {
+      "x": "1942",
+      "y": 6.0
+    },
+    {
+      "x": "1949",
+      "y": 5.08
+    },
+    {
+      "x": "1956",
+      "y": 11.01
+    },
+    {
+      "x": "1961",
+      "y": 15.52
+    },
+    {
+      "x": "1970",
+      "y": 9.46
+    },
+    {
+      "x": "1977",
+      "y": 4.18
+    },
+    {
+      "x": "1984",
+      "y": 0.82
+    },
+    {
+      "x": "1991",
+      "y": 4.1
+    },
+    {
+      "x": "1997",
+      "y": 8.75
+    },
+    {
+      "x": "2004",
+      "y": 8.75
+    },
+    {
+      "x": "2011",
+      "y": 6.14
+    },
+    {
+      "x": "2018",
+      "y": 5.54
+    },
+    {
+      "x": "2025",
+      "y": 9.18
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "The historical US equity risk premium (~6.2% per year) vastly exceeds what standard consumption-based models can justify under plausible risk aversion (γ < 10).",
+  "methodology_summary": "Direct replication of Mehra & Prescott (1985) using a spliced 137-year annual US real equity risk premium series (CPI-deflated JST equity minus bill returns over 1889–2020, extended through 2025 with compounded Ken French market and RF returns deflated by Shiller CPI; 1927–2020 overlap correlation r = 0.967). Newey-West HAC intercept-only OLS compares 1889–1978 (n = 90) against 1979–2025 (n = 47 full calendar years; 2026 YTD via Ken French monthly in extra), paired with implied CRRA γ from JST/FRED PCE and 16-country JST international averages.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1889–1978",
+      "n_obs": 90,
+      "estimate": 6.497701,
+      "std_error": 1.924901,
+      "p_value": 0.0007365446713761221,
+      "r_squared": null,
+      "extra": {
+        "mean_real_equity_pct": 7.98,
+        "mean_real_bill_pct": 1.49,
+        "annual_sd_pct": 19.56,
+        "sharpe_ratio": 0.332,
+        "consumption_growth_sd_pct": 3.83,
+        "implied_crra_gamma": 57.1,
+        "jst_16cty_mean_ep_pct": 5.19,
+        "jst_kf_overlap_corr": 0.9669
+      }
+    },
+    "modern": {
+      "window": "1979–2025",
+      "n_obs": 47,
+      "estimate": 8.084465,
+      "std_error": 1.971366,
+      "p_value": 4.114639812401301e-05,
+      "r_squared": null,
+      "extra": {
+        "annual_sd_pct": 14.83,
+        "sharpe_ratio": 0.545,
+        "kf_monthly_1979_2026_ann_pct": 8.89,
+        "kf_monthly_sharpe": 0.573,
+        "fred_pce_growth_sd_pct": 1.89,
+        "implied_crra_gamma_fred_pce": 253.1,
+        "implied_crra_gamma_jst_1979_2020": 385.6,
+        "jst_16cty_mean_ep_pct": 8.59,
+        "fred_tb3ms_mean_1979_2026_pct": 4.16
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 0.575901,
+      "p_value": 0.5657658639291646,
+      "break_year": 1979
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "End year of 20-year rolling window",
+    "y_label": "Rolling 20-year real equity premium",
+    "y_unit": "%/yr",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1908",
+      "1978"
+    ],
+    "regime_markers": [
+      {
+        "x": "1929",
+        "label": "Great Depression"
+      },
+      {
+        "x": "1979",
+        "label": "Post-sample era"
+      },
+      {
+        "x": "2000",
+        "label": "Dot-com peak"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1999",
+        "y": 10.22,
+        "title": "Disinflation bull market (10.2%)",
+        "subtitle": "20-year US real equity premium peaked in 1999"
+      },
+      {
+        "x": "2025",
+        "y": 9.18,
+        "title": "Puzzle intact (9.2%)",
+        "subtitle": "1979–2025 mean 8.1%/yr vs 0.5% CCAPM bound"
+      }
+    ],
+    "series": [
+      {
+        "id": "us_roll20_ep",
+        "label": "US rolling 20-year real equity premium",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1908",
+            "y": 4.91
+          },
+          {
+            "x": "1909",
+            "y": 5.47
+          },
+          {
+            "x": "1910",
+            "y": 5.63
+          },
+          {
+            "x": "1911",
+            "y": 4.83
+          },
+          {
+            "x": "1912",
+            "y": 4.94
+          },
+          {
+            "x": "1913",
+            "y": 5.3
+          },
+          {
+            "x": "1914",
+            "y": 5.05
+          },
+          {
+            "x": "1915",
+            "y": 6.56
+          },
+          {
+            "x": "1916",
+            "y": 6.93
+          },
+          {
+            "x": "1917",
+            "y": 5.11
+          },
+          {
+            "x": "1918",
+            "y": 5.02
+          },
+          {
+            "x": "1919",
+            "y": 5.37
+          },
+          {
+            "x": "1920",
+            "y": 3.65
+          },
+          {
+            "x": "1921",
+            "y": 3.4
+          },
+          {
+            "x": "1922",
+            "y": 4.56
+          },
+          {
+            "x": "1923",
+            "y": 5.38
+          },
+          {
+            "x": "1924",
+            "y": 5.12
+          },
+          {
+            "x": "1925",
+            "y": 5.53
+          },
+          {
+            "x": "1926",
+            "y": 5.83
+          },
+          {
+            "x": "1927",
+            "y": 8.97
+          },
+          {
+            "x": "1928",
+            "y": 8.67
+          },
+          {
+            "x": "1929",
+            "y": 7.53
+          },
+          {
+            "x": "1930",
+            "y": 6.68
+          },
+          {
+            "x": "1931",
+            "y": 4.12
+          },
+          {
+            "x": "1932",
+            "y": 2.96
+          },
+          {
+            "x": "1933",
+            "y": 6.2
+          },
+          {
+            "x": "1934",
+            "y": 6.28
+          },
+          {
+            "x": "1935",
+            "y": 6.86
+          },
+          {
+            "x": "1936",
+            "y": 8.29
+          },
+          {
+            "x": "1937",
+            "y": 7.89
+          },
+          {
+            "x": "1938",
+            "y": 7.94
+          },
+          {
+            "x": "1939",
+            "y": 7.29
+          },
+          {
+            "x": "1940",
+            "y": 7.7
+          },
+          {
+            "x": "1941",
+            "y": 6.59
+          },
+          {
+            "x": "1942",
+            "y": 6.0
+          },
+          {
+            "x": "1943",
+            "y": 7.25
+          },
+          {
+            "x": "1944",
+            "y": 7.11
+          },
+          {
+            "x": "1945",
+            "y": 7.7
+          },
+          {
+            "x": "1946",
+            "y": 6.77
+          },
+          {
+            "x": "1947",
+            "y": 5.36
+          },
+          {
+            "x": "1948",
+            "y": 3.94
+          },
+          {
+            "x": "1949",
+            "y": 5.08
+          },
+          {
+            "x": "1950",
+            "y": 7.81
+          },
+          {
+            "x": "1951",
+            "y": 11.38
+          },
+          {
+            "x": "1952",
+            "y": 13.09
+          },
+          {
+            "x": "1953",
+            "y": 10.45
+          },
+          {
+            "x": "1954",
+            "y": 12.98
+          },
+          {
+            "x": "1955",
+            "y": 12.49
+          },
+          {
+            "x": "1956",
+            "y": 11.01
+          },
+          {
+            "x": "1957",
+            "y": 12.02
+          },
+          {
+            "x": "1958",
+            "y": 12.77
+          },
+          {
+            "x": "1959",
+            "y": 13.28
+          },
+          {
+            "x": "1960",
+            "y": 13.65
+          },
+          {
+            "x": "1961",
+            "y": 15.52
+          },
+          {
+            "x": "1962",
+            "y": 14.22
+          },
+          {
+            "x": "1963",
+            "y": 13.9
+          },
+          {
+            "x": "1964",
+            "y": 13.6
+          },
+          {
+            "x": "1965",
+            "y": 12.22
+          },
+          {
+            "x": "1966",
+            "y": 11.99
+          },
+          {
+            "x": "1967",
+            "y": 12.59
+          },
+          {
+            "x": "1968",
+            "y": 12.74
+          },
+          {
+            "x": "1969",
+            "y": 11.06
+          },
+          {
+            "x": "1970",
+            "y": 9.46
+          },
+          {
+            "x": "1971",
+            "y": 8.74
+          },
+          {
+            "x": "1972",
+            "y": 8.78
+          },
+          {
+            "x": "1973",
+            "y": 7.64
+          },
+          {
+            "x": "1974",
+            "y": 3.76
+          },
+          {
+            "x": "1975",
+            "y": 3.55
+          },
+          {
+            "x": "1976",
+            "y": 4.16
+          },
+          {
+            "x": "1977",
+            "y": 4.18
+          },
+          {
+            "x": "1978",
+            "y": 2.49
+          },
+          {
+            "x": "1979",
+            "y": 2.26
+          },
+          {
+            "x": "1980",
+            "y": 3.17
+          },
+          {
+            "x": "1981",
+            "y": 1.01
+          },
+          {
+            "x": "1982",
+            "y": 1.95
+          },
+          {
+            "x": "1983",
+            "y": 1.72
+          },
+          {
+            "x": "1984",
+            "y": 0.82
+          },
+          {
+            "x": "1985",
+            "y": 1.52
+          },
+          {
+            "x": "1986",
+            "y": 3.04
+          },
+          {
+            "x": "1987",
+            "y": 1.96
+          },
+          {
+            "x": "1988",
+            "y": 2.06
+          },
+          {
+            "x": "1989",
+            "y": 3.98
+          },
+          {
+            "x": "1990",
+            "y": 3.73
+          },
+          {
+            "x": "1991",
+            "y": 4.1
+          },
+          {
+            "x": "1992",
+            "y": 3.84
+          },
+          {
+            "x": "1993",
+            "y": 5.34
+          },
+          {
+            "x": "1994",
+            "y": 6.74
+          },
+          {
+            "x": "1995",
+            "y": 6.88
+          },
+          {
+            "x": "1996",
+            "y": 6.93
+          },
+          {
+            "x": "1997",
+            "y": 8.75
+          },
+          {
+            "x": "1998",
+            "y": 9.75
+          },
+          {
+            "x": "1999",
+            "y": 10.22
+          },
+          {
+            "x": "2000",
+            "y": 8.89
+          },
+          {
+            "x": "2001",
+            "y": 8.92
+          },
+          {
+            "x": "2002",
+            "y": 7.58
+          },
+          {
+            "x": "2003",
+            "y": 7.93
+          },
+          {
+            "x": "2004",
+            "y": 8.75
+          },
+          {
+            "x": "2005",
+            "y": 7.82
+          },
+          {
+            "x": "2006",
+            "y": 7.41
+          },
+          {
+            "x": "2007",
+            "y": 7.77
+          },
+          {
+            "x": "2008",
+            "y": 5.23
+          },
+          {
+            "x": "2009",
+            "y": 5.65
+          },
+          {
+            "x": "2010",
+            "y": 6.81
+          },
+          {
+            "x": "2011",
+            "y": 6.14
+          },
+          {
+            "x": "2012",
+            "y": 6.38
+          },
+          {
+            "x": "2013",
+            "y": 7.5
+          },
+          {
+            "x": "2014",
+            "y": 8.48
+          },
+          {
+            "x": "2015",
+            "y": 7.01
+          },
+          {
+            "x": "2016",
+            "y": 6.29
+          },
+          {
+            "x": "2017",
+            "y": 5.92
+          },
+          {
+            "x": "2018",
+            "y": 5.54
+          },
+          {
+            "x": "2019",
+            "y": 5.05
+          },
+          {
+            "x": "2020",
+            "y": 6.24
+          },
+          {
+            "x": "2021",
+            "y": 8.18
+          },
+          {
+            "x": "2022",
+            "y": 8.27
+          },
+          {
+            "x": "2023",
+            "y": 8.29
+          },
+          {
+            "x": "2024",
+            "y": 8.71
+          },
+          {
+            "x": "2025",
+            "y": 9.18
+          }
+        ]
+      },
+      {
+        "id": "jst16_roll20_ep",
+        "label": "16-country rolling 20-year real equity premium (JST)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1908",
+            "y": 2.9
+          },
+          {
+            "x": "1909",
+            "y": 2.88
+          },
+          {
+            "x": "1910",
+            "y": 3.24
+          },
+          {
+            "x": "1911",
+            "y": 3.56
+          },
+          {
+            "x": "1912",
+            "y": 3.34
+          },
+          {
+            "x": "1913",
+            "y": 3.3
+          },
+          {
+            "x": "1914",
+            "y": 2.6
+          },
+          {
+            "x": "1915",
+            "y": 2.69
+          },
+          {
+            "x": "1916",
+            "y": 3.41
+          },
+          {
+            "x": "1917",
+            "y": 3.4
+          },
+          {
+            "x": "1918",
+            "y": 3.4
+          },
+          {
+            "x": "1919",
+            "y": 3.54
+          },
+          {
+            "x": "1920",
+            "y": 3.02
+          },
+          {
+            "x": "1921",
+            "y": 2.89
+          },
+          {
+            "x": "1922",
+            "y": 3.83
+          },
+          {
+            "x": "1923",
+            "y": 4.16
+          },
+          {
+            "x": "1924",
+            "y": 4.27
+          },
+          {
+            "x": "1925",
+            "y": 4.02
+          },
+          {
+            "x": "1926",
+            "y": 4.35
+          },
+          {
+            "x": "1927",
+            "y": 5.54
+          },
+          {
+            "x": "1928",
+            "y": 6.25
+          },
+          {
+            "x": "1929",
+            "y": 5.25
+          },
+          {
+            "x": "1930",
+            "y": 4.14
+          },
+          {
+            "x": "1931",
+            "y": 2.8
+          },
+          {
+            "x": "1932",
+            "y": 2.75
+          },
+          {
+            "x": "1933",
+            "y": 3.86
+          },
+          {
+            "x": "1934",
+            "y": 4.54
+          },
+          {
+            "x": "1935",
+            "y": 4.7
+          },
+          {
+            "x": "1936",
+            "y": 4.82
+          },
+          {
+            "x": "1937",
+            "y": 4.75
+          },
+          {
+            "x": "1938",
+            "y": 4.52
+          },
+          {
+            "x": "1939",
+            "y": 4.15
+          },
+          {
+            "x": "1940",
+            "y": 5.63
+          },
+          {
+            "x": "1941",
+            "y": 6.59
+          },
+          {
+            "x": "1942",
+            "y": 6.35
+          },
+          {
+            "x": "1943",
+            "y": 6.23
+          },
+          {
+            "x": "1944",
+            "y": 6.13
+          },
+          {
+            "x": "1945",
+            "y": 6.2
+          },
+          {
+            "x": "1946",
+            "y": 6.03
+          },
+          {
+            "x": "1947",
+            "y": 5.07
+          },
+          {
+            "x": "1948",
+            "y": 4.28
+          },
+          {
+            "x": "1949",
+            "y": 5.31
+          },
+          {
+            "x": "1950",
+            "y": 6.82
+          },
+          {
+            "x": "1951",
+            "y": 9.06
+          },
+          {
+            "x": "1952",
+            "y": 9.45
+          },
+          {
+            "x": "1953",
+            "y": 9.21
+          },
+          {
+            "x": "1954",
+            "y": 10.68
+          },
+          {
+            "x": "1955",
+            "y": 10.63
+          },
+          {
+            "x": "1956",
+            "y": 9.71
+          },
+          {
+            "x": "1957",
+            "y": 9.48
+          },
+          {
+            "x": "1958",
+            "y": 10.25
+          },
+          {
+            "x": "1959",
+            "y": 11.76
+          },
+          {
+            "x": "1960",
+            "y": 11.17
+          },
+          {
+            "x": "1961",
+            "y": 10.81
+          },
+          {
+            "x": "1962",
+            "y": 9.55
+          },
+          {
+            "x": "1963",
+            "y": 9.47
+          },
+          {
+            "x": "1964",
+            "y": 9.18
+          },
+          {
+            "x": "1965",
+            "y": 8.79
+          },
+          {
+            "x": "1966",
+            "y": 7.78
+          },
+          {
+            "x": "1967",
+            "y": 8.32
+          },
+          {
+            "x": "1968",
+            "y": 9.27
+          },
+          {
+            "x": "1969",
+            "y": 9.28
+          },
+          {
+            "x": "1970",
+            "y": 8.43
+          },
+          {
+            "x": "1971",
+            "y": 7.56
+          },
+          {
+            "x": "1972",
+            "y": 8.46
+          },
+          {
+            "x": "1973",
+            "y": 8.01
+          },
+          {
+            "x": "1974",
+            "y": 4.89
+          },
+          {
+            "x": "1975",
+            "y": 5.05
+          },
+          {
+            "x": "1976",
+            "y": 4.47
+          },
+          {
+            "x": "1977",
+            "y": 4.17
+          },
+          {
+            "x": "1978",
+            "y": 3.63
+          },
+          {
+            "x": "1979",
+            "y": 2.42
+          },
+          {
+            "x": "1980",
+            "y": 2.54
+          },
+          {
+            "x": "1981",
+            "y": 2.24
+          },
+          {
+            "x": "1982",
+            "y": 2.68
+          },
+          {
+            "x": "1983",
+            "y": 4.0
+          },
+          {
+            "x": "1984",
+            "y": 4.22
+          },
+          {
+            "x": "1985",
+            "y": 5.9
+          },
+          {
+            "x": "1986",
+            "y": 7.79
+          },
+          {
+            "x": "1987",
+            "y": 7.05
+          },
+          {
+            "x": "1988",
+            "y": 7.01
+          },
+          {
+            "x": "1989",
+            "y": 7.26
+          },
+          {
+            "x": "1990",
+            "y": 6.36
+          },
+          {
+            "x": "1991",
+            "y": 6.14
+          },
+          {
+            "x": "1992",
+            "y": 4.49
+          },
+          {
+            "x": "1993",
+            "y": 5.95
+          },
+          {
+            "x": "1994",
+            "y": 7.07
+          },
+          {
+            "x": "1995",
+            "y": 6.49
+          },
+          {
+            "x": "1996",
+            "y": 7.94
+          },
+          {
+            "x": "1997",
+            "y": 9.98
+          },
+          {
+            "x": "1998",
+            "y": 10.64
+          },
+          {
+            "x": "1999",
+            "y": 11.97
+          },
+          {
+            "x": "2000",
+            "y": 11.28
+          },
+          {
+            "x": "2001",
+            "y": 10.32
+          },
+          {
+            "x": "2002",
+            "y": 8.88
+          },
+          {
+            "x": "2003",
+            "y": 8.24
+          },
+          {
+            "x": "2004",
+            "y": 8.86
+          },
+          {
+            "x": "2005",
+            "y": 8.51
+          },
+          {
+            "x": "2006",
+            "y": 8.07
+          },
+          {
+            "x": "2007",
+            "y": 8.49
+          },
+          {
+            "x": "2008",
+            "y": 5.4
+          },
+          {
+            "x": "2009",
+            "y": 6.28
+          },
+          {
+            "x": "2010",
+            "y": 7.96
+          },
+          {
+            "x": "2011",
+            "y": 7.4
+          },
+          {
+            "x": "2012",
+            "y": 8.57
+          },
+          {
+            "x": "2013",
+            "y": 8.18
+          },
+          {
+            "x": "2014",
+            "y": 8.74
+          },
+          {
+            "x": "2015",
+            "y": 8.97
+          },
+          {
+            "x": "2016",
+            "y": 8.05
+          },
+          {
+            "x": "2017",
+            "y": 7.2
+          },
+          {
+            "x": "2018",
+            "y": 6.03
+          },
+          {
+            "x": "2019",
+            "y": 5.52
+          },
+          {
+            "x": "2020",
+            "y": 6.01
+          },
+          {
+            "x": "2021",
+            "y": null
+          },
+          {
+            "x": "2022",
+            "y": null
+          },
+          {
+            "x": "2023",
+            "y": null
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "ccapm_bound",
+        "label": "Standard CCAPM upper bound (γ = 5, 0.5%)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1908",
+            "y": 0.5
+          },
+          {
+            "x": "1909",
+            "y": 0.5
+          },
+          {
+            "x": "1910",
+            "y": 0.5
+          },
+          {
+            "x": "1911",
+            "y": 0.5
+          },
+          {
+            "x": "1912",
+            "y": 0.5
+          },
+          {
+            "x": "1913",
+            "y": 0.5
+          },
+          {
+            "x": "1914",
+            "y": 0.5
+          },
+          {
+            "x": "1915",
+            "y": 0.5
+          },
+          {
+            "x": "1916",
+            "y": 0.5
+          },
+          {
+            "x": "1917",
+            "y": 0.5
+          },
+          {
+            "x": "1918",
+            "y": 0.5
+          },
+          {
+            "x": "1919",
+            "y": 0.5
+          },
+          {
+            "x": "1920",
+            "y": 0.5
+          },
+          {
+            "x": "1921",
+            "y": 0.5
+          },
+          {
+            "x": "1922",
+            "y": 0.5
+          },
+          {
+            "x": "1923",
+            "y": 0.5
+          },
+          {
+            "x": "1924",
+            "y": 0.5
+          },
+          {
+            "x": "1925",
+            "y": 0.5
+          },
+          {
+            "x": "1926",
+            "y": 0.5
+          },
+          {
+            "x": "1927",
+            "y": 0.5
+          },
+          {
+            "x": "1928",
+            "y": 0.5
+          },
+          {
+            "x": "1929",
+            "y": 0.5
+          },
+          {
+            "x": "1930",
+            "y": 0.5
+          },
+          {
+            "x": "1931",
+            "y": 0.5
+          },
+          {
+            "x": "1932",
+            "y": 0.5
+          },
+          {
+            "x": "1933",
+            "y": 0.5
+          },
+          {
+            "x": "1934",
+            "y": 0.5
+          },
+          {
+            "x": "1935",
+            "y": 0.5
+          },
+          {
+            "x": "1936",
+            "y": 0.5
+          },
+          {
+            "x": "1937",
+            "y": 0.5
+          },
+          {
+            "x": "1938",
+            "y": 0.5
+          },
+          {
+            "x": "1939",
+            "y": 0.5
+          },
+          {
+            "x": "1940",
+            "y": 0.5
+          },
+          {
+            "x": "1941",
+            "y": 0.5
+          },
+          {
+            "x": "1942",
+            "y": 0.5
+          },
+          {
+            "x": "1943",
+            "y": 0.5
+          },
+          {
+            "x": "1944",
+            "y": 0.5
+          },
+          {
+            "x": "1945",
+            "y": 0.5
+          },
+          {
+            "x": "1946",
+            "y": 0.5
+          },
+          {
+            "x": "1947",
+            "y": 0.5
+          },
+          {
+            "x": "1948",
+            "y": 0.5
+          },
+          {
+            "x": "1949",
+            "y": 0.5
+          },
+          {
+            "x": "1950",
+            "y": 0.5
+          },
+          {
+            "x": "1951",
+            "y": 0.5
+          },
+          {
+            "x": "1952",
+            "y": 0.5
+          },
+          {
+            "x": "1953",
+            "y": 0.5
+          },
+          {
+            "x": "1954",
+            "y": 0.5
+          },
+          {
+            "x": "1955",
+            "y": 0.5
+          },
+          {
+            "x": "1956",
+            "y": 0.5
+          },
+          {
+            "x": "1957",
+            "y": 0.5
+          },
+          {
+            "x": "1958",
+            "y": 0.5
+          },
+          {
+            "x": "1959",
+            "y": 0.5
+          },
+          {
+            "x": "1960",
+            "y": 0.5
+          },
+          {
+            "x": "1961",
+            "y": 0.5
+          },
+          {
+            "x": "1962",
+            "y": 0.5
+          },
+          {
+            "x": "1963",
+            "y": 0.5
+          },
+          {
+            "x": "1964",
+            "y": 0.5
+          },
+          {
+            "x": "1965",
+            "y": 0.5
+          },
+          {
+            "x": "1966",
+            "y": 0.5
+          },
+          {
+            "x": "1967",
+            "y": 0.5
+          },
+          {
+            "x": "1968",
+            "y": 0.5
+          },
+          {
+            "x": "1969",
+            "y": 0.5
+          },
+          {
+            "x": "1970",
+            "y": 0.5
+          },
+          {
+            "x": "1971",
+            "y": 0.5
+          },
+          {
+            "x": "1972",
+            "y": 0.5
+          },
+          {
+            "x": "1973",
+            "y": 0.5
+          },
+          {
+            "x": "1974",
+            "y": 0.5
+          },
+          {
+            "x": "1975",
+            "y": 0.5
+          },
+          {
+            "x": "1976",
+            "y": 0.5
+          },
+          {
+            "x": "1977",
+            "y": 0.5
+          },
+          {
+            "x": "1978",
+            "y": 0.5
+          },
+          {
+            "x": "1979",
+            "y": 0.5
+          },
+          {
+            "x": "1980",
+            "y": 0.5
+          },
+          {
+            "x": "1981",
+            "y": 0.5
+          },
+          {
+            "x": "1982",
+            "y": 0.5
+          },
+          {
+            "x": "1983",
+            "y": 0.5
+          },
+          {
+            "x": "1984",
+            "y": 0.5
+          },
+          {
+            "x": "1985",
+            "y": 0.5
+          },
+          {
+            "x": "1986",
+            "y": 0.5
+          },
+          {
+            "x": "1987",
+            "y": 0.5
+          },
+          {
+            "x": "1988",
+            "y": 0.5
+          },
+          {
+            "x": "1989",
+            "y": 0.5
+          },
+          {
+            "x": "1990",
+            "y": 0.5
+          },
+          {
+            "x": "1991",
+            "y": 0.5
+          },
+          {
+            "x": "1992",
+            "y": 0.5
+          },
+          {
+            "x": "1993",
+            "y": 0.5
+          },
+          {
+            "x": "1994",
+            "y": 0.5
+          },
+          {
+            "x": "1995",
+            "y": 0.5
+          },
+          {
+            "x": "1996",
+            "y": 0.5
+          },
+          {
+            "x": "1997",
+            "y": 0.5
+          },
+          {
+            "x": "1998",
+            "y": 0.5
+          },
+          {
+            "x": "1999",
+            "y": 0.5
+          },
+          {
+            "x": "2000",
+            "y": 0.5
+          },
+          {
+            "x": "2001",
+            "y": 0.5
+          },
+          {
+            "x": "2002",
+            "y": 0.5
+          },
+          {
+            "x": "2003",
+            "y": 0.5
+          },
+          {
+            "x": "2004",
+            "y": 0.5
+          },
+          {
+            "x": "2005",
+            "y": 0.5
+          },
+          {
+            "x": "2006",
+            "y": 0.5
+          },
+          {
+            "x": "2007",
+            "y": 0.5
+          },
+          {
+            "x": "2008",
+            "y": 0.5
+          },
+          {
+            "x": "2009",
+            "y": 0.5
+          },
+          {
+            "x": "2010",
+            "y": 0.5
+          },
+          {
+            "x": "2011",
+            "y": 0.5
+          },
+          {
+            "x": "2012",
+            "y": 0.5
+          },
+          {
+            "x": "2013",
+            "y": 0.5
+          },
+          {
+            "x": "2014",
+            "y": 0.5
+          },
+          {
+            "x": "2015",
+            "y": 0.5
+          },
+          {
+            "x": "2016",
+            "y": 0.5
+          },
+          {
+            "x": "2017",
+            "y": 0.5
+          },
+          {
+            "x": "2018",
+            "y": 0.5
+          },
+          {
+            "x": "2019",
+            "y": 0.5
+          },
+          {
+            "x": "2020",
+            "y": 0.5
+          },
+          {
+            "x": "2021",
+            "y": 0.5
+          },
+          {
+            "x": "2022",
+            "y": 0.5
+          },
+          {
+            "x": "2023",
+            "y": 0.5
+          },
+          {
+            "x": "2024",
+            "y": 0.5
+          },
+          {
+            "x": "2025",
+            "y": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Mehra & Prescott (1985) posed one of modern macroeconomics' deepest puzzles: between 1889 and 1978, US equities outperformed short-term bills by roughly 6.2 percentage points per year despite smooth aggregate consumption growth. On CPI-deflated JST data for 1889–1978 (n = 90 years), the annual real equity premium averaged 6.50% (HAC SE = 1.92, p = 0.0007, Sharpe ratio 0.33), requiring an implausible CRRA risk-aversion coefficient of γ ≈ 57.1 given consumption volatility of 3.83%.\n\nNearly five decades of out-of-sample history have intensified rather than resolved the puzzle. Across 1979–2025 (n = 47 full calendar years), the annual US real equity premium averaged 8.08% (HAC SE = 1.97, p < 0.0001, Sharpe ratio 0.55; Ken French monthly 1979–2026-10 annualised excess return 8.89%, Sharpe 0.57). A Welch split-sample test finds no break against 1889–1978 (t = +0.58, p = 0.566), confirming the premium's persistence.\n\nCrucially, two classic explanations—Great Moderation consumption stability and US survivorship bias—fail to dissolve the modern gap. Real US PCE growth volatility fell to 1.89% over 1979–2025 (with 3-month Treasury bills averaging 4.16%), pushing the implied textbook CRRA γ to 253 on FRED PCE (and 386 on JST consumption). Meanwhile, the 16-country JST international real equity premium rose from 5.19% in 1889–1978 to 8.59% in 1979–2020, confirming that high equity compensation remains a pervasive global feature of modern capital markets.",
+  "data_sources": [
+    {
+      "provider": "JST Macrohistory",
+      "series_id": "JSTdatasetR6",
+      "label": "JST Macrohistory R6 equity returns, bill rates, CPI and real consumption",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "fetched_at": "2026-12-30T19:24:11Z",
+      "start_date": "1870",
+      "end_date": "2020",
+      "observation_count": 2718,
+      "transformation": "CPI-deflated annual US real equity premium (1889–2020) and 16-country international mean"
+    },
+    {
+      "provider": "Ken French",
+      "series_id": "ff3",
+      "label": "Kenneth French Fama-French 3-Factor monthly returns (ff3)",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "fetched_at": "2026-12-30T19:24:06Z",
+      "start_date": "1926-07-01",
+      "end_date": "2026-10-01",
+      "observation_count": 1204,
+      "transformation": "Compounded annual US market and RF returns (2021–2025 splice) plus 1979–2026-10 monthly annualised check"
+    },
+    {
+      "provider": "Shiller",
+      "series_id": "sp500",
+      "label": "Robert Shiller US S&P 500 and Consumer Price Index",
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+      "fetched_at": "2026-12-30T19:28:05Z",
+      "start_date": "1871-01-01",
+      "end_date": "2026-12-01",
+      "observation_count": 1872,
+      "transformation": "Annual-mean CPI inflation deflating 2021–2025 Ken French returns (1927–2020 overlap r = 0.967)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "PCECC96",
+      "label": "FRED US real personal consumption expenditures (PCECC96)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCECC96",
+      "fetched_at": "2026-12-30T19:26:51Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "Annualised real consumption growth volatility and implied CRRA risk aversion over 1979–2025"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "TB3MS",
+      "label": "FRED US 3-month Treasury bill secondary market rate (TB3MS)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS",
+      "fetched_at": "2026-12-30T19:26:19Z",
+      "start_date": "1934-01-01",
+      "end_date": "2026-11-01",
+      "observation_count": 1115,
+      "transformation": "Modern 1979–2026 nominal risk-free bill rate benchmark"
+    }
+  ]
+}

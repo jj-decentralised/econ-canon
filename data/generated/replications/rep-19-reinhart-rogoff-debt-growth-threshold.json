@@ -1,0 +1,1275 @@
+{
+  "id": "REP-19",
+  "slug": "rep-19-reinhart-rogoff-debt-growth-threshold",
+  "title": "Public debt thresholds and real GDP growth",
+  "paper_title": "Growth in a Time of Debt",
+  "paper_authors": "Carmen M. Reinhart & Kenneth S. Rogoff",
+  "paper_year": 2010,
+  "paper_doi": "10.1257/aer.100.2.573",
+  "paper_slug": "reinhart-2010-growth-time-debt",
+  "theme": "Fiscal Policy & Sovereign Debt",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "JST Macrohistory",
+    "IMF",
+    "FRED"
+  ],
+  "series_ids": [
+    "JST Macrohistory:JSTdatasetR6",
+    "IMF:DEBT1",
+    "IMF:GGXWDG_NGDP",
+    "IMF:NGDP_RPCH",
+    "FRED:GFDEGDQ188S",
+    "FRED:GDPC1"
+  ],
+  "original_window": "1946–2009",
+  "modern_window": "2010–2026",
+  "metric_name": "Mean real GDP growth (>90% debt/GDP)",
+  "metric_unit": "%",
+  "original_estimate": 2.5723932799057727,
+  "modern_estimate": 1.2549019607843137,
+  "delta_abs": -1.317491319121459,
+  "delta_pct": -51.216558891404,
+  "p_value_modern": 1.047329476274216e-05,
+  "verdict": "Data Revised / Method Contested",
+  "verdict_rationale": "Recomputing the original 1946–2009 window on JST Macrohistory 18-AE data yields +2.57% mean growth above 90% debt/GDP (median +1.98%, n = 120)—a +2.67pp sign reversal versus Reinhart & Rogoff's published −0.1% figure—empirically triggering Data Revised / Method Contested.",
+  "headline_takeaway": "No growth cliff appears above 90% public debt",
+  "sparkline": [
+    {
+      "x": "1946",
+      "y": 7.527
+    },
+    {
+      "x": "1950",
+      "y": 3.89
+    },
+    {
+      "x": "1954",
+      "y": 4.075
+    },
+    {
+      "x": "1957",
+      "y": 1.599
+    },
+    {
+      "x": "1961",
+      "y": 3.297
+    },
+    {
+      "x": "1965",
+      "y": 2.596
+    },
+    {
+      "x": "1984",
+      "y": 2.867
+    },
+    {
+      "x": "1988",
+      "y": 4.061
+    },
+    {
+      "x": "1992",
+      "y": 1.017
+    },
+    {
+      "x": "1995",
+      "y": 2.463
+    },
+    {
+      "x": "1999",
+      "y": 2.576
+    },
+    {
+      "x": "2003",
+      "y": 0.777
+    },
+    {
+      "x": "2007",
+      "y": 1.595
+    },
+    {
+      "x": "2011",
+      "y": -0.857
+    },
+    {
+      "x": "2015",
+      "y": 1.578
+    },
+    {
+      "x": "2020",
+      "y": -7.1
+    },
+    {
+      "x": "2022",
+      "y": 4.38
+    },
+    {
+      "x": "2026",
+      "y": 1.33
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Mean real GDP growth in advanced economies allegedly drops sharply to −0.1% once public debt exceeds 90% of GDP (later shown to reflect spreadsheet exclusion and weighting errors; corrected ~+2.2%).",
+  "methodology_summary": "Debt/GDP bin means/medians (<30%, 30–60%, 60–90%, >90%) on JST 18 AEs (1946–2009, debtgdp * 100) vs IMF WEO 21 AEs (2010–2026, clipped <= 2026) and US FRED quarters, paired with 90% piece-wise spline, lagged-debt, and reverse-causality tests. data_revised_flag computed empirically by comparing recomputed 1946–2009 mean vs R&R −0.1%.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1946–2009",
+      "n_obs": 120,
+      "estimate": 2.5723932799057727,
+      "std_error": 0.642532839448591,
+      "p_value": 0.00010897649519742261,
+      "r_squared": null,
+      "extra": {
+        "rr2010_published_mean": -0.1,
+        "revision_gap_pp": 2.672,
+        "median_gt90_pct": 1.978,
+        "country_equal_gt90_mean_pct": 2.404,
+        "gt90_country_count": 9.0,
+        "bin_lt30_mean_pct": 4.717,
+        "bin_30_60_mean_pct": 3.366,
+        "bin_60_90_mean_pct": 3.101,
+        "spline_knot90_coef": 0.0661,
+        "spline_knot90_p": 0.0764,
+        "lagged_debt_coef": -0.0163,
+        "reverse_causality_ddebt_on_g": -0.5786,
+        "imf_debt1_1980_2009_ae21_gt90_mean": 1.872,
+        "imf_debt1_1980_2009_all_gt90_mean": 2.888
+      }
+    },
+    "modern": {
+      "window": "2010–2026",
+      "n_obs": 153,
+      "estimate": 1.2549019607843137,
+      "std_error": 0.27521755658776037,
+      "p_value": 1.047329476274216e-05,
+      "r_squared": null,
+      "extra": {
+        "median_gt90_pct": 1.6,
+        "realised_2010_2025_gt90_mean_pct": 1.25,
+        "realised_2010_2025_gt90_n": 143.0,
+        "global_imf_2010_2026_gt90_mean_pct": 1.664,
+        "global_imf_2010_2026_gt90_n": 416.0,
+        "bin_lt30_mean_pct": 2.87,
+        "bin_30_60_mean_pct": 2.197,
+        "bin_60_90_mean_pct": 1.79,
+        "spline_knot90_coef": -0.007,
+        "spline_knot90_p": 0.5459,
+        "lagged_debt_coef": -0.0063,
+        "reverse_causality_ddebt_on_g": -1.436,
+        "reverse_causality_p": 8.077057694966277e-24,
+        "us_fred_gt90_mean_growth_pct": 2.42,
+        "us_fred_gt90_quarters": 64.0
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -1.8848381952700504,
+      "p_value": 0.06123822834571556,
+      "break_year": 2010
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Mean real GDP growth (>90% public debt/GDP)",
+    "y_unit": "%",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1946",
+      "2009"
+    ],
+    "regime_markers": [
+      {
+        "x": "1980",
+        "label": "Peacetime debt build-up"
+      },
+      {
+        "x": "2010",
+        "label": "Post-GFC austerity era"
+      },
+      {
+        "x": "2020",
+        "label": "Pandemic debt surge"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "2000",
+        "y": 3.165,
+        "title": "2000 >90% growth (+3.17%)",
+        "subtitle": "1946–2009 JST pooled mean +2.57% (+2.67 pp vs R&R −0.1%)"
+      },
+      {
+        "x": "2020",
+        "y": -7.1,
+        "title": "2020 shock (−7.1%)",
+        "subtitle": "2010–2026 >90% AE mean remained +1.25% (US +2.42%)"
+      }
+    ],
+    "series": [
+      {
+        "id": "ae_gt90_growth",
+        "label": "Advanced economies >90% debt/GDP mean growth (JST 1946–2009 / IMF 2010–2026)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1946",
+            "y": 7.527
+          },
+          {
+            "x": "1947",
+            "y": 4.636
+          },
+          {
+            "x": "1948",
+            "y": 4.863
+          },
+          {
+            "x": "1949",
+            "y": 3.776
+          },
+          {
+            "x": "1950",
+            "y": 3.89
+          },
+          {
+            "x": "1951",
+            "y": 2.541
+          },
+          {
+            "x": "1952",
+            "y": 0.917
+          },
+          {
+            "x": "1953",
+            "y": 6.312
+          },
+          {
+            "x": "1954",
+            "y": 4.075
+          },
+          {
+            "x": "1955",
+            "y": 3.635
+          },
+          {
+            "x": "1956",
+            "y": 1.241
+          },
+          {
+            "x": "1957",
+            "y": 1.599
+          },
+          {
+            "x": "1958",
+            "y": -0.21
+          },
+          {
+            "x": "1959",
+            "y": 4.048
+          },
+          {
+            "x": "1960",
+            "y": 5.76
+          },
+          {
+            "x": "1961",
+            "y": 3.297
+          },
+          {
+            "x": "1962",
+            "y": 1.018
+          },
+          {
+            "x": "1963",
+            "y": 3.846
+          },
+          {
+            "x": "1964",
+            "y": 5.291
+          },
+          {
+            "x": "1965",
+            "y": 2.596
+          },
+          {
+            "x": "1966",
+            "y": 1.918
+          },
+          {
+            "x": "1967",
+            "y": null
+          },
+          {
+            "x": "1968",
+            "y": null
+          },
+          {
+            "x": "1969",
+            "y": null
+          },
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": 1.402
+          },
+          {
+            "x": "1983",
+            "y": -0.055
+          },
+          {
+            "x": "1984",
+            "y": 2.867
+          },
+          {
+            "x": "1985",
+            "y": 1.467
+          },
+          {
+            "x": "1986",
+            "y": 0.971
+          },
+          {
+            "x": "1987",
+            "y": 3.014
+          },
+          {
+            "x": "1988",
+            "y": 4.061
+          },
+          {
+            "x": "1989",
+            "y": 4.425
+          },
+          {
+            "x": "1990",
+            "y": 4.269
+          },
+          {
+            "x": "1991",
+            "y": 1.671
+          },
+          {
+            "x": "1992",
+            "y": 1.017
+          },
+          {
+            "x": "1993",
+            "y": 0.696
+          },
+          {
+            "x": "1994",
+            "y": 3.394
+          },
+          {
+            "x": "1995",
+            "y": 2.463
+          },
+          {
+            "x": "1996",
+            "y": 1.7
+          },
+          {
+            "x": "1997",
+            "y": 2.871
+          },
+          {
+            "x": "1998",
+            "y": 1.374
+          },
+          {
+            "x": "1999",
+            "y": 2.576
+          },
+          {
+            "x": "2000",
+            "y": 3.165
+          },
+          {
+            "x": "2001",
+            "y": 1.035
+          },
+          {
+            "x": "2002",
+            "y": 0.732
+          },
+          {
+            "x": "2003",
+            "y": 0.777
+          },
+          {
+            "x": "2004",
+            "y": 2.372
+          },
+          {
+            "x": "2005",
+            "y": 1.339
+          },
+          {
+            "x": "2006",
+            "y": 2.252
+          },
+          {
+            "x": "2007",
+            "y": 1.595
+          },
+          {
+            "x": "2008",
+            "y": -0.467
+          },
+          {
+            "x": "2009",
+            "y": -4.354
+          },
+          {
+            "x": "2010",
+            "y": 1.167
+          },
+          {
+            "x": "2011",
+            "y": -0.857
+          },
+          {
+            "x": "2012",
+            "y": -1.45
+          },
+          {
+            "x": "2013",
+            "y": 0.111
+          },
+          {
+            "x": "2014",
+            "y": 2.067
+          },
+          {
+            "x": "2015",
+            "y": 1.578
+          },
+          {
+            "x": "2016",
+            "y": 1.278
+          },
+          {
+            "x": "2017",
+            "y": 2.244
+          },
+          {
+            "x": "2018",
+            "y": 2.022
+          },
+          {
+            "x": "2019",
+            "y": 1.789
+          },
+          {
+            "x": "2020",
+            "y": -7.1
+          },
+          {
+            "x": "2021",
+            "y": 6.74
+          },
+          {
+            "x": "2022",
+            "y": 4.38
+          },
+          {
+            "x": "2023",
+            "y": 1.81
+          },
+          {
+            "x": "2024",
+            "y": 1.75
+          },
+          {
+            "x": "2025",
+            "y": 1.522
+          },
+          {
+            "x": "2026",
+            "y": 1.33
+          }
+        ]
+      },
+      {
+        "id": "us_gt90_growth",
+        "label": "US real GDP growth while federal debt ≥ 90% GDP (FRED, 2010–2026)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1946",
+            "y": null
+          },
+          {
+            "x": "1947",
+            "y": null
+          },
+          {
+            "x": "1948",
+            "y": null
+          },
+          {
+            "x": "1949",
+            "y": null
+          },
+          {
+            "x": "1950",
+            "y": null
+          },
+          {
+            "x": "1951",
+            "y": null
+          },
+          {
+            "x": "1952",
+            "y": null
+          },
+          {
+            "x": "1953",
+            "y": null
+          },
+          {
+            "x": "1954",
+            "y": null
+          },
+          {
+            "x": "1955",
+            "y": null
+          },
+          {
+            "x": "1956",
+            "y": null
+          },
+          {
+            "x": "1957",
+            "y": null
+          },
+          {
+            "x": "1958",
+            "y": null
+          },
+          {
+            "x": "1959",
+            "y": null
+          },
+          {
+            "x": "1960",
+            "y": null
+          },
+          {
+            "x": "1961",
+            "y": null
+          },
+          {
+            "x": "1962",
+            "y": null
+          },
+          {
+            "x": "1963",
+            "y": null
+          },
+          {
+            "x": "1964",
+            "y": null
+          },
+          {
+            "x": "1965",
+            "y": null
+          },
+          {
+            "x": "1966",
+            "y": null
+          },
+          {
+            "x": "1967",
+            "y": null
+          },
+          {
+            "x": "1968",
+            "y": null
+          },
+          {
+            "x": "1969",
+            "y": null
+          },
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": null
+          },
+          {
+            "x": "1997",
+            "y": null
+          },
+          {
+            "x": "1998",
+            "y": null
+          },
+          {
+            "x": "1999",
+            "y": null
+          },
+          {
+            "x": "2000",
+            "y": null
+          },
+          {
+            "x": "2001",
+            "y": null
+          },
+          {
+            "x": "2002",
+            "y": null
+          },
+          {
+            "x": "2003",
+            "y": null
+          },
+          {
+            "x": "2004",
+            "y": null
+          },
+          {
+            "x": "2005",
+            "y": null
+          },
+          {
+            "x": "2006",
+            "y": null
+          },
+          {
+            "x": "2007",
+            "y": null
+          },
+          {
+            "x": "2008",
+            "y": null
+          },
+          {
+            "x": "2009",
+            "y": null
+          },
+          {
+            "x": "2010",
+            "y": 2.776
+          },
+          {
+            "x": "2011",
+            "y": 1.567
+          },
+          {
+            "x": "2012",
+            "y": 2.292
+          },
+          {
+            "x": "2013",
+            "y": 2.117
+          },
+          {
+            "x": "2014",
+            "y": 2.521
+          },
+          {
+            "x": "2015",
+            "y": 2.954
+          },
+          {
+            "x": "2016",
+            "y": 1.819
+          },
+          {
+            "x": "2017",
+            "y": 2.456
+          },
+          {
+            "x": "2018",
+            "y": 2.971
+          },
+          {
+            "x": "2019",
+            "y": 2.581
+          },
+          {
+            "x": "2020",
+            "y": -2.082
+          },
+          {
+            "x": "2021",
+            "y": 6.391
+          },
+          {
+            "x": "2022",
+            "y": 2.444
+          },
+          {
+            "x": "2023",
+            "y": 2.916
+          },
+          {
+            "x": "2024",
+            "y": 2.953
+          },
+          {
+            "x": "2025",
+            "y": 2.345
+          },
+          {
+            "x": "2026",
+            "y": 2.371
+          }
+        ]
+      },
+      {
+        "id": "rr2010_claimed_cliff",
+        "label": "Reinhart & Rogoff (2010) published −0.1% claim",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1946",
+            "y": -0.1
+          },
+          {
+            "x": "1947",
+            "y": -0.1
+          },
+          {
+            "x": "1948",
+            "y": -0.1
+          },
+          {
+            "x": "1949",
+            "y": -0.1
+          },
+          {
+            "x": "1950",
+            "y": -0.1
+          },
+          {
+            "x": "1951",
+            "y": -0.1
+          },
+          {
+            "x": "1952",
+            "y": -0.1
+          },
+          {
+            "x": "1953",
+            "y": -0.1
+          },
+          {
+            "x": "1954",
+            "y": -0.1
+          },
+          {
+            "x": "1955",
+            "y": -0.1
+          },
+          {
+            "x": "1956",
+            "y": -0.1
+          },
+          {
+            "x": "1957",
+            "y": -0.1
+          },
+          {
+            "x": "1958",
+            "y": -0.1
+          },
+          {
+            "x": "1959",
+            "y": -0.1
+          },
+          {
+            "x": "1960",
+            "y": -0.1
+          },
+          {
+            "x": "1961",
+            "y": -0.1
+          },
+          {
+            "x": "1962",
+            "y": -0.1
+          },
+          {
+            "x": "1963",
+            "y": -0.1
+          },
+          {
+            "x": "1964",
+            "y": -0.1
+          },
+          {
+            "x": "1965",
+            "y": -0.1
+          },
+          {
+            "x": "1966",
+            "y": -0.1
+          },
+          {
+            "x": "1967",
+            "y": -0.1
+          },
+          {
+            "x": "1968",
+            "y": -0.1
+          },
+          {
+            "x": "1969",
+            "y": -0.1
+          },
+          {
+            "x": "1970",
+            "y": -0.1
+          },
+          {
+            "x": "1971",
+            "y": -0.1
+          },
+          {
+            "x": "1972",
+            "y": -0.1
+          },
+          {
+            "x": "1973",
+            "y": -0.1
+          },
+          {
+            "x": "1974",
+            "y": -0.1
+          },
+          {
+            "x": "1975",
+            "y": -0.1
+          },
+          {
+            "x": "1976",
+            "y": -0.1
+          },
+          {
+            "x": "1977",
+            "y": -0.1
+          },
+          {
+            "x": "1978",
+            "y": -0.1
+          },
+          {
+            "x": "1979",
+            "y": -0.1
+          },
+          {
+            "x": "1980",
+            "y": -0.1
+          },
+          {
+            "x": "1981",
+            "y": -0.1
+          },
+          {
+            "x": "1982",
+            "y": -0.1
+          },
+          {
+            "x": "1983",
+            "y": -0.1
+          },
+          {
+            "x": "1984",
+            "y": -0.1
+          },
+          {
+            "x": "1985",
+            "y": -0.1
+          },
+          {
+            "x": "1986",
+            "y": -0.1
+          },
+          {
+            "x": "1987",
+            "y": -0.1
+          },
+          {
+            "x": "1988",
+            "y": -0.1
+          },
+          {
+            "x": "1989",
+            "y": -0.1
+          },
+          {
+            "x": "1990",
+            "y": -0.1
+          },
+          {
+            "x": "1991",
+            "y": -0.1
+          },
+          {
+            "x": "1992",
+            "y": -0.1
+          },
+          {
+            "x": "1993",
+            "y": -0.1
+          },
+          {
+            "x": "1994",
+            "y": -0.1
+          },
+          {
+            "x": "1995",
+            "y": -0.1
+          },
+          {
+            "x": "1996",
+            "y": -0.1
+          },
+          {
+            "x": "1997",
+            "y": -0.1
+          },
+          {
+            "x": "1998",
+            "y": -0.1
+          },
+          {
+            "x": "1999",
+            "y": -0.1
+          },
+          {
+            "x": "2000",
+            "y": -0.1
+          },
+          {
+            "x": "2001",
+            "y": -0.1
+          },
+          {
+            "x": "2002",
+            "y": -0.1
+          },
+          {
+            "x": "2003",
+            "y": -0.1
+          },
+          {
+            "x": "2004",
+            "y": -0.1
+          },
+          {
+            "x": "2005",
+            "y": -0.1
+          },
+          {
+            "x": "2006",
+            "y": -0.1
+          },
+          {
+            "x": "2007",
+            "y": -0.1
+          },
+          {
+            "x": "2008",
+            "y": -0.1
+          },
+          {
+            "x": "2009",
+            "y": -0.1
+          },
+          {
+            "x": "2010",
+            "y": -0.1
+          },
+          {
+            "x": "2011",
+            "y": -0.1
+          },
+          {
+            "x": "2012",
+            "y": -0.1
+          },
+          {
+            "x": "2013",
+            "y": -0.1
+          },
+          {
+            "x": "2014",
+            "y": -0.1
+          },
+          {
+            "x": "2015",
+            "y": -0.1
+          },
+          {
+            "x": "2016",
+            "y": -0.1
+          },
+          {
+            "x": "2017",
+            "y": -0.1
+          },
+          {
+            "x": "2018",
+            "y": -0.1
+          },
+          {
+            "x": "2019",
+            "y": -0.1
+          },
+          {
+            "x": "2020",
+            "y": -0.1
+          },
+          {
+            "x": "2021",
+            "y": -0.1
+          },
+          {
+            "x": "2022",
+            "y": -0.1
+          },
+          {
+            "x": "2023",
+            "y": -0.1
+          },
+          {
+            "x": "2024",
+            "y": -0.1
+          },
+          {
+            "x": "2025",
+            "y": -0.1
+          },
+          {
+            "x": "2026",
+            "y": -0.1
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Carmen Reinhart and Kenneth Rogoff's (2010) headline claim—that average real GDP growth in advanced economies drops precipitously to −0.1% once public debt surpasses 90% of GDP—became one of the most influential and fiercely contested empirical claims of the post-2008 austerity debate. Following Herndon, Ash, and Pollin's (2014) discovery of spreadsheet exclusion and equal-country weighting errors, recomputing the exact 1946–2009 window on the 18-country JST Macrohistory database (multiplying decimal debtgdp by 100) eliminates the supposed cliff outright: mean real GDP growth above 90% debt/GDP is +2.57% (SE 0.64pp, median +1.98%, country-equal mean +2.40%, n = 120)—a +2.67 percentage-point revision over the published −0.1% figure.\n\nExtending the test across 2010–2026 on IMF WEO data for 21 advanced economies (clipped at 2026; n = 153 high-debt country-years) confirms both gradual moderation and the total absence of a 90% cliff. Mean growth above 90% debt/GDP stands at +1.25% (SE 0.28pp, median +1.60%; realised 2010–2025: +1.25%; global IMF >90%: +1.66%), while the United States averaged +2.42% YoY real GDP growth across 64 consecutive quarters above 90% federal debt (GFDEGDQ188S).\n\nEconometric threshold and causality tests seal the critique. Piece-wise linear splines with a knot at 90% debt/GDP detect zero statistically significant downward kink in either 1946–2009 (knot slope +0.0661, p = 0.0764) or 2010–2025 (−0.0070, p = 0.5459). By contrast, regressing annual changes in debt/GDP on contemporaneous GDP growth yields a massive negative coefficient (−0.58 in 1946–2009; −1.44, p = 8.08e-24 in 2010–2025): recessions mechanically push debt ratios above 90%, rather than a magical 90% threshold causing recessions.",
+  "data_sources": [
+    {
+      "provider": "JST Macrohistory",
+      "series_id": "JSTdatasetR6",
+      "label": "JST Macrohistory R6 18-country public debt & real GDP (JSTdatasetR6)",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "fetched_at": "2026-12-30T19:24:11Z",
+      "start_date": "1870",
+      "end_date": "2020",
+      "observation_count": 2718,
+      "transformation": "Converted decimal debtgdp * 100 to % GDP; annual total real GDP (rgdpmad * pop) growth 1946–2009"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "DEBT1",
+      "label": "IMF Historical Public Debt % GDP (DEBT1)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/DEBT1",
+      "fetched_at": "2026-12-30T19:24:38Z",
+      "start_date": "1800",
+      "end_date": "2015",
+      "observation_count": 10068,
+      "transformation": "Filtered via imf.filter_countries_only; 1980–2009 cross-check paired with NGDP_RPCH"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "GGXWDG_NGDP",
+      "label": "IMF WEO general government gross debt % GDP (GGXWDG_NGDP)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP",
+      "fetched_at": "2026-12-30T19:24:38Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 8098,
+      "transformation": "Filtered via imf.filter_countries_only; clipped year <= 2026 across 21 AEs & global sample"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "NGDP_RPCH",
+      "label": "IMF WEO annual real GDP growth % (NGDP_RPCH)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+      "fetched_at": "2026-12-30T19:24:41Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10921,
+      "transformation": "Filtered via imf.filter_countries_only; clipped year <= 2026"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GFDEGDQ188S",
+      "label": "FRED US federal public debt % GDP (GFDEGDQ188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
+      "fetched_at": "2026-12-30T19:26:25Z",
+      "start_date": "1966-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 243,
+      "transformation": "Quarterly US debt >= 90% regime mask (2010-Q4..2026-Q3)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDPC1",
+      "label": "FRED US real GDP (GDPC1)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "fetched_at": "2026-12-30T19:26:08Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "4-quarter YoY % real growth during US >= 90% debt quarters"
+    }
+  ]
+}

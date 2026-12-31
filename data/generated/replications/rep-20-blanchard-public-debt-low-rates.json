@@ -1,0 +1,1543 @@
+{
+  "id": "REP-20",
+  "slug": "rep-20-blanchard-public-debt-low-rates",
+  "title": "Sovereign borrowing costs, r − g and fiscal space",
+  "paper_title": "Public Debt and Low Interest Rates",
+  "paper_authors": "Olivier Blanchard",
+  "paper_year": 2019,
+  "paper_doi": "10.1257/aer.109.4.1197",
+  "paper_slug": "blanchard-2019-public-debt-low-interest-rates",
+  "theme": "Fiscal Policy & Sovereign Debt",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "FRED",
+    "JST Macrohistory",
+    "IMF"
+  ],
+  "series_ids": [
+    "FRED:GS10",
+    "FRED:GDP",
+    "FRED:GFDEGDQ188S",
+    "FRED:FYOIGDA188S",
+    "JST Macrohistory:JSTdatasetR6",
+    "IMF:GGXWDG_NGDP",
+    "IMF:NGDP_RPCH"
+  ],
+  "original_window": "1953–2018",
+  "modern_window": "2022–2026",
+  "metric_name": "Mean US sovereign interest-growth differential (r − g)",
+  "metric_unit": "pp",
+  "original_estimate": -0.5150374735546691,
+  "modern_estimate": -2.731907192324911,
+  "delta_abs": -2.216869718770242,
+  "delta_pct": -430.4288197652729,
+  "p_value_modern": 0.001387500033642735,
+  "verdict": "Regime Shifted / Evolved",
+  "verdict_rationale": "Quarterly US r − g shifted significantly from −0.52pp in 1953–2018 to −2.73pp in 2022–2026 (Welch break p = 0.0240), masking a sharp two-phase swing from 2022's inflation burst (−9.31pp) to 2023–2026 rate tightening that doubled US interest outlays to 3.94% of GDP.",
+  "headline_takeaway": "Higher yields narrowed r−g as interest costs doubled",
+  "sparkline": [
+    {
+      "x": "1953",
+      "y": -2.563
+    },
+    {
+      "x": "1957",
+      "y": -1.868
+    },
+    {
+      "x": "1962",
+      "y": -3.504
+    },
+    {
+      "x": "1966",
+      "y": -4.688
+    },
+    {
+      "x": "1970",
+      "y": 1.869
+    },
+    {
+      "x": "1974",
+      "y": -0.85
+    },
+    {
+      "x": "1979",
+      "y": -2.353
+    },
+    {
+      "x": "1982",
+      "y": 8.723
+    },
+    {
+      "x": "1987",
+      "y": 2.378
+    },
+    {
+      "x": "1992",
+      "y": 1.134
+    },
+    {
+      "x": "1996",
+      "y": 0.772
+    },
+    {
+      "x": "2000",
+      "y": -0.415
+    },
+    {
+      "x": "2005",
+      "y": -2.442
+    },
+    {
+      "x": "2009",
+      "y": 5.222
+    },
+    {
+      "x": "2013",
+      "y": -1.502
+    },
+    {
+      "x": "2017",
+      "y": -1.959
+    },
+    {
+      "x": "2021",
+      "y": -9.775
+    },
+    {
+      "x": "2026",
+      "y": -1.578
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Safe sovereign interest rates have historically remained below nominal GDP growth (r − g < 0), lowering the fiscal and welfare costs of high public debt.",
+  "methodology_summary": "Quarterly US interest-growth differential r − g (FRED GS10 resampled QS minus 4Q YoY nominal GDP growth) estimated with intercept-only HAC SEs over 1953–2018 vs 2022–2026, paired with JST 18-AE 1950–2020 r − g, US FYOIGDA188S interest outlays, and IMF G7 debt.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1953–2018",
+      "n_obs": 263,
+      "estimate": -0.5150374735546691,
+      "std_error": 0.34325239111085626,
+      "p_value": 0.13349454027289526,
+      "r_squared": null,
+      "extra": {
+        "median_rg_pp": -0.644,
+        "share_negative_pct": 57.8,
+        "sub_1953_1999_mean_pp": -0.473,
+        "sub_2000_2021_mean_pp": -1.001,
+        "jst_18ae_1950_2018_mean_pp": -1.495,
+        "jst_18ae_1950_2018_share_neg_pct": 60.5,
+        "fyoig_mean_2000_2021_pct_gdp": 1.799,
+        "imf_g7_debt_2001_2021_pct": 99.7
+      }
+    },
+    "modern": {
+      "window": "2022–2026",
+      "n_obs": 19,
+      "estimate": -2.731907192324911,
+      "std_error": 0.8544582854321436,
+      "p_value": 0.001387500033642735,
+      "r_squared": null,
+      "extra": {
+        "median_rg_pp": -1.727,
+        "share_negative_pct": 100.0,
+        "trough_2022q1_rg_pp": -9.315,
+        "sub_2023_2026_mean_pp": -1.638,
+        "latest_2026q3_rg_pp": -1.296,
+        "gs10_latest_pct": 4.97,
+        "fyoig_2025_pct_gdp": 3.939,
+        "us_debt_latest_pct_gdp": 121.48,
+        "imf_g7_debt_2022_2026_pct": 122.6,
+        "imf_g7_real_g_2022_2026_pct": 1.58
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -2.4074785875526667,
+      "p_value": 0.02402875682592006,
+      "break_year": 2022
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Interest rate minus nominal GDP growth (r − g)",
+    "y_unit": "pp",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1953",
+      "2018"
+    ],
+    "regime_markers": [
+      {
+        "x": "1981",
+        "label": "Volcker positive r − g"
+      },
+      {
+        "x": "2008",
+        "label": "GFC & ZLB era"
+      },
+      {
+        "x": "2022",
+        "label": "Post-COVID rate shock"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1982",
+        "y": 8.723,
+        "title": "Volcker peak (+8.7 pp)",
+        "subtitle": "1953–2018 US mean −0.52 pp (58% < 0)"
+      },
+      {
+        "x": "2026",
+        "y": -1.578,
+        "title": "2026 US r − g (−1.58 pp)",
+        "subtitle": "GS10 rose to 4.97%; US interest outlays hit 3.94% GDP"
+      }
+    ],
+    "series": [
+      {
+        "id": "us_r_minus_g",
+        "label": "US 10Y Treasury minus nominal GDP growth (r − g, FRED)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1950",
+            "y": null
+          },
+          {
+            "x": "1951",
+            "y": null
+          },
+          {
+            "x": "1952",
+            "y": null
+          },
+          {
+            "x": "1953",
+            "y": -2.563
+          },
+          {
+            "x": "1954",
+            "y": 2.05
+          },
+          {
+            "x": "1955",
+            "y": -6.119
+          },
+          {
+            "x": "1956",
+            "y": -2.439
+          },
+          {
+            "x": "1957",
+            "y": -1.868
+          },
+          {
+            "x": "1958",
+            "y": 1.806
+          },
+          {
+            "x": "1959",
+            "y": -4.109
+          },
+          {
+            "x": "1960",
+            "y": 0.124
+          },
+          {
+            "x": "1961",
+            "y": 0.224
+          },
+          {
+            "x": "1962",
+            "y": -3.504
+          },
+          {
+            "x": "1963",
+            "y": -1.54
+          },
+          {
+            "x": "1964",
+            "y": -3.196
+          },
+          {
+            "x": "1965",
+            "y": -4.148
+          },
+          {
+            "x": "1966",
+            "y": -4.688
+          },
+          {
+            "x": "1967",
+            "y": -0.65
+          },
+          {
+            "x": "1968",
+            "y": -3.728
+          },
+          {
+            "x": "1969",
+            "y": -1.527
+          },
+          {
+            "x": "1970",
+            "y": 1.869
+          },
+          {
+            "x": "1971",
+            "y": -2.364
+          },
+          {
+            "x": "1972",
+            "y": -3.58
+          },
+          {
+            "x": "1973",
+            "y": -4.602
+          },
+          {
+            "x": "1974",
+            "y": -0.85
+          },
+          {
+            "x": "1975",
+            "y": -1.031
+          },
+          {
+            "x": "1976",
+            "y": -3.615
+          },
+          {
+            "x": "1977",
+            "y": -3.684
+          },
+          {
+            "x": "1978",
+            "y": -4.51
+          },
+          {
+            "x": "1979",
+            "y": -2.353
+          },
+          {
+            "x": "1980",
+            "y": 2.695
+          },
+          {
+            "x": "1981",
+            "y": 1.642
+          },
+          {
+            "x": "1982",
+            "y": 8.723
+          },
+          {
+            "x": "1983",
+            "y": 2.453
+          },
+          {
+            "x": "1984",
+            "y": 1.293
+          },
+          {
+            "x": "1985",
+            "y": 3.151
+          },
+          {
+            "x": "1986",
+            "y": 2.123
+          },
+          {
+            "x": "1987",
+            "y": 2.378
+          },
+          {
+            "x": "1988",
+            "y": 0.997
+          },
+          {
+            "x": "1989",
+            "y": 0.744
+          },
+          {
+            "x": "1990",
+            "y": 2.839
+          },
+          {
+            "x": "1991",
+            "y": 4.592
+          },
+          {
+            "x": "1992",
+            "y": 1.134
+          },
+          {
+            "x": "1993",
+            "y": 0.681
+          },
+          {
+            "x": "1994",
+            "y": 0.832
+          },
+          {
+            "x": "1995",
+            "y": 1.734
+          },
+          {
+            "x": "1996",
+            "y": 0.772
+          },
+          {
+            "x": "1997",
+            "y": 0.104
+          },
+          {
+            "x": "1998",
+            "y": -0.394
+          },
+          {
+            "x": "1999",
+            "y": -0.632
+          },
+          {
+            "x": "2000",
+            "y": -0.415
+          },
+          {
+            "x": "2001",
+            "y": 1.774
+          },
+          {
+            "x": "2002",
+            "y": 1.332
+          },
+          {
+            "x": "2003",
+            "y": -0.8
+          },
+          {
+            "x": "2004",
+            "y": -2.37
+          },
+          {
+            "x": "2005",
+            "y": -2.442
+          },
+          {
+            "x": "2006",
+            "y": -1.171
+          },
+          {
+            "x": "2007",
+            "y": -0.137
+          },
+          {
+            "x": "2008",
+            "y": 1.605
+          },
+          {
+            "x": "2009",
+            "y": 5.222
+          },
+          {
+            "x": "2010",
+            "y": -0.727
+          },
+          {
+            "x": "2011",
+            "y": -0.877
+          },
+          {
+            "x": "2012",
+            "y": -2.395
+          },
+          {
+            "x": "2013",
+            "y": -1.502
+          },
+          {
+            "x": "2014",
+            "y": -1.766
+          },
+          {
+            "x": "2015",
+            "y": -1.778
+          },
+          {
+            "x": "2016",
+            "y": -0.943
+          },
+          {
+            "x": "2017",
+            "y": -1.959
+          },
+          {
+            "x": "2018",
+            "y": -2.422
+          },
+          {
+            "x": "2019",
+            "y": -2.129
+          },
+          {
+            "x": "2020",
+            "y": 1.658
+          },
+          {
+            "x": "2021",
+            "y": -9.775
+          },
+          {
+            "x": "2022",
+            "y": -6.832
+          },
+          {
+            "x": "2023",
+            "y": -2.831
+          },
+          {
+            "x": "2024",
+            "y": -1.385
+          },
+          {
+            "x": "2025",
+            "y": -0.744
+          },
+          {
+            "x": "2026",
+            "y": -1.578
+          }
+        ]
+      },
+      {
+        "id": "jst_18ae_median_rg",
+        "label": "18-AE cross-country median r − g (JST, 1950–2020)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1950",
+            "y": -7.463
+          },
+          {
+            "x": "1951",
+            "y": -13.229
+          },
+          {
+            "x": "1952",
+            "y": -3.943
+          },
+          {
+            "x": "1953",
+            "y": -2.409
+          },
+          {
+            "x": "1954",
+            "y": -1.989
+          },
+          {
+            "x": "1955",
+            "y": -3.259
+          },
+          {
+            "x": "1956",
+            "y": -3.714
+          },
+          {
+            "x": "1957",
+            "y": -1.667
+          },
+          {
+            "x": "1958",
+            "y": 0.686
+          },
+          {
+            "x": "1959",
+            "y": -1.975
+          },
+          {
+            "x": "1960",
+            "y": -2.231
+          },
+          {
+            "x": "1961",
+            "y": -2.052
+          },
+          {
+            "x": "1962",
+            "y": -3.492
+          },
+          {
+            "x": "1963",
+            "y": -2.434
+          },
+          {
+            "x": "1964",
+            "y": -4.929
+          },
+          {
+            "x": "1965",
+            "y": -3.863
+          },
+          {
+            "x": "1966",
+            "y": -2.519
+          },
+          {
+            "x": "1967",
+            "y": -2.236
+          },
+          {
+            "x": "1968",
+            "y": -2.773
+          },
+          {
+            "x": "1969",
+            "y": -4.977
+          },
+          {
+            "x": "1970",
+            "y": -4.402
+          },
+          {
+            "x": "1971",
+            "y": -3.071
+          },
+          {
+            "x": "1972",
+            "y": -4.658
+          },
+          {
+            "x": "1973",
+            "y": -6.458
+          },
+          {
+            "x": "1974",
+            "y": -7.36
+          },
+          {
+            "x": "1975",
+            "y": -3.047
+          },
+          {
+            "x": "1976",
+            "y": -4.783
+          },
+          {
+            "x": "1977",
+            "y": -3.155
+          },
+          {
+            "x": "1978",
+            "y": -2.24
+          },
+          {
+            "x": "1979",
+            "y": -3.217
+          },
+          {
+            "x": "1980",
+            "y": -2.145
+          },
+          {
+            "x": "1981",
+            "y": 1.272
+          },
+          {
+            "x": "1982",
+            "y": 2.303
+          },
+          {
+            "x": "1983",
+            "y": 2.583
+          },
+          {
+            "x": "1984",
+            "y": 1.966
+          },
+          {
+            "x": "1985",
+            "y": 2.757
+          },
+          {
+            "x": "1986",
+            "y": 1.568
+          },
+          {
+            "x": "1987",
+            "y": 2.824
+          },
+          {
+            "x": "1988",
+            "y": 0.995
+          },
+          {
+            "x": "1989",
+            "y": 0.176
+          },
+          {
+            "x": "1990",
+            "y": 3.006
+          },
+          {
+            "x": "1991",
+            "y": 4.488
+          },
+          {
+            "x": "1992",
+            "y": 4.487
+          },
+          {
+            "x": "1993",
+            "y": 3.564
+          },
+          {
+            "x": "1994",
+            "y": 2.368
+          },
+          {
+            "x": "1995",
+            "y": 2.712
+          },
+          {
+            "x": "1996",
+            "y": 2.557
+          },
+          {
+            "x": "1997",
+            "y": 0.93
+          },
+          {
+            "x": "1998",
+            "y": 0.124
+          },
+          {
+            "x": "1999",
+            "y": -0.398
+          },
+          {
+            "x": "2000",
+            "y": -1.119
+          },
+          {
+            "x": "2001",
+            "y": 1.0
+          },
+          {
+            "x": "2002",
+            "y": 1.512
+          },
+          {
+            "x": "2003",
+            "y": 1.033
+          },
+          {
+            "x": "2004",
+            "y": -0.457
+          },
+          {
+            "x": "2005",
+            "y": -1.198
+          },
+          {
+            "x": "2006",
+            "y": -1.272
+          },
+          {
+            "x": "2007",
+            "y": -1.191
+          },
+          {
+            "x": "2008",
+            "y": 1.406
+          },
+          {
+            "x": "2009",
+            "y": 7.164
+          },
+          {
+            "x": "2010",
+            "y": -0.326
+          },
+          {
+            "x": "2011",
+            "y": 0.489
+          },
+          {
+            "x": "2012",
+            "y": 0.258
+          },
+          {
+            "x": "2013",
+            "y": 0.334
+          },
+          {
+            "x": "2014",
+            "y": -1.007
+          },
+          {
+            "x": "2015",
+            "y": -1.511
+          },
+          {
+            "x": "2016",
+            "y": -1.885
+          },
+          {
+            "x": "2017",
+            "y": -3.003
+          },
+          {
+            "x": "2018",
+            "y": -2.382
+          },
+          {
+            "x": "2019",
+            "y": -2.585
+          },
+          {
+            "x": "2020",
+            "y": 3.385
+          },
+          {
+            "x": "2021",
+            "y": null
+          },
+          {
+            "x": "2022",
+            "y": null
+          },
+          {
+            "x": "2023",
+            "y": null
+          },
+          {
+            "x": "2024",
+            "y": null
+          },
+          {
+            "x": "2025",
+            "y": null
+          },
+          {
+            "x": "2026",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "us_rg_10y_ma",
+        "label": "US r − g 10-year trailing mean",
+        "role": "context",
+        "points": [
+          {
+            "x": "1950",
+            "y": null
+          },
+          {
+            "x": "1951",
+            "y": null
+          },
+          {
+            "x": "1952",
+            "y": null
+          },
+          {
+            "x": "1953",
+            "y": null
+          },
+          {
+            "x": "1954",
+            "y": null
+          },
+          {
+            "x": "1955",
+            "y": null
+          },
+          {
+            "x": "1956",
+            "y": null
+          },
+          {
+            "x": "1957",
+            "y": null
+          },
+          {
+            "x": "1958",
+            "y": null
+          },
+          {
+            "x": "1959",
+            "y": null
+          },
+          {
+            "x": "1960",
+            "y": null
+          },
+          {
+            "x": "1961",
+            "y": null
+          },
+          {
+            "x": "1962",
+            "y": -1.64
+          },
+          {
+            "x": "1963",
+            "y": -1.537
+          },
+          {
+            "x": "1964",
+            "y": -2.062
+          },
+          {
+            "x": "1965",
+            "y": -1.865
+          },
+          {
+            "x": "1966",
+            "y": -2.09
+          },
+          {
+            "x": "1967",
+            "y": -1.968
+          },
+          {
+            "x": "1968",
+            "y": -2.522
+          },
+          {
+            "x": "1969",
+            "y": -2.263
+          },
+          {
+            "x": "1970",
+            "y": -2.089
+          },
+          {
+            "x": "1971",
+            "y": -2.347
+          },
+          {
+            "x": "1972",
+            "y": -2.355
+          },
+          {
+            "x": "1973",
+            "y": -2.661
+          },
+          {
+            "x": "1974",
+            "y": -2.427
+          },
+          {
+            "x": "1975",
+            "y": -2.115
+          },
+          {
+            "x": "1976",
+            "y": -2.008
+          },
+          {
+            "x": "1977",
+            "y": -2.311
+          },
+          {
+            "x": "1978",
+            "y": -2.389
+          },
+          {
+            "x": "1979",
+            "y": -2.472
+          },
+          {
+            "x": "1980",
+            "y": -2.389
+          },
+          {
+            "x": "1981",
+            "y": -1.989
+          },
+          {
+            "x": "1982",
+            "y": -0.759
+          },
+          {
+            "x": "1983",
+            "y": -0.053
+          },
+          {
+            "x": "1984",
+            "y": 0.161
+          },
+          {
+            "x": "1985",
+            "y": 0.579
+          },
+          {
+            "x": "1986",
+            "y": 1.153
+          },
+          {
+            "x": "1987",
+            "y": 1.759
+          },
+          {
+            "x": "1988",
+            "y": 2.31
+          },
+          {
+            "x": "1989",
+            "y": 2.62
+          },
+          {
+            "x": "1990",
+            "y": 2.634
+          },
+          {
+            "x": "1991",
+            "y": 2.929
+          },
+          {
+            "x": "1992",
+            "y": 2.17
+          },
+          {
+            "x": "1993",
+            "y": 1.993
+          },
+          {
+            "x": "1994",
+            "y": 1.947
+          },
+          {
+            "x": "1995",
+            "y": 1.805
+          },
+          {
+            "x": "1996",
+            "y": 1.67
+          },
+          {
+            "x": "1997",
+            "y": 1.443
+          },
+          {
+            "x": "1998",
+            "y": 1.304
+          },
+          {
+            "x": "1999",
+            "y": 1.166
+          },
+          {
+            "x": "2000",
+            "y": 0.841
+          },
+          {
+            "x": "2001",
+            "y": 0.559
+          },
+          {
+            "x": "2002",
+            "y": 0.579
+          },
+          {
+            "x": "2003",
+            "y": 0.431
+          },
+          {
+            "x": "2004",
+            "y": 0.111
+          },
+          {
+            "x": "2005",
+            "y": -0.307
+          },
+          {
+            "x": "2006",
+            "y": -0.501
+          },
+          {
+            "x": "2007",
+            "y": -0.526
+          },
+          {
+            "x": "2008",
+            "y": -0.326
+          },
+          {
+            "x": "2009",
+            "y": 0.26
+          },
+          {
+            "x": "2010",
+            "y": 0.229
+          },
+          {
+            "x": "2011",
+            "y": -0.037
+          },
+          {
+            "x": "2012",
+            "y": -0.409
+          },
+          {
+            "x": "2013",
+            "y": -0.479
+          },
+          {
+            "x": "2014",
+            "y": -0.419
+          },
+          {
+            "x": "2015",
+            "y": -0.353
+          },
+          {
+            "x": "2016",
+            "y": -0.33
+          },
+          {
+            "x": "2017",
+            "y": -0.512
+          },
+          {
+            "x": "2018",
+            "y": -0.915
+          },
+          {
+            "x": "2019",
+            "y": -1.65
+          },
+          {
+            "x": "2020",
+            "y": -1.411
+          },
+          {
+            "x": "2021",
+            "y": -2.301
+          },
+          {
+            "x": "2022",
+            "y": -2.745
+          },
+          {
+            "x": "2023",
+            "y": -2.878
+          },
+          {
+            "x": "2024",
+            "y": -2.84
+          },
+          {
+            "x": "2025",
+            "y": -2.736
+          },
+          {
+            "x": "2026",
+            "y": -2.8
+          }
+        ]
+      },
+      {
+        "id": "rg_zero_boundary",
+        "label": "Debt-stabilising boundary (r = g)",
+        "role": "threshold",
+        "points": [
+          {
+            "x": "1950",
+            "y": 0.0
+          },
+          {
+            "x": "1951",
+            "y": 0.0
+          },
+          {
+            "x": "1952",
+            "y": 0.0
+          },
+          {
+            "x": "1953",
+            "y": 0.0
+          },
+          {
+            "x": "1954",
+            "y": 0.0
+          },
+          {
+            "x": "1955",
+            "y": 0.0
+          },
+          {
+            "x": "1956",
+            "y": 0.0
+          },
+          {
+            "x": "1957",
+            "y": 0.0
+          },
+          {
+            "x": "1958",
+            "y": 0.0
+          },
+          {
+            "x": "1959",
+            "y": 0.0
+          },
+          {
+            "x": "1960",
+            "y": 0.0
+          },
+          {
+            "x": "1961",
+            "y": 0.0
+          },
+          {
+            "x": "1962",
+            "y": 0.0
+          },
+          {
+            "x": "1963",
+            "y": 0.0
+          },
+          {
+            "x": "1964",
+            "y": 0.0
+          },
+          {
+            "x": "1965",
+            "y": 0.0
+          },
+          {
+            "x": "1966",
+            "y": 0.0
+          },
+          {
+            "x": "1967",
+            "y": 0.0
+          },
+          {
+            "x": "1968",
+            "y": 0.0
+          },
+          {
+            "x": "1969",
+            "y": 0.0
+          },
+          {
+            "x": "1970",
+            "y": 0.0
+          },
+          {
+            "x": "1971",
+            "y": 0.0
+          },
+          {
+            "x": "1972",
+            "y": 0.0
+          },
+          {
+            "x": "1973",
+            "y": 0.0
+          },
+          {
+            "x": "1974",
+            "y": 0.0
+          },
+          {
+            "x": "1975",
+            "y": 0.0
+          },
+          {
+            "x": "1976",
+            "y": 0.0
+          },
+          {
+            "x": "1977",
+            "y": 0.0
+          },
+          {
+            "x": "1978",
+            "y": 0.0
+          },
+          {
+            "x": "1979",
+            "y": 0.0
+          },
+          {
+            "x": "1980",
+            "y": 0.0
+          },
+          {
+            "x": "1981",
+            "y": 0.0
+          },
+          {
+            "x": "1982",
+            "y": 0.0
+          },
+          {
+            "x": "1983",
+            "y": 0.0
+          },
+          {
+            "x": "1984",
+            "y": 0.0
+          },
+          {
+            "x": "1985",
+            "y": 0.0
+          },
+          {
+            "x": "1986",
+            "y": 0.0
+          },
+          {
+            "x": "1987",
+            "y": 0.0
+          },
+          {
+            "x": "1988",
+            "y": 0.0
+          },
+          {
+            "x": "1989",
+            "y": 0.0
+          },
+          {
+            "x": "1990",
+            "y": 0.0
+          },
+          {
+            "x": "1991",
+            "y": 0.0
+          },
+          {
+            "x": "1992",
+            "y": 0.0
+          },
+          {
+            "x": "1993",
+            "y": 0.0
+          },
+          {
+            "x": "1994",
+            "y": 0.0
+          },
+          {
+            "x": "1995",
+            "y": 0.0
+          },
+          {
+            "x": "1996",
+            "y": 0.0
+          },
+          {
+            "x": "1997",
+            "y": 0.0
+          },
+          {
+            "x": "1998",
+            "y": 0.0
+          },
+          {
+            "x": "1999",
+            "y": 0.0
+          },
+          {
+            "x": "2000",
+            "y": 0.0
+          },
+          {
+            "x": "2001",
+            "y": 0.0
+          },
+          {
+            "x": "2002",
+            "y": 0.0
+          },
+          {
+            "x": "2003",
+            "y": 0.0
+          },
+          {
+            "x": "2004",
+            "y": 0.0
+          },
+          {
+            "x": "2005",
+            "y": 0.0
+          },
+          {
+            "x": "2006",
+            "y": 0.0
+          },
+          {
+            "x": "2007",
+            "y": 0.0
+          },
+          {
+            "x": "2008",
+            "y": 0.0
+          },
+          {
+            "x": "2009",
+            "y": 0.0
+          },
+          {
+            "x": "2010",
+            "y": 0.0
+          },
+          {
+            "x": "2011",
+            "y": 0.0
+          },
+          {
+            "x": "2012",
+            "y": 0.0
+          },
+          {
+            "x": "2013",
+            "y": 0.0
+          },
+          {
+            "x": "2014",
+            "y": 0.0
+          },
+          {
+            "x": "2015",
+            "y": 0.0
+          },
+          {
+            "x": "2016",
+            "y": 0.0
+          },
+          {
+            "x": "2017",
+            "y": 0.0
+          },
+          {
+            "x": "2018",
+            "y": 0.0
+          },
+          {
+            "x": "2019",
+            "y": 0.0
+          },
+          {
+            "x": "2020",
+            "y": 0.0
+          },
+          {
+            "x": "2021",
+            "y": 0.0
+          },
+          {
+            "x": "2022",
+            "y": 0.0
+          },
+          {
+            "x": "2023",
+            "y": 0.0
+          },
+          {
+            "x": "2024",
+            "y": 0.0
+          },
+          {
+            "x": "2025",
+            "y": 0.0
+          },
+          {
+            "x": "2026",
+            "y": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Olivier Blanchard's 2019 AEA Presidential Address showed that safe sovereign borrowing rates have historically spent more time below nominal GDP growth (r − g < 0) than above it, softening the fiscal arithmetic of carrying public debt. Measuring US quarterly r − g as the 10-year Treasury yield minus four-quarter nominal GDP growth across 1953–2018 (n = 263) confirms Blanchard's historical baseline: r − g averaged −0.52 percentage points (HAC SE 0.34pp), remaining negative in 57.8% of quarters; across all 18 advanced economies in the JST Macrohistory panel (1950–2018), r − g was even more favourable at −1.50pp (60.5% of country-years negative).\n\nAcross the 2022–2026 rate-hike regime (n = 19 quarters), the headline US r − g average of −2.73pp (HAC SE 0.85pp, Welch break p = 0.0240) conceals a dramatic two-phase regime shift. During 2022, unexpected inflation sent nominal GDP growth above 11% while long yields lagged, briefly driving r − g down to −9.31pp. Once disinflation took hold and the Federal Reserve lifted yields—with 10-year Treasuries climbing to 4.97% by late 2026—r − g compressed sharply towards zero (averaging −1.64pp in 2023–2026 and −1.30pp in 2026-Q3).\n\nCrucially, Blanchard's low-cost fiscal world has ended in budget-outlay terms. With US federal public debt at 121.5% of GDP (and IMF G7 gross debt averaging 122.6% vs 99.7% in 2001–2021), federal net interest outlays (FYOIGDA188S) more than doubled from their 1.80% of GDP average in 2000–2021 to a post-1940 high of 3.94% in 2025. Even slightly negative r − g no longer provides effortless fiscal space when primary deficits are wide and debt stocks refinance near 5% yields.",
+  "data_sources": [
+    {
+      "provider": "FRED",
+      "series_id": "GS10",
+      "label": "FRED 10-year Treasury constant maturity yield (GS10)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10",
+      "fetched_at": "2026-12-30T19:26:19Z",
+      "start_date": "1953-04-01",
+      "end_date": "2026-11-01",
+      "observation_count": 884,
+      "transformation": "Resampled to quarterly mean (QS) for safe sovereign rate r through 2026-Q3"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GDP",
+      "label": "FRED US nominal GDP (GDP)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
+      "fetched_at": "2026-12-30T19:26:26Z",
+      "start_date": "1947-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 319,
+      "transformation": "4-quarter YoY % nominal growth g subtracted from GS10 (fill_method=None)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "GFDEGDQ188S",
+      "label": "FRED US federal public debt % GDP (GFDEGDQ188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
+      "fetched_at": "2026-12-30T19:26:25Z",
+      "start_date": "1966-01-01",
+      "end_date": "2026-07-01",
+      "observation_count": 243,
+      "transformation": "Quarterly debt-level context (2026-Q3 = 121.5% GDP)"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "FYOIGDA188S",
+      "label": "FRED US federal net interest outlays % GDP (FYOIGDA188S)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYOIGDA188S",
+      "fetched_at": "2026-12-30T19:26:26Z",
+      "start_date": "1940-01-01",
+      "end_date": "2025-01-01",
+      "observation_count": 86,
+      "transformation": "Annual fiscal debt-service cost comparison (2000–2021 vs 2025 post-1940 high)"
+    },
+    {
+      "provider": "JST Macrohistory",
+      "series_id": "JSTdatasetR6",
+      "label": "JST Macrohistory R6 18-country long rates & nominal GDP (JSTdatasetR6)",
+      "url": "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx",
+      "fetched_at": "2026-12-30T19:24:11Z",
+      "start_date": "1870",
+      "end_date": "2020",
+      "observation_count": 2718,
+      "transformation": "Annual ltrate minus nominal GDP % growth across 18 AEs (1950–2020; null 2021–2026)"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "GGXWDG_NGDP",
+      "label": "IMF WEO general government gross debt % GDP (GGXWDG_NGDP)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP",
+      "fetched_at": "2026-12-30T19:24:38Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 8098,
+      "transformation": "Filtered to G7 countries, clipped year <= 2026"
+    },
+    {
+      "provider": "IMF",
+      "series_id": "NGDP_RPCH",
+      "label": "IMF WEO real GDP growth % (NGDP_RPCH)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+      "fetched_at": "2026-12-30T19:24:41Z",
+      "start_date": "1980",
+      "end_date": "2031",
+      "observation_count": 10921,
+      "transformation": "Filtered to G7 countries, clipped year <= 2026"
+    }
+  ]
+}

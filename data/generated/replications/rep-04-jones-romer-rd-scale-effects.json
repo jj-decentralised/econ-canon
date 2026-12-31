@@ -1,0 +1,1250 @@
+{
+  "id": "REP-04",
+  "slug": "rep-04-jones-romer-rd-scale-effects",
+  "title": "R&D intensity, researcher scale effects and TFP growth",
+  "paper_title": "R & D-Based Models of Economic Growth",
+  "paper_authors": "Charles I. Jones",
+  "paper_year": 1995,
+  "paper_doi": "10.1086/262002",
+  "paper_slug": "jones-1995-r-d-based-models-economic",
+  "theme": "Growth, Convergence & Institutions",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "OWID",
+    "FRED"
+  ],
+  "series_ids": [
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:GB.XPD.RSDV.GD.ZS",
+    "World Bank:IP.PAT.RESD",
+    "OWID:research-and-development-expenditure-of-gdp",
+    "FRED:RTFPNAUSA632NRUG"
+  ],
+  "original_window": "1961–1988",
+  "modern_window": "1996–2024",
+  "metric_name": "OECD-17 frontier growth time trend",
+  "metric_unit": "pp/yr²",
+  "original_estimate": -0.09086788349762012,
+  "modern_estimate": -0.061311347800729284,
+  "delta_abs": 0.02955653569689084,
+  "delta_pct": 32.52693312446849,
+  "p_value_modern": 1.9748060790185355e-08,
+  "verdict": "Confirmed",
+  "verdict_rationale": "Jones's (1995) refutation of scale effects is confirmed: frontier OECD-17 real GDP per capita growth continued trending downward (−0.0909 pp/yr² in 1961–1988 vs −0.0613 pp/yr² in 1996–2024, p = 1.97e-08, ratio 0.67, Welch break p = 0.1244) even as R&D intensity and patenting surged.",
+  "headline_takeaway": "Surging R&D intensity still fails to lift frontier growth",
+  "sparkline": [
+    {
+      "x": "1965",
+      "y": 4.2154
+    },
+    {
+      "x": "1968",
+      "y": 3.9968
+    },
+    {
+      "x": "1972",
+      "y": 3.9342
+    },
+    {
+      "x": "1975",
+      "y": 2.6108
+    },
+    {
+      "x": "1979",
+      "y": 2.247
+    },
+    {
+      "x": "1982",
+      "y": 1.6551
+    },
+    {
+      "x": "1986",
+      "y": 2.2036
+    },
+    {
+      "x": "1989",
+      "y": 2.7619
+    },
+    {
+      "x": "1993",
+      "y": 0.9613
+    },
+    {
+      "x": "1996",
+      "y": 1.5085
+    },
+    {
+      "x": "2000",
+      "y": 2.7959
+    },
+    {
+      "x": "2003",
+      "y": 1.8241
+    },
+    {
+      "x": "2007",
+      "y": 1.9074
+    },
+    {
+      "x": "2012",
+      "y": -0.3457
+    },
+    {
+      "x": "2014",
+      "y": 0.8218
+    },
+    {
+      "x": "2017",
+      "y": 1.1035
+    },
+    {
+      "x": "2021",
+      "y": 0.8456
+    },
+    {
+      "x": "2024",
+      "y": 0.6512
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Rising R&D expenditure shares and researcher headcounts fail to permanently accelerate US and OECD TFP growth, refuting first-generation endogenous growth scale effects.",
+  "methodology_summary": "One-way country fixed-effects OLS (entity-clustered SEs) of consecutive annual real GDP per capita growth on a linear time trend across 17 frontier OECD economies (1961–1988 vs 1996–2024), paired with within-country R&D % GDP regressions, US PWT TFP checks, and cleaned global WB R&D cross-sections (excluding corrupt GB.XPD.RSDV.GD.ZS > 15%).",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1961–1988",
+      "n_obs": 476,
+      "estimate": -0.09086788349762012,
+      "std_error": 0.01581248187844175,
+      "p_value": 9.106003945847174e-09,
+      "r_squared": 0.11419115764973464,
+      "extra": {
+        "n_countries": 17.0,
+        "us_pwt_tfp_mean_1955_1988": 0.68,
+        "oecd17_patents_1980_k": 313.6
+      }
+    },
+    "modern": {
+      "window": "1996–2024",
+      "n_obs": 493,
+      "estimate": -0.061311347800729284,
+      "std_error": 0.010920774784219553,
+      "p_value": 1.9748060790185355e-08,
+      "r_squared": 0.04782924873881744,
+      "extra": {
+        "n_countries": 17.0,
+        "oecd17_fe_growth_on_rd_beta": -1.4905,
+        "oecd17_fe_growth_on_rd_p": 2e-06,
+        "oecd17_rd_1996_pct": 1.857,
+        "oecd17_rd_2023_pct": 2.699,
+        "us_rd_1996_pct": 2.45,
+        "us_rd_2023_pct": 3.447,
+        "oecd17_patents_2024_k": 599.2,
+        "us_tfp_on_rd_beta": -0.3055,
+        "us_tfp_on_rd_p": 0.7142,
+        "cs_rd_1996_2010_beta": 0.1342,
+        "cs_rd_2011_2024_beta": 0.3577,
+        "wb_rd_outliers_dropped": 12.0,
+        "wb_rd_cleaned_max_pct": 6.331
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": 1.5380310647698594,
+      "p_value": 0.12441335024139451,
+      "break_year": 1996
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "Year",
+    "y_label": "Growth rate & R&D intensity",
+    "y_unit": "%",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1965",
+      "1988"
+    ],
+    "regime_markers": [
+      {
+        "x": "1973",
+        "label": "End of post-war boom"
+      },
+      {
+        "x": "1988",
+        "label": "End of Jones sample"
+      },
+      {
+        "x": "1996",
+        "label": "Modern R&D panel start"
+      },
+      {
+        "x": "2008",
+        "label": "Global Financial Crisis"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1970",
+        "y": 3.9762,
+        "title": "OECD-17 growth (3.98%/yr)",
+        "subtitle": "1961–1988 trend: −0.091 pp/yr²"
+      },
+      {
+        "x": "2023",
+        "y": 3.4472,
+        "title": "US R&D reaches 3.45% GDP",
+        "subtitle": "OECD-17 R&D climbed 1.86% → 2.70% with falling growth"
+      }
+    ],
+    "series": [
+      {
+        "id": "oecd17_gdppc_growth_5y",
+        "label": "OECD-17 real GDP per capita growth (5-yr rolling mean, %)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1965",
+            "y": 4.2154
+          },
+          {
+            "x": "1966",
+            "y": 3.9933
+          },
+          {
+            "x": "1967",
+            "y": 3.8949
+          },
+          {
+            "x": "1968",
+            "y": 3.9968
+          },
+          {
+            "x": "1969",
+            "y": 4.0066
+          },
+          {
+            "x": "1970",
+            "y": 3.9762
+          },
+          {
+            "x": "1971",
+            "y": 3.8112
+          },
+          {
+            "x": "1972",
+            "y": 3.9342
+          },
+          {
+            "x": "1973",
+            "y": 4.0475
+          },
+          {
+            "x": "1974",
+            "y": 3.3432
+          },
+          {
+            "x": "1975",
+            "y": 2.6108
+          },
+          {
+            "x": "1976",
+            "y": 2.8397
+          },
+          {
+            "x": "1977",
+            "y": 2.4391
+          },
+          {
+            "x": "1978",
+            "y": 1.9503
+          },
+          {
+            "x": "1979",
+            "y": 2.247
+          },
+          {
+            "x": "1980",
+            "y": 2.5424
+          },
+          {
+            "x": "1981",
+            "y": 1.9259
+          },
+          {
+            "x": "1982",
+            "y": 1.6551
+          },
+          {
+            "x": "1983",
+            "y": 1.535
+          },
+          {
+            "x": "1984",
+            "y": 1.5093
+          },
+          {
+            "x": "1985",
+            "y": 1.7836
+          },
+          {
+            "x": "1986",
+            "y": 2.2036
+          },
+          {
+            "x": "1987",
+            "y": 2.5634
+          },
+          {
+            "x": "1988",
+            "y": 2.8641
+          },
+          {
+            "x": "1989",
+            "y": 2.7619
+          },
+          {
+            "x": "1990",
+            "y": 2.5548
+          },
+          {
+            "x": "1991",
+            "y": 2.0636
+          },
+          {
+            "x": "1992",
+            "y": 1.645
+          },
+          {
+            "x": "1993",
+            "y": 0.9613
+          },
+          {
+            "x": "1994",
+            "y": 0.9923
+          },
+          {
+            "x": "1995",
+            "y": 1.1336
+          },
+          {
+            "x": "1996",
+            "y": 1.5085
+          },
+          {
+            "x": "1997",
+            "y": 2.0344
+          },
+          {
+            "x": "1998",
+            "y": 2.6067
+          },
+          {
+            "x": "1999",
+            "y": 2.6033
+          },
+          {
+            "x": "2000",
+            "y": 2.7959
+          },
+          {
+            "x": "2001",
+            "y": 2.6471
+          },
+          {
+            "x": "2002",
+            "y": 2.2157
+          },
+          {
+            "x": "2003",
+            "y": 1.8241
+          },
+          {
+            "x": "2004",
+            "y": 1.7155
+          },
+          {
+            "x": "2005",
+            "y": 1.3805
+          },
+          {
+            "x": "2006",
+            "y": 1.6226
+          },
+          {
+            "x": "2007",
+            "y": 1.9074
+          },
+          {
+            "x": "2008",
+            "y": 1.7324
+          },
+          {
+            "x": "2009",
+            "y": 0.3832
+          },
+          {
+            "x": "2010",
+            "y": 0.3808
+          },
+          {
+            "x": "2011",
+            "y": 0.1366
+          },
+          {
+            "x": "2012",
+            "y": -0.3457
+          },
+          {
+            "x": "2013",
+            "y": -0.281
+          },
+          {
+            "x": "2014",
+            "y": 0.8218
+          },
+          {
+            "x": "2015",
+            "y": 0.7147
+          },
+          {
+            "x": "2016",
+            "y": 0.7149
+          },
+          {
+            "x": "2017",
+            "y": 1.1035
+          },
+          {
+            "x": "2018",
+            "y": 1.3399
+          },
+          {
+            "x": "2019",
+            "y": 1.3416
+          },
+          {
+            "x": "2020",
+            "y": 0.0614
+          },
+          {
+            "x": "2021",
+            "y": 0.8456
+          },
+          {
+            "x": "2022",
+            "y": 1.0284
+          },
+          {
+            "x": "2023",
+            "y": 0.7402
+          },
+          {
+            "x": "2024",
+            "y": 0.6512
+          }
+        ]
+      },
+      {
+        "id": "us_pwt_tfp_5y",
+        "label": "US PWT TFP growth (5-yr rolling mean, ends 2023)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1965",
+            "y": 1.5495
+          },
+          {
+            "x": "1966",
+            "y": 1.6709
+          },
+          {
+            "x": "1967",
+            "y": 1.1486
+          },
+          {
+            "x": "1968",
+            "y": 1.1243
+          },
+          {
+            "x": "1969",
+            "y": 0.6938
+          },
+          {
+            "x": "1970",
+            "y": 0.2736
+          },
+          {
+            "x": "1971",
+            "y": 0.2901
+          },
+          {
+            "x": "1972",
+            "y": 0.6415
+          },
+          {
+            "x": "1973",
+            "y": 0.6055
+          },
+          {
+            "x": "1974",
+            "y": 0.1628
+          },
+          {
+            "x": "1975",
+            "y": 0.259
+          },
+          {
+            "x": "1976",
+            "y": 0.3035
+          },
+          {
+            "x": "1977",
+            "y": 0.1514
+          },
+          {
+            "x": "1978",
+            "y": 0.0119
+          },
+          {
+            "x": "1979",
+            "y": 0.413
+          },
+          {
+            "x": "1980",
+            "y": 0.0338
+          },
+          {
+            "x": "1981",
+            "y": -0.2309
+          },
+          {
+            "x": "1982",
+            "y": -0.7496
+          },
+          {
+            "x": "1983",
+            "y": -0.4702
+          },
+          {
+            "x": "1984",
+            "y": 0.1132
+          },
+          {
+            "x": "1985",
+            "y": 0.6385
+          },
+          {
+            "x": "1986",
+            "y": 0.7301
+          },
+          {
+            "x": "1987",
+            "y": 1.1457
+          },
+          {
+            "x": "1988",
+            "y": 0.956
+          },
+          {
+            "x": "1989",
+            "y": 0.6387
+          },
+          {
+            "x": "1990",
+            "y": 0.5693
+          },
+          {
+            "x": "1991",
+            "y": 0.2788
+          },
+          {
+            "x": "1992",
+            "y": 0.7335
+          },
+          {
+            "x": "1993",
+            "y": 0.552
+          },
+          {
+            "x": "1994",
+            "y": 0.5659
+          },
+          {
+            "x": "1995",
+            "y": 0.4602
+          },
+          {
+            "x": "1996",
+            "y": 0.7635
+          },
+          {
+            "x": "1997",
+            "y": 0.5122
+          },
+          {
+            "x": "1998",
+            "y": 0.7482
+          },
+          {
+            "x": "1999",
+            "y": 0.9478
+          },
+          {
+            "x": "2000",
+            "y": 1.2013
+          },
+          {
+            "x": "2001",
+            "y": 1.0147
+          },
+          {
+            "x": "2002",
+            "y": 1.0629
+          },
+          {
+            "x": "2003",
+            "y": 1.1637
+          },
+          {
+            "x": "2004",
+            "y": 1.1762
+          },
+          {
+            "x": "2005",
+            "y": 1.1293
+          },
+          {
+            "x": "2006",
+            "y": 1.0684
+          },
+          {
+            "x": "2007",
+            "y": 0.7887
+          },
+          {
+            "x": "2008",
+            "y": 0.3518
+          },
+          {
+            "x": "2009",
+            "y": 0.0657
+          },
+          {
+            "x": "2010",
+            "y": 0.2147
+          },
+          {
+            "x": "2011",
+            "y": 0.2037
+          },
+          {
+            "x": "2012",
+            "y": 0.2559
+          },
+          {
+            "x": "2013",
+            "y": 0.4
+          },
+          {
+            "x": "2014",
+            "y": 0.4061
+          },
+          {
+            "x": "2015",
+            "y": 0.1763
+          },
+          {
+            "x": "2016",
+            "y": 0.2148
+          },
+          {
+            "x": "2017",
+            "y": 0.2892
+          },
+          {
+            "x": "2018",
+            "y": 0.3425
+          },
+          {
+            "x": "2019",
+            "y": 0.425
+          },
+          {
+            "x": "2020",
+            "y": 0.5053
+          },
+          {
+            "x": "2021",
+            "y": 1.0594
+          },
+          {
+            "x": "2022",
+            "y": 0.6331
+          },
+          {
+            "x": "2023",
+            "y": 0.7134
+          },
+          {
+            "x": "2024",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "oecd17_rd_pct_gdp",
+        "label": "OECD-17 mean R&D expenditure (% of GDP, 1996–2023)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1965",
+            "y": null
+          },
+          {
+            "x": "1966",
+            "y": null
+          },
+          {
+            "x": "1967",
+            "y": null
+          },
+          {
+            "x": "1968",
+            "y": null
+          },
+          {
+            "x": "1969",
+            "y": null
+          },
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": 1.8565
+          },
+          {
+            "x": "1997",
+            "y": 1.9429
+          },
+          {
+            "x": "1998",
+            "y": 1.8835
+          },
+          {
+            "x": "1999",
+            "y": 2.0514
+          },
+          {
+            "x": "2000",
+            "y": 2.0137
+          },
+          {
+            "x": "2001",
+            "y": 2.1606
+          },
+          {
+            "x": "2002",
+            "y": 2.0347
+          },
+          {
+            "x": "2003",
+            "y": 2.1742
+          },
+          {
+            "x": "2004",
+            "y": 2.1447
+          },
+          {
+            "x": "2005",
+            "y": 2.1501
+          },
+          {
+            "x": "2006",
+            "y": 2.1751
+          },
+          {
+            "x": "2007",
+            "y": 2.1887
+          },
+          {
+            "x": "2008",
+            "y": 2.3021
+          },
+          {
+            "x": "2009",
+            "y": 2.3473
+          },
+          {
+            "x": "2010",
+            "y": 2.3138
+          },
+          {
+            "x": "2011",
+            "y": 2.3232
+          },
+          {
+            "x": "2012",
+            "y": 2.3767
+          },
+          {
+            "x": "2013",
+            "y": 2.3538
+          },
+          {
+            "x": "2014",
+            "y": 2.4163
+          },
+          {
+            "x": "2015",
+            "y": 2.4313
+          },
+          {
+            "x": "2016",
+            "y": 2.4375
+          },
+          {
+            "x": "2017",
+            "y": 2.4588
+          },
+          {
+            "x": "2018",
+            "y": 2.5181
+          },
+          {
+            "x": "2019",
+            "y": 2.5567
+          },
+          {
+            "x": "2020",
+            "y": 2.6868
+          },
+          {
+            "x": "2021",
+            "y": 2.6266
+          },
+          {
+            "x": "2022",
+            "y": 2.5958
+          },
+          {
+            "x": "2023",
+            "y": 2.6994
+          },
+          {
+            "x": "2024",
+            "y": null
+          }
+        ]
+      },
+      {
+        "id": "us_rd_pct_gdp",
+        "label": "US R&D expenditure (% of GDP, 1996–2023)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1965",
+            "y": null
+          },
+          {
+            "x": "1966",
+            "y": null
+          },
+          {
+            "x": "1967",
+            "y": null
+          },
+          {
+            "x": "1968",
+            "y": null
+          },
+          {
+            "x": "1969",
+            "y": null
+          },
+          {
+            "x": "1970",
+            "y": null
+          },
+          {
+            "x": "1971",
+            "y": null
+          },
+          {
+            "x": "1972",
+            "y": null
+          },
+          {
+            "x": "1973",
+            "y": null
+          },
+          {
+            "x": "1974",
+            "y": null
+          },
+          {
+            "x": "1975",
+            "y": null
+          },
+          {
+            "x": "1976",
+            "y": null
+          },
+          {
+            "x": "1977",
+            "y": null
+          },
+          {
+            "x": "1978",
+            "y": null
+          },
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": 2.4501
+          },
+          {
+            "x": "1997",
+            "y": 2.4771
+          },
+          {
+            "x": "1998",
+            "y": 2.4962
+          },
+          {
+            "x": "1999",
+            "y": 2.5436
+          },
+          {
+            "x": "2000",
+            "y": 2.6198
+          },
+          {
+            "x": "2001",
+            "y": 2.6372
+          },
+          {
+            "x": "2002",
+            "y": 2.5475
+          },
+          {
+            "x": "2003",
+            "y": 2.5501
+          },
+          {
+            "x": "2004",
+            "y": 2.4869
+          },
+          {
+            "x": "2005",
+            "y": 2.5019
+          },
+          {
+            "x": "2006",
+            "y": 2.5455
+          },
+          {
+            "x": "2007",
+            "y": 2.6152
+          },
+          {
+            "x": "2008",
+            "y": 2.7448
+          },
+          {
+            "x": "2009",
+            "y": 2.7918
+          },
+          {
+            "x": "2010",
+            "y": 2.7144
+          },
+          {
+            "x": "2011",
+            "y": 2.738
+          },
+          {
+            "x": "2012",
+            "y": 2.6727
+          },
+          {
+            "x": "2013",
+            "y": 2.6959
+          },
+          {
+            "x": "2014",
+            "y": 2.7088
+          },
+          {
+            "x": "2015",
+            "y": 2.7733
+          },
+          {
+            "x": "2016",
+            "y": 2.8368
+          },
+          {
+            "x": "2017",
+            "y": 2.8832
+          },
+          {
+            "x": "2018",
+            "y": 2.9896
+          },
+          {
+            "x": "2019",
+            "y": 3.143
+          },
+          {
+            "x": "2020",
+            "y": 3.4179
+          },
+          {
+            "x": "2021",
+            "y": 3.4689
+          },
+          {
+            "x": "2022",
+            "y": 3.4874
+          },
+          {
+            "x": "2023",
+            "y": 3.4472
+          },
+          {
+            "x": "2024",
+            "y": null
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "First-generation endogenous growth models predicted that expanding the share of resources devoted to research and development would permanently accelerate frontier growth. Charles Jones (1995) punctured that scale-effect prediction by noting that post-war OECD economies poured steadily more scientists and funding into R&D while aggregate productivity growth failed to accelerate. Replicating Jones's frontier test across 17 advanced OECD economies with country fixed effects and entity-clustered standard errors shows a negative growth trend of −0.0909 percentage points per year squared over 1961–1988 (SE 0.0158, p = 9.11e-09, n = 476).\n\nOver 1996–2024, the same scissors pattern intensified. Mean OECD-17 R&D expenditure climbed from 1.86% to 2.70% of GDP—with US R&D rising from 2.45% to 3.45%—while annual OECD-17 resident patent applications nearly doubled from 313.6k in 1980 to 599.2k in 2024. Yet frontier per-capita growth continued trending negatively at −0.0613 pp/yr² (SE 0.0109, p = 1.97e-08, Welch break p = 0.1244), and within-country OECD-17 fixed-effects regressions of growth on R&D intensity yield a negative coefficient (−1.49, p = 2.03e-06); US PWT TFP growth likewise shows no positive response to rising US R&D (−0.31, p = 0.7142).\n\nHygiene checks on World Bank R&D series (GB.XPD.RSDV.GD.ZS) also flagged 12 corrupt Venezuela redenomination entries exceeding 15% of GDP (up to 3.17×10¹⁰%), which were filtered out prior to cross-country verification (cleaned max 6.33%). While higher R&D remains positively associated with cross-country catch-up in 2011–2024 (β = +0.358), at the technological frontier ideas are indeed getting harder to find—vindicating semi-endogenous growth theory.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank real GDP per capita (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Filtered to OECD-17 frontier economies; consecutive annual log growth 1961–2024"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "GB.XPD.RSDV.GD.ZS",
+      "label": "World Bank R&D expenditure % GDP (GB.XPD.RSDV.GD.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:53Z",
+      "start_date": "1996",
+      "end_date": "2025",
+      "observation_count": 3222,
+      "transformation": "Filtered to real countries and 0 < value <= 15.0 (dropped 12 corrupt Venezuela redenomination rows up to 3.17e10%)"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "IP.PAT.RESD",
+      "label": "World Bank resident patent applications (IP.PAT.RESD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/IP.PAT.RESD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:38Z",
+      "start_date": "1980",
+      "end_date": "2024",
+      "observation_count": 4761,
+      "transformation": "Filtered to OECD-17 economies; aggregate frontier patenting volume 1980–2024"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "research-and-development-expenditure-of-gdp",
+      "label": "OWID R&D expenditure % GDP (research-and-development-expenditure-of-gdp)",
+      "url": "https://ourworldindata.org/grapher/research-and-development-expenditure-of-gdp.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:31Z",
+      "start_date": "1996",
+      "end_date": "2024",
+      "observation_count": 2718,
+      "transformation": "Filtered to OECD-17 countries; annual R&D share 1996–2023 for within-country FE check"
+    },
+    {
+      "provider": "FRED",
+      "series_id": "RTFPNAUSA632NRUG",
+      "label": "FRED Penn World Table US TFP index (RTFPNAUSA632NRUG)",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RTFPNAUSA632NRUG",
+      "fetched_at": "2026-12-30T19:26:09Z",
+      "start_date": "1954-01-01",
+      "end_date": "2023-01-01",
+      "observation_count": 70,
+      "transformation": "Annual log growth 1955–2023 (null in 2024) for US frontier productivity cross-check"
+    }
+  ]
+}

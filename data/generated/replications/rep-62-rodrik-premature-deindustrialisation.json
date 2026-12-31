@@ -1,0 +1,1035 @@
+{
+  "id": "REP-62",
+  "slug": "rep-62-rodrik-premature-deindustrialisation",
+  "title": "Premature deindustrialisation across developing economies",
+  "paper_title": "Premature deindustrialization",
+  "paper_authors": "Dani Rodrik",
+  "paper_year": 2016,
+  "paper_doi": "10.1007/s10887-015-9122-3",
+  "paper_slug": "rodrik-2016-premature-deindustrialization",
+  "theme": "Trade, Exchange Rates & Globalisation",
+  "replication_scope": "Direct Macro/Financial Replication",
+  "providers": [
+    "World Bank",
+    "OWID"
+  ],
+  "series_ids": [
+    "World Bank:NV.IND.MANF.ZS",
+    "World Bank:NY.GDP.PCAP.KD",
+    "World Bank:NY.GDP.PCAP.PP.KD",
+    "World Bank:SL.IND.EMPL.ZS",
+    "World Bank:SP.POP.TOTL",
+    "OWID:manufacturing-share-of-total-employment"
+  ],
+  "original_window": "1970–1989",
+  "modern_window": "2010–2024",
+  "metric_name": "Quadratic peak manufacturing share of GDP",
+  "metric_unit": "% of GDP",
+  "original_estimate": 16.05698,
+  "modern_estimate": 11.818172,
+  "delta_abs": -4.238807999999999,
+  "delta_pct": -26.398538205814535,
+  "p_value_modern": 0.04865679742985317,
+  "verdict": "Confirmed",
+  "verdict_rationale": "The inverted-U manufacturing hump persists significantly in 2010–2024 (concavity b₂ = −0.419, p = 0.049) while its estimated peak fell from 16.06% to 11.82% of GDP (−4.24 pp, Welch p = 0.0013, ratio 0.74 inside the ±35% band), confirming Rodrik (2016).",
+  "headline_takeaway": "Peak manufacturing shares keep falling across developing economies",
+  "sparkline": [
+    {
+      "x": "1979",
+      "y": 15.8527
+    },
+    {
+      "x": "1982",
+      "y": 15.8566
+    },
+    {
+      "x": "1984",
+      "y": 15.8307
+    },
+    {
+      "x": "1987",
+      "y": 15.8934
+    },
+    {
+      "x": "1991",
+      "y": 16.9247
+    },
+    {
+      "x": "1992",
+      "y": 16.8812
+    },
+    {
+      "x": "1995",
+      "y": 16.6827
+    },
+    {
+      "x": "1998",
+      "y": 15.7481
+    },
+    {
+      "x": "2000",
+      "y": 15.127
+    },
+    {
+      "x": "2003",
+      "y": 14.0286
+    },
+    {
+      "x": "2005",
+      "y": 13.8163
+    },
+    {
+      "x": "2008",
+      "y": 13.1873
+    },
+    {
+      "x": "2011",
+      "y": 12.8056
+    },
+    {
+      "x": "2013",
+      "y": 12.5441
+    },
+    {
+      "x": "2016",
+      "y": 12.1727
+    },
+    {
+      "x": "2020",
+      "y": 11.85
+    },
+    {
+      "x": "2021",
+      "y": 11.9656
+    },
+    {
+      "x": "2024",
+      "y": 11.8661
+    }
+  ],
+  "data_as_of": "2026-12-30",
+  "original_claim": "Developing economies reach peak manufacturing shares of GDP and employment at substantially lower peak heights and lower income levels in recent decades than early industrialisers.",
+  "methodology_summary": "Country-averaged cross-sectional HC1 quadratic OLS of manufacturing value added (% of GDP, World Bank NV.IND.MANF.ZS) on log constant-2015 USD GDP per capita (NY.GDP.PCAP.KD) and its square across all real countries (zero exclusions) in 1970–1989 versus 2010–2024. Implied hump peak a − b₁² / (4b₂) carries exact delta-method standard errors from the full HC1 covariance matrix; reported p-values explicitly test H₀: b₂ = 0 (inverted-U concavity). Diagnostics estimate Rodrik's (2016) country-FE decade-dummy panel plus OWID manufacturing employment and World Bank industry employment checks.",
+  "scope_caveat": null,
+  "statistics": {
+    "original": {
+      "window": "1970–1989",
+      "n_obs": 106,
+      "estimate": 16.05698,
+      "std_error": 1.118534,
+      "p_value": 0.0007522373820375802,
+      "r_squared": 0.121969,
+      "extra": {
+        "b2_concavity": -0.971083,
+        "p_value_hypothesis": "H0: b2 = 0 (quadratic inverted-U concavity)",
+        "peak_gdppc_2015_usd": 6931.047119,
+        "mid_1990_2004_peak_pct": 14.531241,
+        "owid_emp_2000_2004_peak_pct": 15.544293,
+        "owid_emp_2000_2004_peak_ppp": 33198.61292,
+        "wb_ind_emp_1991_1995_peak_pct": 29.740831
+      }
+    },
+    "modern": {
+      "window": "2010–2024",
+      "n_obs": 199,
+      "estimate": 11.818172,
+      "std_error": 0.656919,
+      "p_value": 0.04865679742985317,
+      "r_squared": 0.01651,
+      "extra": {
+        "b2_concavity": -0.419178,
+        "p_value_hypothesis": "H0: b2 = 0 (quadratic inverted-U concavity)",
+        "peak_gdppc_2015_usd": 7645.790556,
+        "rodrik_fe_nobs": 8135.0,
+        "rodrik_fe_n_entities": 203.0,
+        "rodrik_fe_b2": -0.589509,
+        "rodrik_fe_b2_p": 0.023086,
+        "rodrik_fe_d_2000s_pp": -2.733326,
+        "rodrik_fe_d_2010s_pp": -4.605381,
+        "rodrik_fe_d_2010s_p": 0.000750797041908223,
+        "rodrik_fe_d_2020s_pp": -5.098299,
+        "rodrik_fe_d_2020s_p": 0.0006343156096335581,
+        "owid_emp_2020_2024_peak_pct": 12.244883,
+        "owid_emp_2020_2024_peak_ppp": 29490.618607,
+        "wb_ind_emp_2020_2024_peak_pct": 22.84065,
+        "wb_ind_emp_2020_2024_peak_ppp": 33865.984387
+      }
+    },
+    "structural_break_test": {
+      "test_name": "Split-Sample Welch t-Test",
+      "statistic": -3.267726,
+      "p_value": 0.0013001921774763241,
+      "break_year": 2000
+    }
+  },
+  "chart_spec": {
+    "archetype": "line",
+    "x_label": "10-year rolling window end year",
+    "y_label": "Fitted peak manufacturing share (% of GDP)",
+    "y_unit": "% of GDP",
+    "zero_baseline": true,
+    "original_window_band": [
+      "1979",
+      "2004"
+    ],
+    "regime_markers": [
+      {
+        "x": "2001",
+        "label": "China WTO entry"
+      },
+      {
+        "x": "2016",
+        "label": "Rodrik (2016) publication"
+      }
+    ],
+    "callouts": [
+      {
+        "x": "1989",
+        "y": 16.353,
+        "title": "1970–1989 peak",
+        "subtitle": "Era hump 16.06% of GDP"
+      },
+      {
+        "x": "2024",
+        "y": 11.866,
+        "title": "2010–2024 compression",
+        "subtitle": "Era hump 11.82% (−4.24 pp)"
+      }
+    ],
+    "series": [
+      {
+        "id": "wb_rolling_peak_manf_gdp",
+        "label": "All countries 10-yr rolling peak (2015 USD, % of GDP)",
+        "role": "focal",
+        "points": [
+          {
+            "x": "1979",
+            "y": 15.853
+          },
+          {
+            "x": "1980",
+            "y": 15.616
+          },
+          {
+            "x": "1981",
+            "y": 15.887
+          },
+          {
+            "x": "1982",
+            "y": 15.857
+          },
+          {
+            "x": "1983",
+            "y": 15.843
+          },
+          {
+            "x": "1984",
+            "y": 15.831
+          },
+          {
+            "x": "1985",
+            "y": 15.993
+          },
+          {
+            "x": "1986",
+            "y": 15.967
+          },
+          {
+            "x": "1987",
+            "y": 15.893
+          },
+          {
+            "x": "1988",
+            "y": 15.914
+          },
+          {
+            "x": "1989",
+            "y": 16.353
+          },
+          {
+            "x": "1990",
+            "y": 16.914
+          },
+          {
+            "x": "1991",
+            "y": 16.925
+          },
+          {
+            "x": "1992",
+            "y": 16.881
+          },
+          {
+            "x": "1993",
+            "y": 16.703
+          },
+          {
+            "x": "1994",
+            "y": 16.833
+          },
+          {
+            "x": "1995",
+            "y": 16.683
+          },
+          {
+            "x": "1996",
+            "y": 16.456
+          },
+          {
+            "x": "1997",
+            "y": 16.112
+          },
+          {
+            "x": "1998",
+            "y": 15.748
+          },
+          {
+            "x": "1999",
+            "y": 15.692
+          },
+          {
+            "x": "2000",
+            "y": 15.127
+          },
+          {
+            "x": "2001",
+            "y": 14.894
+          },
+          {
+            "x": "2002",
+            "y": 14.346
+          },
+          {
+            "x": "2003",
+            "y": 14.029
+          },
+          {
+            "x": "2004",
+            "y": 14.038
+          },
+          {
+            "x": "2005",
+            "y": 13.816
+          },
+          {
+            "x": "2006",
+            "y": 13.551
+          },
+          {
+            "x": "2007",
+            "y": 13.386
+          },
+          {
+            "x": "2008",
+            "y": 13.187
+          },
+          {
+            "x": "2009",
+            "y": 13.1
+          },
+          {
+            "x": "2010",
+            "y": 12.942
+          },
+          {
+            "x": "2011",
+            "y": 12.806
+          },
+          {
+            "x": "2012",
+            "y": 12.742
+          },
+          {
+            "x": "2013",
+            "y": 12.544
+          },
+          {
+            "x": "2014",
+            "y": 12.372
+          },
+          {
+            "x": "2015",
+            "y": 12.266
+          },
+          {
+            "x": "2016",
+            "y": 12.173
+          },
+          {
+            "x": "2017",
+            "y": 12.084
+          },
+          {
+            "x": "2018",
+            "y": 12.004
+          },
+          {
+            "x": "2019",
+            "y": 11.933
+          },
+          {
+            "x": "2020",
+            "y": 11.85
+          },
+          {
+            "x": "2021",
+            "y": 11.966
+          },
+          {
+            "x": "2022",
+            "y": 11.943
+          },
+          {
+            "x": "2023",
+            "y": 11.913
+          },
+          {
+            "x": "2024",
+            "y": 11.866
+          }
+        ]
+      },
+      {
+        "id": "wb_ppp_rolling_peak_gdp",
+        "label": "All countries 10-yr rolling peak (2021 PPP, 1999–2024)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1979",
+            "y": null
+          },
+          {
+            "x": "1980",
+            "y": null
+          },
+          {
+            "x": "1981",
+            "y": null
+          },
+          {
+            "x": "1982",
+            "y": null
+          },
+          {
+            "x": "1983",
+            "y": null
+          },
+          {
+            "x": "1984",
+            "y": null
+          },
+          {
+            "x": "1985",
+            "y": null
+          },
+          {
+            "x": "1986",
+            "y": null
+          },
+          {
+            "x": "1987",
+            "y": null
+          },
+          {
+            "x": "1988",
+            "y": null
+          },
+          {
+            "x": "1989",
+            "y": null
+          },
+          {
+            "x": "1990",
+            "y": null
+          },
+          {
+            "x": "1991",
+            "y": null
+          },
+          {
+            "x": "1992",
+            "y": null
+          },
+          {
+            "x": "1993",
+            "y": null
+          },
+          {
+            "x": "1994",
+            "y": null
+          },
+          {
+            "x": "1995",
+            "y": null
+          },
+          {
+            "x": "1996",
+            "y": null
+          },
+          {
+            "x": "1997",
+            "y": null
+          },
+          {
+            "x": "1998",
+            "y": null
+          },
+          {
+            "x": "1999",
+            "y": 16.122
+          },
+          {
+            "x": "2000",
+            "y": 15.59
+          },
+          {
+            "x": "2001",
+            "y": 15.28
+          },
+          {
+            "x": "2002",
+            "y": 14.759
+          },
+          {
+            "x": "2003",
+            "y": 14.445
+          },
+          {
+            "x": "2004",
+            "y": 14.395
+          },
+          {
+            "x": "2005",
+            "y": 14.233
+          },
+          {
+            "x": "2006",
+            "y": 13.945
+          },
+          {
+            "x": "2007",
+            "y": 13.696
+          },
+          {
+            "x": "2008",
+            "y": 13.542
+          },
+          {
+            "x": "2009",
+            "y": 13.45
+          },
+          {
+            "x": "2010",
+            "y": 13.313
+          },
+          {
+            "x": "2011",
+            "y": 13.152
+          },
+          {
+            "x": "2012",
+            "y": 13.023
+          },
+          {
+            "x": "2013",
+            "y": 12.83
+          },
+          {
+            "x": "2014",
+            "y": 12.651
+          },
+          {
+            "x": "2015",
+            "y": 12.575
+          },
+          {
+            "x": "2016",
+            "y": 12.451
+          },
+          {
+            "x": "2017",
+            "y": 12.333
+          },
+          {
+            "x": "2018",
+            "y": 12.238
+          },
+          {
+            "x": "2019",
+            "y": 12.157
+          },
+          {
+            "x": "2020",
+            "y": 12.073
+          },
+          {
+            "x": "2021",
+            "y": 11.99
+          },
+          {
+            "x": "2022",
+            "y": 11.99
+          },
+          {
+            "x": "2023",
+            "y": 11.977
+          },
+          {
+            "x": "2024",
+            "y": 11.943
+          }
+        ]
+      },
+      {
+        "id": "wb_large_cty_rolling_peak_gdp",
+        "label": "Population ≥ 1M economies 10-yr rolling peak (% of GDP)",
+        "role": "context",
+        "points": [
+          {
+            "x": "1979",
+            "y": 20.364
+          },
+          {
+            "x": "1980",
+            "y": 19.047
+          },
+          {
+            "x": "1981",
+            "y": 19.14
+          },
+          {
+            "x": "1982",
+            "y": 18.761
+          },
+          {
+            "x": "1983",
+            "y": 18.852
+          },
+          {
+            "x": "1984",
+            "y": 18.847
+          },
+          {
+            "x": "1985",
+            "y": 19.012
+          },
+          {
+            "x": "1986",
+            "y": 19.025
+          },
+          {
+            "x": "1987",
+            "y": 18.925
+          },
+          {
+            "x": "1988",
+            "y": 18.936
+          },
+          {
+            "x": "1989",
+            "y": 19.72
+          },
+          {
+            "x": "1990",
+            "y": 20.329
+          },
+          {
+            "x": "1991",
+            "y": 19.939
+          },
+          {
+            "x": "1992",
+            "y": 19.946
+          },
+          {
+            "x": "1993",
+            "y": 19.411
+          },
+          {
+            "x": "1994",
+            "y": 19.383
+          },
+          {
+            "x": "1995",
+            "y": 18.926
+          },
+          {
+            "x": "1996",
+            "y": 18.686
+          },
+          {
+            "x": "1997",
+            "y": 18.622
+          },
+          {
+            "x": "1998",
+            "y": 18.176
+          },
+          {
+            "x": "1999",
+            "y": 18.124
+          },
+          {
+            "x": "2000",
+            "y": 17.856
+          },
+          {
+            "x": "2001",
+            "y": 17.491
+          },
+          {
+            "x": "2002",
+            "y": 16.827
+          },
+          {
+            "x": "2003",
+            "y": 16.705
+          },
+          {
+            "x": "2004",
+            "y": 16.533
+          },
+          {
+            "x": "2005",
+            "y": 16.358
+          },
+          {
+            "x": "2006",
+            "y": 16.086
+          },
+          {
+            "x": "2007",
+            "y": 15.843
+          },
+          {
+            "x": "2008",
+            "y": 15.633
+          },
+          {
+            "x": "2009",
+            "y": 15.48
+          },
+          {
+            "x": "2010",
+            "y": 15.261
+          },
+          {
+            "x": "2011",
+            "y": 15.124
+          },
+          {
+            "x": "2012",
+            "y": 14.981
+          },
+          {
+            "x": "2013",
+            "y": 14.81
+          },
+          {
+            "x": "2014",
+            "y": 14.554
+          },
+          {
+            "x": "2015",
+            "y": 14.451
+          },
+          {
+            "x": "2016",
+            "y": 14.358
+          },
+          {
+            "x": "2017",
+            "y": 14.285
+          },
+          {
+            "x": "2018",
+            "y": 14.246
+          },
+          {
+            "x": "2019",
+            "y": 14.21
+          },
+          {
+            "x": "2020",
+            "y": 14.19
+          },
+          {
+            "x": "2021",
+            "y": 14.253
+          },
+          {
+            "x": "2022",
+            "y": 14.3
+          },
+          {
+            "x": "2023",
+            "y": 14.328
+          },
+          {
+            "x": "2024",
+            "y": 14.323
+          }
+        ]
+      },
+      {
+        "id": "orig_era_peak_ref",
+        "label": "1970–1989 era peak benchmark (% of GDP)",
+        "role": "baseline",
+        "points": [
+          {
+            "x": "1979",
+            "y": 16.057
+          },
+          {
+            "x": "1980",
+            "y": 16.057
+          },
+          {
+            "x": "1981",
+            "y": 16.057
+          },
+          {
+            "x": "1982",
+            "y": 16.057
+          },
+          {
+            "x": "1983",
+            "y": 16.057
+          },
+          {
+            "x": "1984",
+            "y": 16.057
+          },
+          {
+            "x": "1985",
+            "y": 16.057
+          },
+          {
+            "x": "1986",
+            "y": 16.057
+          },
+          {
+            "x": "1987",
+            "y": 16.057
+          },
+          {
+            "x": "1988",
+            "y": 16.057
+          },
+          {
+            "x": "1989",
+            "y": 16.057
+          },
+          {
+            "x": "1990",
+            "y": 16.057
+          },
+          {
+            "x": "1991",
+            "y": 16.057
+          },
+          {
+            "x": "1992",
+            "y": 16.057
+          },
+          {
+            "x": "1993",
+            "y": 16.057
+          },
+          {
+            "x": "1994",
+            "y": 16.057
+          },
+          {
+            "x": "1995",
+            "y": 16.057
+          },
+          {
+            "x": "1996",
+            "y": 16.057
+          },
+          {
+            "x": "1997",
+            "y": 16.057
+          },
+          {
+            "x": "1998",
+            "y": 16.057
+          },
+          {
+            "x": "1999",
+            "y": 16.057
+          },
+          {
+            "x": "2000",
+            "y": 16.057
+          },
+          {
+            "x": "2001",
+            "y": 16.057
+          },
+          {
+            "x": "2002",
+            "y": 16.057
+          },
+          {
+            "x": "2003",
+            "y": 16.057
+          },
+          {
+            "x": "2004",
+            "y": 16.057
+          },
+          {
+            "x": "2005",
+            "y": 16.057
+          },
+          {
+            "x": "2006",
+            "y": 16.057
+          },
+          {
+            "x": "2007",
+            "y": 16.057
+          },
+          {
+            "x": "2008",
+            "y": 16.057
+          },
+          {
+            "x": "2009",
+            "y": 16.057
+          },
+          {
+            "x": "2010",
+            "y": 16.057
+          },
+          {
+            "x": "2011",
+            "y": 16.057
+          },
+          {
+            "x": "2012",
+            "y": 16.057
+          },
+          {
+            "x": "2013",
+            "y": 16.057
+          },
+          {
+            "x": "2014",
+            "y": 16.057
+          },
+          {
+            "x": "2015",
+            "y": 16.057
+          },
+          {
+            "x": "2016",
+            "y": 16.057
+          },
+          {
+            "x": "2017",
+            "y": 16.057
+          },
+          {
+            "x": "2018",
+            "y": 16.057
+          },
+          {
+            "x": "2019",
+            "y": 16.057
+          },
+          {
+            "x": "2020",
+            "y": 16.057
+          },
+          {
+            "x": "2021",
+            "y": 16.057
+          },
+          {
+            "x": "2022",
+            "y": 16.057
+          },
+          {
+            "x": "2023",
+            "y": 16.057
+          },
+          {
+            "x": "2024",
+            "y": 16.057
+          }
+        ]
+      }
+    ]
+  },
+  "evolution_narrative": "Dani Rodrik (2016) warned that late-industrialising economies are running out of manufacturing-led growth far earlier than postwar pioneers, hitting much lower industrial peaks at lower incomes. Fitting quadratic manufacturing humps across all real World Bank countries with zero exclusions confirms a stark downward shift: the fitted peak manufacturing share of GDP dropped by 4.24 percentage points—from 16.06% ± 1.12% in 1970–1989 (n = 106, concavity b₂ = −0.971, p < 0.001) through 14.53% in 1990–2004 down to 11.82% ± 0.66% in 2010–2024 (n = 199, b₂ = −0.419, p = 0.049; Welch peak drop p = 0.0013).\n\nRodrik's exact country fixed-effects panel with log income, log population, and decade dummies across 8,135 country-year observations (203 countries, 1960–2025) reinforces this result even more starkly. Relative to the 1960–1979 baseline at identical income and population, the global manufacturing envelope shifted down by 2.73 pp in the 2000s, 4.61 pp in the 2010s (p < 0.001), and 5.10 pp in the 2020s (p < 0.001, concavity b₂ = −0.590).\n\nEmployment data tell an equally sobering story about premature deindustrialisation. In OWID manufacturing employment shares paired with constant-2021 PPP GDP per capita, both the peak employment share and the turning-point income fell between 2000–2004 (15.54% at $33,199) and 2020–2024 (12.24% at $29,491), mirroring World Bank total industry employment (29.74% down to 22.84%). Automation and hyper-concentrated East Asian supply chains continue to compress the factory escalator for developing nations.",
+  "data_sources": [
+    {
+      "provider": "World Bank",
+      "series_id": "NV.IND.MANF.ZS",
+      "label": "World Bank Manufacturing Value Added (% of GDP, NV.IND.MANF.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.MANF.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:25Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 10073,
+      "transformation": "Filtered to 217 real countries; era quadratic humps and country-FE panel"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.KD",
+      "label": "World Bank GDP per Capita, Constant 2015 USD (NY.GDP.PCAP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 14572,
+      "transformation": "Log income and squared log income regressors spanning 1960–2025"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "NY.GDP.PCAP.PP.KD",
+      "label": "World Bank GDP per Capita, PPP Constant 2021 $ (NY.GDP.PCAP.PP.KD)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:47Z",
+      "start_date": "1990",
+      "end_date": "2025",
+      "observation_count": 8714,
+      "transformation": "1999–2024 rolling GDP-share peak (1979–1998 null) and employment-share checks"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SL.IND.EMPL.ZS",
+      "label": "World Bank Employment in Industry (% of Total, SL.IND.EMPL.ZS)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SL.IND.EMPL.ZS?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:25:24Z",
+      "start_date": "1991",
+      "end_date": "2025",
+      "observation_count": 8211,
+      "transformation": "1991–1995 vs 2020–2024 quadratic peak employment cross-check"
+    },
+    {
+      "provider": "World Bank",
+      "series_id": "SP.POP.TOTL",
+      "label": "World Bank Total Population (SP.POP.TOTL)",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1960:2026",
+      "fetched_at": "2026-12-30T19:24:51Z",
+      "start_date": "1960",
+      "end_date": "2025",
+      "observation_count": 17460,
+      "transformation": "Rodrik FE population controls and population ≥ 1M rolling peak subsample"
+    },
+    {
+      "provider": "OWID",
+      "series_id": "manufacturing-share-of-total-employment",
+      "label": "OWID Manufacturing Share of Total Employment",
+      "url": "https://ourworldindata.org/grapher/manufacturing-share-of-total-employment.csv?v=1&csvType=full&useColumnShortNames=true",
+      "fetched_at": "2026-12-30T19:24:35Z",
+      "start_date": "2000",
+      "end_date": "2025",
+      "observation_count": 3256,
+      "transformation": "Filtered to ISO-3 countries (_9_2_2__sl_tlf_manf); 2000–2024 quadratic peaks"
+    }
+  ]
+}
